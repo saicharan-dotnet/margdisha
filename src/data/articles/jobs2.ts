@@ -106,7 +106,7 @@ export const JOB_ARTICLES_2: Record<string, Article> = {
     updated: '2026-11-29',
     sections: [
       { h: 'Posts', p: [
-        'AP DSC (District Selection Committee) recruits Secondary Grade Teachers, School Assistants, Trained Graduate Teachers and Post Graduate Teachers for residential schools, Language Pandits and Physical Education Teachers. The 2025 Mega DSC had more than 16,000 posts.',
+        'AP DSC (District Selection Committee) recruits Secondary Grade Teachers, School Assistants, Trained Graduate Teachers and Post Graduate Teachers for residential schools, Language Pandits and Physical Education Teachers. The 2025 Mega DSC had more than 16,000 posts. DSC 2026 (notified October and November 2026) has 2,721 posts: SGT 1,205, School Assistant 906, special education 350 and 260 society posts (Principal, PGT, TGT, PD and PET). Applications closed on 30 November 2026 and the exam runs from 20 December 2026 to 13 January 2027.',
       ] },
       { h: 'Eligibility', list: [
         'SGT: Intermediate with D.El.Ed. School Assistant: degree in the subject with B.Ed.',

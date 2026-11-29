@@ -25,6 +25,31 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // Facts from the DSC-TRC-1/2026 notifications as reported by FreeJobAlert, Testbook and CareerPower (read 2026-11-29);
+    // all three agree on the posts, dates, age and fee below.
+    id: 'ap-dsc-2026', company: 'AP DSC 2026 · 2,721 teacher posts', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Posts', points: [
+        'SGT 1,205 · School Assistant 906 (regular schools)',
+        'Special education SA 150 · SGT 200',
+        'Residential societies: Principal 30, PGT 81, TGT 113, PD 2, PET 34',
+      ] },
+      { title: 'Who can apply', points: [
+        'SGT: Intermediate with D.El.Ed and TET Paper 1 · School Assistant: degree with B.Ed and TET Paper 2',
+        'Age 18 to 44 as on 1 Jul 2026 (SC, ST, BC, EWS up to 49; PwBD up to 54)',
+        'Fee ₹1,000 per post',
+      ] },
+      { title: 'Dates', points: [
+        'Last date to apply and pay the fee: 30 Nov 2026',
+        'Mock test 5 Dec · hall tickets 14 Dec · exam 20 Dec 2026 to 13 Jan 2027',
+        'SGT and SA merit: 80% written exam + 20% TET score',
+      ] },
+    ],
+    applyUrl: { label: 'tet2dsc.apcfss.in', url: 'https://tet2dsc.apcfss.in/' },
+    source: { label: 'AP School Education DSC website', url: 'https://tet2dsc.apcfss.in/' },
+    official: true, posted: '2026-11-29', expires: '2026-11-30',
+  },
+  {
     // Facts from the SLPRB notifications Rc.No.81 and 91/SLPRB/2026 (16 Sep 2026) and the press note of 26 Nov 2026,
     // as reported by AllExamReview, APTeachers and CareerPower (read 2026-11-27); only figures two sources agree on.
     id: 'ap-police-si-constable-2026', company: 'AP Police · SI and Constable 2026 (SLPRB)', location: 'Andhra Pradesh',
