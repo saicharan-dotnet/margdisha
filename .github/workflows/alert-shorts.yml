@@ -63,10 +63,11 @@ jobs:
             if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp "$work/$name".* "$work/$name-thumb.jpg" test-out/; continue; fi
             gh release create "$tag" "$work/$name.mp4" "$work/$name-thumb.jpg" "$work/$name.txt" --title "$title" --notes-file notes.md || echo "release failed: $tag"
           done
-      - name: Keep test videos
+      - name: Keep test videos on the uploads branch (alert-test/)
         if: github.event.inputs.test == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: alert-shorts-test
-          path: test-out/
-          if-no-files-found: ignore
+        run: |
+          [ -d test-out ] || exit 0
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          mkdir -p up/alert-test && cp test-out/* up/alert-test/ && cd up
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Alert Short test from run ${{ github.run_id }}" && git push -q origin HEAD:uploads
