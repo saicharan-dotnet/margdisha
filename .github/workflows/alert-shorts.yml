@@ -52,7 +52,7 @@ jobs:
       - name: Render and publish
         env:
           GH_TOKEN: ${{ github.token }}
-          TEST: ${{ github.event.inputs.test }}
+          TEST_RUN: ${{ github.event.inputs.test }}
         run: |
           [ -s alert-out/made.json ] && [ "$(cat alert-out/made.json)" != "[]" ] || { echo "No alert Shorts today."; exit 0; }
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
@@ -60,7 +60,7 @@ jobs:
             name=$(jq -r .name <<< "$row"); tag=$(jq -r .tag <<< "$row"); title=$(jq -r .title <<< "$row"); work=$(jq -r .work <<< "$row")
             NODE_PATH=$(npm root -g) node scripts/ad/guides/render/ashort.cjs "$name" "$work" || { echo "render failed: $name"; continue; }
             { echo "Ready-to-upload Short. **Check it against the official notification before uploading.** Set the thumbnail as the cover."; echo; echo '```'; cat "$work/$name.txt"; echo '```'; } > notes.md
-            if [ "$TEST" = "true" ]; then mkdir -p test-out && cp "$work/$name".* "$work/$name-thumb.jpg" test-out/; continue; fi
+            if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp "$work/$name".* "$work/$name-thumb.jpg" test-out/; continue; fi
             gh release create "$tag" "$work/$name.mp4" "$work/$name-thumb.jpg" "$work/$name.txt" --title "$title" --notes-file notes.md || echo "release failed: $tag"
           done
       - name: Keep test videos
