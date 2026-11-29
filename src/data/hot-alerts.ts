@@ -20,7 +20,10 @@ export interface HotAlert {
   source?: { label: string; url: string };
   /** ISO dates. */
   posted: string;
+  /** The last date to apply (the alert hides itself after it). A "last date tomorrow" Short is made the day before. */
   expires: string;
+  /** MargDisha guide page for this job, e.g. job/ap-police (linked from the alert's Short). */
+  guide?: string;
 }
 
 export const HOT_ALERTS: HotAlert[] = [
@@ -47,7 +50,7 @@ export const HOT_ALERTS: HotAlert[] = [
     ],
     applyUrl: { label: 'tet2dsc.apcfss.in', url: 'https://tet2dsc.apcfss.in/' },
     source: { label: 'AP School Education DSC website', url: 'https://tet2dsc.apcfss.in/' },
-    official: true, posted: '2026-11-29', expires: '2026-11-30',
+    official: true, posted: '2026-11-29', expires: '2026-11-30', guide: 'job/ap-dsc',
   },
   {
     // Facts from the SLPRB notifications Rc.No.81 and 91/SLPRB/2026 (16 Sep 2026) and the press note of 26 Nov 2026,
@@ -74,7 +77,7 @@ export const HOT_ALERTS: HotAlert[] = [
     ],
     applyUrl: { label: 'apslprb.onlineportal.org.in', url: 'https://apslprb.onlineportal.org.in/apply-online/' },
     source: { label: 'AP Police Recruitment Board website (Recruitment)', url: 'https://slprb.ap.gov.in/' },
-    official: true, posted: '2026-11-27', expires: '2026-12-16',
+    official: true, posted: '2026-11-27', expires: '2026-12-16', guide: 'job/ap-police',
   },
   {
     // Facts from the CEN 08/2026 coverage (Adda247, CareerPower, PW, read 2026-11-23); the RRB sites block our servers.
