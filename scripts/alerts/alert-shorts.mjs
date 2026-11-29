@@ -127,7 +127,7 @@ async function make({ a, kind, when }) {
     `Apply on the official website: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com', '',
     'MargDisha collects official notices and links you to the official website for free. Always read the full official notification before applying. We do not guarantee selection or admission.', '',
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '',
-    [...(g.hashtags || []).slice(0, 3), 'MargDisha'].map((h) => '#' + String(h).replace(/[^A-Za-z0-9]/g, '')).join(' '), '',
+    [...new Set([...(g.hashtags || []).map((h) => String(h).replace(/[^A-Za-z0-9]/g, '')).filter((h) => h && !/^margdisha$/i.test(h)).slice(0, 3), 'MargDisha'])].map((h) => '#' + h).join(' '), '',
     'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', cut(g.pinned_comment, 120), '',
     'RELATED VIDEO (in the upload screen)', kind === 'last' ? 'Pick the first Short you made about this recruitment.' : 'Pick your newest Short on a similar job.', ''].join('\n');
   writeFileSync(`${W}/${name}.txt`, txt);

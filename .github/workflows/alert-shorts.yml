@@ -47,7 +47,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
           TODAY: ${{ github.event.inputs.today }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-color-emoji > /dev/null
           node --experimental-strip-types scripts/alerts/alert-shorts.mjs
       - name: Render and publish
         env:
