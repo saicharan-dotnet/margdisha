@@ -47,6 +47,12 @@ const SKIP_BEFORE = JSON.parse(readFileSync(new URL('../../src/notices/shorts-sk
 const backlog = (n) => SKIP_BEFORE[n.source_id] && Date.parse(n.first_seen) <= Date.parse(SKIP_BEFORE[n.source_id]);
 // How-to-fill guides and manuals are not news; they repeat the notification they belong to.
 const howTo = (n) => /user[\s_-]*guide|user[\s_-]*manual|guidelines?[\s_-]*for[\s_-]*filling|how[\s_-]*to[\s_-]*apply/i.test(`${n.title} ${n.url}`);
+// A MargDisha guide page for the notice's exam or job (scripts/shorts/guide-links.json, first match wins).
+const GUIDE_LINKS = JSON.parse(readFileSync(new URL('./guide-links.json', import.meta.url), 'utf8'));
+const guideLink = (n) => {
+  const r = GUIDE_LINKS.find((x) => (!x.sources || x.sources.includes(n.source_id)) && (!x.title || new RegExp(x.title, 'i').test(n.title)));
+  return r ? `https://margdisha.com/${r.route}` : '';
+};
 const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(n);
 const fresh = all.filter((n) => !stale(n) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
   && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()));
@@ -123,7 +129,8 @@ for (const n of picks) {
   const title = cut(String(g.youtube_title).replace(/\s*#\w+/g, ''), 70);
   const tags = [...new Set(['MargDisha', ...list(g.tags)])].slice(0, 12);
   // The official link and the website go in the description (the channel is verified, so links are allowed).
-  const description = [cut(g.summary, 400), '', `Official notice (${n.source_name}): ${openUrl(n.url)}`, 'More free updates: https://margdisha.com', '',
+  const guide = guideLink(n);
+  const description = [cut(g.summary, 400), '', `Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com', '',
     'MargDisha collects official notices and links you to the official website for free. Always read the full official notification before applying. We do not guarantee selection or admission.', '',
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '',
     // YouTube shows the first three hashtags above the title, so the most specific ones go first.
