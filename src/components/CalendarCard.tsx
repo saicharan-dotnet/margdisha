@@ -1,5 +1,7 @@
 import { useApp } from '../app-context';
 import { calendarStatus, monthName, type CalendarEntry } from '../data/school-calendar';
+import { guideRouteForEntry } from '../data/guides';
+import { hrefFor } from '../store';
 
 /** One row of a "when do forms usually open" calendar, with the latest matching official notice. */
 export function CalendarCard({ e, latest, whoLabel }: { e: CalendarEntry; latest?: { title: string; url: string }; whoLabel?: string }) {
@@ -25,6 +27,7 @@ export function CalendarCard({ e, latest, whoLabel }: { e: CalendarEntry; latest
         </details>
       )}
       {latest && <a className="cal-latest" href={latest.url} target="_blank" rel="noreferrer"><span className="small muted">{t('latestNotice')}</span>{latest.title}</a>}
+      {guideRouteForEntry(e.id) && <a className="cal-guide" href={hrefFor(guideRouteForEntry(e.id)!)}>Full guide and how to apply →</a>}
       <a className="btn ghost sm cal-link" href={e.url} target="_blank" rel="noreferrer">{t('officialSite')} ↗</a>
     </article>
   );

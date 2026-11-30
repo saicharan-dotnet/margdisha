@@ -1,38 +1,104 @@
 {
- "updated": "2026-11-20",
+ "updated": "2026-11-30",
  "jobs": [
   {
-   "id": "gh-agoda-6323041",
-   "title": "Software Engineer Internship 2027 (6 months) - India-based, Gurgaon office",
-   "company": "Agoda",
-   "location": "Gurgaon",
-   "url": "https://job-boards.greenhouse.io/agoda/jobs/6323041",
-   "intern": true,
-   "firstSeen": "2026-11-20",
-   "expires": "2026-12-04",
-   "source": "Agoda careers"
+   "id": "gh-zscaler-5307240007",
+   "title": "Professional Services Consultant",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
+   "intern": false,
+   "firstSeen": "2026-11-30",
+   "expires": "2026-12-14",
+   "source": "Zscaler careers"
   },
   {
-   "id": "gh-rubrik-8166523",
-   "title": "Software Engineer - Winter Intern",
+   "id": "gh-groww-5049076101",
+   "title": "Content - Intern",
+   "company": "Groww",
+   "location": "Bengaluru, India",
+   "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5049076101",
+   "intern": true,
+   "firstSeen": "2026-11-27",
+   "expires": "2026-12-11",
+   "source": "Groww careers"
+  },
+  {
+   "id": "lv-paytm-c6b86cd8-7f07-4469-992b-8968ed92739e",
+   "title": "Talent  Acquisition Internship",
+   "company": "Paytm",
+   "location": "Gurugram, Haryana",
+   "url": "https://jobs.lever.co/paytm/c6b86cd8-7f07-4469-992b-8968ed92739e",
+   "intern": true,
+   "firstSeen": "2026-11-27",
+   "expires": "2026-12-11",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "gh-twilio-8261279",
+   "title": "Onboarding Operations Specialist 1",
+   "company": "Twilio",
+   "location": "Remote - India",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8261279",
+   "intern": false,
+   "firstSeen": "2026-11-27",
+   "expires": "2026-12-11",
+   "source": "Twilio careers"
+  },
+  {
+   "id": "gh-rubrik-8413157",
+   "title": "Software Engineer (UI) - Winter Intern",
    "company": "Rubrik",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8166523?gh_jid=8166523",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
    "intern": true,
-   "firstSeen": "2026-11-20",
-   "expires": "2026-12-04",
+   "firstSeen": "2026-11-26",
+   "expires": "2026-12-10",
    "source": "Rubrik careers"
   },
   {
-   "id": "ab-sarvam-0a5bf81d-3370-47e6-88f4-14aa5102ba72",
-   "title": "Product User Research, Intern",
-   "company": "Sarvam AI",
-   "location": "Bengaluru",
-   "url": "https://jobs.ashbyhq.com/sarvam/0a5bf81d-3370-47e6-88f4-14aa5102ba72",
+   "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
+   "title": "Intern - People Partner",
+   "company": "Zeta",
+   "location": "Bangalore - DD",
+   "url": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
    "intern": true,
-   "firstSeen": "2026-11-20",
-   "expires": "2026-12-04",
-   "source": "Sarvam AI careers"
+   "firstSeen": "2026-11-26",
+   "expires": "2026-12-10",
+   "source": "Zeta careers"
+  },
+  {
+   "id": "lv-paytm-088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "title": "Talent Acquisition Intern- Product  hiring",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "intern": true,
+   "firstSeen": "2026-11-25",
+   "expires": "2026-12-09",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "lv-paytm-c8886602-f1b7-4c08-b181-f4d36b2d0e80",
+   "title": "Learning Experience Design Intern",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/c8886602-f1b7-4c08-b181-f4d36b2d0e80",
+   "intern": true,
+   "firstSeen": "2026-11-24",
+   "expires": "2026-12-08",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "lv-cred-70783f5e-1264-4149-b165-bd3b72854da8",
+   "title": "product design",
+   "company": "CRED",
+   "location": "bengaluru",
+   "url": "https://jobs.lever.co/cred/70783f5e-1264-4149-b165-bd3b72854da8",
+   "intern": false,
+   "firstSeen": "2026-11-23",
+   "expires": "2026-12-07",
+   "source": "CRED careers"
   },
   {
    "id": "gh-toast-8348999",
@@ -46,30 +112,8 @@
    "source": "Toast careers"
   },
   {
-   "id": "gh-chargepoint-8829772002",
-   "title": "Deployment Engineer",
-   "company": "ChargePoint",
-   "location": "IN-Karnataka-Bangalore",
-   "url": "https://www.chargepoint.com/about/opportunities/job/?gh_jid=8829772002",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "ChargePoint careers"
-  },
-  {
-   "id": "gh-chargepoint-8932406002",
-   "title": "PLM Analyst",
-   "company": "ChargePoint",
-   "location": "India - Remote",
-   "url": "https://www.chargepoint.com/about/opportunities/job/?gh_jid=8932406002",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "ChargePoint careers"
-  },
-  {
    "id": "lv-cred-913a6616-78c9-4ca3-8c92-67ddea8a80df",
-   "title": "fraud analyst",
+   "title": "fraud analytics engineer",
    "company": "CRED",
    "location": "bengaluru",
    "url": "https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df",
@@ -90,17 +134,6 @@
    "source": "HackerRank careers"
   },
   {
-   "id": "lv-mindtickle-6c638c17-cd92-490a-9e0a-00a2492332fc",
-   "title": "Associate Client Partner",
-   "company": "Mindtickle",
-   "location": "Bengaluru, Karnataka, Pune, Maharashtra",
-   "url": "https://jobs.lever.co/mindtickle/6c638c17-cd92-490a-9e0a-00a2492332fc",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Mindtickle careers"
-  },
-  {
    "id": "lv-mindtickle-d62b36db-b088-48c7-a606-4ed458e30208",
    "title": "Security and Automation Engineer",
    "company": "Mindtickle",
@@ -117,17 +150,6 @@
    "company": "Paytm",
    "location": "Noida, Uttar Pradesh",
    "url": "https://jobs.lever.co/paytm/20d54134-b6e5-4816-8da9-42e3a3ed8f57",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-7097240e-c9be-430b-816e-259e96fee507",
-   "title": "Client Onboarding - Paytm Pi Agent (SMB)",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh, Gurugram, Haryana",
-   "url": "https://jobs.lever.co/paytm/7097240e-c9be-430b-816e-259e96fee507",
    "intern": false,
    "firstSeen": "2026-11-19",
    "expires": "2026-12-03",
@@ -189,17 +211,6 @@
    "source": "Paytm careers"
   },
   {
-   "id": "lv-paytm-9d497980-2032-440c-8bac-63fb53938acc",
-   "title": "Intern-Talent Acquisition",
-   "company": "Paytm",
-   "location": "Bangalore, Karnataka",
-   "url": "https://jobs.lever.co/paytm/9d497980-2032-440c-8bac-63fb53938acc",
-   "intern": true,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Paytm careers"
-  },
-  {
    "id": "lv-paytm-7261405f-4ba8-48b9-9e9d-6dc4e4c1d3be",
    "title": "SG Grade- HR Onboarding",
    "company": "Paytm",
@@ -242,17 +253,6 @@
    "firstSeen": "2026-11-19",
    "expires": "2026-12-03",
    "source": "Paytm careers"
-  },
-  {
-   "id": "gh-razorpaysoftwareprivatelimited-4731054005",
-   "title": "Frontend Engineer",
-   "company": "Razorpay",
-   "location": "Bengaluru",
-   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4731054005",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Razorpay careers"
   },
   {
    "id": "gh-rubrik-8166514",
@@ -308,39 +308,6 @@
    "firstSeen": "2026-11-19",
    "expires": "2026-12-03",
    "source": "Sarvam AI careers"
-  },
-  {
-   "id": "gh-stripe-8131339",
-   "title": "Operations Associate, Apprenticeship",
-   "company": "Stripe",
-   "location": "Bengaluru",
-   "url": "https://stripe.com/jobs/search?gh_jid=8131339",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Stripe careers"
-  },
-  {
-   "id": "gh-stripe-8031833",
-   "title": "Software Engineer, Intern",
-   "company": "Stripe",
-   "location": "Bengaluru",
-   "url": "https://stripe.com/jobs/search?gh_jid=8031833",
-   "intern": true,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Stripe careers"
-  },
-  {
-   "id": "gh-stripe-8130876",
-   "title": "Software Engineer, New Grad",
-   "company": "Stripe",
-   "location": "Bangalore",
-   "url": "https://stripe.com/jobs/search?gh_jid=8130876",
-   "intern": false,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Stripe careers"
   }
  ]
 }

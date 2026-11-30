@@ -1,5 +1,6 @@
 import { useApp } from '../app-context';
 import type { ScholarshipGuide } from '../data/scholarships';
+import { hrefFor } from '../store';
 
 /** One scholarship: what it gives, who can apply, when forms usually open, steps and official links. */
 export function ScholarshipCard({ s }: { s: ScholarshipGuide }) {
@@ -18,6 +19,7 @@ export function ScholarshipCard({ s }: { s: ScholarshipGuide }) {
         <summary>{t('howToApply')}</summary>
         <ol>{s.steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
       </details>
+      <a className="cal-guide" href={hrefFor('scholarship/' + s.id)}>Full guide and how to apply →</a>
       <div className="priv-links">
         {s.links.map((l) => <a key={l.url} className="btn ghost sm" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>)}
       </div>

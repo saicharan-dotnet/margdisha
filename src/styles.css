@@ -426,3 +426,17 @@ body {
 .live-job .btn { flex: none; }
 @media (max-width: 560px) { .live-job { flex-direction: column; align-items: stretch; } }
 .main-badge { background: var(--marigold); color: #241600; font-size: .68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+
+/* Guide pages (exam/…, job/…, scholarship/…) */
+.crumbs { color: var(--muted); margin-bottom: 8px; }
+.crumbs a { color: var(--brand); }
+.guide-page .prose { max-width: 78ch; }
+.guide-page .prose h3 { font-size: 1rem; margin: 14px 0 4px; }
+.guide-page .prose ol { padding-left: 22px; }
+.guide-page .prose li { margin: 4px 0; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.cal-guide { font-weight: 700; color: var(--brand); font-size: .9rem; }
+.related { max-width: 78ch; margin-top: 20px; }
+.related-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+.related-list a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font-weight: 600; }
+.related-list a:hover { border-color: var(--brand); }

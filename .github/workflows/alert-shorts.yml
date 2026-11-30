@@ -1,0 +1,73 @@
+name: Job alert Shorts
+
+# Ready-to-upload Shorts for the official job alerts in src/data/hot-alerts.ts:
+#  - a "new job alert" Short as soon as a new official alert is pushed,
+#  - a "last date tomorrow" Short the day before its last date.
+# Each Short is published as a GitHub release (which emails the owner). Nothing is posted to YouTube.
+on:
+  schedule:
+    - cron: '51 1 * * *'   # 07:21 IST
+  push:
+    branches: [main]
+    paths: ['src/data/hot-alerts.ts']
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Make these now even if already made: alert-id:new or alert-id:last, comma-separated (blank = what is due today)'
+        required: false
+      today:
+        description: 'Pretend today is this date (yyyy-mm-dd), for testing'
+        required: false
+      test:
+        description: 'Test run: keep the videos as a downloadable run artifact instead of publishing releases'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alert-shorts
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Write scripts and record voices
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ github.event.inputs.only }}
+          TODAY: ${{ github.event.inputs.today }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-color-emoji > /dev/null
+          node --experimental-strip-types scripts/alerts/alert-shorts.mjs
+      - name: Render and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_RUN: ${{ github.event.inputs.test }}
+        run: |
+          [ -s alert-out/made.json ] && [ "$(cat alert-out/made.json)" != "[]" ] || { echo "No alert Shorts today."; exit 0; }
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+          jq -c '.[]' alert-out/made.json | while IFS= read -r row; do
+            name=$(jq -r .name <<< "$row"); tag=$(jq -r .tag <<< "$row"); title=$(jq -r .title <<< "$row"); work=$(jq -r .work <<< "$row")
+            NODE_PATH=$(npm root -g) node scripts/ad/guides/render/ashort.cjs "$name" "$work" || { echo "render failed: $name"; continue; }
+            { echo "Ready-to-upload Short. **Check it against the official notification before uploading.** Set the thumbnail as the cover."; echo; echo '```'; cat "$work/$name.txt"; echo '```'; } > notes.md
+            if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp "$work/$name".* "$work/$name-thumb.jpg" test-out/; continue; fi
+            gh release create "$tag" "$work/$name.mp4" "$work/$name-thumb.jpg" "$work/$name.txt" --title "$title" --notes-file notes.md || echo "release failed: $tag"
+          done
+      - name: Keep test videos on the uploads branch (alert-test/)
+        if: github.event.inputs.test == 'true'
+        run: |
+          [ -d test-out ] || exit 0
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          mkdir -p up/alert-test && cp test-out/* up/alert-test/ && cd up
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Alert Short test from run ${{ github.run_id }}" && git push -q origin HEAD:uploads

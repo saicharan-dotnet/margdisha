@@ -21,6 +21,8 @@ import { Updates } from './pages/Updates';
 import { Search } from './pages/Search';
 import { About, Privacy, Terms } from './pages/Info';
 import { Exams } from './pages/Exams';
+import { GuidePage } from './pages/Guide';
+import { guideFor, guideMeta, KIND_LIST } from './data/guides';
 
 /** [route, label, icon, shown in the mobile tab bar] */
 const NAV: [string, Key, IconName, boolean][] = [
@@ -34,6 +36,8 @@ function page(route: string) {
     try { q = decodeURIComponent(q); } catch { /* keep raw */ }
     return <Search key={q} initial={q} />;
   }
+  const guide = guideFor(route);
+  if (guide) return <GuidePage key={guide.route} g={guide} />;
   if (route.startsWith('jobs')) return <Jobs tab={route === 'jobs-private' ? 'private' : 'govt'} />;
   if (route.startsWith('matches')) {
     const k = route.slice('matches-'.length) as OpportunityKind;
@@ -53,7 +57,16 @@ function page(route: string) {
     default: return <Home />;
   }
 }
-const section = (r: string) => r.split('-')[0];
+const section = (r: string) => {
+  const g = guideFor(r);
+  return (g ? KIND_LIST[g.kind][0] : r).split('-')[0];
+};
+/** Title and description for any page, including guide pages (exam/jee-main). */
+export function metaFor(route: string): [string, string] {
+  const key = route.split('?')[0];
+  const g = guideFor(key);
+  return g ? guideMeta(g) : META[key] ?? META[section(key)] ?? META.home;
+}
 
 /** Page title and Google description for each page. */
 export const META: Record<string, [string, string]> = {
@@ -80,16 +93,19 @@ export const META: Record<string, [string, string]> = {
 function useMeta(route: string) {
   useEffect(() => {
     const key = route.split('?')[0];
-    const [title, desc] = META[key] ?? META[section(key)] ?? META.home;
+    const g = guideFor(key);
+    const [title, desc] = metaFor(key);
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
     const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
+    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
     // Personal pages (profile, admin, dashboard), search results and the per-profile matches
     // pages (empty until listings are verified) stay out of Google.
-    document.querySelector('meta[name="robots"]')?.setAttribute('content', META[key] && key !== 'search' && !key.startsWith('matches') ? 'index,follow' : 'noindex,follow');
+    // Guide pages are indexed once they have a written guide of their own.
+    const index = g ? !!g.article : !!META[key] && key !== 'search' && !key.startsWith('matches');
+    document.querySelector('meta[name="robots"]')?.setAttribute('content', index ? 'index,follow' : 'noindex,follow');
   }, [route]);
 }
 const upsert = (list: Opportunity[], o: Opportunity) => (list.some((x) => x.id === o.id) ? list.map((x) => (x.id === o.id ? o : x)) : [o, ...list]);

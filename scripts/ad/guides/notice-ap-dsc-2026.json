@@ -1,0 +1,73 @@
+{
+ "title": "AP DSC 2026: last date 30 November",
+ "short": true,
+ "icon": "⏰",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "teacher",
+   "h": "AP DSC 2026 · last date tomorrow!",
+   "items": [
+    "2,721 teacher posts · apply by 30 November"
+   ],
+   "say": "Last chance! A P D S C twenty twenty six closes on the thirtieth of November. Two thousand seven hundred and twenty one teacher posts in Andhra Pradesh.",
+   "sub": "Last chance! AP DSC 2026 closes on 30 November. 2,721 teacher posts in Andhra Pradesh.",
+   "tag": "AP DSC 2026"
+  },
+  {
+   "type": "card",
+   "bg": "teacher",
+   "flag": "🧑‍🏫",
+   "num": 1,
+   "h": "Posts",
+   "items": [
+    "SGT 1,205 · School Assistant 906",
+    "Special education 350",
+    "Principal, PGT, TGT, PD, PET 260",
+    "Total 2,721"
+   ],
+   "say": "There are one thousand two hundred and five S G T posts, nine hundred and six School Assistant posts, three hundred and fifty special education posts, and two hundred and sixty posts in residential societies.",
+   "sub": "There are 1,205 SGT posts, 906 School Assistant posts, 350 special education posts, and 260 posts in residential societies."
+  },
+  {
+   "type": "card",
+   "bg": "teacher",
+   "flag": "📋",
+   "num": 2,
+   "h": "Who can apply",
+   "items": [
+    "SGT: Inter + D.El.Ed + TET",
+    "School Assistant: degree + B.Ed + TET",
+    "Age 18 to 44 · SC, ST, BC, EWS up to 49",
+    "Fee ₹1,000 per post"
+   ],
+   "say": "For S G T you need Intermediate, D El Ed and TET. For School Assistant, a degree, B Ed and TET. Age eighteen to forty four, and up to forty nine for S C, S T, B C and E W S. The fee is one thousand rupees per post.",
+   "sub": "For SGT you need Intermediate, D.El.Ed and TET. For School Assistant, a degree, B.Ed and TET. Age 18 to 44, and up to 49 for SC, ST, BC and EWS. The fee is ₹1,000 per post."
+  },
+  {
+   "type": "card",
+   "bg": "teacher",
+   "flag": "📅",
+   "num": 3,
+   "h": "Important dates",
+   "items": [
+    "Apply and pay fee by 30 November",
+    "Hall tickets: 14 December",
+    "Exam: 20 Dec 2026 to 13 Jan 2027",
+    "TET marks count for 20%"
+   ],
+   "say": "Apply and pay the fee by the thirtieth of November. Hall tickets come on the fourteenth of December, and the exam runs from the twentieth of December to the thirteenth of January. Your TET marks count for twenty percent.",
+   "sub": "Apply and pay the fee by 30 November. Hall tickets come on 14 December, and the exam runs from 20 December to 13 January. Your TET marks count for 20%."
+  },
+  {
+   "type": "end",
+   "bg": "teacher",
+   "h": "Official link in the description",
+   "items": [
+    "Subscribe for daily job updates"
+   ],
+   "say": "Apply today on the official website, linked in the description. Subscribe to Marg Disha for daily job updates.",
+   "sub": "Apply today on the official website, linked in the description. Subscribe to MargDisha for daily job updates."
+  }
+ ]
+}
