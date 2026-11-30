@@ -26,7 +26,8 @@ jobs:
     env:
       # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
       # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
-      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -65,9 +66,18 @@ jobs:
           FROM: ${{ steps.pick.outputs.from }}
           COUNT: ${{ github.event.inputs.count || '3' }}
         run: node scripts/explainers/clips.mjs
+      - name: Robot key for the private videos repo (GitHub App, so you get the release emails)
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
       - name: Render and publish
         if: steps.pick.outputs.from != ''
         env:
-          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
         run: |
           bash scripts/explainers/clips-publish.sh

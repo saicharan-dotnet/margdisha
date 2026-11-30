@@ -36,7 +36,8 @@ jobs:
     env:
       # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
       # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
-      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -54,9 +55,18 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-color-emoji > /dev/null
           node --experimental-strip-types scripts/alerts/alert-shorts.mjs
+      - name: Robot key for the private videos repo (GitHub App, so you get the release emails)
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
       - name: Render and publish
         env:
-          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
           TEST_RUN: ${{ github.event.inputs.test }}
         run: |
           [ -s alert-out/made.json ] && [ "$(cat alert-out/made.json)" != "[]" ] || { echo "No alert Shorts today."; exit 0; }

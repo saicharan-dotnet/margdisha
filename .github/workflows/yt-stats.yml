@@ -17,7 +17,8 @@ jobs:
     env:
       # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
       # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
-      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -37,10 +38,19 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: node scripts/yt/report.mjs
+      - name: Robot key for the private videos repo (GitHub App, so you get the release emails)
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
       - name: Publish
         if: steps.key.outputs.ok == 'true'
         env:
-          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
         run: |
           tag="stats-$(date -u +%Y%m%d-%H%M)"
           gh release create --repo "$VIDEO_REPO" "$tag" yt-out/stats.json yt-out/report.md --title "📊 YouTube channel report $(TZ=Asia/Kolkata date +'%-d %b %Y')" --notes-file yt-out/report.md
