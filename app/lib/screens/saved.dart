@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../store.dart';
+import '../theme.dart';
 import '../widgets.dart';
 import 'alert_page.dart';
-import 'guide_page.dart';
+import 'home.dart';
 
 class SavedScreen extends StatelessWidget {
   const SavedScreen({super.key});
@@ -23,32 +24,33 @@ class SavedScreen extends StatelessWidget {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(t(context, 'nothingSaved'), textAlign: TextAlign.center),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.bookmark_border, size: 56, color: context.md.brand),
+              const SizedBox(height: 12),
+              Text(
+                t(context, 'nothingSaved'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: context.md.muted),
+              ),
+            ],
+          ),
         ),
       );
     }
     return ListView(
+      padding: const EdgeInsets.symmetric(vertical: 10),
       children: [
         for (final a in alerts)
-          ListTile(
-            leading: const Icon(Icons.work_outline),
-            title: Text(a.company),
-            subtitle: Text('${t(context, 'lastDate')} ${niceDate(a.expires)}'),
+          HotAlertCard(
+            a,
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => AlertPage(a)),
             ),
           ),
-        for (final g in guides)
-          ListTile(
-            leading: const Icon(Icons.menu_book_outlined),
-            title: Text(g.name),
-            subtitle: Text(kindLabel(context, g.kind)),
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => GuidePage(g)),
-            ),
-          ),
+        for (final g in guides) GuideCard(g, saved: true),
       ],
     );
   }

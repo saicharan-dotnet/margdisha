@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'models.dart';
 import 'store.dart';
+import 'theme.dart';
 import 'strings.dart';
 
 /// Opens official links in the phone's browser, so the user sees the real government website.
@@ -53,9 +54,9 @@ String kindLabel(BuildContext context, String kind) => t(
 );
 
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.trailing});
+  const SectionTitle(this.text, {super.key, this.trailing, this.leading});
   final String text;
-  final Widget? trailing;
+  final Widget? trailing, leading;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 20, 8, 8),
@@ -80,24 +81,238 @@ class DeadlineBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final left = alert.daysLeft(DateTime.now());
+    final md = context.md;
     final urgent = left <= 3;
-    final scheme = Theme.of(context).colorScheme;
     final text = left <= 0
         ? t(context, 'closesToday')
         : '$left ${t(context, 'daysLeft')}';
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: urgent ? scheme.errorContainer : scheme.tertiaryContainer,
+        color: urgent ? md.badBg : md.warnBg,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         text,
         style: TextStyle(
           fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: urgent ? scheme.onErrorContainer : scheme.onTertiaryContainer,
+          fontWeight: FontWeight.w700,
+          color: urgent ? md.bad : md.warn,
         ),
+      ),
+    );
+  }
+}
+
+/// Repeats a soft glow, like the website's pulsing badges. Still when the phone asks for less motion.
+class Pulse extends StatefulWidget {
+  const Pulse({
+    super.key,
+    required this.builder,
+    this.period = const Duration(milliseconds: 1600),
+  });
+  final Widget Function(BuildContext context, double t) builder;
+  final Duration period;
+  @override
+  State<Pulse> createState() => _PulseState();
+}
+
+class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: widget.period,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (c, _) => widget.builder(c, _c.value),
+  );
+}
+
+/// Red "HOT JOB ALERT" pill with a blinking glow, as on margdisha.com.
+class HotBadge extends StatelessWidget {
+  const HotBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Pulse(
+    builder: (context, v) {
+      final glow = v < .5 ? v * 2 : (1 - v) * 2; // 0 → 1 → 0
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: Md.hot,
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: [
+            BoxShadow(
+              color: Md.hot.withValues(alpha: .35 * glow),
+              spreadRadius: 6 * glow,
+            ),
+          ],
+        ),
+        child: Text(
+          '🔥 ${t(context, 'hotAlert').toUpperCase()}',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 11.5,
+            fontWeight: FontWeight.w800,
+            letterSpacing: .5,
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// Pulsing red dot for "Latest from official websites".
+class LiveDot extends StatelessWidget {
+  const LiveDot({super.key});
+  @override
+  Widget build(BuildContext context) => Pulse(
+    period: const Duration(seconds: 2),
+    builder: (context, v) {
+      final spread = v < .7 ? v / .7 * 10 : 0.0;
+      final a = v < .7 ? .6 * (1 - v / .7) : 0.0;
+      return Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(
+          color: const Color(0xFFE0453A),
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFFE0453A).withValues(alpha: a),
+              spreadRadius: spread,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// A job alert card in the website's style: marigold border and background, hot badge, last date.
+class HotAlertCard extends StatelessWidget {
+  const HotAlertCard(this.alert, {super.key, this.onTap, this.full = false});
+  final JobAlert alert;
+  final VoidCallback? onTap;
+  final bool full;
+  @override
+  Widget build(BuildContext context) {
+    final md = context.md;
+    final left = alert.daysLeft(DateTime.now());
+    final when = left <= 0
+        ? t(context, 'closesToday')
+        : '$left ${t(context, 'daysLeft')}';
+    return Container(
+      margin: full
+          ? EdgeInsets.zero
+          : const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      decoration: BoxDecoration(
+        color: md.marigoldSoft,
+        border: Border.all(color: md.marigold, width: 2),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    const HotBadge(),
+                    Text(
+                      '${t(context, 'openTill')} ${niceDate(alert.expires)} · $when',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: left <= 3 ? md.bad : md.marigoldInk,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '${alert.company} · ${alert.location}',
+                  style: TextStyle(
+                    fontSize: full ? 22 : 17,
+                    fontWeight: FontWeight.w800,
+                    color: md.text,
+                    height: 1.25,
+                  ),
+                ),
+                if (!full && alert.roles.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    alert.roles.first.points.isNotEmpty
+                        ? alert.roles.first.points.first
+                        : alert.roles.first.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: md.muted, fontSize: 13.5),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Text(
+                        'View details',
+                        style: TextStyle(
+                          color: md.brand,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Icon(Icons.chevron_right, color: md.brand, size: 20),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small coloured tag for a guide's kind (Govt jobs, Exams, Scholarships).
+class KindTag extends StatelessWidget {
+  const KindTag(this.kind, {super.key});
+  final String kind;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.md.kind(kind);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: .12),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        kindLabel(context, kind),
+        style: TextStyle(color: c, fontSize: 11.5, fontWeight: FontWeight.w700),
       ),
     );
   }

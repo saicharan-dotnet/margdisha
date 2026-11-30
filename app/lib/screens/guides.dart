@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../store.dart';
 import '../widgets.dart';
-import 'guide_page.dart';
+import 'home.dart';
 
 class GuidesScreen extends StatefulWidget {
   const GuidesScreen({super.key});
@@ -12,12 +12,26 @@ class GuidesScreen extends StatefulWidget {
 
 class _GuidesScreenState extends State<GuidesScreen> {
   String kind = 'all';
-  String query = '';
+  final _q = TextEditingController();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A search typed on Home lands here.
+    final s = StoreScope.of(context).search;
+    if (s != _q.text) _q.text = s;
+  }
+
+  @override
+  void dispose() {
+    _q.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = StoreScope.of(context);
-    final q = query.toLowerCase();
+    final q = store.search.toLowerCase();
     final list = (store.feed?.guides ?? [])
         .where(
           (g) =>
@@ -30,20 +44,27 @@ class _GuidesScreenState extends State<GuidesScreen> {
     return RefreshIndicator(
       onRefresh: store.refresh,
       child: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             child: TextField(
-              decoration: const InputDecoration(
-                prefixIcon: Icon(Icons.search),
-                hintText: 'Search: police, SSC, NEET, scholarship…',
-                border: OutlineInputBorder(),
+              controller: _q,
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: t(context, 'searchHint'),
+                suffixIcon: store.search.isEmpty
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.close),
+                        onPressed: () => store.setSearch(''),
+                      ),
               ),
-              onChanged: (v) => setState(() => query = v),
+              onChanged: store.setSearch,
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
             child: Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -61,21 +82,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
           ),
           if (list.isEmpty) const ListTile(title: Text('No guides match.')),
           for (final g in list)
-            ListTile(
-              title: Text(g.name),
-              subtitle: Text(
-                g.summary,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              trailing: store.isSaved('guide:${g.route}')
-                  ? const Icon(Icons.bookmark, size: 18)
-                  : null,
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => GuidePage(g)),
-              ),
-            ),
+            GuideCard(g, saved: store.isSaved('guide:${g.route}')),
         ],
       ),
     );

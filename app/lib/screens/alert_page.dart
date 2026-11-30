@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models.dart';
 import '../store.dart';
+import '../theme.dart';
 import '../widgets.dart';
 import 'guide_page.dart';
 
@@ -33,33 +34,51 @@ class AlertPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(
-            alert.company,
-            style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              DeadlineBadge(alert),
-              Text(
-                '${alert.location} · ${t(context, 'lastDate')} ${niceDate(alert.expires)}',
+          HotAlertCard(alert, full: true),
+          for (final r in alert.roles)
+            Container(
+              margin: const EdgeInsets.only(top: 12),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: context.md.surface,
+                border: Border.all(color: context.md.line),
+                borderRadius: BorderRadius.circular(12),
               ),
-            ],
-          ),
-          for (final r in alert.roles) ...[
-            const SizedBox(height: 16),
-            Text(
-              r.title,
-              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    r.title,
+                    style: text.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  for (final p in r.points)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(top: 7, right: 10),
+                            child: Icon(
+                              Icons.circle,
+                              size: 6,
+                              color: context.md.marigold,
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              p,
+                              style: const TextStyle(height: 1.45),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
             ),
-            for (final p in r.points)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text('•  $p'),
-              ),
-          ],
           if (alert.email != null) ...[
             const SizedBox(height: 16),
             Text(

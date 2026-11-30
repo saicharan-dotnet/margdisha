@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ads.dart';
 import '../models.dart';
+import '../theme.dart';
 import '../widgets.dart';
 
 /// A written guide, shown natively so it reads well and works offline once loaded.
@@ -44,19 +45,46 @@ class _GuidePageState extends State<GuidePage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Align(alignment: Alignment.centerLeft, child: KindTag(g.kind)),
+          const SizedBox(height: 10),
           Text(
             g.name,
-            style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700),
+            style: text.headlineSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+              height: 1.2,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: context.md.brandSoft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              g.summary,
+              style: text.bodyLarge?.copyWith(height: 1.45),
+            ),
           ),
           const SizedBox(height: 8),
-          Text(g.summary, style: text.bodyLarge),
-          const SizedBox(height: 4),
-          Text('Last checked ${niceDate(g.updated)}', style: text.bodySmall),
+          Row(
+            children: [
+              Icon(Icons.verified_outlined, size: 16, color: context.md.ok),
+              const SizedBox(width: 6),
+              Text(
+                'Last checked ${niceDate(g.updated)}',
+                style: text.bodySmall?.copyWith(color: context.md.muted),
+              ),
+            ],
+          ),
           for (final (i, s) in g.sections.indexed) ...[
             const SizedBox(height: 20),
             Text(
               s.heading,
-              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              style: text.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: context.md.brand,
+              ),
             ),
             for (final p in s.paragraphs)
               Padding(
@@ -69,7 +97,14 @@ class _GuidePageState extends State<GuidePage> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('•  '),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, right: 10),
+                      child: Icon(
+                        Icons.circle,
+                        size: 6,
+                        color: context.md.marigold,
+                      ),
+                    ),
                     Expanded(
                       child: Text(
                         l,

@@ -40,6 +40,14 @@ class AppStore extends ChangeNotifier {
   Set<String> topics = {};
   bool alertsAsked = false;
   bool loading = false;
+
+  /// Text typed in the Home search box; the Guides tab filters by it.
+  String search = '';
+  void setSearch(String q) {
+    search = q;
+    notifyListeners();
+  }
+
   String? error;
 
   /// Fetches the latest feed and notices. Keeps showing the saved copy if the phone is offline.

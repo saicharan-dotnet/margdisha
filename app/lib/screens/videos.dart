@@ -4,6 +4,7 @@ import 'package:youtube_player/youtube_player.dart';
 
 import '../models.dart';
 import '../store.dart';
+import '../theme.dart';
 import '../widgets.dart';
 import 'guide_page.dart';
 
@@ -57,24 +58,86 @@ class _VideosScreenState extends State<VideosScreen> {
     final picked = feed?.videos ?? const <Video>[];
     final ids = picked.map((v) => v.id).toSet();
     final all = [...picked, ...latest.where((v) => !ids.contains(v.id))];
+    final md = context.md;
     return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
       children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: FilledButton.icon(
-            onPressed: () => openLink(
-              '${feed?.channelUrl ?? 'https://www.youtube.com/@margdishaindia'}?sub_confirmation=1',
+        Container(
+          margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: const LinearGradient(
+              colors: [Color(0xFF0E5A52), Color(0xFF0B3F3A)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
-            icon: const Icon(Icons.subscriptions_outlined),
-            label: Text(t(context, 'subscribe')),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.asset(
+                      'assets/logo.png',
+                      width: 48,
+                      height: 48,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'MargDisha on YouTube',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 17,
+                          ),
+                        ),
+                        Text(
+                          '@margdishaindia',
+                          style: TextStyle(
+                            color: Color(0xFFCDE7E2),
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Job alerts as Shorts every day, and full guides for TG, AP and central exams.',
+                style: TextStyle(color: Colors.white, height: 1.4),
+              ),
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                onPressed: () => openLink(
+                  '${feed?.channelUrl ?? 'https://www.youtube.com/@margdishaindia'}?sub_confirmation=1',
+                ),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFFE0453A),
+                  foregroundColor: Colors.white,
+                ),
+                icon: const Icon(Icons.play_arrow_rounded),
+                label: Text(t(context, 'subscribe')),
+              ),
+            ],
           ),
         ),
         if (all.isEmpty)
-          const Padding(
-            padding: EdgeInsets.all(24),
+          Padding(
+            padding: const EdgeInsets.all(24),
             child: Text(
               'New videos appear here. Meanwhile, open our channel to watch them all.',
               textAlign: TextAlign.center,
+              style: TextStyle(color: md.muted),
             ),
           ),
         for (final v in all)

@@ -14,6 +14,7 @@ import 'screens/saved.dart';
 import 'screens/settings.dart';
 import 'screens/videos.dart';
 import 'store.dart';
+import 'theme.dart';
 import 'widgets.dart';
 
 Future<void> main() async {
@@ -25,7 +26,6 @@ Future<void> main() async {
   unawaited(store.refresh());
 }
 
-const brand = Color(0xFF0E5A52);
 final navigatorKey = GlobalKey<NavigatorState>();
 
 class MargDishaApp extends StatelessWidget {
@@ -39,12 +39,8 @@ class MargDishaApp extends StatelessWidget {
       title: 'MargDisha',
       navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: brand, useMaterial3: true),
-      darkTheme: ThemeData(
-        colorSchemeSeed: brand,
-        brightness: Brightness.dark,
-        useMaterial3: true,
-      ),
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
       home: const Shell(),
     ),
   );
@@ -134,12 +130,17 @@ class _ShellState extends State<Shell> {
   @override
   Widget build(BuildContext context) {
     StoreScope.of(context); // rebuild when the language changes
-    final pages = const [
-      HomeScreen(),
-      GuidesScreen(),
-      VideosScreen(),
-      SavedScreen(),
-      SettingsScreen(),
+    final pages = [
+      HomeScreen(
+        onSearch: (q) {
+          StoreScope.of(context).setSearch(q);
+          setState(() => tab = 1);
+        },
+      ),
+      const GuidesScreen(),
+      const VideosScreen(),
+      const SavedScreen(),
+      const SettingsScreen(),
     ];
     final titles = [
       'MargDisha',
@@ -150,9 +151,16 @@ class _ShellState extends State<Shell> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          titles[tab],
-          style: const TextStyle(fontWeight: FontWeight.w700),
+        titleSpacing: 16,
+        title: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(9),
+              child: Image.asset('assets/logo.png', width: 32, height: 32),
+            ),
+            const SizedBox(width: 10),
+            Text(titles[tab]),
+          ],
         ),
       ),
       body: IndexedStack(index: tab, children: pages),

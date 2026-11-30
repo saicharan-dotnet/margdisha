@@ -3,6 +3,39 @@
 library;
 
 const _t = <String, Map<String, String>>{
+  'hotAlert': {
+    'en': 'Hot job alert',
+    'te': 'హాట్ జాబ్ అలర్ట్',
+    'hi': 'हॉट जॉब अलर्ट',
+  },
+  'openTill': {'en': 'Open till', 'te': 'చివరి తేదీ', 'hi': 'अंतिम तिथि'},
+  'startHere': {
+    'en': 'Start here',
+    'te': 'ఇక్కడ మొదలుపెట్టండి',
+    'hi': 'यहाँ से शुरू करें',
+  },
+  'tagline': {
+    'en': 'I finished my studies. What can I do next?',
+    'te': 'నా చదువు పూర్తయింది. తర్వాత ఏం చేయాలి?',
+    'hi': 'मेरी पढ़ाई पूरी हो गई। अब आगे क्या करूँ?',
+  },
+  'heroSub': {
+    'en': 'Government jobs, exams and scholarships for Telangana, Andhra Pradesh and all India, with the last dates.',
+    'te': 'తెలంగాణ, ఆంధ్రప్రదేశ్, దేశవ్యాప్తంగా ప్రభుత్వ ఉద్యోగాలు, పరీక్షలు, స్కాలర్‌షిప్‌లు, చివరి తేదీలతో.',
+    'hi': 'तेलंगाना, आंध्र प्रदेश और पूरे भारत की सरकारी नौकरियाँ, परीक्षाएँ और छात्रवृत्तियाँ, अंतिम तिथियों के साथ।',
+  },
+  'searchHint': {
+    'en': 'Search: police, SSC, NEET, scholarship…',
+    'te': 'వెతకండి: పోలీస్, SSC, NEET, స్కాలర్‌షిప్…',
+    'hi': 'खोजें: पुलिस, SSC, NEET, छात्रवृत्ति…',
+  },
+  'search': {'en': 'Search', 'te': 'వెతకండి', 'hi': 'खोजें'},
+  'liveAlerts': {
+    'en': 'live job alerts',
+    'te': 'లైవ్ జాబ్ అలర్ట్‌లు',
+    'hi': 'लाइव जॉब अलर्ट',
+  },
+  'guidesCount': {'en': 'guides', 'te': 'గైడ్‌లు', 'hi': 'गाइड'},
   'home': {'en': 'Home', 'te': 'హోమ్', 'hi': 'होम'},
   'guides': {'en': 'Guides', 'te': 'గైడ్‌లు', 'hi': 'गाइड'},
   'videos': {'en': 'Videos', 'te': 'వీడియోలు', 'hi': 'वीडियो'},
