@@ -1,0 +1,54 @@
+{
+ "title": "9 Government Jobs for Software Engineers | B.Tech CSE, IT, MCA",
+ "short": true,
+ "icon": "💻",
+ "scenes": [
+  {
+   "type": "hook",
+   "bg": "office",
+   "h": "9 govt jobs for software engineers",
+   "items": ["B.Tech CSE, IT or MCA? Save this"],
+   "say": "Doing B Tech in computer science or I T? Here are nine government jobs for software engineers, and how you get in.",
+   "sub": "Doing B.Tech in computer science or IT? Here are 9 government jobs for software engineers, and how you get in.",
+   "tag": "Govt IT jobs"
+  },
+  {
+   "type": "card",
+   "bg": "office",
+   "flag": "🎯",
+   "num": 1,
+   "h": "Through GATE CS score",
+   "items": ["DRDO Scientist B", "AAI Junior Executive (IT)", "ISRO Scientist/Engineer (some years)"],
+   "say": "First, the GATE route. D R D O Scientist B and A A I Junior Executive I T shortlist only on your GATE computer science score, and I S R O used GATE too in twenty twenty six.",
+   "sub": "First, the GATE route. DRDO Scientist B and AAI Junior Executive IT shortlist only on your GATE computer science score, and ISRO used GATE too in 2026."
+  },
+  {
+   "type": "card",
+   "bg": "office",
+   "flag": "📝",
+   "num": 2,
+   "h": "Their own written test",
+   "items": ["ISRO Scientist/Engineer SC", "NIC Scientist B", "BEL Probationary Engineer", "C-DAC Project Engineer"],
+   "say": "Second, their own exam. I S R O, N I C, B E L and C dac hold a written test, then an interview. I S R O and N I C start at fifty six thousand one hundred rupees basic pay.",
+   "sub": "Second, their own exam. ISRO, NIC, BEL and C-DAC hold a written test, then an interview. ISRO and NIC start at ₹56,100 basic pay."
+  },
+  {
+   "type": "card",
+   "bg": "office",
+   "flag": "🏦",
+   "num": 3,
+   "h": "Banks and the Army",
+   "items": ["IBPS SO IT Officer", "SBI Systems officers", "Army TGC: no written exam"],
+   "say": "Third, banks and the Army. I B P S S O I T Officer and S B I systems officers, and the Army's Technical Graduate Course, with no written exam, just the S S B interview.",
+   "sub": "Third, banks and the Army. IBPS SO IT Officer and SBI systems officers, and the Army's Technical Graduate Course, with no written exam, just the SSB interview."
+  },
+  {
+   "type": "end",
+   "bg": "office",
+   "h": "Full guide on margdisha.com",
+   "items": ["Eligibility and how to apply for all 9"],
+   "say": "Eligibility and how to apply for all nine are on Marg Disha dot com. Subscribe to Marg Disha for every new notification.",
+   "sub": "Eligibility and how to apply for all 9 are on margdisha.com. Subscribe to MargDisha for every new notification."
+  }
+ ]
+}
