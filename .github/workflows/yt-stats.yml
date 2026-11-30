@@ -1,0 +1,42 @@
+name: YouTube channel report
+
+# Weekly read-only channel stats (views, watch time, how long people watch, traffic, viewers) from the
+# official YouTube Analytics API, published as a release so it arrives by email.
+# Needs secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (read-only scopes). Until they exist it does nothing.
+on:
+  schedule:
+    - cron: '15 3 * * 1' # Monday 08:45 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check for the Google key
+        id: key
+        env:
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$YT_REFRESH_TOKEN" ]; then echo "YouTube key not added yet; nothing to do."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Make the report
+        if: steps.key.outputs.ok == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node scripts/yt/report.mjs
+      - name: Publish
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="stats-$(date -u +%Y%m%d-%H%M)"
+          gh release create "$tag" yt-out/stats.json yt-out/report.md --title "📊 YouTube channel report $(TZ=Asia/Kolkata date +'%-d %b %Y')" --notes-file yt-out/report.md
