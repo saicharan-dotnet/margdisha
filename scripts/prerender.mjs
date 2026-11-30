@@ -2,7 +2,7 @@
 // Cloudflare Pages serves dist/exams.html at /exams, so URLs stay the same.
 import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { render, guideRoutes } from '../dist-ssr/prerender.js';
+import { render, guideRoutes, appFeed } from '../dist-ssr/prerender.js';
 
 const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'schools', 'explore', 'updates', 'about', 'privacy', 'terms'];
 // Written guides (exam/jee-main, job/tg-police ...): one ready-made page each, also listed in the sitemap.
@@ -34,4 +34,9 @@ const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 if (!sitemap.includes('</urlset>')) throw new Error('sitemap.xml has no </urlset>');
 writeFileSync('dist/sitemap.xml', sitemap.replace('</urlset>', urls + '\n</urlset>'));
 console.log(`sitemap: ${GUIDES.length} guide pages added`);
+// Data for the mobile app (app/): guides, live job alerts and videos in one file.
+mkdirSync('dist/app', { recursive: true });
+const feed = appFeed();
+writeFileSync('dist/app/feed.json', JSON.stringify(feed));
+console.log(`app feed: ${feed.guides.length} guides, ${feed.alerts.length} alerts, ${feed.youtube.videos.length} videos`);
 rmSync('dist-ssr', { recursive: true, force: true });

@@ -6,6 +6,9 @@
 import { renderToString } from 'react-dom/server';
 import { App, metaFor } from './App';
 import { INDEXED_GUIDES } from './data/guides';
+import { HOT_ALERTS } from './data/hot-alerts';
+import { APP_VIDEOS, YOUTUBE } from './data/app-videos';
+import stateSources from './notices/state-sources.json';
 
 /** Guide pages that have a written guide: prerendered and listed in the sitemap. */
 export const guideRoutes = () => INDEXED_GUIDES.map((g) => ({ route: g.route, updated: g.article!.updated }));
@@ -18,4 +21,23 @@ export function render(route: string): { html: string; title: string; descriptio
   const html = renderToString(<App />);
   const [title, description] = metaFor(route);
   return { html, title, description };
+}
+
+/**
+ * Data for the MargDisha mobile app (app/ folder), written to dist/app/feed.json on every build.
+ * The app reads this file, so a guide or job alert added to the website appears in the app too.
+ * Expired job alerts are left out, as on the website.
+ */
+export function appFeed(today = new Date().toISOString().slice(0, 10)) {
+  const states = stateSources as Record<string, string[]>;
+  return {
+    version: 1,
+    generated: new Date().toISOString(),
+    youtube: { ...YOUTUBE, videos: APP_VIDEOS },
+    // Notice sources run by each state, so the app can label and filter TG and AP notices.
+    stateSources: { tg: states['Telangana'] ?? [], ap: states['Andhra Pradesh'] ?? [] },
+    alerts: HOT_ALERTS.filter((a) => a.expires >= today),
+    guides: INDEXED_GUIDES.map((g) => ({ route: g.route, kind: g.kind, name: g.name, ...g.article! }))
+      .sort((a, b) => b.updated.localeCompare(a.updated)),
+  };
 }

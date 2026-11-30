@@ -1,0 +1,139 @@
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'config.dart';
+import 'models.dart';
+
+/// Loads the feed and notices, keeps a copy on the phone for offline use, and holds the
+/// user's saved items and settings. Everything stays on the phone; nothing is sent to us.
+class AppStore extends ChangeNotifier {
+  AppStore(this._prefs, {http.Client? client})
+    : _http = client ?? http.Client() {
+    final cached = _prefs.getString(_kFeed);
+    if (cached != null) feed = _tryFeed(cached);
+    final notices = _prefs.getString(_kNotices);
+    if (notices != null) this.notices = _tryNotices(notices);
+    saved = (_prefs.getStringList(_kSaved) ?? []).toSet();
+    language = _prefs.getString(_kLang) ?? 'en';
+    topics = (_prefs.getStringList(_kTopics) ?? defaultTopics).toSet();
+    alertsAsked = _prefs.getBool(_kAsked) ?? false;
+  }
+
+  static const _kFeed = 'feed',
+      _kNotices = 'notices',
+      _kSaved = 'saved',
+      _kLang = 'lang',
+      _kTopics = 'topics',
+      _kAsked = 'alertsAsked';
+  static const defaultTopics = ['tg', 'ap', 'central'];
+
+  final SharedPreferences _prefs;
+  final http.Client _http;
+
+  Feed? feed;
+  List<Notice> notices = const [];
+  Set<String> saved = {};
+  String language = 'en';
+  Set<String> topics = {};
+  bool alertsAsked = false;
+  bool loading = false;
+  String? error;
+
+  /// Fetches the latest feed and notices. Keeps showing the saved copy if the phone is offline.
+  Future<void> refresh() async {
+    loading = true;
+    error = null;
+    notifyListeners();
+    try {
+      final r = await _http
+          .get(Uri.parse(feedUrl))
+          .timeout(const Duration(seconds: 20));
+      if (r.statusCode == 200) {
+        final f = _tryFeed(r.body);
+        if (f != null) {
+          feed = f;
+          await _prefs.setString(_kFeed, r.body);
+        }
+      } else {
+        error = 'Could not load (error ${r.statusCode}).';
+      }
+      final n = await _http
+          .get(
+            Uri.parse(
+              '$supabaseUrl/rest/v1/official_notices?select=id,url,title,source_id,source_name,area,first_seen&status=neq.ignored&order=first_seen.desc&limit=60',
+            ),
+            headers: {
+              'apikey': supabaseKey,
+              'Authorization': 'Bearer $supabaseKey',
+            },
+          )
+          .timeout(const Duration(seconds: 20));
+      if (n.statusCode == 200) {
+        final list = _tryNotices(n.body);
+        if (list.isNotEmpty) {
+          notices = list;
+          await _prefs.setString(_kNotices, n.body);
+        }
+      }
+    } catch (_) {
+      error = feed == null
+          ? 'No internet connection. Connect and pull down to try again.'
+          : 'Offline: showing what was saved on your phone.';
+    }
+    loading = false;
+    notifyListeners();
+  }
+
+  bool isSaved(String key) => saved.contains(key);
+  Future<void> toggleSaved(String key) async {
+    saved.contains(key) ? saved.remove(key) : saved.add(key);
+    await _prefs.setStringList(_kSaved, saved.toList());
+    notifyListeners();
+  }
+
+  Future<void> setLanguage(String code) async {
+    language = code;
+    await _prefs.setString(_kLang, code);
+    notifyListeners();
+  }
+
+  Future<void> setTopics(Set<String> t) async {
+    topics = t;
+    await _prefs.setStringList(_kTopics, t.toList());
+    notifyListeners();
+  }
+
+  Future<void> markAlertsAsked() async {
+    alertsAsked = true;
+    await _prefs.setBool(_kAsked, true);
+  }
+
+  Feed? _tryFeed(String body) {
+    try {
+      return Feed.fromJson(jsonDecode(body) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  List<Notice> _tryNotices(String body) {
+    try {
+      return (jsonDecode(body) as List)
+          .map((e) => Notice.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+}
+
+/// Gives every screen access to the store.
+class StoreScope extends InheritedNotifier<AppStore> {
+  const StoreScope({super.key, required AppStore store, required super.child})
+    : super(notifier: store);
+  static AppStore of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<StoreScope>()!.notifier!;
+}

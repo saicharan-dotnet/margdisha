@@ -44,11 +44,21 @@ export function Privacy() {
       <h2>Advertising and cookies</h2>
       <p>We use Google AdSense to show ads. Google and its partners use cookies to show ads based on your previous visits to this and other websites. Google's use of advertising cookies lets it and its partners show ads to you based on your visits to our site and/or other sites on the internet.</p>
       <p>You can turn off personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">Google Ads Settings</a>, or turn off many third-party vendors' cookies at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">aboutads.info</a>. Read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">how Google uses information from sites that use its services</a>.</p>
+      <h2>MargDisha mobile app</h2>
+      <p>The {SITE.name} app for Android and iPhone shows the same guides, job alerts and official notices as this website. It has no sign-in and does not ask for your name, phone number, contacts or location.</p>
+      <ul>
+        <li><b>Notifications:</b> if you allow notifications, Google Firebase Cloud Messaging gives your phone a random device token so we can send alerts for the categories you pick (for example Telangana jobs or SSC). The token does not identify you, and you can turn alerts off in the app's settings or your phone's settings.</li>
+        <li><b>Ads:</b> the app shows ads from Google AdMob. AdMob may use your phone's advertising ID and approximate location (from the IP address) to choose and measure ads. You can reset or delete the advertising ID in your phone's settings, and on iPhone you can say no when the app asks to allow tracking.</li>
+        <li><b>Crash reports:</b> if the app crashes, Google Firebase Crashlytics receives a crash report with the phone model, Android or iOS version and what went wrong, so we can fix it.</li>
+        <li><b>Saved items and settings</b> (language, chosen alert categories, bookmarks) stay on your phone. Uninstalling the app removes them.</li>
+        <li><b>Videos</b> play in YouTube's own player, so YouTube's privacy policy applies while you watch.</li>
+      </ul>
       <h2>Service providers</h2>
       <ul>
         <li>Cloudflare hosts the website and may keep short-term technical logs (such as IP address and browser type) for security.</li>
         <li>Supabase stores listings, notices and, if you sign in, your account data.</li>
-        <li>Google provides advertising (AdSense) and fonts.</li>
+        <li>Google provides advertising (AdSense on the website, AdMob in the app), app notifications and crash reports (Firebase), and fonts.</li>
+        <li>YouTube (Google) plays our videos.</li>
       </ul>
       <h2>Children</h2>
       <p>Parents use {SITE.name} to look up school admissions. We do not knowingly collect personal information from children under 18; a parent or guardian should sign in on their behalf.</p>

@@ -67,6 +67,8 @@ while (picks.length < COUNT && areas.some((a) => byArea[a].length)) for (const a
 const REDO = (process.env.REDO || '').split(',').map((x) => x.trim()).filter(Boolean);
 if (REDO.length) picks.splice(0, picks.length, ...all.filter((n) => REDO.includes(String(n.id))));
 // CHECK=<file>: only write how many Shorts would be made, and stop (no Gemini or voice calls).
+// PICKS=<file>: also save the picked notices, for the app's push alerts (scripts/app/push.mjs notices).
+if (process.env.PICKS) writeFileSync(process.env.PICKS, JSON.stringify(picks));
 if (process.env.CHECK) { writeFileSync(process.env.CHECK, String(picks.length)); console.log(`${picks.length} to make.`); process.exit(0); }
 console.log(`${all.length} notices read, ${fresh.length} new and usable, making ${picks.length}.`);
 

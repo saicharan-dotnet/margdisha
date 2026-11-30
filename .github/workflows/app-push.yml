@@ -1,0 +1,55 @@
+name: App push alerts
+# Sends a push alert to the MargDisha app when a new job alert (src/data/hot-alerts.ts) or a new written
+# guide (src/data/articles/) reaches main, or by hand from the Actions tab. New main exam notices are
+# sent by the notices job. Does nothing until the FIREBASE_SERVICE_ACCOUNT secret exists.
+on:
+  push:
+    branches: [main]
+    paths: ['src/data/hot-alerts.ts', 'src/data/articles/**']
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Alert title (short)'
+        required: true
+      body:
+        description: 'Alert text (one or two lines)'
+        required: true
+      topic:
+        description: 'Who gets it: all, tg, ap, central, exams or scholarships'
+        default: all
+      route:
+        description: 'Page it opens, such as job/tg-police (blank = home)'
+        default: ''
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the website to publish the new page
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: New job alerts
+        if: github.event_name == 'push'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/app/push.mjs alerts
+      - name: New guides
+        if: github.event_name == 'push'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node scripts/app/push.mjs guides
+      - name: Alert sent by hand
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+          TOPIC: ${{ inputs.topic }}
+          ROUTE: ${{ inputs.route }}
+        run: node scripts/app/push.mjs custom

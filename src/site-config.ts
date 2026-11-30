@@ -7,5 +7,5 @@ export const SITE = {
   url: 'https://margdisha.com',
   contactEmail: 'contact@margdisha.com',
   youtube: 'https://www.youtube.com/@margdishaindia',
-  updated: '10 November 2026',
+  updated: '1 December 2026',
 };

@@ -1,0 +1,81 @@
+/// Words on the app's buttons and tabs in English, Telugu and Hindi.
+/// Guides and notices stay in English, as on the website. Telugu and Hindi need a native speaker's check.
+library;
+
+const _t = <String, Map<String, String>>{
+  'home': {'en': 'Home', 'te': 'హోమ్', 'hi': 'होम'},
+  'guides': {'en': 'Guides', 'te': 'గైడ్‌లు', 'hi': 'गाइड'},
+  'videos': {'en': 'Videos', 'te': 'వీడియోలు', 'hi': 'वीडियो'},
+  'saved': {'en': 'Saved', 'te': 'సేవ్ చేసినవి', 'hi': 'सेव किए'},
+  'settings': {'en': 'Settings', 'te': 'సెట్టింగ్‌లు', 'hi': 'सेटिंग्स'},
+  'jobAlerts': {
+    'en': 'Job alerts',
+    'te': 'ఉద్యోగ అలర్ట్‌లు',
+    'hi': 'नौकरी अलर्ट',
+  },
+  'latestNotices': {
+    'en': 'Latest from official websites',
+    'te': 'అధికారిక వెబ్‌సైట్ల నుండి తాజా',
+    'hi': 'आधिकारिक वेबसाइटों से ताज़ा',
+  },
+  'newGuides': {'en': 'New guides', 'te': 'కొత్త గైడ్‌లు', 'hi': 'नए गाइड'},
+  'all': {'en': 'All', 'te': 'అన్నీ', 'hi': 'सभी'},
+  'jobs': {'en': 'Govt jobs', 'te': 'ప్రభుత్వ ఉద్యోగాలు', 'hi': 'सरकारी नौकरी'},
+  'exams': {'en': 'Exams', 'te': 'పరీక్షలు', 'hi': 'परीक्षाएं'},
+  'scholarships': {
+    'en': 'Scholarships',
+    'te': 'స్కాలర్‌షిప్‌లు',
+    'hi': 'छात्रवृत्ति',
+  },
+  'lastDate': {'en': 'Last date', 'te': 'చివరి తేదీ', 'hi': 'अंतिम तिथि'},
+  'closesToday': {
+    'en': 'Closes today',
+    'te': 'ఈరోజే చివరి రోజు',
+    'hi': 'आज अंतिम दिन',
+  },
+  'daysLeft': {'en': 'days left', 'te': 'రోజులు మిగిలాయి', 'hi': 'दिन बाकी'},
+  'apply': {
+    'en': 'Apply on the official website',
+    'te': 'అధికారిక వెబ్‌సైట్‌లో దరఖాస్తు చేయండి',
+    'hi': 'आधिकारिक वेबसाइट पर आवेदन करें',
+  },
+  'readGuide': {
+    'en': 'Read the guide',
+    'te': 'గైడ్ చదవండి',
+    'hi': 'गाइड पढ़ें',
+  },
+  'share': {'en': 'Share', 'te': 'షేర్', 'hi': 'शेयर'},
+  'openNotice': {
+    'en': 'Open the official notice',
+    'te': 'అధికారిక నోటీసు తెరవండి',
+    'hi': 'आधिकारिक सूचना खोलें',
+  },
+  'openYoutube': {
+    'en': 'Open in YouTube',
+    'te': 'YouTubeలో తెరవండి',
+    'hi': 'YouTube पर खोलें',
+  },
+  'subscribe': {
+    'en': 'Subscribe on YouTube',
+    'te': 'YouTubeలో సబ్‌స్క్రైబ్ చేయండి',
+    'hi': 'YouTube पर सब्सक्राइब करें',
+  },
+  'nothingSaved': {
+    'en': 'Tap the bookmark on any guide or alert to keep it here. Saved items open without internet.',
+    'te': 'ఏదైనా గైడ్ లేదా అలర్ట్‌పై బుక్‌మార్క్ నొక్కి ఇక్కడ ఉంచుకోండి. ఇంటర్నెట్ లేకుండా కూడా తెరుచుకుంటాయి.',
+    'hi': 'किसी गाइड या अलर्ट पर बुकमार्क दबाकर उसे यहाँ रखें। सेव की गई चीज़ें बिना इंटरनेट के खुलती हैं।',
+  },
+  'language': {'en': 'Language', 'te': 'భాష', 'hi': 'भाषा'},
+  'alertsFor': {
+    'en': 'Send me alerts for',
+    'te': 'వీటికి అలర్ట్‌లు పంపండి',
+    'hi': 'इनके अलर्ट भेजें',
+  },
+  'notAffiliated': {
+    'en': 'MargDisha is not a government website and is not linked to any government body. Information is taken from official websites; always check the official notification before applying.',
+    'te': 'మార్గదిశ ప్రభుత్వ వెబ్‌సైట్ కాదు, ఏ ప్రభుత్వ సంస్థతోనూ సంబంధం లేదు. సమాచారం అధికారిక వెబ్‌సైట్ల నుండి తీసుకోబడింది; దరఖాస్తు చేసే ముందు అధికారిక నోటిఫికేషన్ చూడండి.',
+    'hi': 'मार्गदिशा सरकारी वेबसाइट नहीं है और किसी सरकारी संस्था से जुड़ी नहीं है। जानकारी आधिकारिक वेबसाइटों से ली गई है; आवेदन से पहले आधिकारिक अधिसूचना ज़रूर देखें।',
+  },
+};
+
+String tr(String key, String lang) => _t[key]?[lang] ?? _t[key]?['en'] ?? key;

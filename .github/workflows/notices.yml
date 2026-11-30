@@ -53,11 +53,19 @@ jobs:
         run: |
           mkdir -p state
           if git fetch -q origin shorts-state 2>/dev/null; then git show FETCH_HEAD:processed.json > state/processed.json || true; fi
-          MAIN=1 CHECK=/tmp/n node scripts/shorts/make.mjs
+          MAIN=1 CHECK=/tmp/n PICKS=/tmp/picks.json node scripts/shorts/make.mjs
           if [ "$(cat /tmp/n)" -gt 0 ]; then
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/shorts.yml/dispatches" -f ref=main -f "inputs[main]=true" -f "inputs[count]=3"
             echo "Started the Shorts job for $(cat /tmp/n) new main exam notice(s)." >> "$GITHUB_STEP_SUMMARY"
           fi
+      # The same new main exam notices as a push alert in the MargDisha app (does nothing until the
+      # FIREBASE_SERVICE_ACCOUNT secret exists; see app/README.md).
+      - name: App push alert for new main exam notices
+        if: always() && github.event.inputs.debug != 'true'
+        continue-on-error: true
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: if [ -f /tmp/picks.json ]; then node scripts/app/push.mjs notices /tmp/picks.json; fi
       # A big exam body posted a new notification (not an admit card or result) for one of the main exams in
       # scripts/explainers/topics.json: also make a long explainer video about that exam, published as a release.
       - name: Start an explainer video for a new main exam notification
