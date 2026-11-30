@@ -3,6 +3,45 @@
 library;
 
 const _t = <String, Map<String, String>>{
+  'welcome': {
+    'en': 'Welcome to MargDisha',
+    'te': 'మార్గదిశకు స్వాగతం',
+    'hi': 'मार्गदिशा में आपका स्वागत है',
+  },
+  'welcomeSub': {
+    'en': 'Government jobs, exams and scholarships for Telangana, Andhra Pradesh and all India, with every last date in one place.',
+    'te': 'తెలంగాణ, ఆంధ్రప్రదేశ్, దేశవ్యాప్తంగా ప్రభుత్వ ఉద్యోగాలు, పరీక్షలు, స్కాలర్‌షిప్‌లు, అన్ని చివరి తేదీలు ఒకేచోట.',
+    'hi': 'तेलंगाना, आंध्र प्रदेश और पूरे भारत की सरकारी नौकरियाँ, परीक्षाएँ और छात्रवृत्तियाँ, हर अंतिम तिथि एक जगह।',
+  },
+  'noSignup': {
+    'en': 'Free. No sign-up, no password.',
+    'te': 'ఉచితం. సైన్-అప్ లేదు, పాస్‌వర్డ్ లేదు.',
+    'hi': 'मुफ़्त। कोई साइन-अप नहीं, कोई पासवर्ड नहीं।',
+  },
+  'next': {'en': 'Next', 'te': 'తర్వాత', 'hi': 'आगे'},
+  'chooseLanguage': {
+    'en': 'Choose your language',
+    'te': 'మీ భాషను ఎంచుకోండి',
+    'hi': 'अपनी भाषा चुनें',
+  },
+  'neverMiss': {
+    'en': 'Never miss a last date',
+    'te': 'చివరి తేదీ ఎప్పుడూ మిస్ అవ్వకండి',
+    'hi': 'कोई अंतिम तिथि न चूकें',
+  },
+  'neverMissSub': {
+    'en':
+        'We send an alert when a new notification is out. Pick what you want.',
+    'te': 'కొత్త నోటిఫికేషన్ వచ్చినప్పుడు అలర్ట్ పంపుతాం. మీకు కావలసినవి ఎంచుకోండి.',
+    'hi': 'नई अधिसूचना आते ही हम अलर्ट भेजते हैं। जो चाहिए वह चुनें।',
+  },
+  'turnOnAlerts': {
+    'en': 'Turn on alerts',
+    'te': 'అలర్ట్‌లు ఆన్ చేయండి',
+    'hi': 'अलर्ट चालू करें',
+  },
+  'getStarted': {'en': 'Get started', 'te': 'మొదలుపెట్టండి', 'hi': 'शुरू करें'},
+  'later': {'en': 'Maybe later', 'te': 'తర్వాత', 'hi': 'बाद में'},
   'hotAlert': {
     'en': 'Hot job alert',
     'te': 'హాట్ జాబ్ అలర్ట్',

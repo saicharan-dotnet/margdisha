@@ -13,6 +13,7 @@ import 'screens/home.dart';
 import 'screens/saved.dart';
 import 'screens/settings.dart';
 import 'screens/videos.dart';
+import 'screens/welcome.dart';
 import 'store.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -41,9 +42,17 @@ class MargDishaApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
-      home: const Shell(),
+      home: const _Start(),
     ),
   );
+}
+
+/// First launch shows the welcome pages; after that, straight to the app.
+class _Start extends StatelessWidget {
+  const _Start();
+  @override
+  Widget build(BuildContext context) =>
+      StoreScope.of(context).onboarded ? const Shell() : const WelcomeScreen();
 }
 
 class Shell extends StatefulWidget {
@@ -65,7 +74,6 @@ class _ShellState extends State<Shell> {
         (_) => _openFromAlert(Push.initial!),
       );
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) => _askForAlerts());
   }
 
   @override
@@ -97,34 +105,6 @@ class _ShellState extends State<Shell> {
         mode: LaunchMode.externalApplication,
       );
     }
-  }
-
-  /// First launch: explain alerts before the phone's own permission prompt appears.
-  Future<void> _askForAlerts() async {
-    final store = StoreScope.of(context);
-    if (!Push.ready || store.alertsAsked) return;
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Get job alerts?'),
-        content: const Text(
-          'We send an alert when a new government job, exam or scholarship notice is out, '
-          'for Telangana, Andhra Pradesh and central jobs. You can change this any time in Settings.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: const Text('Not now'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: const Text('Yes, send alerts'),
-          ),
-        ],
-      ),
-    );
-    await store.markAlertsAsked();
-    if (yes == true) await Push.enable(store.topics);
   }
 
   @override

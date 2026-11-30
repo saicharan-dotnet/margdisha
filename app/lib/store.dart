@@ -20,6 +20,7 @@ class AppStore extends ChangeNotifier {
     language = _prefs.getString(_kLang) ?? 'en';
     topics = (_prefs.getStringList(_kTopics) ?? defaultTopics).toSet();
     alertsAsked = _prefs.getBool(_kAsked) ?? false;
+    onboarded = _prefs.getBool(_kOnboarded) ?? false;
   }
 
   static const _kFeed = 'feed',
@@ -27,7 +28,8 @@ class AppStore extends ChangeNotifier {
       _kSaved = 'saved',
       _kLang = 'lang',
       _kTopics = 'topics',
-      _kAsked = 'alertsAsked';
+      _kAsked = 'alertsAsked',
+      _kOnboarded = 'onboarded';
   static const defaultTopics = ['tg', 'ap', 'central'];
 
   final SharedPreferences _prefs;
@@ -39,6 +41,7 @@ class AppStore extends ChangeNotifier {
   String language = 'en';
   Set<String> topics = {};
   bool alertsAsked = false;
+  bool onboarded = false;
   bool loading = false;
 
   /// Text typed in the Home search box; the Guides tab filters by it.
@@ -111,6 +114,12 @@ class AppStore extends ChangeNotifier {
   Future<void> setTopics(Set<String> t) async {
     topics = t;
     await _prefs.setStringList(_kTopics, t.toList());
+    notifyListeners();
+  }
+
+  Future<void> finishOnboarding() async {
+    onboarded = true;
+    await _prefs.setBool(_kOnboarded, true);
     notifyListeners();
   }
 

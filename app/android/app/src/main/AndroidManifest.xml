@@ -5,7 +5,8 @@
     <application
         android:label="MargDisha"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
         <!-- AdMob app ID: Google's test ID until ADMOB_APP_ID_ANDROID is set (see app/README.md). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
