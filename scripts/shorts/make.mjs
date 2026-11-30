@@ -53,7 +53,10 @@ const guideLink = (n) => {
   const r = GUIDE_LINKS.find((x) => (!x.sources || x.sources.includes(n.source_id)) && (!x.title || new RegExp(x.title, 'i').test(n.title)));
   return r ? `https://margdisha.com/${r.route}` : '';
 };
-const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(n);
+// Small notices most viewers skip (user's choice, 30 Nov 2026): corrigenda, wait lists, interaction or
+// medical rules, centre changes. Shorts are kept for bigger news that many students can act on.
+const minor = (n) => /corrigend|addend|errat|wait(ing)?[\s_-]*list|interaction|medical[\s_-]*exam|change[\s_-]*of[\s_-]*(exam[\s_-]*)?(centre|center|venue)|(centre|center|venue)[\s_-]*change|designation[\s_-]*of[\s_-]*senior/i.test(n.title);
+const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(n) || minor(n);
 const fresh = all.filter((n) => !stale(n) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
   && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()));
 // One per area in turn, so a day's Shorts are not all from the same site.
@@ -70,7 +73,7 @@ console.log(`${all.length} notices read, ${fresh.length} new and usable, making 
 const RULES = `You write scripts for 15-second vertical YouTube Shorts for MargDisha.com, a free Indian website that helps students and parents find school admissions, entrance exams, scholarships and government and private jobs, and links to official notices.
 Use ONLY the facts in the notice title and source below. Never invent dates, numbers of posts, fees, eligibility or deadlines. Never promise selection, admission or a job. Today is ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}. Expand common abbreviations only if certain (for example SSC = Staff Selection Commission). Keep it energetic, clear Indian English.
 Return JSON with:
-- usable: false if the notice is about something already over (an exam, interview, deadline or event whose date in the title is before today). Otherwise true ONLY if the notice is something a student, parent or job seeker can act on: an application or registration opening, recruitment, admission, admit card, exam date or schedule, result, answer key, merit list, counselling, cut-off or scholarship. false for news stories, events, speeches, visits, awards, tenders, RTI, court cases, internal circulars, user guides or manuals on how to fill a form, menu links or unclear text
+- usable: false if the notice is about something already over (an exam, interview, deadline or event whose date in the title is before today). Otherwise true ONLY if the notice is something a student, parent or job seeker can act on: an application or registration opening, recruitment, admission, admit card, exam date or schedule, result, answer key, merit list, counselling, cut-off or scholarship. false for news stories, events, speeches, visits, awards, tenders, RTI, court cases, internal circulars, user guides or manuals on how to fill a form, menu links or unclear text. Also false for small notices most viewers would skip: corrigenda and addenda, wait lists, small changes of venue, centre or timing, and results or lists for a single niche post with only a few vacancies or for a tiny group (for example senior advocate designation, law clerks, legal officers, departmental promotions)
 - name: the exam, scheme or organisation in at most 22 characters (for example "NVS", "SSC CGL 2026", "TS ePASS")
 - badge: what happened in at most 18 characters, chosen from words in the title (for example "Result Out", "Admit Card", "Apply Now", "Answer Key", "New Notice")
 - hook: a punchy hook of at most 34 characters
