@@ -35,6 +35,10 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
+    env:
+      # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
+      # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
+      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +67,7 @@ jobs:
           NODE_PATH=$(npm root -g) node scripts/shorts/render.cjs
       - name: Publish as a release for review
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
           MAIN: ${{ github.event.inputs.main }}
         run: |
           ls shorts-out/short-*.mp4 >/dev/null 2>&1 || { echo "Nothing to publish."; exit 0; }
@@ -77,8 +81,8 @@ jobs:
             echo
             for f in shorts-out/short-*.txt; do echo "---"; echo '```'; cat "$f"; echo '```'; done
           } > notes.md
-          gh release create "$tag" shorts-out/short-*.mp4 shorts-out/short-*.jpg shorts-out/short-*.txt --title "$title" --notes-file notes.md
-          echo "Release: https://github.com/${{ github.repository }}/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+          gh release create --repo "$VIDEO_REPO" "$tag" shorts-out/short-*.mp4 shorts-out/short-*.jpg shorts-out/short-*.txt --title "$title" --notes-file notes.md
+          echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
       - name: Remember which notices are done
         run: |
           git config user.name "github-actions[bot]"

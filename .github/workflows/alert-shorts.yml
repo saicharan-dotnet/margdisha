@@ -33,6 +33,10 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
+    env:
+      # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
+      # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
+      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +48,7 @@ jobs:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          VIDEOS_TOKEN: ${{ secrets.VIDEOS_TOKEN }}
           ONLY: ${{ github.event.inputs.only }}
           TODAY: ${{ github.event.inputs.today }}
         run: |
@@ -51,7 +56,7 @@ jobs:
           node --experimental-strip-types scripts/alerts/alert-shorts.mjs
       - name: Render and publish
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
           TEST_RUN: ${{ github.event.inputs.test }}
         run: |
           [ -s alert-out/made.json ] && [ "$(cat alert-out/made.json)" != "[]" ] || { echo "No alert Shorts today."; exit 0; }
@@ -61,7 +66,7 @@ jobs:
             NODE_PATH=$(npm root -g) node scripts/ad/guides/render/ashort.cjs "$name" "$work" || { echo "render failed: $name"; continue; }
             { echo "Ready-to-upload Short. **Check it against the official notification before uploading.** Set the thumbnail as the cover."; echo; echo '```'; cat "$work/$name.txt"; echo '```'; } > notes.md
             if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp "$work/$name".* "$work/$name-thumb.jpg" test-out/; continue; fi
-            gh release create "$tag" "$work/$name.mp4" "$work/$name-thumb.jpg" "$work/$name.txt" --title "$title" --notes-file notes.md || echo "release failed: $tag"
+            gh release create --repo "$VIDEO_REPO" "$tag" "$work/$name.mp4" "$work/$name-thumb.jpg" "$work/$name.txt" --title "$title" --notes-file notes.md || echo "release failed: $tag"
           done
       - name: Keep test videos on the uploads branch (alert-test/)
         if: github.event.inputs.test == 'true'

@@ -22,11 +22,15 @@ const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
 
 // Shorts made by hand before this automation existed.
 const DONE = new Set(JSON.parse(readFileSync(new URL('./done.json', import.meta.url), 'utf8')));
+// Releases are in this repo (older ones) or in the private videos repo (VIDEO_REPO, with VIDEOS_TOKEN).
+const PLACES = [[REPO, GH], [process.env.VIDEO_REPO, process.env.VIDEOS_TOKEN]].filter(([r, t]) => r && t);
 async function released(tag) {
   if (DONE.has(tag)) return true;
-  if (!GH) return false;
-  const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${GH}`, accept: 'application/vnd.github+json' } });
-  return r.status === 200;
+  for (const [repo, tok] of PLACES) {
+    const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
+    if (r.status === 200) return true;
+  }
+  return false;
 }
 
 /** Which Shorts are due today. */

@@ -91,12 +91,17 @@ function guideFor(job) {
   return r ? `https://margdisha.com/${r.route}` : '';
 }
 
+// A file from a long video's release, in this repo (older ones) or the private videos repo (VIDEO_REPO, VIDEOS_TOKEN).
 async function ghAsset(tag, suffix) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${GH}`, accept: 'application/vnd.github+json' } });
-  const rel = await r.json(); const a = (rel.assets || []).find((x) => x.name.endsWith(suffix));
-  if (!a) return '';
-  const d = await fetch(a.url, { headers: { authorization: `Bearer ${GH}`, accept: 'application/octet-stream' } });
-  return d.ok ? d.text() : '';
+  for (const [repo, tok] of [[REPO, GH], [process.env.VIDEO_REPO, process.env.VIDEOS_TOKEN]].filter(([r, t]) => r && t)) {
+    const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
+    if (!r.ok) continue;
+    const rel = await r.json(); const a = (rel.assets || []).find((x) => x.name.endsWith(suffix));
+    if (!a) continue;
+    const d = await fetch(a.url, { headers: { authorization: `Bearer ${tok}`, accept: 'application/octet-stream' } });
+    return d.ok ? d.text() : '';
+  }
+  return '';
 }
 
 // A long video already published: its scenes from the narration file, the rest from topics.json and the .txt.

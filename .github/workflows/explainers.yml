@@ -38,6 +38,10 @@ concurrency:
 jobs:
   make:
     runs-on: ubuntu-latest
+    env:
+      # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
+      # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
+      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +70,7 @@ jobs:
           SCALE=$S WORKERS=4 NODE_PATH=$(npm root -g) node scripts/explainers/render.cjs
       - name: Publish as a release for review
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
           MAIN: ${{ github.event.inputs.main }}
         run: |
           ls explainer-out/explainer-*.mp4 >/dev/null 2>&1 || { echo "Nothing to publish."; exit 0; }
@@ -85,15 +89,15 @@ jobs:
               echo
               echo '```'; cat "explainer-out/explainer-$id.txt"; echo '```'
             } > notes.md
-            gh release create "$tag" "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" --title "$title" --notes-file notes.md
-            echo "Release: https://github.com/${{ github.repository }}/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+            gh release create --repo "$VIDEO_REPO" "$tag" "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" --title "$title" --notes-file notes.md
+            echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
           done
       - name: Cut Shorts from the long videos
         continue-on-error: true
         env:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
           VOICE: ${{ github.event.inputs.voice || 'en-IN-Chirp3-HD-Kore' }}
         run: |
           ls explainer-out/explainer-*.mp4 >/dev/null 2>&1 || { echo "No long video, no clips."; exit 0; }

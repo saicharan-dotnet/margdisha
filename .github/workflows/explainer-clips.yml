@@ -23,6 +23,10 @@ concurrency:
 jobs:
   clips:
     runs-on: ubuntu-latest
+    env:
+      # Videos and reports go to the private repo saicharan-dotnet/margdisha-videos once the VIDEOS_TOKEN secret exists
+      # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
+      VIDEO_REPO: ${{ secrets.VIDEOS_TOKEN != '' && 'saicharan-dotnet/margdisha-videos' || github.repository }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -33,10 +37,12 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
+          VIDEOS_TOKEN: ${{ secrets.VIDEOS_TOKEN }}
           FROM: ${{ github.event.inputs.from }}
         run: |
           if [ -z "$FROM" ]; then
-            tags=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[].tag_name')
+            tags=$( { gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[].tag_name'
+              [ -n "$VIDEOS_TOKEN" ] && GH_TOKEN="$VIDEOS_TOKEN" gh api "repos/$VIDEO_REPO/releases?per_page=100" --paginate --jq '.[].tag_name'; } | sort -r)
             FROM=$(echo "$tags" | grep '^explainer-' | while read t; do
               topic=$(echo "$t" | sed -E 's/^explainer-//; s/-[0-9]{8}-[0-9]{4}$//')
               echo "$tags" | grep -q "^clips-$topic-" || echo "$t"
@@ -55,12 +61,13 @@ jobs:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          VIDEOS_TOKEN: ${{ secrets.VIDEOS_TOKEN }}
           FROM: ${{ steps.pick.outputs.from }}
           COUNT: ${{ github.event.inputs.count || '3' }}
         run: node scripts/explainers/clips.mjs
       - name: Render and publish
         if: steps.pick.outputs.from != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.VIDEOS_TOKEN || github.token }}
         run: |
           bash scripts/explainers/clips-publish.sh
