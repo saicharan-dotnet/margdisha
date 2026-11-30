@@ -22,7 +22,7 @@ const cut = (s, n) => { s = String(s ?? '').trim(); return s.length <= n ? s : s
 const tidy = (s) => String(s).replace(/Marg Disha dot com/gi, 'margdisha.com').replace(/Marg Disha/g, 'MargDisha');
 
 // Parts that make a good stand-alone Short, best first. "Latest notices" parts are left out: they date quickly.
-const PRIORITY = [/who can apply|eligib|qualification/i, /mistake/i, /how to apply|application|apply/i, /age/i,
+const PRIORITY = [/who can apply|eligib|qualification/i, /mistake/i, /how to apply|apply online|step by step|application process|application/i, /age/i,
   /selection|stage|counsel|interview|physical/i, /subject|syllabus|pattern|conducted|paper/i, /tip|prepar|study/i, /document/i];
 export function pickParts(scenes, n = COUNT) {
   const body = scenes.map((s, i) => ({ ...s, i })).filter((s) => s.type !== 'title' && s.type !== 'end' && s.h && !/latest|notice|update/i.test(s.h) && words(s.say) >= 25 && words(s.say) <= 130);
