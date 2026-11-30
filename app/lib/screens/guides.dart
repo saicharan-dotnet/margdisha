@@ -42,21 +42,19 @@ class _GuidesScreenState extends State<GuidesScreen> {
               onChanged: (v) => setState(() => query = v),
             ),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            child: Row(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 for (final k in ['all', 'job', 'exam', 'scholarship'])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: ChoiceChip(
-                      label: Text(
-                        k == 'all' ? t(context, 'all') : kindLabel(context, k),
-                      ),
-                      selected: kind == k,
-                      onSelected: (_) => setState(() => kind = k),
+                  ChoiceChip(
+                    label: Text(
+                      k == 'all' ? t(context, 'all') : kindLabel(context, k),
                     ),
+                    selected: kind == k,
+                    onSelected: (_) => setState(() => kind = k),
                   ),
               ],
             ),

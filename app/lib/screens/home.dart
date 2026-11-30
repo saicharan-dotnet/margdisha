@@ -57,10 +57,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
           const Center(child: BannerSlot()),
           SectionTitle(t(context, 'latestNotices')),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 for (final (k, label) in [
                   ('all', t(context, 'all')),
@@ -68,13 +69,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ('ap', 'Andhra Pradesh'),
                   ('central', 'Central'),
                 ])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: region == k,
-                      onSelected: (_) => setState(() => region = k),
-                    ),
+                  ChoiceChip(
+                    label: Text(label),
+                    selected: region == k,
+                    onSelected: (_) => setState(() => region = k),
                   ),
               ],
             ),
