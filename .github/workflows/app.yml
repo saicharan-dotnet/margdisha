@@ -22,6 +22,8 @@ env:
 jobs:
   android:
     runs-on: ubuntu-latest
+    env:
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
     defaults:
       run:
         working-directory: app
@@ -75,6 +77,27 @@ jobs:
             app/build/app/outputs/flutter-apk/app-release.apk
             app/build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
+      # The test APK also goes to the private margdisha-videos repo as a release, so you get an email
+      # and can download it straight onto your phone (open the release while signed in to GitHub).
+      - name: Robot key for the private videos repo
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
+      - name: Publish the test APK as a release
+        if: env.HAS_APP == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          tag="app-test-${{ github.run_number }}"
+          cp build/app/outputs/flutter-apk/app-release.apk "MargDisha-test-${{ github.run_number }}.apk"
+          printf 'MargDisha app test build %s (commit %s).\n\nInstall on Android: download the APK on the phone, open it, and allow "Install unknown apps" for your browser or Files app when asked.\n\nTest build: Google test ads, push alerts off until Firebase is set up.\n' "${{ github.run_number }}" "${GITHUB_SHA::7}" > notes.md
+          gh release create --repo saicharan-dotnet/margdisha-videos "$tag" "MargDisha-test-${{ github.run_number }}.apk" --title "MargDisha app test build ${{ github.run_number }}" --notes-file notes.md --prerelease
 
   ios:
     # Builds for the iPhone simulator, which needs no Apple account. Real-iPhone builds (TestFlight and
