@@ -28,6 +28,29 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // Facts from Deccan Chronicle (10 Nov 2026) and The Hans India (11 Nov 2026) reports of the APPSC Group-II notification;
+    // both give 720 posts (471 executive, 249 non-executive), 10 Nov to 11 Dec 2026 and the 21 Feb 2027 screening test.
+    id: 'appsc-group2-2026', company: 'APPSC Group-II 2026 · 720 posts', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Posts: 471 executive, 249 non-executive', points: [
+        'Deputy Tahsildar 203 · Deputy MPDO 176 · GST officer 40 · Prohibition and Excise SI 29',
+        'Assistant Section Officer 80 · Senior Accountant 91 · and other posts',
+      ] },
+      { title: 'Who can apply', points: [
+        'A bachelor\'s degree from a recognised university',
+        'Age limits and fees: see the detailed notification',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online until 11 Dec 2026, 11:59 PM',
+        'Screening test (offline, OMR): 21 Feb 2027',
+        'Main exam (computer-based): date to be announced',
+      ] },
+    ],
+    applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
+    source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
+    official: true, posted: '2026-11-30', expires: '2026-12-11', guide: 'job/ap-group2',
+  },
+  {
     // Facts from the DSC-TRC-1/2026 notifications as reported by FreeJobAlert, Testbook and CareerPower (read 2026-11-29);
     // all three agree on the posts, dates, age and fee below.
     id: 'ap-dsc-2026', company: 'AP DSC 2026 · 2,721 teacher posts', location: 'Andhra Pradesh',
