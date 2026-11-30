@@ -5,6 +5,7 @@ name: Explainer videos
 # subjects, when it usually comes, how to apply, documents and preparation tips. Female voice.
 # Each video is published as a GitHub release (video, thumbnail, title/description/chapters/tags), which
 # emails you. A person checks it and uploads it to YouTube; nothing is posted automatically.
+# Each long video also gives 3 Shorts cut from it (scripts/explainers/clips.mjs), published as a second release.
 on:
   schedule:
     - cron: '23 1 * * 0,3'   # Sunday and Wednesday 06:53 IST; an odd minute, because GitHub often drops busy on-the-hour schedules
@@ -87,6 +88,18 @@ jobs:
             gh release create "$tag" "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" --title "$title" --notes-file notes.md
             echo "Release: https://github.com/${{ github.repository }}/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
           done
+      - name: Cut Shorts from the long videos
+        continue-on-error: true
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          VOICE: ${{ github.event.inputs.voice || 'en-IN-Chirp3-HD-Kore' }}
+        run: |
+          ls explainer-out/explainer-*.mp4 >/dev/null 2>&1 || { echo "No long video, no clips."; exit 0; }
+          sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+          node scripts/explainers/clips.mjs
+          bash scripts/explainers/clips-publish.sh
       - name: Remember which topics are done
         run: |
           [ -f state/explainers.json ] || exit 0

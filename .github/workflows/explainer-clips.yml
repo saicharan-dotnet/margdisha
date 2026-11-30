@@ -1,0 +1,63 @@
+name: Shorts from long videos
+
+# Cut 3 vertical Shorts from long explainer videos that are already published as releases (the explainer job
+# does this by itself for new long videos). Each topic's Shorts are published as one release, which emails you.
+# Nothing is uploaded to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Explainer release tags, comma-separated (blank = the newest long video of each topic that has no Shorts yet)'
+        required: false
+      count:
+        description: 'Shorts per long video'
+        default: '3'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: explainers
+  cancel-in-progress: false
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Choose long videos
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ github.event.inputs.from }}
+        run: |
+          if [ -z "$FROM" ]; then
+            tags=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[].tag_name')
+            FROM=$(echo "$tags" | grep '^explainer-' | while read t; do
+              topic=$(echo "$t" | sed -E 's/^explainer-//; s/-[0-9]{8}-[0-9]{4}$//')
+              echo "$tags" | grep -q "^clips-$topic-" || echo "$t"
+            done | awk '{ topic=$0; sub(/^explainer-/,"",topic); sub(/-[0-9]{8}-[0-9]{4}$/,"",topic); if (!(topic in seen)) { seen[topic]=1; print } }' | paste -sd, -)
+          fi
+          echo "Long videos: ${FROM:-none}"
+          echo "from=$FROM" >> "$GITHUB_OUTPUT"
+      - name: Write the Shorts and record the voice
+        if: steps.pick.outputs.from != ''
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ steps.pick.outputs.from }}
+          COUNT: ${{ github.event.inputs.count || '3' }}
+        run: node scripts/explainers/clips.mjs
+      - name: Render and publish
+        if: steps.pick.outputs.from != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-color-emoji > /dev/null
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+          bash scripts/explainers/clips-publish.sh
