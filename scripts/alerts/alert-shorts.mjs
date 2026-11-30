@@ -67,7 +67,7 @@ function prompt(a, kind, when) {
     ? `This is a LAST DATE reminder: the last date to apply is ${when} (${nice(a.expires)}). The hook must say the last date is ${when}. Urge viewers to apply ${when === 'today' ? 'today' : 'by tomorrow'}.`
     : `This is a NEW recruitment alert: applications are open until ${nice(a.expires)}.`;
   return `You write a 45 to 60 second vertical YouTube Short for MargDisha, a free website for Indian job seekers. ${angle}
-Use ONLY these facts from the official notification. Never invent numbers, dates, fees or eligibility. Today is ${nice(TODAY)} ${TODAY.slice(0, 4)}.
+Use ONLY these facts from the official notification. Never invent numbers, dates, fees or eligibility. Never describe the total number of posts with a word that fits only some of them (e.g. not "720 executive posts" when only 471 are executive). Today is ${nice(TODAY)} ${TODAY.slice(0, 4)}.
 
 Recruitment: ${a.company} (${a.location})
 ${facts}
