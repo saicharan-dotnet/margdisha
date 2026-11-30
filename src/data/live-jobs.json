@@ -1,16 +1,16 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "jobs": [
   {
-   "id": "lv-meesho-73db1822-f3de-4f9f-a2b3-944ea0b03702",
-   "title": "Software Engineer I - Backend  (Kirana Club)",
-   "company": "Meesho",
-   "location": "Bangalore, Karnataka",
-   "url": "https://jobs.lever.co/meesho/73db1822-f3de-4f9f-a2b3-944ea0b03702",
+   "id": "gh-zscaler-5307240007",
+   "title": "Professional Services Consultant",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
    "intern": false,
-   "firstSeen": "2026-11-28",
-   "expires": "2026-12-12",
-   "source": "Meesho careers"
+   "firstSeen": "2026-11-30",
+   "expires": "2026-12-14",
+   "source": "Zscaler careers"
   },
   {
    "id": "gh-groww-5049076101",
@@ -46,28 +46,6 @@
    "source": "Twilio careers"
   },
   {
-   "id": "gh-razorpaysoftwareprivatelimited-4757678005",
-   "title": "Associate, Business Operations",
-   "company": "Razorpay",
-   "location": "Bengaluru",
-   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4757678005",
-   "intern": false,
-   "firstSeen": "2026-11-26",
-   "expires": "2026-12-10",
-   "source": "Razorpay careers"
-  },
-  {
-   "id": "gh-razorpaysoftwareprivatelimited-4731054005",
-   "title": "Frontend Engineer",
-   "company": "Razorpay",
-   "location": "Bengaluru",
-   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4731054005",
-   "intern": false,
-   "firstSeen": "2026-11-26",
-   "expires": "2026-12-10",
-   "source": "Razorpay careers"
-  },
-  {
    "id": "gh-rubrik-8413157",
    "title": "Software Engineer (UI) - Winter Intern",
    "company": "Rubrik",
@@ -80,9 +58,9 @@
   },
   {
    "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
-   "title": "Intern",
+   "title": "Intern - People Partner",
    "company": "Zeta",
-   "location": "Bangalore - WF",
+   "location": "Bangalore - DD",
    "url": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
    "intern": true,
    "firstSeen": "2026-11-26",
@@ -227,17 +205,6 @@
    "company": "Paytm",
    "location": "Noida, Uttar Pradesh",
    "url": "https://jobs.lever.co/paytm/0ecd9d93-e4f3-4dd0-a22e-852fec9b6e02",
-   "intern": true,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-9d497980-2032-440c-8bac-63fb53938acc",
-   "title": "Intern-Talent Acquisition",
-   "company": "Paytm",
-   "location": "Bangalore, Karnataka",
-   "url": "https://jobs.lever.co/paytm/9d497980-2032-440c-8bac-63fb53938acc",
    "intern": true,
    "firstSeen": "2026-11-19",
    "expires": "2026-12-03",
