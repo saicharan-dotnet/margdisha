@@ -27,5 +27,6 @@
  {"id": "coal-india", "name": "Coal India and other PSUs", "data": "job:other-psu", "sources": ["coalindia"], "bg": "bg-engineer"},
  {"id": "tg-group4", "name": "TGPSC Group 4", "data": "job:tg-group4", "sources": ["tgpsc"], "bg": "bg-office"},
  {"id": "rrb-je", "name": "RRB JE", "data": "job:rrb-je", "sources": ["rrb-secunderabad", "rrb-chandigarh"], "bg": "bg-railway"},
- {"id": "ugc-net", "name": "UGC NET", "data": "exam:ugc-net", "sources": ["nta"], "bg": "bg-teacher"}
+ {"id": "ugc-net", "name": "UGC NET", "data": "exam:ugc-net", "sources": ["nta"], "bg": "bg-teacher"},
+ {"id": "govt-it-jobs", "name": "Government jobs for software engineers", "data": "job:govt-it-jobs", "sources": ["isro", "drdo", "nielit", "cdac", "aai", "bel", "ibps", "sbi"], "bg": "bg-office", "brief": "This is a roundup of nine employers, not one exam. After the title scene: one scene on why there is no single exam and why GATE CS matters, then one scene per employer in the guide order (ISRO, DRDO, NIC, AAI, BEL, C-DAC, IBPS SO IT Officer, SBI, Army TGC) with who can apply, how selection works and where to apply, then one scene on how to get ready and one on MCA and state jobs. Use type points for all body scenes; no calendar scene."}
 ]

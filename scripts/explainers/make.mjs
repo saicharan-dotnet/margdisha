@@ -7,6 +7,14 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { JOB_CALENDAR } from '../../src/data/job-calendar.ts';
 import { EXAM_GUIDE } from '../../src/data/exam-guide.ts';
 import { SCHOOL_CALENDAR } from '../../src/data/school-calendar.ts';
+import { JOB_ARTICLES } from '../../src/data/articles/jobs.ts';
+import { JOB_ARTICLES_2 } from '../../src/data/articles/jobs2.ts';
+import { EXAM_ARTICLES } from '../../src/data/articles/exams.ts';
+import { EXAM_ARTICLES_2 } from '../../src/data/articles/exams2.ts';
+const ARTICLES = { ...JOB_ARTICLES, ...JOB_ARTICLES_2, ...EXAM_ARTICLES, ...EXAM_ARTICLES_2 };
+// The page's written guide as plain facts for the script writer.
+const articleText = (a) => [a.summary, ...a.sections.map((s) => `${s.h}:\n${[...(s.p || []), ...(s.list || []).map((x) => '- ' + x)].join('\n')}`),
+  ...(a.faq || []).map(([q, ans]) => `Q: ${q}\nA: ${ans}`)].join('\n\n');
 
 const SB = 'https://rimsuaeqnxntgfmbicyb.supabase.co';
 const PUB = 'sb_publishable_DsgrdpIRi7RHuOwtqi6RWw_vC7uRw91'; // public read key, same one the website uses
@@ -134,6 +142,8 @@ for (const t of picks) {
     hasMonths ? `Usual months the application form is open (past years, may change): ${MON[e.formsFrom - 1]} to ${MON[e.formsTo - 1]}` : 'No fixed yearly cycle: notified only when there are vacancies (do not use a calendar scene)',
     `Selection: ${e.selection}`, e.state && `State: ${e.state}`, e.note && `Note: ${e.note}`, `Official website: ${e.url}`,
     e.steps?.length && `How to apply (official process):\n${e.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`,
+    ARTICLES[`${t.data.split(':')[0]}/${e.id}`] && `Written guide on MargDisha (checked facts; you may use every number in it):\n${articleText(ARTICLES[`${t.data.split(':')[0]}/${e.id}`])}`,
+    t.brief && `How to structure this video: ${t.brief}`,
     latest.length ? `Latest official notices collected by MargDisha (newest first):\n${latest.map((n) => `- ${n.title} (${n.source_name}, first seen ${n.first_seen.slice(0, 10)})`).join('\n')}` : 'No recent official notices collected (skip the latest notices scene).',
   ].filter(Boolean).join('\n');
   console.log(`- ${t.id}: ${e.school}`);
