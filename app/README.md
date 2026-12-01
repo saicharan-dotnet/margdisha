@@ -42,7 +42,7 @@ Alerts are sent automatically for new main exam notices (notices job), new job a
 (`app-push.yml`), at most 3 at a time and never between 10 PM and 7 AM IST. To send one by hand:
 Actions > App push alerts > Run workflow.
 
-**2. Ads (AdMob, free).** In admob.google.com add the Android app, create a Banner and an Interstitial ad
+**2. Ads (AdMob, free).** Done 1 Dec 2026: app ID `ca-app-pub-2694177666042316~4939240441`, banner `…/1929933725`, interstitial `…/9878586830` are the defaults in `.github/workflows/app.yml` (variables below override them). `public/app-ads.txt` authorises the publisher ID. In admob.google.com add the Android app, create a Banner and an Interstitial ad
 unit, and set the **variables** `ADMOB_APP_ID_ANDROID`, `ADMOB_BANNER_ANDROID`,
 `ADMOB_INTERSTITIAL_ANDROID` (and the `_IOS` ones later). Until then the app shows Google's test ads. Even after, only the Google Play build (App Bundle) uses the real IDs; test APKs keep test ads so nobody taps a real ad on a test phone.
 Never tap real ads on our own phones.
