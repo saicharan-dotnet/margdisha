@@ -72,6 +72,12 @@ class SettingsScreen extends StatelessWidget {
           onTap: () => openLink('mailto:$contactEmail'),
         ),
         ListTile(
+          leading: const Icon(Icons.alt_route),
+          title: Text(t(context, 'whatNext')),
+          subtitle: const Text('margdisha.com/explore'),
+          onTap: () => openLink('$siteUrl/explore'),
+        ),
+        ListTile(
           leading: const Icon(Icons.public),
           title: const Text('margdisha.com'),
           onTap: () => openLink(siteUrl),

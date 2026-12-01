@@ -8,6 +8,7 @@ import { App, metaFor } from './App';
 import { INDEXED_GUIDES } from './data/guides';
 import { HOT_ALERTS } from './data/hot-alerts';
 import { APP_VIDEOS, YOUTUBE } from './data/app-videos';
+import { SCHOOL_CALENDAR } from './data/school-calendar';
 import stateSources from './notices/state-sources.json';
 
 /** Guide pages that have a written guide: prerendered and listed in the sitemap. */
@@ -37,6 +38,9 @@ export function appFeed(today = new Date().toISOString().slice(0, 10)) {
     // Notice sources run by each state, so the app can label and filter TG and AP notices.
     stateSources: { tg: states['Telangana'] ?? [], ap: states['Andhra Pradesh'] ?? [] },
     alerts: HOT_ALERTS.filter((a) => a.expires >= today),
+    // When school admission forms usually open (planning guide, as on the website's Schools page).
+    schools: SCHOOL_CALENDAR.map(({ id, school, sector, joins, who, formsFrom, formsTo, selection, url, state, irregular, steps }) =>
+      ({ id, school, sector, joins, who, formsFrom, formsTo, selection, url, state, irregular, steps })),
     guides: INDEXED_GUIDES.map((g) => ({ route: g.route, kind: g.kind, name: g.name, ...g.article! }))
       .sort((a, b) => b.updated.localeCompare(a.updated)),
   };

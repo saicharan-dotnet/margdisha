@@ -85,14 +85,16 @@ jobs:
           ADMOB_APP: ${{ vars.ADMOB_APP_ID_ANDROID || 'ca-app-pub-2694177666042316~4939240441' }}
           BUILD_NO: ${{ github.run_number }}
         run: |
-          flutter build apk --release --build-number=$BUILD_NO $DEFINES
+          # One APK per phone type: about a third of the size of a single APK for all phones.
+          flutter build apk --release --split-per-abi --build-number=$BUILD_NO $DEFINES
           flutter build appbundle --release --build-number=$BUILD_NO $DEFINES $ADS -PadmobAppId="$ADMOB_APP"
           rm -f android/app/upload-keystore.jks android/key.properties
       - uses: actions/upload-artifact@v4
         with:
           name: margdisha-android-${{ github.run_number }}
           path: |
-            app/build/app/outputs/flutter-apk/app-release.apk
+            app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            app/build/app/outputs/flutter-apk/app-x86_64-release.apk
             app/build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
       # The latest test APK is also kept (alone, replaced each time) on the app-apk branch, so it can be
@@ -100,7 +102,7 @@ jobs:
       - name: Keep the latest test APK on the app-apk branch
         continue-on-error: true
         run: |
-          d=$(mktemp -d); cp build/app/outputs/flutter-apk/app-release.apk "$d/MargDisha-test.apk"
+          d=$(mktemp -d); cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$d/MargDisha-test.apk"
           cd "$d" && git init -q -b app-apk && git add . && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Test APK ${{ github.run_number }} (${GITHUB_SHA::7})"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-apk
       # The test APK also goes to the private margdisha-videos repo as a release, so you get an email
@@ -121,7 +123,7 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
         run: |
           tag="app-test-${{ github.run_number }}"
-          cp build/app/outputs/flutter-apk/app-release.apk "MargDisha-test-${{ github.run_number }}.apk"
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "MargDisha-test-${{ github.run_number }}.apk"
           printf 'MargDisha app test build %s (commit %s).\n\nInstall on Android: download the APK on the phone, open it, and allow "Install unknown apps" for your browser or Files app when asked.\n\nTest build: Google test ads, push alerts off until Firebase is set up.\n' "${{ github.run_number }}" "${GITHUB_SHA::7}" > notes.md
           gh release create --repo saicharan-dotnet/margdisha-videos "$tag" "MargDisha-test-${{ github.run_number }}.apk" --title "MargDisha app test build ${{ github.run_number }}" --notes-file notes.md --prerelease
 
@@ -197,4 +199,4 @@ jobs:
           target: google_apis
           disable-animations: true
           script: |
-            APK=$(find out -name app-release.apk | head -1); adb install -r "$APK"; adb logcat -c; adb shell am start -W -n com.margdisha.app/com.margdisha.margdisha.MainActivity; sleep 25; adb shell pidof com.margdisha.app > /tmp/pid || true; echo "PID: $(cat /tmp/pid)"; adb logcat -d -v brief AndroidRuntime:E flutter:V DEBUG:V libc:F System.err:W '*:S' | tail -150; adb logcat -d -v brief '*:E' | grep -i -m 60 -e margdisha -e fatal -e exception -e flutter || true; test -s /tmp/pid
+            APK=$(find out -name app-x86_64-release.apk | head -1); adb install -r "$APK"; adb logcat -c; adb shell am start -W -n com.margdisha.app/com.margdisha.margdisha.MainActivity; sleep 25; adb shell pidof com.margdisha.app > /tmp/pid || true; echo "PID: $(cat /tmp/pid)"; adb logcat -d -v brief AndroidRuntime:E flutter:V DEBUG:V libc:F System.err:W '*:S' | tail -150; adb logcat -d -v brief '*:E' | grep -i -m 60 -e margdisha -e fatal -e exception -e flutter || true; test -s /tmp/pid

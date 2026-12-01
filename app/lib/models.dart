@@ -147,6 +147,7 @@ class Feed {
   final List<Video> videos;
   final List<JobAlert> alerts;
   final List<Guide> guides;
+  final List<SchoolEntry> schools;
   final Map<String, Set<String>> stateSources;
   Feed({
     required this.generated,
@@ -155,6 +156,7 @@ class Feed {
     required this.videos,
     required this.alerts,
     required this.guides,
+    this.schools = const [],
     required this.stateSources,
   });
   factory Feed.fromJson(Map<String, dynamic> j) {
@@ -182,6 +184,9 @@ class Feed {
       guides: (j['guides'] as List? ?? [])
           .map((g) => Guide.fromJson(g as Map<String, dynamic>))
           .toList(),
+      schools: (j['schools'] as List? ?? [])
+          .map((e) => SchoolEntry.fromJson(e as Map<String, dynamic>))
+          .toList(),
       stateSources: {
         for (final e in st.entries) e.key: _strings(e.value).toSet(),
       },
@@ -207,3 +212,74 @@ class Feed {
 
 List<String> _strings(dynamic v) =>
     v is List ? v.map((e) => e.toString()).toList() : const [];
+
+/// When a school's admission forms usually open (from the website's Schools page). Planning
+/// guidance only: dates change every year, so each entry links to the official website.
+class SchoolEntry {
+  final String id, school, sector, joins, who, selection, url;
+  final String? state;
+  final int formsFrom, formsTo;
+  final bool irregular;
+  final List<String> steps;
+  SchoolEntry({
+    required this.id,
+    required this.school,
+    required this.sector,
+    required this.joins,
+    required this.who,
+    required this.selection,
+    required this.url,
+    this.state,
+    required this.formsFrom,
+    required this.formsTo,
+    this.irregular = false,
+    this.steps = const [],
+  });
+  factory SchoolEntry.fromJson(Map<String, dynamic> j) => SchoolEntry(
+    id: j['id'] as String? ?? '',
+    school: j['school'] as String? ?? '',
+    sector: j['sector'] as String? ?? '',
+    joins: j['joins'] as String? ?? '',
+    who: j['who'] as String? ?? '',
+    selection: j['selection'] as String? ?? '',
+    url: j['url'] as String? ?? '',
+    state: j['state'] as String?,
+    formsFrom: (j['formsFrom'] as num?)?.toInt() ?? 1,
+    formsTo: (j['formsTo'] as num?)?.toInt() ?? 1,
+    irregular: j['irregular'] == true,
+    steps: _strings(j['steps']),
+  );
+
+  bool _inWindow(int m) => formsFrom <= formsTo
+      ? m >= formsFrom && m <= formsTo
+      : m >= formsFrom || m <= formsTo;
+
+  /// Months until the forms usually open (0 = open now, 99 = no fixed time).
+  int monthsUntil(DateTime now) {
+    if (irregular) return 99;
+    final m = now.month;
+    return _inWindow(m) ? 0 : (formsFrom - m + 12) % 12;
+  }
+
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  /// "Usually Nov to Jan".
+  String get window => irregular
+      ? 'Only when seats are notified'
+      : formsFrom == formsTo
+      ? 'Usually in ${_months[formsFrom - 1]}'
+      : 'Usually ${_months[formsFrom - 1]} to ${_months[formsTo - 1]}';
+}

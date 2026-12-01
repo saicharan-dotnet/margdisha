@@ -92,6 +92,22 @@ const _t = <String, Map<String, String>>{
   },
   'newGuides': {'en': 'New guides', 'te': 'కొత్త గైడ్‌లు', 'hi': 'नए गाइड'},
   'all': {'en': 'All', 'te': 'అన్నీ', 'hi': 'सभी'},
+  'schoolAdmissions': {
+    'en': 'School admissions',
+    'te': 'పాఠశాల ప్రవేశాలు',
+    'hi': 'स्कूल प्रवेश',
+  },
+  'seeAll': {'en': 'See all', 'te': 'అన్నీ చూడండి', 'hi': 'सभी देखें'},
+  'whatNext': {
+    'en': 'What next after Class 10 or 12?',
+    'te': '10వ తరగతి లేదా ఇంటర్ తర్వాత ఏమిటి?',
+    'hi': 'कक्षा 10 या 12 के बाद क्या?',
+  },
+  'whatNextSub': {
+    'en': 'Courses, exams and careers for each path, on our website',
+    'te': 'ప్రతి మార్గానికి కోర్సులు, పరీక్షలు, ఉద్యోగాలు, మా వెబ్‌సైట్‌లో',
+    'hi': 'हर रास्ते के कोर्स, परीक्षाएँ और करियर, हमारी वेबसाइट पर',
+  },
   'jobs': {'en': 'Govt jobs', 'te': 'ప్రభుత్వ ఉద్యోగాలు', 'hi': 'सरकारी नौकरी'},
   'exams': {'en': 'Exams', 'te': 'పరీక్షలు', 'hi': 'परीक्षाएं'},
   'scholarships': {
