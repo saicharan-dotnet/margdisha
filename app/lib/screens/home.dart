@@ -7,6 +7,8 @@ import '../theme.dart';
 import '../widgets.dart';
 import 'alert_page.dart';
 import 'guide_page.dart';
+import 'schools.dart';
+import '../config.dart';
 
 /// Home: the website's hero with search, live job alerts (highlighted and blinking, as on the website),
 /// the newest notices from official websites, and new guides.
@@ -34,6 +36,9 @@ class _HomeScreenState extends State<HomeScreen> {
               .take(12)
               .toList();
     final guides = feed?.guides.take(5).toList() ?? const <Guide>[];
+    final now = DateTime.now();
+    final schools = [...?feed?.schools]
+      ..sort((a, b) => a.monthsUntil(now).compareTo(b.monthsUntil(now)));
 
     return RefreshIndicator(
       onRefresh: store.refresh,
@@ -164,6 +169,38 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Text(
               'These come straight from official websites and have not been checked by us yet.',
               style: TextStyle(fontSize: 12, color: md.muted),
+            ),
+          ),
+          if (schools.isNotEmpty) ...[
+            SectionTitle(
+              t(context, 'schoolAdmissions'),
+              trailing: TextButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const SchoolsScreen()),
+                ),
+                child: Text(t(context, 'seeAll')),
+              ),
+            ),
+            for (final s in schools.take(3)) SchoolCard(s),
+          ],
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 6,
+              ),
+              leading: CircleAvatar(
+                backgroundColor: md.marigoldSoft,
+                child: Icon(Icons.alt_route, color: md.marigoldInk),
+              ),
+              title: Text(
+                t(context, 'whatNext'),
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              subtitle: Text(t(context, 'whatNextSub')),
+              trailing: const Icon(Icons.open_in_new, size: 18),
+              onTap: () => openLink('$siteUrl/explore'),
             ),
           ),
           if (guides.isNotEmpty) ...[
