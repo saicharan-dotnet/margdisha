@@ -22,6 +22,8 @@ env:
 jobs:
   android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # to put the latest test APK on the app-apk branch
     env:
       HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
     defaults:
@@ -77,6 +79,14 @@ jobs:
             app/build/app/outputs/flutter-apk/app-release.apk
             app/build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
+      # The latest test APK is also kept (alone, replaced each time) on the app-apk branch, so it can be
+      # handed over as a file where GitHub downloads are awkward.
+      - name: Keep the latest test APK on the app-apk branch
+        continue-on-error: true
+        run: |
+          d=$(mktemp -d); cp build/app/outputs/flutter-apk/app-release.apk "$d/MargDisha-test.apk"
+          cd "$d" && git init -q -b app-apk && git add . && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Test APK ${{ github.run_number }} (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" app-apk
       # The test APK also goes to the private margdisha-videos repo as a release, so you get an email
       # and can download it straight onto your phone (open the release while signed in to GitHub).
       - name: Robot key for the private videos repo
