@@ -1,6 +1,39 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "jobs": [
+  {
+   "id": "lv-paytm-7da888f0-9a71-4941-a0c9-db906eb89447",
+   "title": "Talent Acquisition Intern",
+   "company": "Paytm",
+   "location": "Gurugram, Haryana",
+   "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
+   "intern": true,
+   "firstSeen": "2026-12-01",
+   "expires": "2026-12-15",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "lv-paytm-36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "title": "Talent Acquisition Intern - Noida",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "intern": true,
+   "firstSeen": "2026-12-01",
+   "expires": "2026-12-15",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "gh-razorpaysoftwareprivatelimited-4759115005",
+   "title": "Analyst, Financial Operations",
+   "company": "Razorpay",
+   "location": "Bengaluru",
+   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759115005",
+   "intern": false,
+   "firstSeen": "2026-12-01",
+   "expires": "2026-12-15",
+   "source": "Razorpay careers"
+  },
   {
    "id": "gh-zscaler-5307240007",
    "title": "Professional Services Consultant",
@@ -200,17 +233,6 @@
    "source": "Paytm careers"
   },
   {
-   "id": "lv-paytm-0ecd9d93-e4f3-4dd0-a22e-852fec9b6e02",
-   "title": "Intern- HR Onboarding",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/0ecd9d93-e4f3-4dd0-a22e-852fec9b6e02",
-   "intern": true,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Paytm careers"
-  },
-  {
    "id": "lv-paytm-7261405f-4ba8-48b9-9e9d-6dc4e4c1d3be",
    "title": "SG Grade- HR Onboarding",
    "company": "Paytm",
@@ -255,17 +277,6 @@
    "source": "Paytm careers"
   },
   {
-   "id": "gh-rubrik-8166514",
-   "title": "ENG Project/ Program - Intern",
-   "company": "Rubrik",
-   "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8166514?gh_jid=8166514",
-   "intern": true,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Rubrik careers"
-  },
-  {
    "id": "gh-rubrik-8305308",
    "title": "Payroll Industrial Trainee",
    "company": "Rubrik",
@@ -282,17 +293,6 @@
    "company": "Rubrik",
    "location": "Bangalore",
    "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
-   "intern": true,
-   "firstSeen": "2026-11-19",
-   "expires": "2026-12-03",
-   "source": "Rubrik careers"
-  },
-  {
-   "id": "gh-rubrik-8166537",
-   "title": "Software Engineer (CPD) - Winter Intern",
-   "company": "Rubrik",
-   "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
    "intern": true,
    "firstSeen": "2026-11-19",
    "expires": "2026-12-03",
