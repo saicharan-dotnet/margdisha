@@ -13,7 +13,7 @@ export interface AppVideo {
 export const YOUTUBE = {
   channelUrl: 'https://www.youtube.com/@margdishaindia',
   /** The channel ID (starts with UC). When set, the app also lists our latest uploads from YouTube's public feed. */
-  channelId: '',
+  channelId: 'UCyDZHdGwof1zcIkduqB_aDQ',
 };
 
 export const APP_VIDEOS: AppVideo[] = [];
