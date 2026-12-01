@@ -15,10 +15,20 @@ const supabaseKey = 'sb_publishable_DsgrdpIRi7RHuOwtqi6RWw_vC7uRw91';
 
 // Firebase (push alerts and crash reports). Empty until the Firebase project exists: the app then
 // runs without alerts and says so in Settings.
-const firebaseApiKey = String.fromEnvironment('FIREBASE_API_KEY');
-const firebaseProjectId = String.fromEnvironment('FIREBASE_PROJECT_ID');
-const firebaseSenderId = String.fromEnvironment('FIREBASE_SENDER_ID');
-const firebaseAndroidAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID');
+// Firebase project margdisha-18a87. These values are public (every Android app carries them in
+// google-services.json); a build can still override them with --dart-define.
+const _fbKey = String.fromEnvironment('FIREBASE_API_KEY');
+const _fbProject = String.fromEnvironment('FIREBASE_PROJECT_ID');
+const _fbSender = String.fromEnvironment('FIREBASE_SENDER_ID');
+const _fbAndroid = String.fromEnvironment('FIREBASE_ANDROID_APP_ID');
+const firebaseApiKey = _fbKey == ''
+    ? 'AIzaSyDKsZt0zjsEcMmI0-ltSMe4Le6I3_AGWi0'
+    : _fbKey;
+const firebaseProjectId = _fbProject == '' ? 'margdisha-18a87' : _fbProject;
+const firebaseSenderId = _fbSender == '' ? '454531783990' : _fbSender;
+const firebaseAndroidAppId = _fbAndroid == ''
+    ? '1:454531783990:android:4eea74bc017ec1f5262797'
+    : _fbAndroid;
 const firebaseIosAppId = String.fromEnvironment('FIREBASE_IOS_APP_ID');
 
 // AdMob ad units. Empty = Google's official test ads, which are safe to show and click while testing.
