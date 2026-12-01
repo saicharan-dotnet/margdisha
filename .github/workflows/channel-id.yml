@@ -1,0 +1,14 @@
+name: Look up channel ID (temporary)
+on:
+  push:
+    branches: [channel-id-lookup]
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sL -A "Mozilla/5.0" -H "Accept-Language: en" "https://www.youtube.com/@margdishaindia" -o page.html
+          grep -o '"externalId":"UC[^"]*"\|"channelId":"UC[^"]*"\|channel_id=UC[A-Za-z0-9_-]*' page.html | sort | uniq -c | head
+          id=$(grep -o '"externalId":"UC[^"]*"' page.html | head -1 | cut -d'"' -f4)
+          echo "ID=$id"
+          curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=$id" | grep -o '<title>[^<]*</title>\|<yt:videoId>[^<]*' | head -12
