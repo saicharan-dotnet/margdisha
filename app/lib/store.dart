@@ -79,7 +79,7 @@ class AppStore extends ChangeNotifier {
           feed = f;
           await _prefs.setString(_kFeed, r.body);
         }
-      } else {
+      } else if (feed == null) {
         error = 'Could not load (error ${r.statusCode}).';
       }
       final n = await _http
