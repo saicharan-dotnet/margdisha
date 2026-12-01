@@ -44,7 +44,7 @@ Actions > App push alerts > Run workflow.
 
 **2. Ads (AdMob, free).** In admob.google.com add the Android app, create a Banner and an Interstitial ad
 unit, and set the **variables** `ADMOB_APP_ID_ANDROID`, `ADMOB_BANNER_ANDROID`,
-`ADMOB_INTERSTITIAL_ANDROID` (and the `_IOS` ones later). Until then the app shows Google's test ads.
+`ADMOB_INTERSTITIAL_ANDROID` (and the `_IOS` ones later). Until then the app shows Google's test ads. Even after, only the Google Play build (App Bundle) uses the real IDs; test APKs keep test ads so nobody taps a real ad on a test phone.
 Never tap real ads on our own phones.
 
 **3. Release signing (needed for Google Play).** Create an upload key once, on any computer with Java:

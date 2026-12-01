@@ -76,13 +76,16 @@ jobs:
             --dart-define=FIREBASE_PROJECT_ID=${{ vars.FIREBASE_PROJECT_ID }}
             --dart-define=FIREBASE_SENDER_ID=${{ vars.FIREBASE_SENDER_ID }}
             --dart-define=FIREBASE_ANDROID_APP_ID=${{ vars.FIREBASE_ANDROID_APP_ID }}
+          # Real AdMob IDs go only into the Google Play build. Test APKs keep Google's sample ads, so
+          # nobody taps a real ad on a test phone (AdMob bans accounts for clicks on their own ads).
+          ADS: >-
             --dart-define=ADMOB_BANNER_ANDROID=${{ vars.ADMOB_BANNER_ANDROID }}
             --dart-define=ADMOB_INTERSTITIAL_ANDROID=${{ vars.ADMOB_INTERSTITIAL_ANDROID }}
           ADMOB_APP: ${{ vars.ADMOB_APP_ID_ANDROID }}
           BUILD_NO: ${{ github.run_number }}
         run: |
-          flutter build apk --release --build-number=$BUILD_NO $DEFINES -PadmobAppId="$ADMOB_APP"
-          flutter build appbundle --release --build-number=$BUILD_NO $DEFINES -PadmobAppId="$ADMOB_APP"
+          flutter build apk --release --build-number=$BUILD_NO $DEFINES
+          flutter build appbundle --release --build-number=$BUILD_NO $DEFINES $ADS -PadmobAppId="$ADMOB_APP"
           rm -f android/app/upload-keystore.jks android/key.properties
       - uses: actions/upload-artifact@v4
         with:
