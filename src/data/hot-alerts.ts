@@ -28,6 +28,31 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // IndiaAI Fellowship 2026-27 (IndiaAI Mission, MeitY). Amounts from the VSSUT college circular, CareerIndia (28 Nov 2026)
+    // and Potenue (19 Nov 2026). The first last date was 30 Nov 2026; NewsBytes and India Today (1 Dec 2026) report that
+    // UGC extended it to 15 Dec 2026. No UGC notice PDF was readable on 1 Dec 2026.
+    id: 'indiaai-fellowship-2026', company: 'IndiaAI Fellowship 2026-27 · for AI projects', location: 'All India',
+    roles: [
+      { title: 'Money you get', points: [
+        'UG and dual degree students: up to Rs 1 lakh',
+        'PG students: up to Rs 2 lakh',
+        'Plus up to Rs 1 lakh once if your paper is accepted at a top AI conference',
+      ] },
+      { title: 'Who can apply', points: [
+        'Full-time Indian students in final-year UG / dual degree, or PG semesters 1 to 3',
+        'You need an AI project, some AI or data courses and good marks (see the guidelines)',
+        'Your college must be registered on the IndiaAI fellowship portal',
+      ] },
+      { title: 'How to apply', points: [
+        'Apply online until 15 Dec 2026 (extended from 30 Nov)',
+        'Your project guide checks and forwards the application',
+      ] },
+    ],
+    applyUrl: { label: 'fellowship.indiaai.gov.in', url: 'https://fellowship.indiaai.gov.in/' },
+    source: { label: 'IndiaAI Mission', url: 'https://indiaai.gov.in/article/indiaai-fellowship-under-the-indiaai-mission' },
+    official: true, posted: '2026-12-01', expires: '2026-12-15',
+  },
+  {
     // Facts from Deccan Chronicle (10 Nov 2026) and The Hans India (11 Nov 2026) reports of the APPSC Group-II notification;
     // both give 720 posts (471 executive, 249 non-executive), 10 Nov to 11 Dec 2026 and the 21 Feb 2027 screening test.
     id: 'appsc-group2-2026', company: 'APPSC Group-II 2026 · 720 posts', location: 'Andhra Pradesh',

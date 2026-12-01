@@ -74,7 +74,7 @@ function prompt(a, kind, when) {
 Use ONLY these facts from the official notification. Never invent numbers, dates, fees or eligibility. Never describe the total number of posts with a word that fits only some of them (e.g. not "720 executive posts" when only 471 are executive). Today is ${nice(TODAY)} ${TODAY.slice(0, 4)}.
 
 Recruitment: ${a.company} (${a.location})
-${facts}
+${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies; say "fellowship" and cover the money, who can apply and how to apply.\n' : ''}${facts}
 
 Return JSON:
 - name: the recruitment in at most 20 characters (e.g. "AP DSC 2026", "AP Police 2026")
