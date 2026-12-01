@@ -9,3 +9,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/app/feed.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *

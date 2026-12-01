@@ -1,0 +1,346 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import 'models.dart';
+import 'store.dart';
+import 'theme.dart';
+import 'strings.dart';
+
+/// Opens official links in the phone's browser, so the user sees the real government website.
+Future<void> openLink(String url) =>
+    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+Future<void> shareText(String text) =>
+    SharePlus.instance.share(ShareParams(text: text));
+
+String t(BuildContext context, String key) =>
+    tr(key, StoreScope.of(context).language);
+
+const _months = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+String niceDate(String iso) {
+  final d = DateTime.tryParse(iso);
+  return d == null ? iso : '${d.day} ${_months[d.month - 1]} ${d.year}';
+}
+
+String ago(DateTime d) {
+  final m = DateTime.now().difference(d).inMinutes;
+  if (m < 60) return '${m < 1 ? 1 : m} min ago';
+  if (m < 1440) return '${m ~/ 60} h ago';
+  final days = m ~/ 1440;
+  return days == 1 ? 'yesterday' : '$days days ago';
+}
+
+String kindLabel(BuildContext context, String kind) => t(
+  context,
+  kind == 'job'
+      ? 'jobs'
+      : kind == 'exam'
+      ? 'exams'
+      : 'scholarships',
+);
+
+class SectionTitle extends StatelessWidget {
+  const SectionTitle(this.text, {super.key, this.trailing, this.leading});
+  final String text;
+  final Widget? trailing, leading;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 20, 8, 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        ),
+        ?trailing,
+      ],
+    ),
+  );
+}
+
+class DeadlineBadge extends StatelessWidget {
+  const DeadlineBadge(this.alert, {super.key});
+  final JobAlert alert;
+  @override
+  Widget build(BuildContext context) {
+    final left = alert.daysLeft(DateTime.now());
+    final md = context.md;
+    final urgent = left <= 3;
+    final text = left <= 0
+        ? t(context, 'closesToday')
+        : '$left ${t(context, 'daysLeft')}';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: urgent ? md.badBg : md.warnBg,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: urgent ? md.bad : md.warn,
+        ),
+      ),
+    );
+  }
+}
+
+/// Repeats a soft glow, like the website's pulsing badges. Still when the phone asks for less motion.
+class Pulse extends StatefulWidget {
+  const Pulse({
+    super.key,
+    required this.builder,
+    this.period = const Duration(milliseconds: 1600),
+  });
+  final Widget Function(BuildContext context, double t) builder;
+  final Duration period;
+  @override
+  State<Pulse> createState() => _PulseState();
+}
+
+class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: widget.period,
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (c, _) => widget.builder(c, _c.value),
+  );
+}
+
+/// Red "HOT JOB ALERT" pill with a blinking glow, as on margdisha.com.
+class HotBadge extends StatelessWidget {
+  const HotBadge({super.key});
+  @override
+  Widget build(BuildContext context) => Pulse(
+    builder: (context, v) {
+      final glow = v < .5 ? v * 2 : (1 - v) * 2; // 0 → 1 → 0
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: Md.hot,
+          borderRadius: BorderRadius.circular(999),
+          boxShadow: [
+            BoxShadow(
+              color: Md.hot.withValues(alpha: .35 * glow),
+              spreadRadius: 6 * glow,
+            ),
+          ],
+        ),
+        child: Text(
+          '🔥 ${t(context, 'hotAlert').toUpperCase()}',
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 11.5,
+            fontWeight: FontWeight.w800,
+            letterSpacing: .5,
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// Pulsing red dot for "Latest from official websites".
+class LiveDot extends StatelessWidget {
+  const LiveDot({super.key});
+  @override
+  Widget build(BuildContext context) => Pulse(
+    period: const Duration(seconds: 2),
+    builder: (context, v) {
+      final spread = v < .7 ? v / .7 * 10 : 0.0;
+      final a = v < .7 ? .6 * (1 - v / .7) : 0.0;
+      return Container(
+        width: 10,
+        height: 10,
+        decoration: BoxDecoration(
+          color: const Color(0xFFE0453A),
+          shape: BoxShape.circle,
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFFE0453A).withValues(alpha: a),
+              spreadRadius: spread,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// A job alert card in the website's style: marigold border and background, hot badge, last date.
+class HotAlertCard extends StatelessWidget {
+  const HotAlertCard(this.alert, {super.key, this.onTap, this.full = false});
+  final JobAlert alert;
+  final VoidCallback? onTap;
+  final bool full;
+  @override
+  Widget build(BuildContext context) {
+    final md = context.md;
+    final left = alert.daysLeft(DateTime.now());
+    final when = left <= 0
+        ? t(context, 'closesToday')
+        : '$left ${t(context, 'daysLeft')}';
+    return Container(
+      margin: full
+          ? EdgeInsets.zero
+          : const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      decoration: BoxDecoration(
+        color: md.marigoldSoft,
+        border: Border.all(color: md.marigold, width: 2),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    const HotBadge(),
+                    Text(
+                      '${t(context, 'openTill')} ${niceDate(alert.expires)} · $when',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: left <= 3 ? md.bad : md.marigoldInk,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '${alert.company} · ${alert.location}',
+                  style: TextStyle(
+                    fontSize: full ? 22 : 17,
+                    fontWeight: FontWeight.w800,
+                    color: md.text,
+                    height: 1.25,
+                  ),
+                ),
+                if (!full && alert.roles.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    alert.roles.first.points.isNotEmpty
+                        ? alert.roles.first.points.first
+                        : alert.roles.first.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: md.muted, fontSize: 13.5),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Text(
+                        'View details',
+                        style: TextStyle(
+                          color: md.brand,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Icon(Icons.chevron_right, color: md.brand, size: 20),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small coloured tag for a guide's kind (Govt jobs, Exams, Scholarships).
+class KindTag extends StatelessWidget {
+  const KindTag(this.kind, {super.key});
+  final String kind;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.md.kind(kind);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: .12),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        kindLabel(context, kind),
+        style: TextStyle(color: c, fontSize: 11.5, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}
+
+class SaveButton extends StatelessWidget {
+  const SaveButton(this.saveKey, {super.key});
+  final String saveKey;
+  @override
+  Widget build(BuildContext context) {
+    final store = StoreScope.of(context);
+    final on = store.isSaved(saveKey);
+    return IconButton(
+      tooltip: on ? 'Remove from saved' : 'Save',
+      icon: Icon(on ? Icons.bookmark : Icons.bookmark_border),
+      onPressed: () => store.toggleSaved(saveKey),
+    );
+  }
+}
+
+class Disclaimer extends StatelessWidget {
+  const Disclaimer({super.key});
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.all(16),
+    child: Text(
+      t(context, 'notAffiliated'),
+      style: Theme.of(context).textTheme.bodySmall,
+    ),
+  );
+}

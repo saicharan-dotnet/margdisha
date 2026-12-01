@@ -1,0 +1,3 @@
+#include "Generated.xcconfig"
+// Google's test AdMob app ID. CI replaces it with the real one from the ADMOB_APP_ID_IOS variable.
+ADMOB_APP_ID_IOS = ca-app-pub-3940256099942544~1458002511
