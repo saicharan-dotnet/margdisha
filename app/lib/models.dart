@@ -170,8 +170,14 @@ class Feed {
       videos: (yt['videos'] as List? ?? [])
           .map((v) => Video.fromJson(v as Map<String, dynamic>))
           .toList(),
+      // Never show a job alert whose last date has passed (a saved or built-in feed can be old).
       alerts: (j['alerts'] as List? ?? [])
           .map((a) => JobAlert.fromJson(a as Map<String, dynamic>))
+          .where(
+            (a) =>
+                DateTime.tryParse(a.expires) == null ||
+                a.daysLeft(DateTime.now()) >= 0,
+          )
           .toList(),
       guides: (j['guides'] as List? ?? [])
           .map((g) => Guide.fromJson(g as Map<String, dynamic>))

@@ -28,4 +28,5 @@ flutter:
   assets:
     - assets/hero.jpg
     - assets/logo.png
+    - assets/feed.json
   uses-material-design: true

@@ -31,6 +31,18 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+      # Fresh copy of the website's app feed, built into the app so guides and job alerts show on
+      # first launch even before margdisha.com/app/feed.json loads (or with no internet).
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Built-in feed from the website build
+        working-directory: .
+        continue-on-error: true
+        run: |
+          npm ci --silent && npm run build --silent > /dev/null && cp dist/app/feed.json app/assets/feed.json
+          echo "Built-in feed is $(wc -c < app/assets/feed.json) bytes"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -118,6 +130,18 @@ jobs:
         working-directory: app
     steps:
       - uses: actions/checkout@v4
+      # Fresh copy of the website's app feed, built into the app so guides and job alerts show on
+      # first launch even before margdisha.com/app/feed.json loads (or with no internet).
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Built-in feed from the website build
+        working-directory: .
+        continue-on-error: true
+        run: |
+          npm ci --silent && npm run build --silent > /dev/null && cp dist/app/feed.json app/assets/feed.json
+          echo "Built-in feed is $(wc -c < app/assets/feed.json) bytes"
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,6 +55,16 @@ class AppStore extends ChangeNotifier {
   String? error;
 
   /// Fetches the latest feed and notices. Keeps showing the saved copy if the phone is offline.
+  /// First launch or no internet yet: show the copy of the feed built into the app, so guides and
+  /// job alerts are there straight away. The live feed replaces it as soon as it loads.
+  Future<void> loadBuiltIn() async {
+    if (feed != null) return;
+    try {
+      feed = _tryFeed(await rootBundle.loadString('assets/feed.json'));
+      notifyListeners();
+    } catch (_) {}
+  }
+
   Future<void> refresh() async {
     loading = true;
     error = null;

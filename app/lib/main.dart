@@ -22,6 +22,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Push.init();
   final store = AppStore(await SharedPreferences.getInstance());
+  await store.loadBuiltIn();
   runApp(MargDishaApp(store: store));
   unawaited(Ads.init());
   unawaited(store.refresh());
