@@ -10,7 +10,8 @@ const privacyUrl = '$siteUrl/privacy';
 const termsUrl = '$siteUrl/terms';
 const contactEmail = 'contact@margdisha.com';
 
-const supabaseUrl = 'https://rimsuaeqnxntgfmbicyb.supabase.co';
+// Through margdisha.com (functions/sb on the website), because some Indian ISPs block *.supabase.co.
+const supabaseUrl = 'https://margdisha.com/sb';
 const supabaseKey = 'sb_publishable_DsgrdpIRi7RHuOwtqi6RWw_vC7uRw91';
 
 // Firebase (push alerts and crash reports). Empty until the Firebase project exists: the app then
