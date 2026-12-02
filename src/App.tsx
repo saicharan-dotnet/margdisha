@@ -167,6 +167,19 @@ export function App() {
       setSaved((s) => [...new Set([...s, ...data.saved])]);
       if (admin) { void reload(); void reloadNotices(); } // admins can see drafts and dismissed notices too
     };
+    // Sign-in links can point straight at margdisha.com (?token_hash=...&type=email, set in the Supabase email
+    // templates), so they work even where an ISP blocks supabase.co. Verify the link here, then tidy the address bar.
+    const link = new URLSearchParams(window.location.search);
+    const tokenHash = link.get('token_hash');
+    if (tokenHash) {
+      const type = (link.get('type') ?? 'email') as 'email' | 'magiclink' | 'signup';
+      void supabase.auth.verifyOtp({ token_hash: tokenHash, type }).finally(() => {
+        link.delete('token_hash');
+        link.delete('type');
+        const rest = link.toString();
+        window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash);
+      });
+    }
     supabase.auth.getSession().then(({ data }) => onSession(data.session?.user.email ?? null));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => { void onSession(session?.user.email ?? null); });
     return () => sub.subscription.unsubscribe();
