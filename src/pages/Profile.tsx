@@ -21,7 +21,7 @@ export function Profile() {
       <p className="muted">Everything is optional. The more you fill, the fewer results need verification. </p>
       <Account />
       <form className="form" onSubmit={(e) => { e.preventDefault(); setProfile(f); setOk(true); go('matches'); }}>
-        <label>{t('fName')} <small>({t('optional')})</small><input value={f.name ?? ''} onChange={(e) => set({ name: e.target.value })} /></label>
+        <label><span>{t('fName')} <small className="muted" style={{ fontWeight: 400 }}>({t('optional')})</small></span><input value={f.name ?? ''} onChange={(e) => set({ name: e.target.value })} /></label>
         <label>{t('fQualification')}
           <select value={f.level ?? ''} onChange={(e) => set({ level: (e.target.value || undefined) as Level })}>
             <option value="">{t('select')}</option>
