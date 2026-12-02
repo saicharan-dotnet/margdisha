@@ -28,6 +28,32 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // ASRB Centralized Combined Examination-2026 (F. No. 2(2)/2025-Exam, 11 Nov 2026). Facts agree across Testbook (30 Nov 2026),
+    // PW (12 Nov 2026), SarkariJobs (26 Nov 2026) and Biotecnika: 1,254 T-3 + 139 T-4 posts, apply 18 Nov to 17 Dec 2026.
+    // asrb.gov.in can't be read from the US or this session; the user checks it opens in India.
+    id: 'asrb-t3-t4-2026', company: 'ASRB (ICAR) Technical Assistant 2026 · 1,393 posts', location: 'All India (ICAR institutes and KVKs)',
+    roles: [
+      { title: 'Posts', points: [
+        'Technical Assistant (T-3): 1,254 posts in ICAR institutes, Pay Level 5 (Rs 29,200 to 92,300)',
+        'Senior Technical Assistant (T-4): 139 posts in Krishi Vigyan Kendras, Pay Level 6 (Rs 35,400 to 1,12,400)',
+        'Fields: agriculture, animal science, fisheries, home science, engineering workshop, library and IT',
+      ] },
+      { title: 'Who can apply', points: [
+        'A bachelor\'s degree in the field: B.Sc Agriculture or Horticulture, B.V.Sc, B.F.Sc, B.Tech or 3-year diploma, BCA or B.Sc CS/IT, library science and others',
+        'The degree must be finished by 17 Dec 2026 (students waiting for final results cannot apply)',
+        'Age 21 to 30 on 17 Dec 2026 (OBC +3, SC/ST +5, PwBD +10 years)',
+      ] },
+      { title: 'Dates and fee', points: [
+        'Apply online until 17 Dec 2026, 11:59 PM (corrections 18 to 20 Dec)',
+        'Fee: Rs 300 general, Rs 150 OBC and EWS (double for both posts); free for SC, ST, PwBD, women and ex-servicemen',
+        'Prelims computer test (qualifying) around February 2027, then Mains; no interview',
+      ] },
+    ],
+    applyUrl: { label: 'asrb.gov.in', url: 'https://asrb.gov.in/' },
+    source: { label: 'Testbook: ASRB T-3 and T-4 notification', url: 'https://testbook.com/icar-technical-assistant' },
+    official: true, posted: '2026-12-02', expires: '2026-12-17',
+  },
+  {
     // IndiaAI Fellowship 2026-27 (IndiaAI Mission, MeitY). Amounts from the VSSUT college circular, CareerIndia (28 Nov 2026)
     // and Potenue (19 Nov 2026). The first last date was 30 Nov 2026; NewsBytes and India Today (1 Dec 2026) report that
     // UGC extended it to 15 Dec 2026. No UGC notice PDF was readable on 1 Dec 2026.
