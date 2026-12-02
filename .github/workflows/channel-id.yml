@@ -1,14 +1,13 @@
-name: Look up channel ID (temporary)
+name: Temporary helper
 on:
   push:
     branches: [channel-id-lookup]
 jobs:
-  look:
+  t:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          curl -sL -A "Mozilla/5.0" -H "Accept-Language: en" "https://www.youtube.com/@margdishaindia" -o page.html
-          grep -o '"externalId":"UC[^"]*"\|"channelId":"UC[^"]*"\|channel_id=UC[A-Za-z0-9_-]*' page.html | sort | uniq -c | head
-          id=$(grep -o '"externalId":"UC[^"]*"' page.html | head -1 | cut -d'"' -f4)
-          echo "ID=$id"
-          curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=$id" | grep -o '<title>[^<]*</title>\|<yt:videoId>[^<]*' | head -12
+      - name: Ask for a sign-in email through margdisha.com/sb
+        run: |
+          K=sb_publishable_DsgrdpIRi7RHuOwtqi6RWw_vC7uRw91
+          curl -s -w "\n== %{http_code}\n" -X POST "https://margdisha.com/sb/auth/v1/otp?redirect_to=https%3A%2F%2Fmargdisha.com%2F" \
+            -H "apikey: $K" -H "content-type: application/json" -d '{"email":"saicharan14501@gmail.com","create_user":true}'
