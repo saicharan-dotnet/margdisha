@@ -15,6 +15,11 @@ const SHOTS = [
     [`${n}-cyan`, `Edit this image: keep the person and pose exactly the same. Recolour ONLY the background: bright cyan / teal (#00B4D8) light rays bursting from behind the head on a deep teal base, with white glowing sparkles; make the comic shock lines white. Keep the top 40% of the frame darker teal so white words stay readable. No text.`, `${n}-burst`],
     [`${n}-navy`, `Edit this image: keep the person and pose exactly the same. Recolour ONLY the background: dark midnight navy (#0A192F) with subtle light rays behind the head and a warm coral-orange (#FF6B35) glow and rim light behind the head; make the comic shock lines coral orange (#FF6B35). Calm, premium, professional look. Keep the top 40% of the frame dark navy. No text.`, `${n}-burst`],
   ]),
+  // Background scenes for the ASRB sample video (no people facing the camera, no text): soft, deep focus, cinematic.
+  ['bg-lab', 'Photorealistic wide shot inside a modern Indian agricultural research laboratory: rows of benches with microscopes, plant samples in test tubes, seedlings under grow lights. Cinematic cool blue lighting with cyan highlights, shallow depth of field, soft bokeh, calm and clean, no people, no text, no logos. Vertical 9:16.'],
+  ['bg-field', 'Photorealistic wide shot of lush green Indian crop fields at sunrise with a small Krishi Vigyan Kendra style research farm building in the distance, irrigation channels leading towards it. Cinematic blue-hour sky with a warm orange glow on the horizon, soft haze, no people, no text, no logos. Vertical 9:16.'],
+  ['bg-apply', 'Photorealistic close shot of a laptop and a smartphone on a study desk at night showing a blurred online application form, an open notebook and pen, a desk lamp. Cinematic deep blue lighting with a cyan screen glow, shallow depth of field, no hands, no faces, no readable text, no logos. Vertical 9:16.'],
+  ['bg-calendar', 'Photorealistic close shot of a wall calendar page on a desk with one date circled in red marker, out of focus (the numbers are not readable), an alarm clock beside it. Cinematic deep blue lighting with a warm orange accent, shallow depth of field, no people, no readable text, no logos. Vertical 9:16.'],
 ];
 for (const [name, prompt, ref] of SHOTS) {
   if (existsSync(`${out}/${name}.png`)) { console.log(`${name}: already made`); continue; }
