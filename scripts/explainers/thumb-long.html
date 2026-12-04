@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Telugu:wght@800;900&display=block" rel="stylesheet">
+<style>
+/* Long-video thumbnail (16:9), in the style the user picked (JNVST sample, 4 Dec 2026):
+   one real-looking photo across the whole frame with a smiling person on the right, a big yellow title and a white
+   second line top-left, a red ribbon with one key fact, and a small inset photo in a white frame. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#0b0c0c}
+body,body *{font-family:'Anton','Noto Sans Telugu',sans-serif}
+#ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* darkens only the top-left, where the words go */
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse 820px 430px at 0% 0%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.5) 50%,rgba(0,0,0,0) 100%)}
+#t{position:absolute;left:38px;top:22px;right:330px}
+#t1{display:block;font-size:150px;line-height:1.02;color:#FFD600;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;
+ -webkit-text-stroke:6px #181A1B;paint-order:stroke fill;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+#t2{display:block;font-size:104px;line-height:1.02;color:#fff;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;
+ -webkit-text-stroke:5px #181A1B;paint-order:stroke fill;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+/* red ribbon with notched ends */
+#rib{position:absolute;left:585px;top:258px;background:#FF1E1E;color:#fff;font-size:44px;line-height:1;padding:14px 48px 14px 46px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;
+ clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,3% 50%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));text-shadow:0 2px 0 rgba(0,0,0,.25)}
+#ins{position:absolute;left:540px;top:350px;width:440px;height:330px;border:8px solid #fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+#ins img{width:100%;height:100%;object-fit:cover}
+#logo{position:absolute;right:26px;top:22px;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);color:#fff;font-size:26px;padding:8px 16px 8px 8px;border-radius:16px;letter-spacing:1px}
+#logo img{width:44px;height:44px;border-radius:10px}
+.te #t1,.te #t2,.te #rib{font-family:'Noto Sans Telugu',sans-serif;font-weight:900;letter-spacing:0}
+.te #t1{font-size:104px;line-height:1.25}.te #t2{font-size:74px;line-height:1.3}.te #rib{font-size:36px}
+</style></head><body>
+<img id="ph"><div id="shade"></div>
+<div id="t"><span id="t1"></span><span id="t2"></span></div>
+<div id="rib"></div>
+<div id="ins"><img id="inimg"></div>
+<div id="logo"><img id="lg">MARGDISHA</div>
+<script>
+// o: { photo, inset, logo, t1, t2, ribbon, lang, ins:[left,top,width,height], rib:[left,top] }
+window.setup=async function(o){
+ document.body.className=o.lang==='te'?'te':'';
+ document.getElementById('ph').src=o.photo;document.getElementById('inimg').src=o.inset||'';document.getElementById('lg').src=o.logo||'';
+ document.getElementById('ins').style.display=o.inset?'':'none';document.getElementById('logo').style.display=o.logo?'':'none';
+ for(const k of ['t1','t2']){const e=document.getElementById(k);e.textContent=o[k]||'';e.style.fontSize='';}
+ const r=document.getElementById('rib');r.textContent=o.ribbon||'';r.style.display=o.ribbon?'':'none';
+ if(o.ins){const e=document.getElementById('ins').style;[e.left,e.top,e.width,e.height]=o.ins.map(v=>v+'px');}
+ if(o.rib){r.style.left=o.rib[0]+'px';r.style.top=o.rib[1]+'px';}
+ await document.fonts.load('150px Anton');await document.fonts.ready;
+ // shrink a long title so it never runs into the person on the right
+ for(const k of ['t1','t2']){const e=document.getElementById(k);let f=parseFloat(getComputedStyle(e).fontSize);const w=()=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect().width;};while(w()>(o.maxw||900)&&f>40){f-=4;e.style.fontSize=f+'px';}}
+ const imgs=[...document.images].filter(i=>i.getAttribute('src'));
+ return Promise.all(imgs.map(i=>i.complete&&i.naturalWidth?0:new Promise(r=>{i.onload=r;i.onerror=r;})));};
+</script></body></html>

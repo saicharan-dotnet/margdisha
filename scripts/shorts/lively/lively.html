@@ -11,6 +11,13 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 .th-electric{--c1:#FF1E1E;--c2:#00E5FF;--c3:#003b99;--c4:#001233;--hi:#FFD600;--ink:#181A1B;--red:#FF1E1E;--tick:#39FF14;--glow:#00E5FF}
 .th-cyan{--cap:#8fe6f7;--c1:#00B4D8;--c2:#90e0ef;--c3:#005f73;--c4:#012a36;--hi:#FFFFFF;--ink:#023e4a}
 .th-navy{--c1:#FF6D00;--c2:#00E5FF;--c3:#112240;--c4:#0A192F;--hi:#FF6D00;--ink:#0A192F;--red:#FF1E1E;--tick:#39FF14;--glow:#00E5FF}
+.th-lime{--c1:#39FF14;--c2:#FFD600;--c3:#1f3a12;--c4:#181A1B;--hi:#FFD600;--ink:#181A1B;--red:#FF1E1E;--tick:#39FF14;--glow:#39FF14;--cap:#c8ff9e}
+.th-fire{--c1:#FF6D00;--c2:#FFD600;--c3:#7A0000;--c4:#2a0000;--hi:#FFD600;--ink:#2a0606;--red:#FF1E1E;--tick:#39FF14;--glow:#FF6D00}
+.th-lime .card,.th-fire .card{box-shadow:0 0 18px var(--glow),0 14px 40px rgba(0,0,0,.35);border-color:var(--glow)}
+.th-lime .row,.th-fire .row{box-shadow:0 0 16px var(--glow),0 12px 30px rgba(0,0,0,.35)}
+.th-lime .row .tk path,.th-fire .row .tk path{stroke:#0b2a10}
+.th-lime #stamp,.th-lime #yr span,.th-fire #stamp,.th-fire #yr span{color:#181A1B}
+.bg-scenes.th-lime .card{background:rgba(14,22,10,.7)}.bg-scenes.th-fire .card{background:rgba(48,4,4,.66)}
 .th-cyan #stamp,.th-cyan #yr span,.th-cyan #tag{color:#023e4a}
 .th-navy #stamp,.th-navy #yr span,.th-navy #tag,.th-navy #ask2 span{color:#fff}
 .th-electric .card,.th-navy .card{box-shadow:0 0 18px rgba(0,229,255,.45),0 14px 40px rgba(0,0,0,.35);border-color:rgba(0,229,255,.7)}
@@ -171,7 +178,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let S=[],END=10,W=[],PAL={},U={},N={},DAYAT=1.0;
 // ui: on-screen words (English or Telugu); nums: {total,p1,p2,day}; segs: [{scene,text,start,dur}] in seconds
 window.init=function(job,segs,end){
-  U=job.ui;N=job.nums;BGSTYLE=job.bg||'stripes';document.body.classList.add('bg-'+BGSTYLE);AU=AUR[job.theme]||AUR.blue;document.body.className='th-'+(job.theme||'red')+(job.lang==='te'?' te':'');END=end;S=segs;
+  U=job.ui;N=job.nums;BGSTYLE=job.bg||'stripes';AU=AUR[job.theme]||AUR.blue;document.body.className='th-'+(job.theme||'red')+(job.lang==='te'?' te':'');document.body.classList.add('bg-'+BGSTYLE);END=end;S=segs;
   const cs=getComputedStyle(document.body);for(const k of ['c1','c2','c3','c4','hi','cap'])PAL[k]=cs.getPropertyValue('--'+k).trim();
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=U[e.dataset.t]??''});
   document.querySelectorAll('[data-h]').forEach(e=>{e.innerHTML=esc(U[e.dataset.h]??'').replace(/\|/g,'<br>')});
@@ -199,6 +206,8 @@ const BK=[...Array(26)].map(()=>({x:rnd()*540,y:rnd()*960,r:18+rnd()*70,v:6+rnd(
 const AUR={blue:{g:['#0b2f86','#061a52','#020617'],b:['#1f7bff','#7c4dff','#22d3ff'],r:['#22d3ff','#4f7dff','#9b7bff'],k:['34,211,255','124,77,255'],grid:'34,211,255'},
  electric:{g:['#0057d9','#003b99','#001233'],b:['#007BFF','#3d5afe','#00E5FF'],r:['#00E5FF','#007BFF','#FFD600'],k:['0,229,255','255,214,0'],grid:'0,229,255'},
  cyan:{g:['#0089a8','#005f73','#012a36'],b:['#00B4D8','#48cae4','#90e0ef'],r:['#90e0ef','#00B4D8','#caf0f8'],k:['144,224,239','255,255,255'],grid:'144,224,239'},
+ lime:{g:['#22301c','#181A1B','#0b0c0c'],b:['#39FF14','#1f8a0e','#FFD600'],r:['#39FF14','#b6ff3c','#FFD600'],k:['57,255,20','255,214,0'],grid:'57,255,20',tint:['#2f6b12',.5]},
+ fire:{g:['#a3120a','#7A0000','#2a0000'],b:['#FF6D00','#FF1E1E','#FFD600'],r:['#FFD600','#FF6D00','#ff9a3c'],k:['255,109,0','255,214,0'],grid:'255,109,0',tint:['#a31a00',.55]},
  navy:{g:['#172a4d','#0A192F','#020c1b'],b:['#1d3b6e','#FF6D00','#00a6b8'],r:['#3b5b92','#FF6D00','#00E5FF'],k:['0,229,255','255,109,0'],grid:'0,229,255'}};
 let AU=AUR.blue;
 function aurora(t){
@@ -243,10 +252,12 @@ function scenes(t){
   // seamless loop: the last 0.4 s brings back the first scene
   const lp=ramp(t,END-.4,END-.05);if(lp>0)draw(0,lp);
   cx.globalCompositeOperation='multiply';const g=cx.createLinearGradient(0,0,0,960);g.addColorStop(0,AU.b[0]);g.addColorStop(1,AU.g[1]);cx.globalAlpha=.28;cx.fillStyle=g;cx.fillRect(0,0,540,960);
+  // themes far from the blue photos (lime, fire) also recolour them so the whole frame carries the theme colour
+  if(AU.tint){cx.globalCompositeOperation='color';cx.globalAlpha=AU.tint[1];cx.fillStyle=AU.tint[0];cx.fillRect(0,0,540,960);}
   cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
   const v=cx.createLinearGradient(0,0,0,960);v.addColorStop(0,'rgba(0,8,30,.45)');v.addColorStop(.3,'rgba(0,8,30,.08)');v.addColorStop(.72,'rgba(0,8,30,.12)');v.addColorStop(1,'rgba(0,8,30,.6)');cx.fillStyle=v;cx.fillRect(0,0,540,960);
   cx.save();cx.globalCompositeOperation='lighter';cx.translate(((t*140)%1100)-280,0);cx.rotate(.35);
-  const sw=cx.createLinearGradient(-60,0,60,0);sw.addColorStop(0,'rgba(0,229,255,0)');sw.addColorStop(.5,'rgba(0,229,255,.16)');sw.addColorStop(1,'rgba(0,229,255,0)');cx.fillStyle=sw;cx.fillRect(-60,-200,120,1400);cx.restore();
+  const sw=cx.createLinearGradient(-60,0,60,0);sw.addColorStop(0,`rgba(${AU.k[0]},0)`);sw.addColorStop(.5,`rgba(${AU.k[0]},.16)`);sw.addColorStop(1,`rgba(${AU.k[0]},0)`);cx.fillStyle=sw;cx.fillRect(-60,-200,120,1400);cx.restore();
   for(const p of SP){const y=((p.y-p.v*t)%960+960)%960;cx.globalAlpha=.15+.5*Math.abs(Math.sin(p.ph+t*2));cx.fillStyle='#e6f6ff';cx.beginPath();cx.arc(p.x+8*Math.sin(t+p.ph),y,p.r*.7,0,6.283);cx.fill();}
   cx.globalAlpha=1;
 }
