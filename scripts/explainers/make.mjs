@@ -170,7 +170,7 @@ for (const t of picks) {
     title: cut(g.youtube_title, 100), sub: cut(g.sub, 64), summary: cut(g.summary, 700), tags, thumb: { top: cut(g.thumb.top, 16), bottom: cut(g.thumb.bottom, 16), ribbon: cut(g.thumb.ribbon, 32), photo: cut(g.thumb.photo, 400), inset: cut(g.thumb.inset, 300) },
     hashtags: list(g.hashtags).map((h) => h.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3),
     pinned: cut(g.pinned_comment, 140) || `Which ${t.name} topic should we explain next? Tell us in the comments 👇`,
-    notices: latest.map((n) => ({ title: n.title, url: n.url, source: n.source_name, date: n.first_seen.slice(0, 10) })), trigger: trigger[t.id] ? { title: trigger[t.id].title, url: trigger[t.id].url } : null, scenes };
+    facts, notices: latest.map((n) => ({ title: n.title, url: n.url, source: n.source_name, date: n.first_seen.slice(0, 10) })), trigger: trigger[t.id] ? { title: trigger[t.id].title, url: trigger[t.id].url } : null, scenes };
   writeFileSync(`${dir}/job.json`, JSON.stringify(job, null, 2));
   console.log(`  ok: ${job.title} (${scenes.length} scenes, ${scenes.reduce((n, s) => n + words(s.say), 0)} words)`);
   made.push(t.id); state.made[t.id] = new Date().toISOString();

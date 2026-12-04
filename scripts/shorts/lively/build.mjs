@@ -21,6 +21,11 @@ const CTA = {
   en: { say: 'Official link in the description. Subscribe to Marg Disha for daily updates.', sub: 'SUBSCRIBE', subd: 'SUBSCRIBED ✓', desc: 'Official link in the description' },
   te: { say: 'లింక్ డిస్క్రిప్షన్‌లో ఉంది. రోజూ అప్‌డేట్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', sub: 'సబ్‌స్క్రైబ్', subd: 'సబ్‌స్క్రైబ్ అయ్యారు ✓', desc: 'అఫీషియల్ లింక్ డిస్క్రిప్షన్‌లో' },
 };
+// Shorts next to a long video send viewers to the full guide instead.
+const CTA_GUIDE = {
+  en: { ...CTA.en, say: 'Watch the full guide on our channel. Subscribe to Marg Disha for daily updates.', desc: 'Full guide on our channel' },
+  te: { ...CTA.te, say: 'పూర్తి గైడ్ మా ఛానెల్‌లో చూడండి. రోజూ అప్‌డేట్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', desc: 'పూర్తి గైడ్ మా ఛానెల్‌లో' },
+};
 // The three colour styles the user picked (Dec 2026). A last-date reminder is always red (urgent).
 export const THEMES = ['electric', 'lime', 'fire'];
 export const themeFor = (id, kind) => (kind === 'last' ? 'fire' : THEMES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % THEMES.length]);
@@ -47,6 +52,7 @@ export function scriptPrompt({ facts, kind, when, today }) {
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
     last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
     notice: 'A new official notice. Tell viewers what happened and what to do now.',
+    guide: 'A quick guide to this exam or job (made next to our full long video on it): what it is and what you get, who can apply, how selection works. Surprise viewers with the most useful fact. No last date unless the facts give one that is today or later.',
   }[kind];
   return `You write a 22 to 28 second vertical YouTube Short for MargDisha (free Indian website for exams, jobs, admissions and scholarships), in ENGLISH and in TELUGU. ${angle}
 Today is ${today}. Use ONLY the facts below from the official notification. Never invent numbers, dates, fees, age limits or eligibility. A number may appear only if it is in the facts, and the Telugu numbers must be exactly the English ones. Never describe the total number of posts with a word that fits only some of them (e.g. not "720 executive jobs" when only 471 are executive). Never say "today" or "just now" unless the facts say so. Never promise selection or a job. People apply or download on the OFFICIAL website, never on Marg Disha: never say "apply on Marg Disha" or "check Marg Disha".
@@ -76,8 +82,8 @@ const cut = (s, n) => { s = String(s ?? '').trim(); return s.length <= n ? s : s
 const num = (v, facts) => { const n = v == null ? null : Number(digits(v)); return n && inFacts(n, facts) ? n : null; };
 
 /** Gemini's answer for one language -> the lively template's job (segments, ui, nums). */
-export function toJob(g, lang, { id, theme, facts, bgs }) {
-  const L = g[lang]; const c = CTA[lang]; const E = g.en;
+export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
+  const L = g[lang]; const c = (kind === 'guide' ? CTA_GUIDE : CTA)[lang]; const E = g.en;
   const cards = (L.who?.cards || []).slice(0, 2); const ecards = (E.who?.cards || []).slice(0, 2);
   const total = num(E.hook?.total, facts);
   const eday = E.date && E.date.day && inFacts(E.date.day, facts) ? Number(digits(E.date.day)) : null;
@@ -114,7 +120,7 @@ export function toJob(g, lang, { id, theme, facts, bgs }) {
 
 /** A 9:16 photo of the job's workplace for the background (no text). Returns false if no picture came back. */
 async function photo(idea, file) {
-  const prompt = `Photorealistic vertical 9:16 photo: ${idea}. Real place in India, natural people, cinematic light, shallow depth of field, calm and uncluttered, darker at the top and bottom. No text, no letters, no signboards, no logos, no watermark.`;
+  const prompt = `Photorealistic vertical 9:16 photo: ${idea}. Real place in India, natural people, cinematic light, shallow depth of field, calm and uncluttered, darker at the top and bottom. No text, no letters, no signboards, no logos, no national emblem or Ashoka lion capital, no flags, no watermark.`;
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${VKEY}`, {
       method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
@@ -146,7 +152,7 @@ export async function prepare(o) {
   if (o.kind === 'notice') bgs.check = scene;
   for (const lang of LANGS) {
     const d = path.join(o.dir, lang); mkdirSync(d, { recursive: true });
-    let job; try { job = toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs }); } catch (e) { console.log(`  ${e.message}`); return null; }
+    let job; try { job = toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs, kind: o.kind }); } catch (e) { console.log(`  ${e.message}`); return null; }
     if (o.kind === 'last') job.moods = { ask: 'Sound worried and urgent, like warning a friend who has not applied yet.' };
     writeFileSync(path.join(d, 'script.json'), JSON.stringify(job, null, 1));
     await record(job, d);
