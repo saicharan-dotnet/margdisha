@@ -15,7 +15,9 @@ jobs:
       - run: |
           node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample.json voice-out/en
           node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample-te.json voice-out/te
-        env: { GOOGLE_TTS_API_KEY: '${{ secrets.GOOGLE_TTS_API_KEY }}' }
+          EMOTION=1 node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample.json voice-out/en-emo
+          EMOTION=1 node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample-te.json voice-out/te-emo
+        env: { GOOGLE_TTS_API_KEY: '${{ secrets.GOOGLE_TTS_API_KEY }}', VERTEX_API_KEY: '${{ secrets.VERTEX_API_KEY }}' }
       - name: Save the voice files on branch lively-voice
         run: |
           cd voice-out
