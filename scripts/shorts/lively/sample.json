@@ -1,0 +1,76 @@
+{
+ "id": "asrb-en",
+ "lang": "en",
+ "theme": "blue",
+ "voices": [
+  "en-IN-Chirp3-HD-Kore"
+ ],
+ "languageCode": "en-IN",
+ "nums": {
+  "total": 1393,
+  "p1": 1254,
+  "p2": 139,
+  "day": 17
+ },
+ "segments": [
+  {
+   "scene": "ask",
+   "text": "Did you know? A huge notification is out!"
+  },
+  {
+   "scene": "hook",
+   "text": "1,393 government jobs are open right now!"
+  },
+  {
+   "scene": "who",
+   "text": "ASRB is hiring Technical Assistants for ICAR institutes and Krishi Vigyan Kendras, all over India."
+  },
+  {
+   "scene": "check",
+   "text": "Graduates in agriculture, animal science, fisheries, engineering or IT, aged 21 to 30, can apply."
+  },
+  {
+   "scene": "date",
+   "text": "The last date is 17 December."
+  },
+  {
+   "scene": "cta",
+   "text": "Official link in the description. Subscribe to Marg Disha for daily updates."
+  }
+ ],
+ "ui": {
+  "tag": "JOB ALERT",
+  "ask1": "Did you know?",
+  "stop": "?",
+  "ask2": "A huge notification is out!",
+  "kw1": "Government",
+  "kw2": "jobs are open",
+  "stamp": "RIGHT NOW",
+  "org": "ASRB",
+  "orgFull": "Agricultural Scientists Recruitment Board",
+  "c1": "Technical Assistant|ICAR institutes",
+  "c2": "Senior Technical Assistant|Krishi Vigyan Kendras",
+  "posts": "posts",
+  "india": "All over India",
+  "qt": "Who can apply?",
+  "r1b": "Graduates",
+  "r1s": "Agriculture, animal science, fisheries, engineering, IT",
+  "r2b": "Age 21 to 30",
+  "r2s": "Extra years for OBC, SC, ST, PwBD",
+  "r3b": "Apply online",
+  "r3s": "No interview: prelims, then mains",
+  "lt": "Last date",
+  "mon": "DEC",
+  "yr": "17 December 2026, 11:59 PM",
+  "sub": "SUBSCRIBE",
+  "subd": "SUBSCRIBED ✓",
+  "desc": "Official link in the description",
+  "th1": "Applied yet?",
+  "th2": "1,393",
+  "th3": "Govt jobs|ASRB · ICAR",
+  "th4": "Last date: 17 Dec",
+  "th5": "Technical Assistant · All India",
+  "icon": "q"
+ },
+ "bg": "aurora"
+}
