@@ -50,7 +50,7 @@ h2{display:inline-block;margin-top:26px;font-weight:900;font-size:84px;line-heig
 // Falls back to the older thumbnail when the pictures cannot be made.
 async function picture(idea, aspect, file) {
   if (!process.env.VERTEX_API_KEY || !idea) return false;
-  const prompt = `Photorealistic ${aspect === '16:9' ? 'wide 16:9' : '4:3'} photo, bright natural daylight: ${idea}. ${aspect === '16:9' ? 'The top-left area is calm (sky, trees or a plain wall), slightly darker, with nothing important in it. ' : ''}Real place in India, natural people. No text, no letters, no signboards, no flags, no national emblem or Ashoka lion capital, no logos, no watermark.`;
+  const prompt = `Photorealistic ${aspect === '16:9' ? 'wide 16:9' : '4:3'} photo, bright natural daylight: ${idea}. ${aspect === '16:9' ? 'The top-left area is calm (sky, trees or a plain wall), slightly darker, with nothing important in it. ' : ''}Real place in India, natural people. No text, no letters, no signboards, no flags, no national emblem or Ashoka lion capital, no logos.`;
   // the last try uses a plain, safe idea in case the written one was refused
   const safe = aspect === '16:9' ? 'a bright Indian government office campus with green lawns on the left, and a smiling young Indian graduate, about 24, holding a folder, standing chest-up on the right third, looking at the camera'
     : 'young Indian candidates writing an exam at desks in a bright exam hall';
