@@ -299,6 +299,10 @@ window.setT=function(t){
     $('ask2').style.transform=`scale(${1+.05*Math.abs(Math.sin(t*3))})`;}
   // number hook
   w=win('hook',t);show('s-hook',w,1);
+  // a big word (no post count) is shrunk once so it fits on one line
+  if(w.on&&N.total==null&&!window.FITW){window.FITW=1;const e=$('num');e.style.whiteSpace='nowrap';e.style.transform='none';e.textContent=U.big||'';
+    const r=document.createRange();r.selectNodeContents(e);let f=parseFloat(getComputedStyle(e).fontSize);
+    while(r.getBoundingClientRect().width>500&&f>36){f-=4;e.style.fontSize=f+'px';}}
   if(w.on){const k=w.k;rays(t,270,280,w.in*(1-w.out));
     $('num').textContent=N.total!=null?fmt(N.total*out(ramp(k,-.1,.7))):(U.big||'');
     const punch=1+.18*Math.exp(-Math.pow((k-.75)/.12,2));$('num').style.transform=`scale(${(.6+.4*back(ramp(k,-.2,.25)))*punch})`;
