@@ -8,11 +8,15 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 .th-red{--c1:#ff3d2e;--c2:#ff9a3c;--c3:#5b0a1e;--c4:#14060c;--hi:#ffe14d;--ink:#2a0606}
 .th-blue{--c1:#1f7bff;--c2:#22d3ff;--c3:#0a2a7a;--c4:#020617;--c5:#7c4dff;--hi:#ffe14d;--ink:#06184a}
 .th-green{--c1:#21c46b;--c2:#b8f55a;--c3:#0b4a2b;--c4:#04140c;--hi:#ffe14d;--ink:#05301a}
-.th-electric{--c1:#007BFF;--c2:#4dabff;--c3:#003b99;--c4:#001233;--hi:#FFD60A;--ink:#001a4d}
+.th-electric{--c1:#FF1E1E;--c2:#00E5FF;--c3:#003b99;--c4:#001233;--hi:#FFD600;--ink:#181A1B;--red:#FF1E1E;--tick:#39FF14;--glow:#00E5FF}
 .th-cyan{--cap:#8fe6f7;--c1:#00B4D8;--c2:#90e0ef;--c3:#005f73;--c4:#012a36;--hi:#FFFFFF;--ink:#023e4a}
-.th-navy{--c1:#FF6B35;--c2:#ff9f6e;--c3:#112240;--c4:#0A192F;--hi:#FF6B35;--ink:#0A192F}
+.th-navy{--c1:#FF6D00;--c2:#00E5FF;--c3:#112240;--c4:#0A192F;--hi:#FF6D00;--ink:#0A192F;--red:#FF1E1E;--tick:#39FF14;--glow:#00E5FF}
 .th-cyan #stamp,.th-cyan #yr span,.th-cyan #tag{color:#023e4a}
 .th-navy #stamp,.th-navy #yr span,.th-navy #tag,.th-navy #ask2 span{color:#fff}
+.th-electric .card,.th-navy .card{box-shadow:0 0 18px rgba(0,229,255,.45),0 14px 40px rgba(0,0,0,.35);border-color:rgba(0,229,255,.7)}
+.th-electric .row,.th-navy .row{box-shadow:0 0 16px rgba(0,229,255,.5),0 12px 30px rgba(0,0,0,.35)}
+.th-electric .row .tk path,.th-navy .row .tk path{stroke:#0b2a10}
+.th-electric #stamp,.th-electric #yr span{color:#181A1B}
 .th-purple{--c1:#9a5cff;--c2:#ff6ad5;--c3:#2a1060;--c4:#0c0520;--hi:#ffe14d;--ink:#1e0a46}
 #cv{position:absolute;inset:0}
 #stage{position:absolute;inset:0;transform-origin:270px 420px}
@@ -54,13 +58,13 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 /* check */
 #qt{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:50px;line-height:1.1;font-weight:900;letter-spacing:-1.5px}
 .row{position:absolute;left:26px;right:26px;height:132px;border-radius:22px;background:#fff;color:var(--ink);display:flex;align-items:center;gap:16px;padding:0 20px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.row .tk{flex:none;width:62px;height:62px;border-radius:50%;background:var(--c1);display:flex;align-items:center;justify-content:center}
+.row .tk{flex:none;width:62px;height:62px;border-radius:50%;background:var(--tick,var(--c1));display:flex;align-items:center;justify-content:center}
 .row .tx{font-size:22px;line-height:1.2;font-weight:800}
 .row .tx b{display:block;margin-bottom:3px;font-size:29px;line-height:1.1;font-weight:900;color:var(--c3)}
 #r1{top:240px}#r2{top:396px}#r3{top:552px}
 /* date */
 #lt{position:absolute;left:0;right:0;top:124px;text-align:center;font-size:50px;font-weight:900;letter-spacing:-1px;text-transform:uppercase}
-#cal{position:absolute;left:105px;top:222px;width:330px;height:370px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#cal{position:absolute;left:105px;top:222px;width:330px;height:370px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 0 34px var(--glow,transparent),0 24px 60px rgba(0,0,0,.5)}
 #cal .hd{height:86px;background:var(--c1);color:#fff;font-size:40px;line-height:86px;font-weight:900;text-align:center;letter-spacing:3px}
 #day{height:284px;display:flex;align-items:center;justify-content:center;font-size:190px;line-height:1;font-weight:900;letter-spacing:-8px;color:var(--ink)}
 #flip{position:absolute;left:0;right:0;top:86px;height:142px;background:linear-gradient(#fff,#eee);transform-origin:50% 100%;border-bottom:2px solid #ddd}
@@ -100,7 +104,7 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 <div id="stage">
  <div class="scene" id="s-ask">
   <div id="ask1" data-t="ask1"></div>
-  <svg id="stop" viewBox="0 0 240 240"><polygon points="70,8 170,8 232,70 232,170 170,232 70,232 8,170 8,70" fill="#e01b1b" stroke="#fff" stroke-width="10"/>
+  <svg id="stop" viewBox="0 0 240 240"><polygon points="70,8 170,8 232,70 232,170 170,232 70,232 8,170 8,70" fill="var(--red,#e01b1b)" stroke="#fff" stroke-width="10"/>
    <text id="stopt" x="120" y="138" text-anchor="middle" font-size="60" fill="#fff"></text></svg>
   <div id="ask2"><span data-t="ask2"></span></div>
  </div>
@@ -130,7 +134,7 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
  <div class="scene" id="s-date">
   <div id="lt" data-t="lt"></div>
   <svg id="ring" viewBox="0 0 380 418"><rect x="6" y="6" width="368" height="406" rx="42" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/>
-   <rect id="ringp" x="6" y="6" width="368" height="406" rx="42" fill="none" stroke="var(--hi)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+   <rect id="ringp" x="6" y="6" width="368" height="406" rx="42" fill="none" stroke="var(--red,var(--hi))" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
   <div id="cal"><div class="hd" data-t="mon"></div><div id="day">1</div><div id="flip"></div></div>
   <div id="yr"><span data-t="yr"></span></div>
  </div>
@@ -139,7 +143,7 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
   <div id="sub"><svg width="40" height="30" viewBox="0 0 40 30"><rect width="40" height="30" rx="8" fill="#fff"/><path d="M16 8l11 7-11 7z" fill="#e62117"/></svg><span id="subt"></span></div>
   <svg id="hand" viewBox="0 0 90 110"><path d="M30 8a8 8 0 0 1 16 0v38l4-2a8 8 0 0 1 10 4l2-1a8 8 0 0 1 10 5l2-1a8 8 0 0 1 10 6v22c0 18-12 30-30 30H44C28 109 16 96 12 82L4 58a8 8 0 0 1 14-6l12 14z" fill="#ffd7b0" stroke="#2a1a10" stroke-width="3"/></svg>
   <div id="desc" data-t="desc"></div>
-  <svg id="arrow" viewBox="0 0 40 50"><path d="M20 4v36M6 28l14 16 14-16" fill="none" stroke="var(--hi)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg id="arrow" viewBox="0 0 40 50"><path d="M20 4v36M6 28l14 16 14-16" fill="none" stroke="var(--red,var(--hi))" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div id="url"><span>margdisha.com<i id="shine"></i></span></div>
  </div>
 </div>
@@ -189,9 +193,9 @@ const cx=$('cv').getContext('2d');cx.scale(2,2);
 // Blue "aurora" look: deep navy, flowing light ribbons, soft glowing circles and a glowing grid floor for depth.
 const BK=[...Array(26)].map(()=>({x:rnd()*540,y:rnd()*960,r:18+rnd()*70,v:6+rnd()*16,ph:rnd()*6.28,c:rnd()}));
 const AUR={blue:{g:['#0b2f86','#061a52','#020617'],b:['#1f7bff','#7c4dff','#22d3ff'],r:['#22d3ff','#4f7dff','#9b7bff'],k:['34,211,255','124,77,255'],grid:'34,211,255'},
- electric:{g:['#0057d9','#003b99','#001233'],b:['#007BFF','#3d5afe','#4dabff'],r:['#4dabff','#007BFF','#FFD60A'],k:['77,171,255','255,214,10'],grid:'77,171,255'},
+ electric:{g:['#0057d9','#003b99','#001233'],b:['#007BFF','#3d5afe','#00E5FF'],r:['#00E5FF','#007BFF','#FFD600'],k:['0,229,255','255,214,0'],grid:'0,229,255'},
  cyan:{g:['#0089a8','#005f73','#012a36'],b:['#00B4D8','#48cae4','#90e0ef'],r:['#90e0ef','#00B4D8','#caf0f8'],k:['144,224,239','255,255,255'],grid:'144,224,239'},
- navy:{g:['#172a4d','#0A192F','#020c1b'],b:['#1d3b6e','#FF6B35','#2a4a80'],r:['#3b5b92','#FF6B35','#1d3b6e'],k:['100,140,200','255,107,53'],grid:'100,140,200'}};
+ navy:{g:['#172a4d','#0A192F','#020c1b'],b:['#1d3b6e','#FF6D00','#00a6b8'],r:['#3b5b92','#FF6D00','#00E5FF'],k:['0,229,255','255,109,0'],grid:'0,229,255'}};
 let AU=AUR.blue;
 function aurora(t){
   const g=cx.createLinearGradient(0,0,0,960);g.addColorStop(0,AU.g[0]);g.addColorStop(.45,AU.g[1]);g.addColorStop(1,AU.g[2]);cx.fillStyle=g;cx.fillRect(0,0,540,960);

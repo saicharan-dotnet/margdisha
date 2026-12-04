@@ -9,9 +9,9 @@
 html,body{width:540px;height:960px;overflow:hidden;background:#06184a}
 /* colour styles: --big (the number), --mid (headline), --acc (ring, arrow, calendar top, bubble words), --st (text outline) */
 body{--big:#ffe14d;--mid:#fff;--acc:#e5141b;--st:#000;--day:#06184a}
-.p-electric{--calt:#001a4d;--bubt:#007BFF;--big:#FFD60A;--mid:#fff;--acc:#FFD60A;--st:#001a4d;--day:#007BFF}
+.p-electric{--bubt:#FF1E1E;--big:#FFD600;--mid:#fff;--acc:#FF1E1E;--ring:#FF1E1E;--st:#001a4d;--day:#181A1B;--lbl:#FF1E1E;--glow:#00E5FF}
 .p-cyan{--bubt:#0077b6;--big:#fff;--mid:#fff;--acc:#00B4D8;--st:#012a36;--day:#005f73}
-.p-navy{--bubt:#FF6B35;--big:#FF6B35;--mid:#fff;--acc:#FF6B35;--st:#020c1b;--day:#0A192F}
+.p-navy{--bubt:#FF1E1E;--big:#FF6D00;--mid:#fff;--acc:#FF6D00;--ring:#FF1E1E;--st:#020c1b;--day:#0A192F;--lbl:#FF1E1E;--glow:#00E5FF}
 body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 #ph{position:absolute;left:0;top:80px;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,8,30,.9) 0%,rgba(2,8,30,.6) 26%,rgba(2,8,30,0) 44%,rgba(2,8,30,0) 80%,rgba(2,8,30,.4) 100%)}
@@ -22,15 +22,15 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
  -webkit-text-stroke:10px var(--st);paint-order:stroke fill;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
 /* speech bubble hook */
 #bub{position:absolute;left:18px;top:262px;transform:rotate(-7deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
-#bub div{position:relative;background:#fff;border:5px solid #000;border-radius:24px;padding:10px 18px;font-size:34px;line-height:1.15;font-weight:900;color:var(--bubt,#e5141b);white-space:nowrap;-webkit-text-stroke:0}
+#bub div{position:relative;background:#fff;border:5px solid #000;box-shadow:0 0 20px var(--glow,transparent);border-radius:24px;padding:10px 18px;font-size:34px;line-height:1.15;font-weight:900;color:var(--bubt,#e5141b);white-space:nowrap;-webkit-text-stroke:0}
 #bub div:after{content:'';position:absolute;right:46px;bottom:-30px;border:16px solid transparent;border-top:26px solid #000;border-right-width:4px}
 #bub div:before{content:'';position:absolute;right:50px;bottom:-19px;border:12px solid transparent;border-top:20px solid #fff;border-right-width:2px;z-index:1}
 /* inset: a small calendar with the last date, circled in red */
 #ins{position:absolute;right:30px;top:244px;width:128px;transform:rotate(7deg);filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
-#cal{background:#fff;border-radius:18px;overflow:hidden;border:4px solid #fff}
+#cal{background:#fff;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 22px var(--glow,transparent),0 0 6px var(--glow,transparent)}
 #cal .m{background:var(--acc);color:var(--calt,#fff);font-size:22px;font-weight:900;text-align:center;padding:6px 0;letter-spacing:2px}
 #cal .d{color:var(--day);font-size:66px;line-height:1;font-weight:900;text-align:center;padding:6px 0 2px;letter-spacing:-3px}
-#cal .l{color:var(--day);font-size:15px;font-weight:900;text-align:center;padding:0 4px 8px}
+#cal .l{color:var(--lbl,var(--day));font-size:15px;font-weight:900;text-align:center;padding:0 4px 8px}
 #ring{position:absolute;left:-24px;top:-22px;width:176px;height:204px;overflow:visible}
 #arrow{position:absolute;left:300px;top:520px;width:96px;height:70px;overflow:visible}
 .te #big{letter-spacing:-2px}.te #mid{font-size:46px;letter-spacing:0;line-height:1.3}.te #bub div{font-size:32px;line-height:1.35}.te #cal .m{font-size:18px;letter-spacing:0}.te #cal .l{font-size:14px}
@@ -39,9 +39,9 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 <div id="txt"><span id="big"></span><span id="mid"></span></div>
 <div id="bub"><div id="hook"></div></div>
 <div id="ins"><div id="cal"><div class="m" id="mon"></div><div class="d" id="day"></div><div class="l" id="lbl"></div></div>
- <svg id="ring" viewBox="0 0 202 232"><path d="M100 10C40 6 8 60 12 120c4 62 50 104 98 100 52-4 86-54 82-112C188 48 150 6 92 14" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round"/></svg></div>
+ <svg id="ring" viewBox="0 0 202 232"><path d="M100 10C40 6 8 60 12 120c4 62 50 104 98 100 52-4 86-54 82-112C188 48 150 6 92 14" fill="none" stroke="var(--ring,var(--acc))" stroke-width="8" stroke-linecap="round"/></svg></div>
 <svg id="arrow" viewBox="0 0 150 110"><path d="M8 100C40 96 96 80 118 22" fill="none" stroke="var(--st)" stroke-width="15" stroke-linecap="round"/><path d="M96 34l24-22 10 32" fill="none" stroke="var(--st)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M8 100C40 96 96 80 118 22" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round"/><path d="M96 34l24-22 10 32" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <path d="M8 100C40 96 96 80 118 22" fill="none" stroke="var(--ring,var(--acc))" stroke-width="9" stroke-linecap="round"/><path d="M96 34l24-22 10 32" fill="none" stroke="var(--ring,var(--acc))" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <script>
 window.setup=function(o){document.body.className=(o.lang==='te'?'te ':'')+(o.pal?'p-'+o.pal:'');document.getElementById('ph').src=o.photo;
  for(const k of ['big','mid','hook','mon','day','lbl'])document.getElementById(k).textContent=o[k]||'';
