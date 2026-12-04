@@ -73,7 +73,14 @@ async function plain(s) {
 async function speak(s) {
   if (job.emotion || process.env.EMOTION) for (const [name, fn] of EMOTION) {
     if (dead.has(name)) continue;
-    try { return [name, await fn(s)]; } catch (e) { console.log(`  ${name}: ${e.message}`); dead.add(name); }
+    // a busy model (429, too many requests a minute) is waited for, so all scenes keep the same voice
+    for (let k = 0; k < 5; k++) {
+      try { return [name, await fn(s)]; } catch (e) {
+        console.log(`  ${name}: ${e.message}`);
+        if (e.message.startsWith('429') && k < 4) { await new Promise((r) => setTimeout(r, 20000 * (k + 1))); continue; }
+        dead.add(name); break;
+      }
+    }
   }
   return plain(s);
 }
