@@ -116,6 +116,29 @@ jobs:
           sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
           node scripts/explainers/clips.mjs
           bash scripts/explainers/clips-publish.sh
+      - name: English and Telugu Shorts on the topic
+        continue-on-error: true
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          ls explainer-out/explainer-*.mp4 >/dev/null 2>&1 || { echo "No long video, no topic Shorts."; exit 0; }
+          sudo apt-get install -y -qq python3-pil > /dev/null
+          node scripts/explainers/topic-shorts.mjs
+          [ "$(cat topic-out/made.json)" != "[]" ] || exit 0
+          NODE_PATH=$(npm root -g) node scripts/shorts/lively/render-jobs.cjs topic-out/made.json
+          jq -c '.[]' topic-out/made.json | while IFS= read -r row; do
+            out=$(jq -r .out <<< "$row"); topic=$(jq -r .topic <<< "$row"); name=$(jq -r .name <<< "$row")
+            files=$(ls topic-final/"$out".mp4 topic-final/"$out"-thumb.jpg topic-final/"$out".txt topic-final/"$out"-te.mp4 topic-final/"$out"-te-thumb.jpg topic-final/"$out"-te.txt 2>/dev/null)
+            [ -n "$files" ] || continue
+            {
+              echo "Shorts on **$name** in **English** ($out.mp4) and **Telugu** ($out-te.mp4), made from the same facts as the long video. **In the upload screen, set RELATED VIDEO to the long $name video.** Set each -thumb.jpg as the cover."
+              for l in "" "-te"; do [ -f "topic-final/$out$l.txt" ] || continue; echo; echo "### $([ -z "$l" ] && echo English || echo Telugu)"; echo '```'; cat "topic-final/$out$l.txt"; echo '```'; done
+            } > topic-notes.md
+            tag="guide-shorts-$topic-$(date -u +%Y%m%d-%H%M)"
+            gh release create --repo "$VIDEO_REPO" "$tag" $files --title "🎬 English + Telugu Shorts: $name" --notes-file topic-notes.md || echo "release failed: $tag"
+          done
       - name: Remember which topics are done
         run: |
           [ -f state/explainers.json ] || exit 0
