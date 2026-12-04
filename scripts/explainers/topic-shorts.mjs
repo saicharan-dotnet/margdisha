@@ -28,10 +28,12 @@ for (const job of jobs) {
   // The facts the long video was written from, or (for an older release) its own narration, which was checked.
   const facts = job.facts || job.scenes.filter((s) => s.type !== 'end').map((s) => `${s.h ? s.h + ': ' : ''}${s.say}`).join('\n');
   const bg = `scripts/shorts/bg/${job.bg || 'bg-exam'}.jpg`;
+  // the topic badge on the thumbnails, as people say it: APPSC Group 2 -> AP GROUP 2
+  const topic = String(job.name || '').replace(/^APPSC\b/i, 'AP').replace(/^TGPSC\b/i, 'TG').replace(/^TSPSC\b/i, 'TS').toUpperCase();
   for (const [k, p] of parts.entries()) {
     const id = `guide-${job.id}-${k + 1}`;
     try {
-      const res = await prepare({ id, dir: `topic-work/${id}`, kind: 'guide', today, facts, focus: `${p.h}: ${p.say}`, langs: LANGS,
+      const res = await prepare({ id, dir: `topic-work/${id}`, kind: 'guide', today, facts, focus: `${p.h}: ${p.say}`, langs: LANGS, topic: topic.length <= 16 ? topic : undefined,
         fallbackBg: existsSync(bg) ? bg : 'scripts/shorts/bg/bg-exam.jpg',
         txt: (lang, g) => uploadText({ lang, g, related: `Set it to the long ${job.name} video.`,
           lines: [`Full ${job.name} guide video: on our channel (see Related video above).`, ...(job.url ? [`Official website: ${job.url}`] : []), 'More free updates: https://margdisha.com'] }) });
