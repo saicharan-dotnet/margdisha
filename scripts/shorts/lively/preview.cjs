@@ -7,7 +7,8 @@ const { chromium } = require('playwright'); const path = require('path');
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 1 });
   pg.on('pageerror', (e) => console.log('ERR', e.message));
   await pg.goto('file://' + path.join(__dirname, 'lively.html'));
-  await pg.evaluate(([j, s, e]) => window.init(j, s, e), [job, segs, END]); await pg.evaluate(() => document.fonts.ready);
+  const bgs = Object.fromEntries(Object.entries(job.bgs || {}).map(([k, f]) => [k, 'file://' + path.resolve(path.dirname(path.resolve(process.argv[2])), f)]));
+  await pg.evaluate(async ([j, s, e]) => { await window.init(j, s, e); }, [{ ...job, bgs }, segs, END]); await pg.evaluate(() => document.fonts.ready);
   for (const x of times) { await pg.evaluate((v) => window.setT(v), x); await pg.screenshot({ path: `${outDir}/p-${x}.png` }); }
   await pg.evaluate(() => window.thumb()); await pg.waitForTimeout(300); await pg.screenshot({ path: `${outDir}/thumb.png` });
   console.log('END', END.toFixed(2), segs.map((s) => s.scene + '@' + s.start.toFixed(2)).join(' '));

@@ -88,6 +88,7 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
  -webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6)}
 .te .cw{font-size:36px;line-height:1.35;letter-spacing:0}
 .te .kw{letter-spacing:0}.te #ask1{letter-spacing:0;font-size:54px;line-height:1.25}.te #qt,.te #lt{letter-spacing:0}
+.bg-scenes .card{background:rgba(0,18,50,.66)}.bg-scenes #india span{box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 /* thumbnail */
 #thumb{position:absolute;inset:0;display:none}
@@ -170,7 +171,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let S=[],END=10,W=[],PAL={},U={},N={},DAYAT=1.0;
 // ui: on-screen words (English or Telugu); nums: {total,p1,p2,day}; segs: [{scene,text,start,dur}] in seconds
 window.init=function(job,segs,end){
-  U=job.ui;N=job.nums;BGSTYLE=job.bg||'stripes';AU=AUR[job.theme]||AUR.blue;document.body.className='th-'+(job.theme||'red')+(job.lang==='te'?' te':'');END=end;S=segs;
+  U=job.ui;N=job.nums;BGSTYLE=job.bg||'stripes';document.body.classList.add('bg-'+BGSTYLE);AU=AUR[job.theme]||AUR.blue;document.body.className='th-'+(job.theme||'red')+(job.lang==='te'?' te':'');END=end;S=segs;
   const cs=getComputedStyle(document.body);for(const k of ['c1','c2','c3','c4','hi','cap'])PAL[k]=cs.getPropertyValue('--'+k).trim();
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=U[e.dataset.t]??''});
   document.querySelectorAll('[data-h]').forEach(e=>{e.innerHTML=esc(U[e.dataset.h]??'').replace(/\|/g,'<br>')});
@@ -184,6 +185,7 @@ window.init=function(job,segs,end){
   const ds=segs.findIndex(s=>s.scene==='date');const dw=W.find(x=>x.seg===ds&&new RegExp(N.day).test(x.w));DAYAT=dw?Math.max(.6,dw.t0-segs[ds].start):1.0;
   const lines=[];let cur=[];W.forEach((x,i)=>{if(cur.length&&(cur.length>=3||W[cur[0]].seg!==x.seg)){lines.push(cur);cur=[];}cur.push(i);});if(cur.length)lines.push(cur);
   window.LINES=lines;
+  return Promise.all(Object.entries(job.bgs||{}).map(([k,u])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[k]=im;r();};im.onerror=r;im.src=u;})));
 };
 const seg=n=>S.find(s=>s.scene===n);
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -224,8 +226,30 @@ function aurora(t){
   for(const p of SP){const y=((p.y-p.v*t)%960+960)%960;cx.globalAlpha=.2+.6*Math.abs(Math.sin(p.ph+t*2));cx.fillStyle='#e6f6ff';cx.beginPath();cx.arc(p.x+8*Math.sin(t+p.ph),y,p.r*.8,0,6.283);cx.fill();}
   cx.globalAlpha=1;
 }
+// Real-scene look: one photo per scene (job.bgs: {scene: url}), slowly zooming and panning, crossfading at each
+// scene change, graded with the theme colours, darkened behind the words, with a light sweep and sparkles on top.
+const IMG={};
+function cover(img,z,px,py,a){const s=Math.max(540/img.width,960/img.height)*z,w=img.width*s,h=img.height*s;
+  cx.globalAlpha=a;cx.drawImage(img,(540-w)/2+px,(960-h)/2+py,w,h);cx.globalAlpha=1;}
+function scenes(t){
+  cx.fillStyle=AU.g[2];cx.fillRect(0,0,540,960);
+  let i=S.findIndex((s,k)=>t<(S[k+1]?S[k+1].start-.18:1e9));if(i<0)i=S.length-1;
+  const draw=(k,a)=>{const sc=S[k],img=IMG[sc.scene];if(!img)return;const st=k===0?0:sc.start-.18,en=S[k+1]?S[k+1].start:END,p=cl((t-st)/(en-st+.4));
+    cover(img,1.08+.12*p,(k%2?-1:1)*18*(p-.5),-14*p,a);};
+  const st=i===0?-1:S[i].start-.18,f=cl((t-st)/.35);
+  if(i>0&&f<1)draw(i-1,1);draw(i,i>0?f:1);
+  // seamless loop: the last 0.4 s brings back the first scene
+  const lp=ramp(t,END-.4,END-.05);if(lp>0)draw(0,lp);
+  cx.globalCompositeOperation='multiply';const g=cx.createLinearGradient(0,0,0,960);g.addColorStop(0,AU.b[0]);g.addColorStop(1,AU.g[1]);cx.globalAlpha=.28;cx.fillStyle=g;cx.fillRect(0,0,540,960);
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  const v=cx.createLinearGradient(0,0,0,960);v.addColorStop(0,'rgba(0,8,30,.45)');v.addColorStop(.3,'rgba(0,8,30,.08)');v.addColorStop(.72,'rgba(0,8,30,.12)');v.addColorStop(1,'rgba(0,8,30,.6)');cx.fillStyle=v;cx.fillRect(0,0,540,960);
+  cx.save();cx.globalCompositeOperation='lighter';cx.translate(((t*140)%1100)-280,0);cx.rotate(.35);
+  const sw=cx.createLinearGradient(-60,0,60,0);sw.addColorStop(0,'rgba(0,229,255,0)');sw.addColorStop(.5,'rgba(0,229,255,.16)');sw.addColorStop(1,'rgba(0,229,255,0)');cx.fillStyle=sw;cx.fillRect(-60,-200,120,1400);cx.restore();
+  for(const p of SP){const y=((p.y-p.v*t)%960+960)%960;cx.globalAlpha=.15+.5*Math.abs(Math.sin(p.ph+t*2));cx.fillStyle='#e6f6ff';cx.beginPath();cx.arc(p.x+8*Math.sin(t+p.ph),y,p.r*.7,0,6.283);cx.fill();}
+  cx.globalAlpha=1;
+}
 let BGSTYLE='stripes';
-function bg(t){if(BGSTYLE==='aurora')return aurora(t);
+function bg(t){if(BGSTYLE==='aurora')return aurora(t);if(BGSTYLE==='scenes')return scenes(t);
   const g=cx.createLinearGradient(0,0,0,960);g.addColorStop(0,PAL.c3);g.addColorStop(1,PAL.c4);cx.fillStyle=g;cx.fillRect(0,0,540,960);
   const blob=(x,y,r,c,a)=>{const rg=cx.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,c);rg.addColorStop(1,'transparent');cx.globalAlpha=a;cx.fillStyle=rg;cx.fillRect(0,0,540,960);cx.globalAlpha=1;};
   blob(270+170*Math.sin(t*.6),300+120*Math.cos(t*.45),420,PAL.c1,.75);
@@ -235,7 +259,7 @@ function bg(t){if(BGSTYLE==='aurora')return aurora(t);
   for(const p of SP){const y=((p.y-p.v*t)%960+960)%960;cx.globalAlpha=.25+.5*Math.abs(Math.sin(p.ph+t*2));cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x+8*Math.sin(t+p.ph),y,p.r,0,6.283);cx.fill();}
   cx.globalAlpha=1;
 }
-function rays(t,x,y,a){cx.save();cx.translate(x,y);cx.rotate(t*.35);cx.globalAlpha=a*.22;cx.fillStyle='#fff';
+function rays(t,x,y,a){if(BGSTYLE==='scenes')a*=.45;cx.save();cx.translate(x,y);cx.rotate(t*.35);cx.globalAlpha=a*.22;cx.fillStyle='#fff';
   for(let i=0;i<16;i++){cx.rotate(Math.PI/8);cx.beginPath();cx.moveTo(0,0);cx.lineTo(-40,-700);cx.lineTo(40,-700);cx.fill();}cx.restore();cx.globalAlpha=1;}
 function confetti(t,t0,x,y){const k=t-t0;if(k<0||k>2.2)return;const cols=[PAL.hi,'#fff',PAL.c2,PAL.c1];
   for(const p of CF){const px=x+Math.cos(p.a)*p.v*k*.9,py=y+Math.sin(p.a)*p.v*k*.9+260*k*k;cx.save();cx.translate(px,py);cx.rotate(p.s*k);

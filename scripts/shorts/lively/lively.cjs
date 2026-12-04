@@ -23,7 +23,8 @@ const work = path.join(outDir, `work-${job.id}`); fs.mkdirSync(work, { recursive
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   pg.on('pageerror', (e) => { throw e; });
   await pg.goto('file://' + path.join(HERE, 'lively.html'));
-  const dayAt = await pg.evaluate(([j, s, e]) => { window.init(j, s, e); return DAYAT; }, [job, segs.map(({ wav, ...s }) => s), END]);
+  const bgs = Object.fromEntries(Object.entries(job.bgs || {}).map(([k, f]) => [k, 'file://' + path.resolve(path.dirname(file), f)]));
+  const dayAt = await pg.evaluate(async ([j, s, e]) => { await window.init(j, s, e); return DAYAT; }, [{ ...job, bgs }, segs.map(({ wav, ...s }) => s), END]);
   await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(500);
   const fr = path.join(work, 'fr'); fs.mkdirSync(fr, { recursive: true }); const N = Math.round(END * 30);
   for (let i = 0; i < N; i++) { await pg.evaluate((x) => window.setT(x), i / 30); await pg.screenshot({ path: path.join(fr, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 }); }
