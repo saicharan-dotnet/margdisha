@@ -1,8 +1,6 @@
-name: Lively Short thumbnail photos (sample)
+name: Lively Short photos
 on:
-  push:
-    branches: [lively-shorts]
-    paths: ['scripts/shorts/lively/photo.mjs', '.github/workflows/lively-photo.yml']
+  workflow_dispatch:   # makes any new picture added to scripts/shorts/lively/photo.mjs; results on branch lively-photo
 permissions:
   contents: write
 jobs:

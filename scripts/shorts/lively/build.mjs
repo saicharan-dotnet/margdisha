@@ -48,8 +48,8 @@ export function scriptPrompt({ facts, kind, when, today }) {
     last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
     notice: 'A new official notice. Tell viewers what happened and what to do now.',
   }[kind];
-  return `You write a 22 to 30 second vertical YouTube Short for MargDisha (free Indian website for exams, jobs, admissions and scholarships), in ENGLISH and in TELUGU. ${angle}
-Today is ${today}. Use ONLY the facts below from the official notification. Never invent numbers, dates, fees, age limits or eligibility. A number may appear only if it is in the facts. Never promise selection or a job.
+  return `You write a 22 to 28 second vertical YouTube Short for MargDisha (free Indian website for exams, jobs, admissions and scholarships), in ENGLISH and in TELUGU. ${angle}
+Today is ${today}. Use ONLY the facts below from the official notification. Never invent numbers, dates, fees, age limits or eligibility. A number may appear only if it is in the facts, and the Telugu numbers must be exactly the English ones. Never describe the total number of posts with a word that fits only some of them (e.g. not "720 executive jobs" when only 471 are executive). Never promise selection or a job. People apply or download on the OFFICIAL website, never on Marg Disha: never say "apply on Marg Disha" or "check Marg Disha".
 
 FACTS:
 ${facts}
@@ -57,8 +57,8 @@ ${facts}
 The Short has these scenes, each with words on screen and one spoken line:
 1. ask: the hook on the first frame. ask1 MUST be one of: ${HOOKS.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${HOOKS.te.map((h) => `"${h}"`).join(', ')}), chosen to fit the news (surprise or worry). ask2: the news in at most 34 characters. say: ask1 then ask2, at most 12 words.
 2. hook: total: the total number of posts/vacancies/seats ONLY if the facts give it, else null. big: if total is null, the update in 1 to 3 words, at most 14 characters (e.g. "RESULT OUT", "ADMIT CARD", "APPLY NOW"). kw1: at most 18 characters under it (e.g. "Government jobs"). kw2: 2 or 3 short words, at most 22 characters (e.g. "are open now"). stamp: at most 12 characters (e.g. "RIGHT NOW", "NEW"). say: at most 14 words, stressing the number or the update.
-3. who: org: the short name, at most 10 characters. orgFull: full name, at most 48 characters. cards: 1 or 2 cards {t: two short lines joined by "|", each at most 26 characters (post name | where), n: posts for that card ONLY if in the facts, else null}. place: where the jobs are, at most 22 characters, or "". say: at most 26 words.
-4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 28 words.
+3. who: org: the short name, at most 10 characters. orgFull: full name, at most 48 characters. cards: 1 or 2 cards {t: two short lines joined by "|", each at most 26 characters (post name | where), n: posts for that card ONLY if in the facts, else null}. place: where the jobs are, at most 22 characters, or "". say: at most 22 words.
+4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 22 words.
 5. date: ONLY if the facts give a last date or exam date that is today or later, else null. {lt: at most 16 characters ("Last date"/"Exam date"), mon: the month (English: 3 capital letters like "DEC"; Telugu: the month name), day: the day number, yr: the full date at most 30 characters, say: at most 8 words}.
 Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')})}.
 youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
@@ -77,10 +77,11 @@ const num = (v, facts) => { const n = v == null ? null : Number(digits(v)); retu
 
 /** Gemini's answer for one language -> the lively template's job (segments, ui, nums). */
 export function toJob(g, lang, { id, theme, facts, bgs }) {
-  const L = g[lang]; const c = CTA[lang];
-  const cards = (L.who?.cards || []).slice(0, 2);
-  const total = num(L.hook?.total, facts);
-  const date = L.date && L.date.day && inFacts(L.date.day, facts) ? L.date : null;
+  const L = g[lang]; const c = CTA[lang]; const E = g.en;
+  const cards = (L.who?.cards || []).slice(0, 2); const ecards = (E.who?.cards || []).slice(0, 2);
+  const total = num(E.hook?.total, facts);
+  const eday = E.date && E.date.day && inFacts(E.date.day, facts) ? Number(digits(E.date.day)) : null;
+  const date = eday && L.date ? L.date : null;
   const segments = [
     { scene: 'ask', text: L.ask_say || `${L.ask1} ${L.ask2}` },
     { scene: 'hook', text: L.hook?.say },
@@ -101,7 +102,7 @@ export function toJob(g, lang, { id, theme, facts, bgs }) {
   return {
     id: `${id}-${lang}`, lang, theme, bg: 'scenes', bgs, emotion: true, languageCode: lang === 'te' ? 'te-IN' : 'en-IN',
     voices: lang === 'te' ? ['te-IN-Chirp3-HD-Kore', 'te-IN-Standard-A'] : ['en-IN-Chirp3-HD-Kore'], ...(lang === 'te' ? { speed: 1.08 } : {}),
-    nums: { total, p1: num(cards[0]?.n, facts), p2: cards[1] ? num(cards[1].n, facts) : null, day: date ? Number(digits(date.day)) : null },
+    nums: { total, p1: num(ecards[0]?.n, facts), p2: cards[1] ? num(ecards[1]?.n, facts) : null, day: date ? eday : null },
     segments, ui,
   };
 }
@@ -130,10 +131,10 @@ async function photo(idea, file) {
 export async function prepare(o) {
   const g = await gemini(scriptPrompt(o));
   if (!g?.en || !g?.te) { console.log('  script came back incomplete'); return null; }
-  mkdirSync(o.dir, { recursive: true });
+  o = { ...o, dir: path.resolve(o.dir) }; mkdirSync(o.dir, { recursive: true });
   const theme = themeFor(o.id, o.kind);
   const scene = path.join(o.dir, 'scene.png');
-  if (!(g.photo && await photo(g.photo, scene))) copyFileSync(o.fallbackBg, scene);
+  if (!(g.photo && await photo(g.photo, scene))) copyFileSync(path.resolve(o.fallbackBg), scene);
   const P = (n) => path.join(HERE, 'photos', n);
   const bgs = { ask: scene, hook: scene, who: scene, check: P('bg-apply.jpg'), date: P('bg-calendar.jpg'), cta: scene };
   if (o.kind === 'notice') bgs.check = scene;
