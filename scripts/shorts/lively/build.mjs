@@ -82,6 +82,11 @@ export function toJob(g, lang, { id, theme, facts, bgs }) {
   const total = num(E.hook?.total, facts);
   const eday = E.date && E.date.day && inFacts(E.date.day, facts) ? Number(digits(E.date.day)) : null;
   const date = eday && L.date ? L.date : null;
+  // People apply on the official website: a line that sends them to MargDisha instead is corrected.
+  const off = (t) => String(t || '').replace(/\b(check|visit|see|read)\s+(the\s+)?Marg\s?Disha(\s+website)?\b/gi, '$1 the official notification').replace(/\s*\b(on|at|from|via|through|in)\s+(the\s+)?Marg\s?Disha(\s+website)?\b/gi, ' on the official website')
+    .replace(/Marg\s?Disha\s*(ద్వారా|లో|వెబ్‌సైట్‌లో|వెబ్‌సైట్)/g, 'అఫీషియల్ వెబ్‌సైట్‌లో').replace(/మార్గ్\s?దిశ\s*(ద్వారా|లో)/g, 'అఫీషియల్ వెబ్‌సైట్‌లో');
+  for (const k of ['hook', 'who', 'check', 'date']) if (L[k]?.say) L[k].say = off(L[k].say);
+  if (L.ask_say) L.ask_say = off(L.ask_say);
   const segments = [
     { scene: 'ask', text: L.ask_say || `${L.ask1} ${L.ask2}` },
     { scene: 'hook', text: L.hook?.say },
