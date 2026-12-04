@@ -9,6 +9,12 @@ const SHOTS = [
   ['girl-point', `A young Indian woman, about 22, college student, excited and urgent, big open smile, pointing up with her index finger towards the empty space above her, looking straight into the camera. ${LOOK}`],
   // Edits of the photos above: the same person, with a dramatic burst behind them and comic shock lines around the head.
   ...['girl-shock', 'boy-shock', 'girl-point'].map((n) => [`${n}-burst`, `Edit this image: keep the same person exactly (same face, expression, hair, clothes, pose, framing and position in the frame). Change ONLY the background into a vivid comic-style radial burst: bright electric-blue and cyan light rays exploding outward from directly behind the person's head, a soft white-yellow glow behind the head, small glowing sparkles. Add a few bold yellow comic "shock" lines (short strokes) radiating around the head. Keep the top 40% of the frame darker blue so white and yellow words stay readable there. No text, no letters, no logos.`, n]),
+  // The same burst photos recoloured for the three colour styles.
+  ...['girl-shock', 'boy-shock'].flatMap((n) => [
+    [`${n}-electric`, `Edit this image: keep the person and pose exactly the same. Recolour ONLY the background: vivid electric blue (#007BFF) light rays bursting from behind the head on a deep blue base, and make the comic shock lines bright yellow (#FFD60A). Keep the top 40% of the frame darker so words stay readable. No text.`, `${n}-burst`],
+    [`${n}-cyan`, `Edit this image: keep the person and pose exactly the same. Recolour ONLY the background: bright cyan / teal (#00B4D8) light rays bursting from behind the head on a deep teal base, with white glowing sparkles; make the comic shock lines white. Keep the top 40% of the frame darker teal so white words stay readable. No text.`, `${n}-burst`],
+    [`${n}-navy`, `Edit this image: keep the person and pose exactly the same. Recolour ONLY the background: dark midnight navy (#0A192F) with subtle light rays behind the head and a warm coral-orange (#FF6B35) glow and rim light behind the head; make the comic shock lines coral orange (#FF6B35). Calm, premium, professional look. Keep the top 40% of the frame dark navy. No text.`, `${n}-burst`],
+  ]),
 ];
 for (const [name, prompt, ref] of SHOTS) {
   if (existsSync(`${out}/${name}.png`)) { console.log(`${name}: already made`); continue; }
