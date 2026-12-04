@@ -12,6 +12,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Start from the photos already made
+        run: |
+          mkdir -p photo-out
+          if git fetch -q origin lively-photo; then git --work-tree=photo-out checkout FETCH_HEAD -- . && git reset -q; fi
+          ls photo-out
       - run: node scripts/shorts/lively/photo.mjs photo-out
         env: { VERTEX_API_KEY: '${{ secrets.VERTEX_API_KEY }}' }
       - name: Save the photos on branch lively-photo
