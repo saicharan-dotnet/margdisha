@@ -46,8 +46,8 @@ async function gemini(prompt) {
   return null;
 }
 
-/** The script prompt. kind: 'new' (new recruitment), 'last' (last date reminder), 'notice' (an official notice, title only). */
-export function scriptPrompt({ facts, kind, when, today }) {
+/** The script prompt. kind: 'new' (new recruitment), 'last' (last date reminder), 'notice' (an official notice, title only), 'guide' (next to a long video; focus = the one part it covers). */
+export function scriptPrompt({ facts, kind, when, today, focus }) {
   const angle = {
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
     last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
@@ -59,7 +59,7 @@ Today is ${today}. Use ONLY the facts below from the official notification. Neve
 
 FACTS:
 ${facts}
-
+${focus ? `\nTHIS SHORT IS ONLY ABOUT: ${focus}\nBuild every scene around this one part (the hook, the big word, the cards and the 3 rows), using the facts above.\n` : ''}
 The Short has these scenes, each with words on screen and one spoken line:
 1. ask: the hook on the first frame. ask1 MUST be one of: ${HOOKS.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${HOOKS.te.map((h) => `"${h}"`).join(', ')}), chosen to fit the news (surprise or worry): "Applied yet?" and "Haven't applied yet?" ONLY when applications are open now; for results, admit cards, interviews, answer keys and schedules use "Did you know?" or "Is it real?!"; for a rule or a common error use "Don't make this mistake!". ask2: the news in at most 34 characters. say: ask1 then ask2, at most 12 words.
 2. hook: total: the total number of posts/vacancies/seats ONLY if the facts give it, else null. big: if total is null, the update in 1 to 3 words, at most 14 characters (e.g. "RESULT OUT", "ADMIT CARD", "APPLY NOW"). kw1: at most 18 characters under it (e.g. "Government jobs"). kw2: 2 or 3 short words, at most 22 characters (e.g. "are open now"). stamp: at most 12 characters (e.g. "RIGHT NOW", "NEW"). say: at most 14 words, stressing the number or the update.
@@ -150,7 +150,7 @@ export async function prepare(o) {
   const P = (n) => path.join(HERE, 'photos', n);
   const bgs = { ask: scene, hook: scene, who: scene, check: P('bg-apply.jpg'), date: P('bg-calendar.jpg'), cta: scene };
   if (o.kind === 'notice') bgs.check = scene;
-  for (const lang of LANGS) {
+  for (const lang of o.langs || LANGS) {
     const d = path.join(o.dir, lang); mkdirSync(d, { recursive: true });
     let job; try { job = toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs, kind: o.kind }); } catch (e) { console.log(`  ${e.message}`); return null; }
     if (o.kind === 'last') job.moods = { ask: 'Sound worried and urgent, like warning a friend who has not applied yet.' };

@@ -12,6 +12,14 @@ on:
       count:
         description: 'Shorts per long video'
         default: '3'
+      english:
+        description: 'English clips cut from the long video'
+        type: boolean
+        default: true
+      telugu:
+        description: 'Telugu Shorts on the same parts'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -54,10 +62,10 @@ jobs:
       - name: Install video tools
         if: steps.pick.outputs.from != ''
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-color-emoji > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
       - name: Write the Shorts and record the voice
-        if: steps.pick.outputs.from != ''
+        if: steps.pick.outputs.from != '' && github.event.inputs.english != 'false'
         env:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
@@ -76,8 +84,20 @@ jobs:
           owner: saicharan-dotnet
           repositories: margdisha-videos
       - name: Render and publish
-        if: steps.pick.outputs.from != ''
+        if: steps.pick.outputs.from != '' && github.event.inputs.english != 'false'
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
         run: |
           bash scripts/explainers/clips-publish.sh
+      - name: Telugu Shorts on the same parts
+        if: steps.pick.outputs.from != '' && github.event.inputs.telugu != 'false'
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          VIDEOS_TOKEN: ${{ secrets.VIDEOS_TOKEN }}
+          FROM: ${{ steps.pick.outputs.from }}
+          COUNT: ${{ github.event.inputs.count || '3' }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          node scripts/explainers/topic-shorts.mjs
+          bash scripts/explainers/topic-publish.sh
