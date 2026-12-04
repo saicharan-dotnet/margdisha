@@ -38,6 +38,8 @@ export function due(alerts, today) {
   for (const a of alerts) {
     if (!a.official || a.expires < today) continue;
     const last = a.expires;
+    // an exam or result update (applications closed): one news Short when it is posted, no last-date Short
+    if (a.update) { if (a.posted <= today && a.posted >= addDays(today, -2)) jobs.push({ a, kind: 'notice' }); continue; }
     if (a.posted <= today && a.posted >= addDays(today, -2) && last > addDays(today, 1)) jobs.push({ a, kind: 'new' });
     if (last === addDays(today, 1) || last === today) jobs.push({ a, kind: 'last', when: last === today ? 'today' : 'tomorrow' });
   }
@@ -52,7 +54,7 @@ const bgFor = (a) => BGS.find(([re]) => re.test(a.company))?.[1] ?? 'job';
 function factsOf(a, kind, when) {
   const roles = a.roles.map((r) => `${r.title}:\n${r.points.map((p) => '- ' + p).join('\n')}`).join('\n\n');
   return `Recruitment: ${a.company} (${a.location})
-${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}${kind === 'last' ? ` (that is ${when})` : ''}
+${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}${kind === 'last' ? ` (that is ${when})` : ''}`}
 ${roles}`;
 }
 
@@ -64,13 +66,13 @@ async function make({ a, kind, when }) {
   const official = a.applyUrl?.url || a.source?.url;
   const guide = guideLink(a);
   const dir = `alert-work/${name}`;
-  const res = await prepare({ id: name, dir, kind, when, facts: factsOf(a, kind, when), today: `${nice(TODAY)} ${TODAY.slice(0, 4)}`,
+  const res = await prepare({ id: name, dir, kind, when, topic: a.topic, facts: factsOf(a, kind, when), today: `${nice(TODAY)} ${TODAY.slice(0, 4)}`,
     fallbackBg: `scripts/shorts/bg/bg-${bgFor(a)}.jpg`,
-    txt: (lang, g) => uploadText({ lang, g, related: kind === 'last' ? 'Pick the first Short you made about this recruitment.' : 'Pick your newest Short on a similar job.',
+    txt: (lang, g) => uploadText({ lang, g, related: kind === 'last' ? 'Pick the first Short you made about this recruitment.' : a.update ? 'Pick your first Short on this recruitment.' : 'Pick your newest Short on a similar job.',
       lines: [...a.roles.flatMap((r) => [`${r.title}:`, ...r.points.map((p) => `• ${p}`), '']),
-        `Apply on the official website: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
+        `${a.update ? 'Official website' : 'Apply on the official website'}: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log(`  ${name}: script came back incomplete, skipped`); return null; }
-  const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;
+  const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : kind === 'notice' ? `📢 Exam update Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;
   return { name, tag: `${kind === 'last' ? 'alertlast' : 'alert'}-${a.id}`, title: label, dir };
 }
 
@@ -85,7 +87,7 @@ function guideLink(a) {
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   mkdirSync('alert-out', { recursive: true });
   let jobs = due(HOT_ALERTS, TODAY);
-  if (ONLY.length) jobs = ONLY.map((x) => { const [id, kind] = x.split(':'); const a = HOT_ALERTS.find((h) => h.id === id); return a && { a, kind: kind || 'new', when: a.expires === TODAY ? 'today' : 'tomorrow' }; }).filter(Boolean);
+  if (ONLY.length) jobs = ONLY.map((x) => { const [id, kind] = x.split(':'); const a = HOT_ALERTS.find((h) => h.id === id); return a && { a, kind: kind || (a.update ? 'notice' : 'new'), when: a.expires === TODAY ? 'today' : 'tomorrow' }; }).filter(Boolean);
   const todo = [];
   for (const j of jobs) {
     const tag = `${j.kind === 'last' ? 'alertlast' : 'alert'}-${j.a.id}`;

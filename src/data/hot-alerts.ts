@@ -24,9 +24,37 @@ export interface HotAlert {
   expires: string;
   /** MargDisha guide page for this job, e.g. job/ap-police (linked from the alert's Short). */
   guide?: string;
+  /** An update on a recruitment whose applications are closed (exam dates, hall tickets, results).
+   *  `expires` is then the last day the update matters (e.g. the last exam day): its Short is a news Short,
+   *  with no "apply" wording and no "last date tomorrow" Short. */
+  update?: boolean;
+  /** Corner badge of the Short's thumbnail, e.g. "AP DSC". */
+  topic?: string;
 }
 
 export const HOT_ALERTS: HotAlert[] = [
+  {
+    // AP DSC 2026 (APTRT-2026) exam dates. Facts agree across Manabadi (updated 3 Dec 2026), KollegeApply (4 Dec 2026),
+    // Testbook and FreeJobAlert (4 Dec 2026): computer based test 20 Dec 2026 to 13 Jan 2027, hall tickets from 14 Dec,
+    // official mock test from 5 Dec, all on tet2dsc.apcfss.in. No post-wise dates or shift times in any source yet;
+    // Manabadi quotes the department that sessions may change with the number of applicants.
+    // tet2dsc.apcfss.in can't be read from this session (blocked); it opened for the 29 Nov alert.
+    id: 'ap-dsc-2026-exam', company: 'AP DSC 2026 · written exam (CBT) dates', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Exam dates', points: [
+        'Computer based test (CBT): 20 Dec 2026 to 13 Jan 2027, in sessions',
+        'Hall tickets: from 14 Dec 2026',
+        'Official mock test: from 5 Dec 2026',
+      ] },
+      { title: 'What to do now', points: [
+        'Practise the official mock test on tet2dsc.apcfss.in to get used to the computer exam',
+        'Download your hall ticket from 14 Dec; it shows your own exam date, session and centre',
+        'Merit for SGT and School Assistant: 80% written exam + 20% TET score',
+      ] },
+    ],
+    source: { label: 'AP DSC website (tet2dsc.apcfss.in)', url: 'https://tet2dsc.apcfss.in/' },
+    official: true, update: true, topic: 'AP DSC', posted: '2026-12-04', expires: '2027-01-13', guide: 'job/ap-dsc',
+  },
   {
     // ASRB Centralized Combined Examination-2026 (F. No. 2(2)/2025-Exam, 11 Nov 2026). Facts agree across Testbook (30 Nov 2026),
     // PW (12 Nov 2026), SarkariJobs (26 Nov 2026) and Biotecnika: 1,254 T-3 + 139 T-4 posts, apply 18 Nov to 17 Dec 2026.

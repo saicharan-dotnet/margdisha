@@ -17,4 +17,9 @@ describe('which alert Shorts are due', () => {
     expect(got).toContain('endstoday:last:today');
     expect(got).not.toContain('ending:new');
   });
+  it('makes one news Short for an exam update and never a last-date Short', () => {
+    const u = { ...a('exam', '2026-12-04', '2027-01-13'), update: true };
+    expect(due([u], '2026-12-04').map((j: { kind: string }) => j.kind)).toEqual(['notice']);
+    expect(due([u], '2027-01-12')).toEqual([]);
+  });
 });
