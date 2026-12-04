@@ -1,0 +1,22 @@
+// Thumbnail photos for lively Shorts (Gemini image model via the Vertex key). No text in the pictures:
+// the words are added by the thumbnail template. Usage: VERTEX_API_KEY=... node scripts/shorts/lively/photo.mjs <outdir>
+import { writeFileSync, mkdirSync } from 'node:fs';
+const out = process.argv[2]; mkdirSync(out, { recursive: true });
+const LOOK = 'Photorealistic, shot on an 85mm lens, sharp focus on the eyes, smooth deep royal-blue studio background with a soft cyan rim light on the hair and shoulders, high contrast, clean and uncluttered. The person is in the lower 60% of the frame, chest-up, slightly right of centre; the top 40% is empty dark blue space. No text, no letters, no logos, no watermark.';
+const SHOTS = [
+  ['girl-shock', `A young Indian woman, about 22, college student in a simple kurta, genuinely surprised: eyebrows raised high, eyes wide, mouth open in an "O", one hand on her cheek, looking straight into the camera. ${LOOK}`],
+  ['boy-shock', `A young Indian man, about 23, in a plain light shirt, shocked and urgent: eyebrows up, eyes wide, mouth open, holding a smartphone towards the camera in one hand, looking straight into the camera. ${LOOK}`],
+  ['girl-point', `A young Indian woman, about 22, college student, excited and urgent, big open smile, pointing up with her index finger towards the empty space above her, looking straight into the camera. ${LOOK}`],
+];
+for (const [name, prompt] of SHOTS) {
+  let ok = false;
+  for (let i = 0; i < 4 && !ok; i++) {
+    const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${process.env.VERTEX_API_KEY}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '9:16' } } }) });
+    const j = await r.json().catch(() => ({}));
+    const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
+    if (img) { writeFileSync(`${out}/${name}.png`, Buffer.from(img, 'base64')); ok = true; console.log(`${name}: ok`); }
+    else { console.log(`${name}: HTTP ${r.status} ${JSON.stringify(j.error?.message ?? j.candidates?.[0]?.finishReason ?? '').slice(0, 200)}`); await new Promise((d) => setTimeout(d, r.status === 429 ? 40000 : 3000)); }
+  }
+}

@@ -1,0 +1,22 @@
+name: Lively Short thumbnail photos (sample)
+on:
+  push:
+    branches: [lively-shorts]
+    paths: ['scripts/shorts/lively/photo.mjs', '.github/workflows/lively-photo.yml']
+permissions:
+  contents: write
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/shorts/lively/photo.mjs photo-out
+        env: { VERTEX_API_KEY: '${{ secrets.VERTEX_API_KEY }}' }
+      - name: Save the photos on branch lively-photo
+        run: |
+          cd photo-out
+          git init -q -b lively-photo && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Thumbnail photos for the lively Short sample"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lively-photo
