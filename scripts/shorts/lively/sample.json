@@ -15,7 +15,7 @@
  "segments": [
   {
    "scene": "ask",
-   "text": "Haven't applied yet? Wait! Watch this before you apply."
+   "text": "Did you know? A huge notification is out!"
   },
   {
    "scene": "hook",
@@ -40,9 +40,9 @@
  ],
  "ui": {
   "tag": "JOB ALERT",
-  "ask1": "Haven't applied yet?",
-  "stop": "WAIT!",
-  "ask2": "Watch this before you apply",
+  "ask1": "Did you know?",
+  "stop": "?",
+  "ask2": "A huge notification is out!",
   "kw1": "Government",
   "kw2": "jobs are open",
   "stamp": "RIGHT NOW",
@@ -69,7 +69,8 @@
   "th2": "1,393",
   "th3": "Govt jobs|ASRB · ICAR",
   "th4": "Last date: 17 Dec",
-  "th5": "Technical Assistant · All India"
+  "th5": "Technical Assistant · All India",
+  "icon": "q"
  },
  "bg": "aurora"
 }

@@ -105,7 +105,7 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 <div id="stage">
  <div class="scene" id="s-ask">
   <div id="ask1" data-t="ask1"></div>
-  <svg id="stop" viewBox="0 0 240 240"><polygon points="70,8 170,8 232,70 232,170 170,232 70,232 8,170 8,70" fill="var(--red,#e01b1b)" stroke="#fff" stroke-width="10"/>
+  <svg id="stop" viewBox="0 0 240 240"><circle id="qc" cx="120" cy="120" r="108" fill="var(--hi)" stroke="#fff" stroke-width="10" style="display:none"/><polygon id="oct" points="70,8 170,8 232,70 232,170 170,232 70,232 8,170 8,70" fill="var(--red,#e01b1b)" stroke="#fff" stroke-width="10"/>
    <text id="stopt" x="120" y="138" text-anchor="middle" font-size="60" fill="#fff"></text></svg>
   <div id="ask2"><span data-t="ask2"></span></div>
  </div>
@@ -177,6 +177,8 @@ window.init=function(job,segs,end){
   document.querySelectorAll('[data-h]').forEach(e=>{e.innerHTML=esc(U[e.dataset.h]??'').replace(/\|/g,'<br>')});
   $('kw2').innerHTML=String(U.kw2).split(' ').map(w=>`<span>${esc(w)}</span>`).join('');
   $('stopt').textContent=U.stop;$('stopt').setAttribute('font-size',U.stop.length>5?44:60);
+  // icon 'q': a yellow circle with a big question mark (for 'Did you know?' hooks) instead of the stop sign
+  if(U.icon==='q'){$('oct').style.display='none';$('qc').style.display='';$('stopt').setAttribute('font-size',170);$('stopt').setAttribute('y',178);$('stopt').setAttribute('fill','#181A1B');}
   $('bars').innerHTML=segs.map((_,i)=>`<div><i id="b${i}"></i></div>`).join('');
   // word timing: each word gets a share of its segment by length (plus a little for a pause after punctuation)
   segs.forEach((s,si)=>{const w=s.text.replace(/Marg Disha/g,'MargDisha').split(/\s+/);const wt=w.map(x=>x.length+2+(/[,.!?]$/.test(x)?3:0));const tot=wt.reduce((a,b)=>a+b,0);
@@ -277,7 +279,7 @@ window.setT=function(t){
   let w=win('ask',t);const lp=ramp(t,END-.4,END-.05);w.in=1;if(lp>0){w.on=true;w.out=1-lp;w.k=0;}show('s-ask',w,-1);
   if(w.on){const k=w.k;rays(t,270,420,(1-w.out)*.8);
     $('ask1').style.transform=`scale(${1+.08*Math.exp(-Math.pow((k-.05)/.12,2))}) translateX(${k>0&&k<.5?Math.sin(k*60)*4*(.5-k)*2:0}px)`;
-    const sw=Math.sin(t*2.2)*7;$('stop').style.transform=`rotate(${sw}deg) scale(${1+.06*Math.sin(t*6)})`;
+    const sw=Math.sin(t*2.2)*7;$('stop').style.transform=U.icon==='q'?`translateY(${-Math.abs(Math.sin(t*4))*22}px) rotate(${sw*1.5}deg) scale(${1+.05*Math.sin(t*8)})`:`rotate(${sw}deg) scale(${1+.06*Math.sin(t*6)})`;
     $('ask2').style.transform=`scale(${1+.05*Math.abs(Math.sin(t*3))})`;}
   // number hook
   w=win('hook',t);show('s-hook',w,1);
