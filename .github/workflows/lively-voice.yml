@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample.json voice-out
+      - run: |
+          node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample.json voice-out/en
+          node scripts/shorts/lively/voice.mjs scripts/shorts/lively/sample-te.json voice-out/te
         env: { GOOGLE_TTS_API_KEY: '${{ secrets.GOOGLE_TTS_API_KEY }}' }
       - name: Save the voice files on branch lively-voice
         run: |
