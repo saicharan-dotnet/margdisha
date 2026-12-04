@@ -87,7 +87,8 @@ Return JSON {"clips": [...]} with one object per part, in the same order:
 }
 
 function guideFor(job) {
-  const r = GUIDE_LINKS.find((x) => x.title && new RegExp(x.title, 'i').test(job.name)) || GUIDE_LINKS.find((x) => x.route.endsWith('/' + job.id));
+  // the topic's own page first: a title rule alone sent APPSC Group 2 to the TGPSC Group 2 page
+  const r = GUIDE_LINKS.find((x) => x.route.endsWith('/' + job.id)) || GUIDE_LINKS.find((x) => x.title && new RegExp(x.title, 'i').test(job.name));
   return r ? `https://margdisha.com/${r.route}` : '';
 }
 
@@ -105,7 +106,7 @@ async function ghAsset(tag, suffix) {
 }
 
 // A long video already published: its scenes from the narration file, the rest from topics.json and the .txt.
-async function jobFromRelease(tag) {
+export async function jobFromRelease(tag) {
   const id = tag.replace(/^explainer-/, '').replace(/-\d{8}-\d{4}$/, '');
   const t = TOPICS.find((x) => x.id === id); if (!t) throw new Error(`unknown topic ${id}`);
   const script = await ghAsset(tag, '-script.txt'); if (!script) throw new Error(`${tag} has no -script.txt`);
