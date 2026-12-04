@@ -1,7 +1,7 @@
 {
  "id": "asrb-te",
  "lang": "te",
- "theme": "red",
+ "theme": "blue",
  "voices": [
   "te-IN-Chirp3-HD-Kore",
   "te-IN-Standard-A"
@@ -72,5 +72,6 @@
   "th4": "చివరి తేదీ: డిసెంబర్ 17",
   "th5": "టెక్నికల్ అసిస్టెంట్ · దేశవ్యాప్తంగా"
  },
- "speed": 1.08
+ "speed": 1.08,
+ "bg": "aurora"
 }

@@ -1,7 +1,7 @@
 {
  "id": "asrb-en",
  "lang": "en",
- "theme": "red",
+ "theme": "blue",
  "voices": [
   "en-IN-Chirp3-HD-Kore"
  ],
@@ -70,5 +70,6 @@
   "th3": "Govt jobs|ASRB · ICAR",
   "th4": "Last date: 17 Dec",
   "th5": "Technical Assistant · All India"
- }
+ },
+ "bg": "aurora"
 }
