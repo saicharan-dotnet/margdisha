@@ -1,0 +1,11 @@
+{
+  "id": "asrb-sample",
+  "theme": "red",
+  "segments": [
+    { "scene": "hook", "text": "1,393 government jobs are open right now!" },
+    { "scene": "who", "text": "ASRB is hiring Technical Assistants for ICAR institutes and Krishi Vigyan Kendras, all over India." },
+    { "scene": "check", "text": "Graduates in agriculture, animal science, fisheries, engineering or IT, aged 21 to 30, can apply." },
+    { "scene": "date", "text": "The last date is 17 December." },
+    { "scene": "cta", "text": "Official link in the description. Subscribe to Marg Disha for daily updates." }
+  ]
+}
