@@ -51,15 +51,21 @@ h2{display:inline-block;margin-top:26px;font-weight:900;font-size:84px;line-heig
 async function picture(idea, aspect, file) {
   if (!process.env.VERTEX_API_KEY || !idea) return false;
   const prompt = `Photorealistic ${aspect === '16:9' ? 'wide 16:9' : '4:3'} photo, bright natural daylight: ${idea}. ${aspect === '16:9' ? 'The top-left area is calm (sky, trees or a plain wall), slightly darker, with nothing important in it. ' : ''}Real place in India, natural people. No text, no letters, no signboards, no flags, no logos, no watermark.`;
-  for (let i = 0; i < 3; i++) {
+  // the last try uses a plain, safe idea in case the written one was refused
+  const safe = aspect === '16:9' ? 'a bright Indian government office campus with green lawns on the left, and a smiling young Indian graduate, about 24, holding a folder, standing chest-up on the right third, looking at the camera'
+    : 'young Indian candidates writing an exam at desks in a bright exam hall';
+  for (let i = 0; i < 4; i++) {
+    const pr = i < 3 ? prompt : prompt.replace(idea, safe);
     const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${process.env.VERTEX_API_KEY}`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: aspect } } }) });
+      signal: AbortSignal.timeout(120000),
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: pr }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: aspect } } }) })
+      .catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
     const j = await r.json().catch(() => ({}));
     const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
     if (img) { fs.writeFileSync(file, Buffer.from(img, 'base64')); return true; }
-    console.log(`  thumbnail picture: ${r.status} ${JSON.stringify(j.error?.message ?? j.candidates?.[0]?.finishReason ?? '').slice(0, 160)}`);
-    await new Promise((d) => setTimeout(d, r.status === 429 ? 40000 : 3000));
+    console.log(`  thumbnail picture: ${r.status} ${JSON.stringify(j.error?.message ?? j.promptFeedback ?? j.candidates?.[0]?.finishReason ?? j.candidates?.[0]?.content?.parts?.[0]?.text ?? '').slice(0, 200)}`);
+    await new Promise((d) => setTimeout(d, r.status === 429 ? 60000 : 5000));
   }
   return false;
 }

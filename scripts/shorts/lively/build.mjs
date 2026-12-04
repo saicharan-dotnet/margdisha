@@ -118,12 +118,12 @@ async function photo(idea, file) {
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${VKEY}`, {
       method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '9:16' } } }) })
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: '9:16' } } }) })
       .catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
     const j = await r.json().catch(() => ({}));
     const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
     if (img) { writeFileSync(file, Buffer.from(img, 'base64')); return true; }
-    console.log(`  photo: ${r.status} ${JSON.stringify(j.error?.message ?? j.candidates?.[0]?.finishReason ?? '').slice(0, 160)}`);
+    console.log(`  photo: ${r.status} ${JSON.stringify(j.error?.message ?? j.promptFeedback ?? j.candidates?.[0]?.finishReason ?? j.candidates?.[0]?.content?.parts?.[0]?.text ?? '').slice(0, 200)}`);
     await new Promise((d) => setTimeout(d, r.status === 429 ? 40000 : 3000));
   }
   return false;
