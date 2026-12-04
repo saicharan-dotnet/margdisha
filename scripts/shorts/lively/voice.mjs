@@ -33,19 +33,19 @@ const dead = new Set();  // engines that failed once are not tried again
 
 async function cloudGemini(model, s) {
   const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${process.env.GOOGLE_TTS_API_KEY}`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
+    method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ input: { prompt: mood(s), text: s.text }, voice: { languageCode: lang, name: job.geminiVoice || 'Kore', modelName: model },
       audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } }) });
-  const j = await res.json();
+  const j = await res.json().catch(() => ({}));
   if (j.audioContent) return Buffer.from(j.audioContent, 'base64');
   throw new Error(`${res.status} ${short(j)}`);
 }
 async function vertexGemini(model, s) {
   const res = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${process.env.VERTEX_API_KEY}`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
+    method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: `${mood(s)}\nSay exactly this, nothing more:\n${s.text}` }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: job.geminiVoice || 'Kore' } } } } }) });
-  const j = await res.json();
+  const j = await res.json().catch(() => ({}));
   const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
   if (part) return wav(Buffer.from(part.inlineData.data, 'base64'), Number(/rate=(\d+)/.exec(part.inlineData.mimeType)?.[1]) || 24000);
   throw new Error(`${res.status} ${short(j)}`);
@@ -58,13 +58,16 @@ const EMOTION = [
 ];
 
 async function plain(s) {
-  for (const name of voices) {
+  for (const name of voices) for (let k = 0; k < 3; k++) {
     const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${process.env.GOOGLE_TTS_API_KEY}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ input: { text: s.text }, voice: { languageCode: lang, name }, audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } }) });
-    const j = await res.json();
+      method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ input: { text: s.text }, voice: { languageCode: lang, name }, audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } }) })
+      .catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
+    const j = await res.json().catch(() => ({}));
     if (j.audioContent) return [name, Buffer.from(j.audioContent, 'base64')];
     console.log(`  ${name}: ${res.status} ${short(j)}`);
+    if (res.status !== 0 && res.status !== 429 && res.status < 500) break;
+    await new Promise((r) => setTimeout(r, 5000));
   }
   throw new Error('no voice worked');
 }
@@ -75,7 +78,7 @@ async function speak(s) {
     for (let k = 0; k < 5; k++) {
       try { return [name, await fn(s)]; } catch (e) {
         console.log(`  ${name}: ${e.message}`);
-        if (e.message.startsWith('429') && k < 4) { await new Promise((r) => setTimeout(r, 20000 * (k + 1))); continue; }
+        if ((e.message.startsWith('429') || !/^\d{3} /.test(e.message)) && k < 4) { await new Promise((r) => setTimeout(r, 20000 * (k + 1))); continue; }
         dead.add(name); break;
       }
     }

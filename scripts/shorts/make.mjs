@@ -114,7 +114,7 @@ const BG = [[/admit|hall ?ticket/i, 'admit'], [/answer ?key/i, 'answerkey'], [/r
 const bgOf = (n) => BG.find(([re]) => re.test(n.title))?.[1] ?? ({ job: 'job', school: 'school', exam: 'exam', scholarship: 'scholarship' }[n.area] || 'job');
 const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 const made = [];
-for (const n of picks) {
+for (const n of picks) try {
   console.log(`- [${n.area}] ${n.title} (${n.source_name})`);
   const g = await gemini(n);
   if (!g) { console.log('  skipped (script failed, will retry next run)'); continue; }
@@ -126,7 +126,7 @@ for (const n of picks) {
       lines: [`Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log('  skipped (lively script failed, will retry next run)'); continue; }
   console.log(`  ok: ${res.g.en.youtube_title}`); made.push(n.id); done.add(n.id);
-}
+} catch (e) { console.log(`  failed (${e.message}), will retry next run`); }
 mkdirSync(STATE.replace(/\/[^/]+$/, ''), { recursive: true });
 writeFileSync(STATE, JSON.stringify([...done].slice(-2000)));
 writeFileSync(`${OUT}/made.json`, JSON.stringify(made));

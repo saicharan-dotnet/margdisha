@@ -30,7 +30,7 @@ async function gemini(prompt) {
   const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4 } };
   for (let i = 0; i < 6; i++) {
     const res = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${MODELS[0]}:generateContent?key=${VKEY}`,
-      { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      { method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
     if ((res.status === 404 || res.status === 400) && MODELS.length > 1) { console.log(`  ${MODELS[0]} not available, trying ${MODELS[1]}`); MODELS.shift(); i--; continue; }
     const j = await res.json().catch(() => ({}));
     const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
@@ -112,8 +112,9 @@ async function photo(idea, file) {
   const prompt = `Photorealistic vertical 9:16 photo: ${idea}. Real place in India, natural people, cinematic light, shallow depth of field, calm and uncluttered, darker at the top and bottom. No text, no letters, no signboards, no logos, no watermark.`;
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${VKEY}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '9:16' } } }) });
+      method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '9:16' } } }) })
+      .catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
     const j = await r.json().catch(() => ({}));
     const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
     if (img) { writeFileSync(file, Buffer.from(img, 'base64')); return true; }
