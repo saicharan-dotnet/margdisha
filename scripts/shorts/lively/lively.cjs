@@ -11,29 +11,31 @@ const work = path.join(outDir, `work-${job.id}`); fs.mkdirSync(work, { recursive
   const V0 = 0.15, GAP = 0.3; let t = V0; const segs = [];
   job.segments.forEach((s, i) => {
     const w = path.join(work, `v${i}.wav`);
-    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(vdir, `seg-${i}.wav`), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', w]);
+    sh('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(vdir, `seg-${i}.wav`), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse' + (job.speed ? `,atempo=${job.speed}` : ''), w]);
     const dur = parseFloat(sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', w]));
     segs.push({ ...s, start: t, dur, wav: w }); t += dur + GAP;
   });
   const END = +(t - GAP + 0.75).toFixed(2); const at = (n) => segs.find((s) => s.scene === n);
   // Background music (scripts/shorts/score.py) and sound effects on the scene changes.
   const music = path.join(work, 'music.wav'), sfx = path.join(work, 'sfx.wav');
-  sh('python3', [path.join(HERE, '..', 'score.py'), String(at('who').start), String(at('cta').start), String(END), music]);
-  const ev = [`thud@${V0}`, `ding@${V0 + 0.75}`, ...segs.slice(1).map((s) => `whoosh@${(s.start - 0.3).toFixed(2)}`),
-    `thud@${(at('date').start + 1.05).toFixed(2)}`, `ding@${(at('date').start + 1.05).toFixed(2)}`, `pop@${(at('cta').start + at('cta').dur * 0.55).toFixed(2)}`,
-    `ding@${(at('cta').start + at('cta').dur * 0.6).toFixed(2)}`];
-  ['who', 'check'].forEach((n) => ev.push(`pop@${(at(n).start + (n === 'who' ? 0.6 : 0.25)).toFixed(2)}`));
-  ev.push(`pop@${(at('check').start + at('check').dur * 0.62).toFixed(2)}`, `pop@${(at('check').start + at('check').dur * 0.86).toFixed(2)}`, `pop@${(at('who').start + 1.3).toFixed(2)}`);
-  sh('python3', [path.join(HERE, 'sfx.py'), sfx, String(END), ...ev]);
+  sh('python3', [path.join(HERE, '..', 'score.py'), String(at('hook').start), String(at('cta').start), String(END), music]);
   // Frames.
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   pg.on('pageerror', (e) => { throw e; });
   await pg.goto('file://' + path.join(HERE, 'lively.html'));
-  await pg.evaluate(([th, s, e]) => window.init(th, s, e), [job.theme || 'red', segs.map(({ wav, ...s }) => s), END]);
+  const dayAt = await pg.evaluate(([j, s, e]) => { window.init(j, s, e); return DAYAT; }, [job, segs.map(({ wav, ...s }) => s), END]);
   await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(500);
   const fr = path.join(work, 'fr'); fs.mkdirSync(fr, { recursive: true }); const N = Math.round(END * 30);
   for (let i = 0; i < N; i++) { await pg.evaluate((x) => window.setT(x), i / 30); await pg.screenshot({ path: path.join(fr, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 }); }
+  await pg.evaluate(() => window.thumb()); await pg.waitForTimeout(200);
+  await pg.screenshot({ path: path.join(outDir, `lively-${job.id}-thumb.jpg`), type: 'jpeg', quality: 92 });
   await b.close();
+  const ev = [`thud@${V0}`, `ding@${(at('hook').start + 0.75).toFixed(2)}`, `thud@${(at('hook').start + 0.75).toFixed(2)}`, ...segs.slice(1).map((s) => `whoosh@${(s.start - 0.3).toFixed(2)}`),
+    `thud@${(at('date').start + dayAt).toFixed(2)}`, `ding@${(at('date').start + dayAt).toFixed(2)}`, `pop@${(at('cta').start + at('cta').dur * 0.55).toFixed(2)}`,
+    `ding@${(at('cta').start + at('cta').dur * 0.6).toFixed(2)}`];
+  ['who', 'check'].forEach((n) => ev.push(`pop@${(at(n).start + (n === 'who' ? 0.6 : 0.25)).toFixed(2)}`));
+  ev.push(`pop@${(at('check').start + at('check').dur * 0.62).toFixed(2)}`, `pop@${(at('check').start + at('check').dur * 0.86).toFixed(2)}`, `pop@${(at('who').start + 1.3).toFixed(2)}`);
+  sh('python3', [path.join(HERE, 'sfx.py'), sfx, String(END), ...ev]);
   // Mix: voice (cleaned and compressed) over music that ducks under it, plus the effects.
   const ins = segs.flatMap((s) => ['-i', s.wav]); const n = segs.length;
   const vv = segs.map((s, i) => `[${i + 3}]adelay=${Math.round(s.start * 1000)}|${Math.round(s.start * 1000)},aresample=44100[s${i}]`).join(';');

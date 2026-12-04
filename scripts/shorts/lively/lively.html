@@ -1,9 +1,10 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Telugu:wght@600;700;800;900&display=block" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:540px;height:960px;overflow:hidden;font-family:'Inter',sans-serif;background:#000;color:#fff}
+html,body{width:540px;height:960px;overflow:hidden;font-family:'Inter','Noto Sans Telugu',sans-serif;background:#000;color:#fff}
+body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 .th-red{--c1:#ff3d2e;--c2:#ff9a3c;--c3:#5b0a1e;--c4:#14060c;--hi:#ffe14d;--ink:#2a0606}
 .th-blue{--c1:#2f8cff;--c2:#38e1ff;--c3:#0b2a6b;--c4:#050b1f;--hi:#ffe14d;--ink:#05163a}
 .th-green{--c1:#21c46b;--c2:#b8f55a;--c3:#0b4a2b;--c4:#04140c;--hi:#ffe14d;--ink:#05301a}
@@ -11,113 +12,142 @@ html,body{width:540px;height:960px;overflow:hidden;font-family:'Inter',sans-seri
 #cv{position:absolute;inset:0}
 #stage{position:absolute;inset:0;transform-origin:270px 420px}
 .scene{position:absolute;inset:0;opacity:0}
-/* top bar */
 #bars{position:absolute;left:18px;right:18px;top:16px;display:flex;gap:6px}
 #bars div{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
 #bars i{display:block;height:100%;width:0;background:#fff;border-radius:3px}
-#brand{position:absolute;left:18px;top:34px;display:flex;align-items:center;gap:8px;font:900 18px 'Inter';letter-spacing:-.2px}
+#brand{position:absolute;left:18px;top:34px;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;letter-spacing:-.2px}
 #brand img{width:30px;height:30px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-#tag{position:absolute;right:18px;top:36px;font:900 13px 'Inter';letter-spacing:1.4px;padding:7px 12px;border-radius:999px;background:var(--hi);color:var(--ink);display:flex;gap:7px;align-items:center}
+#tag{position:absolute;right:18px;top:36px;font-size:13px;font-weight:900;letter-spacing:1.2px;padding:7px 12px;border-radius:999px;background:var(--hi);color:var(--ink);display:flex;gap:7px;align-items:center}
 #tag b{width:8px;height:8px;border-radius:50%;background:#e01b1b}
-/* hook */
-#num{position:absolute;left:0;right:0;top:200px;text-align:center;font:900 164px/1 'Inter';letter-spacing:-6px;
+/* ask: the question hook, on screen from the first frame */
+#ask1{position:absolute;left:20px;right:20px;top:150px;text-align:center;font-size:60px;line-height:1.1;font-weight:900;letter-spacing:-1.5px;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+#stop{position:absolute;left:150px;top:300px;width:240px;height:240px}
+#stop text{font-weight:900}
+#ask2{position:absolute;left:30px;right:30px;top:580px;text-align:center}
+#ask2 span{display:inline-block;font-size:34px;line-height:1.2;font-weight:900;color:var(--ink);background:var(--hi);padding:12px 22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+/* number hook */
+#num{position:absolute;left:0;right:0;top:200px;text-align:center;font-size:164px;line-height:1;font-weight:900;letter-spacing:-6px;
  background:linear-gradient(180deg,#fff 30%,var(--hi));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45))}
-.kw{position:absolute;left:0;right:0;text-align:center;font:900 46px/1 'Inter';letter-spacing:-1px;text-transform:uppercase}
+.kw{position:absolute;left:0;right:0;text-align:center;font-size:46px;line-height:1.1;font-weight:900;letter-spacing:-1px;text-transform:uppercase}
 .kw span{display:inline-block;margin:0 10px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
-#stamp{position:absolute;left:150px;top:548px;width:240px;padding:12px 0;text-align:center;font:900 40px 'Inter';letter-spacing:1px;color:var(--ink);
+#kw1{top:395px}#kw2{top:458px;font-size:44px;color:var(--hi)}
+#stamp{position:absolute;left:130px;width:280px;top:560px;padding:12px 0;text-align:center;font-size:40px;font-weight:900;letter-spacing:1px;color:var(--ink);
  background:var(--hi);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 5px rgba(255,255,255,.9)}
 /* who */
 #asrb{position:absolute;left:0;right:0;top:120px;text-align:center}
-#asrb .big{font:900 92px/1 'Inter';letter-spacing:-3px}
-#asrb .sm{margin-top:8px;font:800 20px 'Inter';color:rgba(255,255,255,.85)}
+#asrb .big{font-size:92px;line-height:1;font-weight:900;letter-spacing:-3px}
+#asrb .sm{margin-top:8px;font-size:20px;font-weight:800;color:rgba(255,255,255,.85)}
 .card{position:absolute;left:30px;right:30px;height:150px;border-radius:24px;padding:18px 20px 18px 112px;
- background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+ background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .card .ic{position:absolute;left:18px;top:34px;width:80px;height:80px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
-.card .t{font:800 23px/1.15 'Inter';margin-top:6px}
-.card .p{margin-top:8px;font:900 48px/1 'Inter';color:var(--hi)}
-.card .p small{font:800 18px 'Inter';color:#fff;margin-left:6px}
+.card .t{font-size:23px;line-height:1.15;font-weight:800;margin-top:6px}
+.card .p{margin-top:8px;font-size:48px;line-height:1;font-weight:900;color:var(--hi)}
+.card .p small{font-size:18px;font-weight:800;color:#fff;margin-left:6px}
 #c1{top:300px}#c2{top:476px}
-#india{position:absolute;left:0;right:0;top:660px;text-align:center;font:900 22px 'Inter'}
+#india{position:absolute;left:0;right:0;top:660px;text-align:center;font-size:22px;font-weight:900}
 #india span{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:var(--ink);border:2px solid var(--hi)}
 /* check */
-#qt{position:absolute;left:0;right:0;top:130px;text-align:center;font:900 52px/1.05 'Inter';letter-spacing:-1.5px}
+#qt{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:50px;line-height:1.1;font-weight:900;letter-spacing:-1.5px}
 .row{position:absolute;left:26px;right:26px;height:132px;border-radius:22px;background:#fff;color:var(--ink);display:flex;align-items:center;gap:16px;padding:0 20px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .row .tk{flex:none;width:62px;height:62px;border-radius:50%;background:var(--c1);display:flex;align-items:center;justify-content:center}
-.row .tx{font:800 22px/1.2 'Inter'}
-.row .tx b{display:block;margin-bottom:3px;font:900 29px/1.1 'Inter';color:var(--c3)}
+.row .tx{font-size:22px;line-height:1.2;font-weight:800}
+.row .tx b{display:block;margin-bottom:3px;font-size:29px;line-height:1.1;font-weight:900;color:var(--c3)}
 #r1{top:240px}#r2{top:396px}#r3{top:552px}
 /* date */
-#lt{position:absolute;left:0;right:0;top:124px;text-align:center;font:900 50px 'Inter';letter-spacing:-1px;text-transform:uppercase}
+#lt{position:absolute;left:0;right:0;top:124px;text-align:center;font-size:50px;font-weight:900;letter-spacing:-1px;text-transform:uppercase}
 #cal{position:absolute;left:105px;top:222px;width:330px;height:370px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-#cal .hd{height:86px;background:var(--c1);color:#fff;font:900 44px/86px 'Inter';text-align:center;letter-spacing:4px}
-#cal .rings{position:absolute;top:-12px;left:60px;right:60px;display:flex;justify-content:space-between}
-#cal .rings i{width:18px;height:40px;border-radius:9px;background:#3a3a3a;border:4px solid #fff}
-#day{height:284px;font-size:190px !important;display:flex;align-items:center;justify-content:center;font:900 170px/1 'Inter';letter-spacing:-8px;color:var(--ink)}
+#cal .hd{height:86px;background:var(--c1);color:#fff;font-size:40px;line-height:86px;font-weight:900;text-align:center;letter-spacing:3px}
+#day{height:284px;display:flex;align-items:center;justify-content:center;font-size:190px;line-height:1;font-weight:900;letter-spacing:-8px;color:var(--ink)}
 #flip{position:absolute;left:0;right:0;top:86px;height:142px;background:linear-gradient(#fff,#eee);transform-origin:50% 100%;border-bottom:2px solid #ddd}
 #ring{position:absolute;left:80px;top:198px;width:380px;height:418px}
-#yr{position:absolute;left:0;right:0;top:650px;text-align:center;font:900 26px 'Inter'}
+#yr{position:absolute;left:0;right:0;top:650px;text-align:center;font-size:24px;font-weight:900}
 #yr span{padding:10px 20px;border-radius:999px;background:var(--hi);color:var(--ink)}
 /* cta */
-#sub{position:absolute;left:85px;top:300px;width:370px;height:104px;border-radius:999px;background:#e62117;display:flex;align-items:center;justify-content:center;gap:12px;
- font:900 34px 'Inter';box-shadow:0 14px 40px rgba(230,33,23,.55)}
+#sub{position:absolute;left:70px;top:300px;width:400px;height:104px;border-radius:999px;background:#e62117;display:flex;align-items:center;justify-content:center;gap:12px;
+ font-size:32px;font-weight:900;box-shadow:0 14px 40px rgba(230,33,23,.55)}
 #sub.done{background:#3d3d3d;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #bell{position:absolute;left:225px;top:150px;width:90px;height:106px;transform-origin:45px 8px}
-#hand{position:absolute;left:330px;top:356px;width:90px;height:110px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
-#desc{position:absolute;left:0;right:0;top:470px;text-align:center;font:800 27px 'Inter'}
+#hand{position:absolute;left:340px;top:356px;width:90px;height:110px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+#desc{position:absolute;left:20px;right:20px;top:470px;text-align:center;font-size:27px;font-weight:800}
 #arrow{position:absolute;left:250px;top:515px;width:40px;height:50px}
 #url{position:absolute;left:0;right:0;top:600px;text-align:center}
-#url span{position:relative;display:inline-block;overflow:hidden;font:900 44px 'Inter';padding:12px 34px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+#url span{position:relative;display:inline-block;overflow:hidden;font-size:44px;font-weight:900;padding:12px 34px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.4)}
 #url i{position:absolute;top:-20px;bottom:-20px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,225,77,.8),transparent);transform:skewX(-20deg)}
 /* captions */
-#cap{position:absolute;left:16px;right:16px;top:770px;height:150px;text-align:center}
-.cw{display:inline-block;margin:0 9px;font:900 40px/1.25 'Inter';text-transform:uppercase;letter-spacing:-.5px;
+#cap{position:absolute;left:16px;right:16px;top:770px;height:160px;text-align:center}
+.cw{display:inline-block;margin:0 9px;font-size:40px;line-height:1.25;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;
  -webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+.te .cw{font-size:36px;line-height:1.35;letter-spacing:0}
+.te .kw{letter-spacing:0}.te #ask1{letter-spacing:0;font-size:54px;line-height:1.25}.te #qt,.te #lt{letter-spacing:0}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* thumbnail */
+#thumb{position:absolute;inset:0;display:none}
+.thumb #thumb{display:block}.thumb #stage,.thumb #cap,.thumb #bars,.thumb #flash,.thumb #tag{display:none}.te #tq span{font-size:42px}
+#tq{position:absolute;left:0;right:0;top:110px;text-align:center}
+#tq span{display:inline-block;transform:rotate(-3deg);font-size:50px;line-height:1.15;font-weight:900;color:var(--ink);background:var(--hi);padding:12px 26px;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#tn{position:absolute;left:0;right:0;top:270px;text-align:center;font-size:190px;line-height:1;font-weight:900;letter-spacing:-8px;background:linear-gradient(180deg,#fff 35%,var(--hi));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55))}
+#tl{position:absolute;left:0;right:0;top:478px;text-align:center;font-size:56px;line-height:1.1;font-weight:900;text-transform:uppercase;text-shadow:0 6px 20px rgba(0,0,0,.6)}
+#tb{position:absolute;left:0;right:0;top:640px;text-align:center}
+#tb span{display:inline-block;font-size:38px;font-weight:900;padding:14px 28px;border-radius:16px;background:#e01b1b;color:#fff;box-shadow:0 0 0 5px #fff,0 14px 34px rgba(0,0,0,.5)}
+#ts{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:26px;font-weight:800;color:rgba(255,255,255,.9)}
 </style></head><body class="th-red">
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="stage">
+ <div class="scene" id="s-ask">
+  <div id="ask1" data-t="ask1"></div>
+  <svg id="stop" viewBox="0 0 240 240"><polygon points="70,8 170,8 232,70 232,170 170,232 70,232 8,170 8,70" fill="#e01b1b" stroke="#fff" stroke-width="10"/>
+   <text id="stopt" x="120" y="138" text-anchor="middle" font-size="60" fill="#fff"></text></svg>
+  <div id="ask2"><span data-t="ask2"></span></div>
+ </div>
  <div class="scene" id="s-hook">
   <div id="num">0</div>
-  <div class="kw" id="kw1" style="top:395px"><span>Government</span></div>
-  <div class="kw" id="kw2" style="top:452px;font-size:44px;color:var(--hi)"><span>jobs</span><span>are</span><span>open</span></div>
-  <div id="stamp">RIGHT NOW</div>
+  <div class="kw" id="kw1"><span data-t="kw1"></span></div>
+  <div class="kw" id="kw2"></div>
+  <div id="stamp" data-t="stamp"></div>
  </div>
  <div class="scene" id="s-who">
-  <div id="asrb"><div class="big">ASRB</div><div class="sm">Agricultural Scientists Recruitment Board</div></div>
+  <div id="asrb"><div class="big" data-t="org"></div><div class="sm" data-t="orgFull"></div></div>
   <div class="card" id="c1"><div class="ic"><svg width="50" height="54" viewBox="0 0 50 54"><path d="M18 3h14M20 3v17L5 46a5 5 0 0 0 4 7h32a5 5 0 0 0 4-7L30 20V3" fill="none" stroke="var(--c1)" stroke-width="5" stroke-linejoin="round"/><path d="M11 38h28l5 9H6z" fill="var(--c1)"/></svg></div>
-   <div class="t">Technical Assistant<br>ICAR institutes</div><div class="p"><span id="n1">0</span><small>posts</small></div></div>
+   <div class="t" data-h="c1"></div><div class="p"><span id="n1">0</span><small data-t="posts"></small></div></div>
   <div class="card" id="c2"><div class="ic"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M27 52V22" stroke="#2f9e44" stroke-width="5" stroke-linecap="round"/><path d="M27 30C27 16 16 8 4 8c0 14 10 22 23 22zM27 24C27 11 37 3 50 3c0 13-9 21-23 21z" fill="#40c057"/></svg></div>
-   <div class="t">Senior Technical Assistant<br>Krishi Vigyan Kendras</div><div class="p"><span id="n2">0</span><small>posts</small></div></div>
-  <div id="india"><span><svg width="18" height="24" viewBox="0 0 18 24"><path d="M9 23S1 13.5 1 8.5a8 8 0 0 1 16 0C17 13.5 9 23 9 23z" fill="var(--hi)"/><circle cx="9" cy="8.5" r="3" fill="var(--ink)"/></svg>All over India</span></div>
+   <div class="t" data-h="c2"></div><div class="p"><span id="n2">0</span><small data-t="posts"></small></div></div>
+  <div id="india"><span><svg width="18" height="24" viewBox="0 0 18 24"><path d="M9 23S1 13.5 1 8.5a8 8 0 0 1 16 0C17 13.5 9 23 9 23z" fill="var(--hi)"/><circle cx="9" cy="8.5" r="3" fill="var(--ink)"/></svg><b data-t="india"></b></span></div>
  </div>
  <div class="scene" id="s-check">
-  <div id="qt">Who can apply?</div>
+  <div id="qt" data-t="qt"></div>
   <div class="row" id="r1"><div class="tk"><svg width="34" height="34" viewBox="0 0 34 34"><path id="t1" d="M6 18l7 7L28 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40"/></svg></div>
-   <div class="tx"><b>Graduates</b>Agriculture, animal science, fisheries, engineering, IT</div></div>
+   <div class="tx"><b data-t="r1b"></b><span data-t="r1s"></span></div></div>
   <div class="row" id="r2"><div class="tk"><svg width="34" height="34" viewBox="0 0 34 34"><path id="t2" d="M6 18l7 7L28 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40"/></svg></div>
-   <div class="tx"><b>Age 21 to 30</b>Extra years for OBC, SC, ST, PwBD</div></div>
+   <div class="tx"><b data-t="r2b"></b><span data-t="r2s"></span></div></div>
   <div class="row" id="r3"><div class="tk"><svg width="34" height="34" viewBox="0 0 34 34"><path id="t3" d="M6 18l7 7L28 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40"/></svg></div>
-   <div class="tx"><b>Apply online</b>No interview: prelims, then mains</div></div>
+   <div class="tx"><b data-t="r3b"></b><span data-t="r3s"></span></div></div>
  </div>
  <div class="scene" id="s-date">
-  <div id="lt">Last date</div>
+  <div id="lt" data-t="lt"></div>
   <svg id="ring" viewBox="0 0 380 418"><rect x="6" y="6" width="368" height="406" rx="42" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/>
    <rect id="ringp" x="6" y="6" width="368" height="406" rx="42" fill="none" stroke="var(--hi)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
-  <div id="cal"><div class="hd">DEC</div><div id="day">1</div><div id="flip"></div></div>
-  <div id="yr"><span>17 December 2026, 11:59 PM</span></div>
+  <div id="cal"><div class="hd" data-t="mon"></div><div id="day">1</div><div id="flip"></div></div>
+  <div id="yr"><span data-t="yr"></span></div>
  </div>
  <div class="scene" id="s-cta">
   <svg id="bell" viewBox="0 0 68 80"><path d="M34 8c-14 0-22 11-22 24v16l-8 10h60l-8-10V32C56 19 48 8 34 8z" fill="var(--hi)"/><circle cx="34" cy="6" r="5" fill="var(--hi)"/><circle id="clap" cx="34" cy="66" r="9" fill="var(--hi)"/></svg>
-  <div id="sub"><svg width="40" height="30" viewBox="0 0 40 30"><rect width="40" height="30" rx="8" fill="#fff"/><path d="M16 8l11 7-11 7z" fill="#e62117"/></svg><span id="subt">SUBSCRIBE</span></div>
+  <div id="sub"><svg width="40" height="30" viewBox="0 0 40 30"><rect width="40" height="30" rx="8" fill="#fff"/><path d="M16 8l11 7-11 7z" fill="#e62117"/></svg><span id="subt"></span></div>
   <svg id="hand" viewBox="0 0 90 110"><path d="M30 8a8 8 0 0 1 16 0v38l4-2a8 8 0 0 1 10 4l2-1a8 8 0 0 1 10 5l2-1a8 8 0 0 1 10 6v22c0 18-12 30-30 30H44C28 109 16 96 12 82L4 58a8 8 0 0 1 14-6l12 14z" fill="#ffd7b0" stroke="#2a1a10" stroke-width="3"/></svg>
-  <div id="desc">Official link in the description</div>
+  <div id="desc" data-t="desc"></div>
   <svg id="arrow" viewBox="0 0 40 50"><path d="M20 4v36M6 28l14 16 14-16" fill="none" stroke="var(--hi)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <div id="url"><span>margdisha.com<i id="shine"></i></span></div>
  </div>
 </div>
+<div id="thumb">
+ <div id="tq"><span data-t="th1"></span></div>
+ <div id="tn" data-t="th2"></div>
+ <div id="tl" data-h="th3"></div>
+ <div id="tb"><span data-t="th4"></span></div>
+ <div id="ts" data-t="th5"></div>
+</div>
 <div id="bars"></div>
 <div id="brand"><img src="../logo.png">MargDisha</div>
-<div id="tag"><b id="dot"></b>JOB ALERT</div>
+<div id="tag"><b id="dot"></b><span data-t="tag"></span></div>
 <div id="cap"></div>
 <div id="flash"></div>
 <script>
@@ -127,22 +157,26 @@ const ramp=(t,a,b)=>cl((t-a)/(b-a));
 const out=x=>1-Math.pow(1-cl(x),3);
 const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const elastic=x=>{x=cl(x);return x===0||x===1?x:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
-const fmt=n=>Math.round(n).toLocaleString('en-IN');
-let S=[],END=10,W=[],PAL={};
-// segs: [{scene,text,start,dur}] with start/dur in seconds of the final video
-window.init=function(theme,segs,end){
-  document.body.className='th-'+theme;END=end;S=segs;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=[],END=10,W=[],PAL={},U={},N={},DAYAT=1.0;
+// ui: on-screen words (English or Telugu); nums: {total,p1,p2,day}; segs: [{scene,text,start,dur}] in seconds
+window.init=function(job,segs,end){
+  U=job.ui;N=job.nums;document.body.className='th-'+(job.theme||'red')+(job.lang==='te'?' te':'');END=end;S=segs;
   const cs=getComputedStyle(document.body);for(const k of ['c1','c2','c3','c4','hi'])PAL[k]=cs.getPropertyValue('--'+k).trim();
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=U[e.dataset.t]??''});
+  document.querySelectorAll('[data-h]').forEach(e=>{e.innerHTML=esc(U[e.dataset.h]??'').replace(/\|/g,'<br>')});
+  $('kw2').innerHTML=String(U.kw2).split(' ').map(w=>`<span>${esc(w)}</span>`).join('');
+  $('stopt').textContent=U.stop;$('stopt').setAttribute('font-size',U.stop.length>5?44:60);
   $('bars').innerHTML=segs.map((_,i)=>`<div><i id="b${i}"></i></div>`).join('');
-  // word timing: each word gets a share of its segment by length (plus a little for the gap after it)
+  // word timing: each word gets a share of its segment by length (plus a little for a pause after punctuation)
   segs.forEach((s,si)=>{const w=s.text.replace(/Marg Disha/g,'MargDisha').split(/\s+/);const wt=w.map(x=>x.length+2+(/[,.!?]$/.test(x)?3:0));const tot=wt.reduce((a,b)=>a+b,0);
     let t=s.start;w.forEach((x,i)=>{const d=s.dur*wt[i]/tot;W.push({w:x.replace(/[,.!?]$/,''),t0:t,t1:t+d,seg:si});t+=d;});});
-  // caption lines: up to 3 words, never across segments
+  // the calendar lands on the date when the date is spoken
+  const ds=segs.findIndex(s=>s.scene==='date');const dw=W.find(x=>x.seg===ds&&new RegExp(N.day).test(x.w));DAYAT=dw?Math.max(.6,dw.t0-segs[ds].start):1.0;
   const lines=[];let cur=[];W.forEach((x,i)=>{if(cur.length&&(cur.length>=3||W[cur[0]].seg!==x.seg)){lines.push(cur);cur=[];}cur.push(i);});if(cur.length)lines.push(cur);
   window.LINES=lines;
 };
 const seg=n=>S.find(s=>s.scene===n);
-// background: two drifting glows, sliding diagonal stripes and rising sparks
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const SP=[...Array(60)].map(()=>({x:rnd()*540,y:rnd()*960,v:20+rnd()*50,r:1+rnd()*2.5,ph:rnd()*6.28}));
 const CF=[...Array(80)].map(()=>({a:rnd()*6.28,v:250+rnd()*420,r:4+rnd()*6,c:rnd(),s:rnd()*12-6}));
@@ -162,66 +196,69 @@ function rays(t,x,y,a){cx.save();cx.translate(x,y);cx.rotate(t*.35);cx.globalAlp
 function confetti(t,t0,x,y){const k=t-t0;if(k<0||k>2.2)return;const cols=[PAL.hi,'#fff',PAL.c2,PAL.c1];
   for(const p of CF){const px=x+Math.cos(p.a)*p.v*k*.9,py=y+Math.sin(p.a)*p.v*k*.9+260*k*k;cx.save();cx.translate(px,py);cx.rotate(p.s*k);
     cx.globalAlpha=cl(1-k/2.2);cx.fillStyle=cols[Math.floor(p.c*4)];cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore();}cx.globalAlpha=1;}
-// a scene is visible from a little before its voice starts until the next one takes over
 function win(name,t){const s=seg(name),i=S.indexOf(s),nx=S[i+1];const a=s.start-.18,b=nx?nx.start-.18:END;
   return {s,k:t-s.start,in:out(ramp(t,a,a+.32)),out:nx?ramp(t,b-.02,b+.25):0,on:t>=a-.01&&t<=b+.3};}
 function show(id,w,dir){const e=$(id);const v=w.in*(1-w.out);e.style.opacity=w.on?v:0;
   const dx=(1-w.in)*dir*140-w.out*dir*-160, sc=.9+.1*w.in+.08*w.out;e.style.transform=`translateX(${dx}px) scale(${sc})`;}
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
 window.setT=function(t){
   bg(t);
-  // story bars
   S.forEach((s,i)=>{const nx=S[i+1];const e=nx?nx.start:END;$('b'+i).style.width=(ramp(t,s.start,e)*100)+'%';});
   $('dot').style.opacity=.3+.7*Math.abs(Math.sin(t*5));
-  // hook
-  // The hook is fully on screen from the first frame (viewers decide in the first second), and comes back in the
-  // last 0.4 s so the replay starts without a jump. Motion comes from the punch, rays, confetti and the stamp.
-  let w=win('hook',t);const lp=ramp(t,END-.4,END-.05);w.in=1;if(lp>0){w.on=true;w.out=1-lp;w.k=-1;}show('s-hook',w,-1);
-  if(w.on){const k=w.k;rays(t,270,240,1-w.out);
-    const punch=1+.16*Math.exp(-Math.pow((k-.1)/.12,2))+.1*Math.exp(-Math.pow((k-.75)/.1,2));$('num').style.transform=`scale(${punch})`;
-    $('num').textContent='1,393';
-    $('kw1').style.transform=`translateX(${Math.sin(k*2.5)*6}px)`;
-    [...$('kw2').children].forEach((e,i)=>{const a=1+.25*Math.exp(-Math.pow((k-.35-i*.12)/.08,2));e.style.transform=`scale(${a}) translateY(${(1-a)*20}px)`;});
-    const st=ramp(k,1.0,1.3);$('stamp').style.opacity=st;$('stamp').style.transform=`rotate(${-8+(1-out(st))*-25}deg) scale(${2.2-1.2*out(st)})`;
-    confetti(t,seg('hook').start+.75,270,240);}
+  // ask: the question is on screen from the first frame, and returns in the last 0.4 s so the loop has no jump
+  let w=win('ask',t);const lp=ramp(t,END-.4,END-.05);w.in=1;if(lp>0){w.on=true;w.out=1-lp;w.k=0;}show('s-ask',w,-1);
+  if(w.on){const k=w.k;rays(t,270,420,(1-w.out)*.8);
+    $('ask1').style.transform=`scale(${1+.08*Math.exp(-Math.pow((k-.05)/.12,2))}) translateX(${k>0&&k<.5?Math.sin(k*60)*4*(.5-k)*2:0}px)`;
+    const sw=Math.sin(t*2.2)*7;$('stop').style.transform=`rotate(${sw}deg) scale(${1+.06*Math.sin(t*6)})`;
+    $('ask2').style.transform=`scale(${1+.05*Math.abs(Math.sin(t*3))})`;}
+  // number hook
+  w=win('hook',t);show('s-hook',w,1);
+  if(w.on){const k=w.k;rays(t,270,280,w.in*(1-w.out));
+    $('num').textContent=fmt(N.total*out(ramp(k,-.1,.7)));
+    const punch=1+.18*Math.exp(-Math.pow((k-.75)/.12,2));$('num').style.transform=`scale(${(.6+.4*back(ramp(k,-.2,.25)))*punch})`;
+    $('kw1').style.transform=`translateY(${(1-back(ramp(k,.25,.6)))*60}px)`;$('kw1').style.opacity=ramp(k,.25,.4);
+    [...$('kw2').children].forEach((e,i)=>{const a=ramp(k,.55+i*.14,.8+i*.14);e.style.opacity=a;e.style.transform=`scale(${.3+.7*back(a)})`;});
+    const st=ramp(k,1.15,1.45);$('stamp').style.opacity=st;$('stamp').style.transform=`rotate(${-8+(1-out(st))*-25}deg) scale(${2.2-1.2*out(st)})`;
+    confetti(t,w.s.start+.75,270,280);}
   // who
-  w=win('who',t);show('s-who',w,1);
+  w=win('who',t);show('s-who',w,-1);
   if(w.on){const k=w.k;const big=$('asrb').firstElementChild;big.style.letterSpacing=(-3+14*(1-out(ramp(k,0,.5))))+'px';$('asrb').style.opacity=ramp(k,-.1,.25);
     const c1=back(ramp(k,.5,.95)),c2=back(ramp(k,1.2,1.65));
     $('c1').style.transform=`translateX(${(1-c1)*-560}px) rotate(${(1-c1)*-6}deg)`;$('c2').style.transform=`translateX(${(1-c2)*560}px) rotate(${(1-c2)*6}deg)`;
-    $('n1').textContent=fmt(1254*out(ramp(k,.7,1.6)));$('n2').textContent=fmt(139*out(ramp(k,1.4,2.2)));
+    $('n1').textContent=fmt(N.p1*out(ramp(k,.7,1.6)));$('n2').textContent=fmt(N.p2*out(ramp(k,1.4,2.2)));
     const ia=elastic(ramp(k,2.2,3.2));$('india').style.opacity=ramp(k,2.2,2.4);$('india').style.transform=`scale(${ia})`;}
   // check
-  w=win('check',t);show('s-check',w,-1);
+  w=win('check',t);show('s-check',w,1);
   if(w.on){const k=w.k,d=w.s.dur;$('qt').style.transform=`scale(${.6+.4*back(ramp(k,-.15,.3))})`;
-    [['r1','t1',.25],['r2','t2',d*.62],['r3','t3',d*.86]].forEach(([r,tk,at])=>{const a=back(ramp(k,at-.3,at+.1));$(r).style.opacity=ramp(k,at-.3,at-.15);
+    [['r1','t1',.25],['r2','t2',d*.55],['r3','t3',d*.8]].forEach(([r,tk,at])=>{const a=back(ramp(k,at-.3,at+.1));$(r).style.opacity=ramp(k,at-.3,at-.15);
       $(r).style.transform=`translateY(${(1-a)*80}px) scale(${.85+.15*a})`;$(tk).style.strokeDashoffset=40*(1-out(ramp(k,at,at+.35)));});}
   // date
-  w=win('date',t);show('s-date',w,1);
-  if(w.on){const k=w.k;$('lt').style.transform=`scale(${.5+.5*back(ramp(k,-.15,.25))})`;
-    const f=cl((k+.1)/1.1),day=Math.max(1,Math.min(17,1+Math.floor(16*out(f))));$('day').textContent=day;
+  w=win('date',t);show('s-date',w,-1);
+  if(w.on){const k=w.k,L=DAYAT;$('lt').style.transform=`scale(${.5+.5*back(ramp(k,-.15,.25))})`;
+    const f=cl((k+.1)/(L+.1)),day=Math.max(1,Math.min(N.day,1+Math.floor((N.day-1)*out(f))));$('day').textContent=day;
     const fp=((k+.1)*15.5)%1;$('flip').style.transform=`rotateX(${f<1?fp*90:90}deg)`;$('flip').style.opacity=f<1?1-fp:0;
-    const sh=k>1.05&&k<1.5?Math.sin(k*70)*6*(1.5-k)*2:0;$('cal').style.transform=`rotate(${sh}deg) scale(${1+.1*Math.exp(-Math.pow((k-1.05)/.1,2))})`;
-    $('ringp').style.strokeDashoffset=100*(1-out(ramp(k,0,1.2)));
-    $('yr').style.opacity=ramp(k,1,1.2);$('yr').style.transform=`translateY(${(1-out(ramp(k,1,1.3)))*30}px)`;
-    if(k>1.05)confetti(t,w.s.start+1.05,270,360);}
+    const sh=k>L&&k<L+.45?Math.sin(k*70)*6*(L+.45-k)*2:0;$('cal').style.transform=`rotate(${sh}deg) scale(${1+.1*Math.exp(-Math.pow((k-L)/.1,2))})`;
+    $('ringp').style.strokeDashoffset=100*(1-out(ramp(k,0,L+.2)));
+    $('yr').style.opacity=ramp(k,L,L+.2);$('yr').style.transform=`translateY(${(1-out(ramp(k,L,L+.3)))*30}px)`;
+    if(k>L)confetti(t,w.s.start+L,270,360);}
   // cta
-  w=win('cta',t);show('s-cta',w,-1);
+  w=win('cta',t);show('s-cta',w,1);
   if(w.on){const k=w.k,d=w.s.dur,tap=d*.55;
     const hp=out(ramp(k,tap-.9,tap-.15));$('hand').style.transform=`translate(${(1-hp)*160}px,${(1-hp)*260}px) scale(${k>tap-.15&&k<tap+.1?.88:1})`;$('hand').style.opacity=ramp(k,tap-.9,tap-.7)*(1-ramp(k,tap+.5,tap+.8));
-    const done=k>=tap;$('sub').className=done?'done':'';$('subt').textContent=done?'SUBSCRIBED ✓':'SUBSCRIBE';
+    const done=k>=tap;$('sub').className=done?'done':'';$('subt').textContent=done?U.subd:U.sub;
     $('sub').style.transform=`scale(${(.5+.5*back(ramp(k,-.15,.25)))*(k>tap-.05&&k<tap+.12?.92:1)*(done?1+.08*Math.exp(-Math.pow((k-tap-.15)/.1,2)):1)})`;
     const sw=done?Math.sin((k-tap)*16)*28*Math.exp(-(k-tap)*1.6):Math.sin(k*3)*4;$('bell').style.transform=`rotate(${sw}deg)`;$('clap').setAttribute('cx',34-sw*.4);
     $('desc').style.opacity=ramp(k,.1,.35);$('arrow').style.opacity=ramp(k,.2,.4);$('arrow').style.transform=`translateY(${Math.abs(Math.sin(k*5))*12}px)`;
     const u=back(ramp(k,.35,.75));$('url').style.opacity=ramp(k,.35,.5);$('url').style.transform=`scale(${.4+.6*u})`;$('shine').style.left=(-80+((k*.8)%1.6)*300)+'px';
     if(done)confetti(t,w.s.start+tap,270,300);}
-  // seamless loop: the last 0.35 s crossfades to the first frame's look
   if(lp>0){$('s-cta').style.opacity=Math.min(+$('s-cta').style.opacity,1-lp);}
   // captions: the current line, each word pops in when spoken, the spoken word is yellow
   const L=window.LINES.find(l=>t>=W[l[0]].t0-.05&&t<W[l[l.length-1]].t1+.15&&!(t>=END-.4));
   $('cap').innerHTML=L?L.map(i=>{const x=W[i],a=ramp(t,x.t0-.06,x.t0+.08),now=t>=x.t0&&t<x.t1+.05;
-    return `<span class="cw" style="opacity:${a};transform:scale(${(.6+.4*back(a))*(now?1.12:1)}) rotate(${now?-2:0}deg);color:${now?PAL.hi:'#fff'}">${x.w.replace(/[&<>]/g,'')}</span>`;}).join(' '):'';
-  // camera punch on each new scene
-  const pk=S.reduce((m,s)=>m+Math.exp(-Math.pow((t-s.start-.05)/.09,2)),0);$('stage').style.transform=`scale(${1+.035*pk})`;
-  $('flash').style.opacity=.35*Math.exp(-Math.pow((t-seg('hook').start-.75)/.08,2))+.25*Math.exp(-Math.pow((t-seg('date').start-1.05)/.07,2));
+    return `<span class="cw" style="opacity:${a};transform:scale(${(.6+.4*back(a))*(now?1.12:1)}) rotate(${now?-2:0}deg);color:${now?PAL.hi:'#fff'}">${esc(x.w)}</span>`;}).join(' '):'';
+  const pk=S.reduce((m,s)=>m+(s.scene==='ask'?0:Math.exp(-Math.pow((t-s.start-.05)/.09,2))),0);$('stage').style.transform=`scale(${1+.035*pk})`;
+  $('flash').style.opacity=.35*Math.exp(-Math.pow((t-seg('hook').start-.75)/.08,2))+.25*Math.exp(-Math.pow((t-seg('date').start-DAYAT)/.07,2));
 };
+// Thumbnail: one still with the question, the big number, the job and the last date.
+window.thumb=function(){document.body.classList.add('thumb');cx.setTransform(2,0,0,2,0,0);bg(1.3);rays(1.3,270,360,1);};
 </script></body></html>
