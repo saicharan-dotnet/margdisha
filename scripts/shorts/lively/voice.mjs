@@ -4,12 +4,10 @@
 // (surprise for the hook, worry for the last date...). The mood comes from the segment's "mood" or its scene.
 // If no Gemini voice works, the plain voice is used, so a Short is never left without sound.
 // Usage: GOOGLE_TTS_API_KEY=... VERTEX_API_KEY=... node scripts/shorts/lively/voice.mjs <script.json> <outdir>
+// Also used as a module: record(job, outDir) (scripts/shorts/lively/build.mjs).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-const [file, out] = process.argv.slice(2);
-const job = JSON.parse(readFileSync(file, 'utf8'));
-const voices = job.voices || ['en-IN-Chirp3-HD-Kore'];
-const lang = job.languageCode || 'en-IN';
-mkdirSync(out, { recursive: true });
+import { pathToFileURL } from 'node:url';
+let job, voices, lang;
 
 const SPEAKER = 'You are a young Indian woman presenting a fast YouTube Short about government jobs. ';
 const MOODS = {
@@ -20,7 +18,7 @@ const MOODS = {
   date: 'Sound urgent and a little worried, like warning a friend not to miss the deadline.',
   cta: 'Sound warm and upbeat, smiling as you speak.',
 };
-const mood = (s) => SPEAKER + (s.mood || MOODS[s.scene] || MOODS.who) + (lang.startsWith('te') ? ' Speak natural spoken Telugu.' : ' Use a natural Indian English accent.');
+const mood = (s) => SPEAKER + (s.mood || job.moods?.[s.scene] || MOODS[s.scene] || MOODS.who) + (lang.startsWith('te') ? ' Speak natural spoken Telugu.' : ' Use a natural Indian English accent.');
 
 // a WAV header around raw 16-bit mono PCM (the Gemini model on Vertex returns bare PCM)
 function wav(pcm, rate = 24000) {
@@ -31,7 +29,7 @@ function wav(pcm, rate = 24000) {
   return Buffer.concat([h, pcm]);
 }
 const short = (j) => JSON.stringify(j.error?.message ?? j).slice(0, 180);
-let dead = new Set();  // engines that failed once are not tried again
+const dead = new Set();  // engines that failed once are not tried again
 
 async function cloudGemini(model, s) {
   const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${process.env.GOOGLE_TTS_API_KEY}`, {
@@ -84,8 +82,18 @@ async function speak(s) {
   }
   return plain(s);
 }
-for (const [i, s] of job.segments.entries()) {
-  const [name, audio] = await speak(s);
-  writeFileSync(`${out}/seg-${i}.wav`, audio);
-  console.log(`seg-${i}.wav (${name})  ${s.text}`);
+export async function record(j, out) {
+  job = j; voices = job.voices || ['en-IN-Chirp3-HD-Kore']; lang = job.languageCode || 'en-IN';
+  mkdirSync(out, { recursive: true });
+  const used = [];
+  for (const [i, s] of job.segments.entries()) {
+    const [name, audio] = await speak(s);
+    writeFileSync(`${out}/seg-${i}.wav`, audio); used.push(name);
+    console.log(`  seg-${i}.wav (${name})  ${s.text}`);
+  }
+  return used;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [file, out] = process.argv.slice(2);
+  await record(JSON.parse(readFileSync(file, 'utf8')), out);
 }

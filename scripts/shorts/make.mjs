@@ -1,7 +1,8 @@
-// Daily notice Shorts, step 1: pick the newest official notices, write a short script for each with Gemini,
-// and record the voiceover with Google Text-to-Speech. Output: shorts-out/<id>/{job.json,voice.wav}.
+// Daily notice Shorts, step 1: pick the newest official notices, check with Gemini that each is worth a Short,
+// then prepare a lively Short in English and Telugu (scripts/shorts/lively/build.mjs). Output: shorts-out/<id>/{en,te}/.
 // Facts come only from the notice title and source; the script never adds dates, numbers or promises.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { prepare, uploadText } from './lively/build.mjs';
 
 const SB = 'https://rimsuaeqnxntgfmbicyb.supabase.co';
 const PUB = 'sb_publishable_DsgrdpIRi7RHuOwtqi6RWw_vC7uRw91'; // public read key, same one the website uses
@@ -105,46 +106,26 @@ async function gemini(n) {
   }
   return null;
 }
-async function speak(text) {
-  const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${TTS}`, { method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ input: { text }, voice: { languageCode: 'en-IN', name: VOICE }, audioConfig: { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 } }) });
-  const j = await res.json().catch(() => ({}));
-  if (!j.audioContent) console.log('  tts', res.status, JSON.stringify(j.error?.message ?? '').slice(0, 160));
-  return j.audioContent ? Buffer.from(j.audioContent, 'base64') : null;
-}
-const cut = (s, n) => String(s ?? '').trim().slice(0, n);
 // Gemini sometimes returns a list as one string ("a, b, c"): accept both.
 const list = (v) => (Array.isArray(v) ? v : String(v ?? '').split(/[,\n]+|\s+(?=#)/)).map((x) => String(x).replace(/^#/, '').trim()).filter(Boolean);
+// The Short itself is a lively Short in English and Telugu (scripts/shorts/lively/build.mjs): script from the notice,
+// expressive voice, a photo of the workplace or exam. This first Gemini call only decides if the notice is worth a Short.
+const BG = [[/admit|hall ?ticket/i, 'admit'], [/answer ?key/i, 'answerkey'], [/result|merit|selected|marks/i, 'result'], [/police|constable/i, 'police'], [/rail|rrb/i, 'railway'], [/bank|ibps|sbi/i, 'bank']];
+const bgOf = (n) => BG.find(([re]) => re.test(n.title))?.[1] ?? ({ job: 'job', school: 'school', exam: 'exam', scholarship: 'scholarship' }[n.area] || 'job');
+const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 const made = [];
 for (const n of picks) {
   console.log(`- [${n.area}] ${n.title} (${n.source_name})`);
   const g = await gemini(n);
   if (!g) { console.log('  skipped (script failed, will retry next run)'); continue; }
   if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); continue; }
-  if (!String(g.youtube_title || '').trim() || !String(g.voiceover || '').trim() || !String(g.name || '').trim() || !String(g.summary || '').trim()) { console.log('  skipped (script came back incomplete, will retry next run)'); continue; }
-  let vo = String(g.voiceover || '').trim();
-  const ENDING = 'Official link in the description. Subscribe to Marg Disha for daily updates.';
-  if (!vo.endsWith(ENDING)) vo = vo.replace(/(?:[^.!?]*(?:Marg Disha|description)[^.!?]*[.!]?\s*)+$/i, '').trim().replace(/[.!]?$/, '.') + ' ' + ENDING;
-  if (vo.split(/\s+/).length > 48) { console.log('  skipped (voiceover too long)'); continue; }
-  const audio = TTS ? await speak(vo) : null;
-  if (!audio) { console.log('  skipped (no voice)'); continue; }
-  const dir = `${OUT}/${n.id}`; mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/voice.wav`, audio);
-  // No #Shorts in the title: YouTube already knows it is a Short, and the space is better spent on search words.
-  const title = cut(String(g.youtube_title).replace(/\s*#\w+/g, ''), 70);
-  const tags = [...new Set(['MargDisha', ...list(g.tags)])].slice(0, 12);
-  // The official link and the website go in the description (the channel is verified, so links are allowed).
   const guide = guideLink(n);
-  const description = [cut(g.summary, 400), '', `Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com', '',
-    'MargDisha collects official notices and links you to the official website for free. Always read the full official notification before applying. We do not guarantee selection or admission.', '',
-    'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '',
-    // YouTube shows the first three hashtags above the title, so the most specific ones go first.
-    [...new Set([...list(g.hashtags).map((h) => h.replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3), 'MargDisha'])].map((h) => '#' + h).join(' ')].join('\n');
-  const pinned = cut(g.pinned_comment, 140) || 'Which exam are you preparing for? Tell us in the comments 👇';
-  const job = { id: n.id, area: n.area, areaLabel: AREA[n.area] || 'Updates', source: n.source_name, noticeTitle: n.title, url: openUrl(n.url),
-    name: cut(g.name, 24), badge: cut(g.badge, 20), hook: cut(g.hook, 40), update: cut(g.update, 90), voiceover: vo, title, description, tags, pinned };
-  writeFileSync(`${dir}/job.json`, JSON.stringify(job, null, 2));
-  console.log(`  ok: ${title}`); made.push(n.id); done.add(n.id);
+  const res = await prepare({ id: `short-${n.id}`, dir: `${OUT}/${n.id}`, kind: 'notice', today, fallbackBg: `scripts/shorts/bg/bg-${bgOf(n)}.jpg`,
+    facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\nFirst seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+    txt: (lang, s) => uploadText({ lang, g: { ...s, hashtags: s.hashtags?.length ? s.hashtags : list(g.hashtags) }, related: 'Pick your newest Short on a similar exam or job.',
+      lines: [`Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
+  if (!res) { console.log('  skipped (lively script failed, will retry next run)'); continue; }
+  console.log(`  ok: ${res.g.en.youtube_title}`); made.push(n.id); done.add(n.id);
 }
 mkdirSync(STATE.replace(/\/[^/]+$/, ''), { recursive: true });
 writeFileSync(STATE, JSON.stringify([...done].slice(-2000)));

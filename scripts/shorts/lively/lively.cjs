@@ -32,7 +32,7 @@ const work = path.join(outDir, `work-${job.id}`); fs.mkdirSync(work, { recursive
   await pg.screenshot({ path: path.join(outDir, `lively-${job.id}-thumb.jpg`), type: 'jpeg', quality: 92 });
   await b.close();
   const ev = [`thud@${V0}`, `ding@${(at('hook').start + 0.75).toFixed(2)}`, `thud@${(at('hook').start + 0.75).toFixed(2)}`, ...segs.slice(1).map((s) => `whoosh@${(s.start - 0.3).toFixed(2)}`),
-    `thud@${(at('date').start + dayAt).toFixed(2)}`, `ding@${(at('date').start + dayAt).toFixed(2)}`, `pop@${(at('cta').start + at('cta').dur * 0.55).toFixed(2)}`,
+    ...(at('date') ? [`thud@${(at('date').start + dayAt).toFixed(2)}`, `ding@${(at('date').start + dayAt).toFixed(2)}`] : []), `pop@${(at('cta').start + at('cta').dur * 0.55).toFixed(2)}`,
     `ding@${(at('cta').start + at('cta').dur * 0.6).toFixed(2)}`];
   ['who', 'check'].forEach((n) => ev.push(`pop@${(at(n).start + (n === 'who' ? 0.6 : 0.25)).toFixed(2)}`));
   ev.push(`pop@${(at('check').start + at('check').dur * 0.62).toFixed(2)}`, `pop@${(at('check').start + at('check').dur * 0.86).toFixed(2)}`, `pop@${(at('who').start + 1.3).toFixed(2)}`);

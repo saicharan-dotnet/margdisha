@@ -1,0 +1,165 @@
+// Lively Shorts, step 1 (shared by the job alert Shorts and the daily notice Shorts):
+//  1. Gemini writes the script from the official facts, in English and in Telugu, in the lively scene order
+//     ask (surprise or worry hook) -> hook (number or big word) -> who -> check (3 rows) -> date (if any) -> cta;
+//  2. a photo of the job's real workplace is made for the background (Gemini image model);
+//  3. each scene's line is recorded with the expressive voice (voice.mjs: surprise, excitement, worry...).
+// Output: <dir>/<lang>/script.json + seg-N.wav + thumb.json + upload.txt, ready for render-jobs.cjs.
+import { mkdirSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { record } from './voice.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const VKEY = process.env.VERTEX_API_KEY;
+export const LANGS = ['en', 'te'];
+const HOOKS = {
+  en: ['Did you know?', 'Is it real?!', 'Applied yet?', "Haven't applied yet?", "Don't make this mistake!"],
+  te: ['మీకు తెలుసా?', 'నిజమేనా?!', 'అప్లై చేశారా?', 'ఇంకా అప్లై చేయలేదా?', 'ఈ తప్పు చేయకండి!'],
+};
+const BUBBLES = { en: ['DID YOU KNOW?', "DON'T MISS!", 'HURRY UP!', 'APPLIED YET?', 'IS IT REAL?!'], te: ['మీకు తెలుసా?', 'మిస్ అవ్వకండి!', 'త్వరపడండి!', 'అప్లై చేశారా?', 'నిజమేనా?!'] };
+const CTA = {
+  en: { say: 'Official link in the description. Subscribe to Marg Disha for daily updates.', sub: 'SUBSCRIBE', subd: 'SUBSCRIBED ✓', desc: 'Official link in the description' },
+  te: { say: 'లింక్ డిస్క్రిప్షన్‌లో ఉంది. రోజూ అప్‌డేట్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', sub: 'సబ్‌స్క్రైబ్', subd: 'సబ్‌స్క్రైబ్ అయ్యారు ✓', desc: 'అఫీషియల్ లింక్ డిస్క్రిప్షన్‌లో' },
+};
+// The three colour styles the user picked (Dec 2026). A last-date reminder is always red (urgent).
+export const THEMES = ['electric', 'lime', 'fire'];
+export const themeFor = (id, kind) => (kind === 'last' ? 'fire' : THEMES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % THEMES.length]);
+
+const MODELS = (process.env.TEXT_MODELS || 'gemini-3-flash-preview,gemini-2.5-flash,gemini-2.5-pro,gemini-2.5-flash-lite').split(',');
+async function gemini(prompt) {
+  const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.4 } };
+  for (let i = 0; i < 6; i++) {
+    const res = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${MODELS[0]}:generateContent?key=${VKEY}`,
+      { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    if ((res.status === 404 || res.status === 400) && MODELS.length > 1) { console.log(`  ${MODELS[0]} not available, trying ${MODELS[1]}`); MODELS.shift(); i--; continue; }
+    const j = await res.json().catch(() => ({}));
+    const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    if (txt) { try { return JSON.parse(txt.replace(/^```json|```$/g, '')); } catch { console.log('  bad JSON', txt.slice(0, 200)); } }
+    else console.log('  gemini', res.status, JSON.stringify(j.error?.message ?? '').slice(0, 160));
+    await new Promise((ok) => setTimeout(ok, res.status === 429 ? 30000 : 3000));
+  }
+  return null;
+}
+
+/** The script prompt. kind: 'new' (new recruitment), 'last' (last date reminder), 'notice' (an official notice, title only). */
+export function scriptPrompt({ facts, kind, when, today }) {
+  const angle = {
+    new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
+    last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
+    notice: 'A new official notice. Tell viewers what happened and what to do now.',
+  }[kind];
+  return `You write a 22 to 30 second vertical YouTube Short for MargDisha (free Indian website for exams, jobs, admissions and scholarships), in ENGLISH and in TELUGU. ${angle}
+Today is ${today}. Use ONLY the facts below from the official notification. Never invent numbers, dates, fees, age limits or eligibility. A number may appear only if it is in the facts. Never promise selection or a job.
+
+FACTS:
+${facts}
+
+The Short has these scenes, each with words on screen and one spoken line:
+1. ask: the hook on the first frame. ask1 MUST be one of: ${HOOKS.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${HOOKS.te.map((h) => `"${h}"`).join(', ')}), chosen to fit the news (surprise or worry). ask2: the news in at most 34 characters. say: ask1 then ask2, at most 12 words.
+2. hook: total: the total number of posts/vacancies/seats ONLY if the facts give it, else null. big: if total is null, the update in 1 to 3 words, at most 14 characters (e.g. "RESULT OUT", "ADMIT CARD", "APPLY NOW"). kw1: at most 18 characters under it (e.g. "Government jobs"). kw2: 2 or 3 short words, at most 22 characters (e.g. "are open now"). stamp: at most 12 characters (e.g. "RIGHT NOW", "NEW"). say: at most 14 words, stressing the number or the update.
+3. who: org: the short name, at most 10 characters. orgFull: full name, at most 48 characters. cards: 1 or 2 cards {t: two short lines joined by "|", each at most 26 characters (post name | where), n: posts for that card ONLY if in the facts, else null}. place: where the jobs are, at most 22 characters, or "". say: at most 26 words.
+4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 28 words.
+5. date: ONLY if the facts give a last date or exam date that is today or later, else null. {lt: at most 16 characters ("Last date"/"Exam date"), mon: the month (English: 3 capital letters like "DEC"; Telugu: the month name), day: the day number, yr: the full date at most 30 characters, say: at most 8 words}.
+Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')})}.
+youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
+
+TELUGU: natural spoken Telugu as Telugu news YouTube channels speak, not a word-for-word translation. Keep exam names, post names and abbreviations in English letters as Telugu viewers say them (SSC, TGPSC, Group 2, ICAR, online, apply). Numbers as digits. The Telugu youtube_title mixes Telugu with the English search words (e.g. "TGPSC Group 2 నోటిఫికేషన్ | 783 పోస్టులు").
+In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
+
+Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, date, thumb, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
+}
+
+// A number may be shown only if the facts contain it (Gemini sometimes adds one).
+const digits = (s) => String(s).replace(/[^\d]/g, '');
+const inFacts = (n, facts) => n != null && digits(n) !== '' && digits(facts.replace(/,/g, '')).length > 0 && new RegExp(`(^|[^\\d])${digits(n)}([^\\d]|$)`).test(facts.replace(/(\d),(?=\d)/g, '$1'));
+const cut = (s, n) => { s = String(s ?? '').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
+const num = (v, facts) => { const n = v == null ? null : Number(digits(v)); return n && inFacts(n, facts) ? n : null; };
+
+/** Gemini's answer for one language -> the lively template's job (segments, ui, nums). */
+export function toJob(g, lang, { id, theme, facts, bgs }) {
+  const L = g[lang]; const c = CTA[lang];
+  const cards = (L.who?.cards || []).slice(0, 2);
+  const total = num(L.hook?.total, facts);
+  const date = L.date && L.date.day && inFacts(L.date.day, facts) ? L.date : null;
+  const segments = [
+    { scene: 'ask', text: L.ask_say || `${L.ask1} ${L.ask2}` },
+    { scene: 'hook', text: L.hook?.say },
+    { scene: 'who', text: L.who?.say },
+    { scene: 'check', text: L.check?.say },
+    ...(date ? [{ scene: 'date', text: date.say }] : []),
+    { scene: 'cta', text: c.say },
+  ];
+  if (segments.some((s) => !String(s.text || '').trim())) throw new Error(`${lang}: a spoken line is missing`);
+  const rows = (L.check?.rows || []).slice(0, 3); while (rows.length < 3) rows.push({ b: '', s: '' });
+  const ui = {
+    tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 40),
+    big: cut(L.hook?.big, 16), kw1: cut(L.hook?.kw1, 20), kw2: cut(L.hook?.kw2, 24), stamp: cut(L.hook?.stamp, 14),
+    org: cut(L.who?.org, 12), orgFull: cut(L.who?.orgFull, 52), c1: cut(cards[0]?.t, 56), c2: cut(cards[1]?.t, 56), posts: lang === 'te' ? 'పోస్టులు' : 'posts', india: cut(L.who?.place, 24),
+    qt: cut(L.check?.qt, 26), ...Object.fromEntries(rows.flatMap((r, i) => [[`r${i + 1}b`, cut(r.b, 22)], [`r${i + 1}s`, cut(r.s, 44)]])),
+    lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc,
+  };
+  return {
+    id: `${id}-${lang}`, lang, theme, bg: 'scenes', bgs, emotion: true, languageCode: lang === 'te' ? 'te-IN' : 'en-IN',
+    voices: lang === 'te' ? ['te-IN-Chirp3-HD-Kore', 'te-IN-Standard-A'] : ['en-IN-Chirp3-HD-Kore'], ...(lang === 'te' ? { speed: 1.08 } : {}),
+    nums: { total, p1: num(cards[0]?.n, facts), p2: cards[1] ? num(cards[1].n, facts) : null, day: date ? Number(digits(date.day)) : null },
+    segments, ui,
+  };
+}
+
+/** A 9:16 photo of the job's workplace for the background (no text). Returns false if no picture came back. */
+async function photo(idea, file) {
+  const prompt = `Photorealistic vertical 9:16 photo: ${idea}. Real place in India, natural people, cinematic light, shallow depth of field, calm and uncluttered, darker at the top and bottom. No text, no letters, no signboards, no logos, no watermark.`;
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${VKEY}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '9:16' } } }) });
+    const j = await r.json().catch(() => ({}));
+    const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
+    if (img) { writeFileSync(file, Buffer.from(img, 'base64')); return true; }
+    console.log(`  photo: ${r.status} ${JSON.stringify(j.error?.message ?? j.candidates?.[0]?.finishReason ?? '').slice(0, 160)}`);
+    await new Promise((d) => setTimeout(d, r.status === 429 ? 40000 : 3000));
+  }
+  return false;
+}
+
+/**
+ * Writes everything one Short needs, in both languages.
+ * o: { id, dir, facts, kind, when?, today, fallbackBg (a 9:16 picture if the photo fails), txt(lang, g, job) -> upload text }
+ * Returns { g, theme } or null when the script failed.
+ */
+export async function prepare(o) {
+  const g = await gemini(scriptPrompt(o));
+  if (!g?.en || !g?.te) { console.log('  script came back incomplete'); return null; }
+  mkdirSync(o.dir, { recursive: true });
+  const theme = themeFor(o.id, o.kind);
+  const scene = path.join(o.dir, 'scene.png');
+  if (!(g.photo && await photo(g.photo, scene))) copyFileSync(o.fallbackBg, scene);
+  const P = (n) => path.join(HERE, 'photos', n);
+  const bgs = { ask: scene, hook: scene, who: scene, check: P('bg-apply.jpg'), date: P('bg-calendar.jpg'), cta: scene };
+  if (o.kind === 'notice') bgs.check = scene;
+  for (const lang of LANGS) {
+    const d = path.join(o.dir, lang); mkdirSync(d, { recursive: true });
+    let job; try { job = toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs }); } catch (e) { console.log(`  ${e.message}`); return null; }
+    if (o.kind === 'last') job.moods = { ask: 'Sound worried and urgent, like warning a friend who has not applied yet.' };
+    writeFileSync(path.join(d, 'script.json'), JSON.stringify(job, null, 1));
+    await record(job, d);
+    const L = g[lang];
+    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ photo: P(`girl-shock-${theme}.jpg`), lang, pal: theme,
+      big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
+      hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
+    writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
+  }
+  return { g, theme };
+}
+
+/** Upload text (.txt) in the same layout as before: TITLE, DESCRIPTION, TAGS, PINNED COMMENT, RELATED VIDEO. */
+export function uploadText({ lang, g, lines, related }) {
+  const L = g[lang];
+  const tags = [...new Set(['MargDisha', ...(g.tags || []).map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean)])].slice(0, 12).join(', ');
+  const hashtags = [...new Set([...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3), 'MargDisha'])].map((h) => '#' + h).join(' ');
+  return ['TITLE', cut(String(L.youtube_title || '').replace(/\s*#\S+/g, ''), 90), '', 'DESCRIPTION', cut(L.summary, 450), '', ...lines, '',
+    'MargDisha collects official notices and links you to the official website for free. Always read the full official notification before applying. We do not guarantee selection or admission.', '',
+    'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
+    'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', cut(L.pinned_comment, 130) || 'Which exam are you preparing for? Tell us in the comments 👇', '',
+    'RELATED VIDEO (in the upload screen)', related, ''].join('\n');
+}

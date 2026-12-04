@@ -63,6 +63,8 @@ jobs:
           VOICE: ${{ github.event.inputs.voice || 'en-IN-Chirp3-HD-Kore' }}
           MAIN: ${{ github.event.inputs.main }}
       - name: Render the videos
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}   # the thumbnail pictures
         run: |
           if [ "$(cat explainer-out/made.json)" = "[]" ]; then echo "No explainer video to make."; exit 0; fi
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-core > /dev/null

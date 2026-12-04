@@ -45,6 +45,37 @@ h2{display:inline-block;margin-top:26px;font-weight:900;font-size:84px;line-heig
   await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500); fs.rmSync(tmp); await p.screenshot({ path: file, type: 'jpeg', quality: 92 }); await b.close();
 }
 
+// New thumbnail (Dec 2026, the user's JNVST style): a made-for-this-video photo with a smiling person on the right,
+// a big yellow title, a white line, a red ribbon with one key fact and a framed inset photo (thumb-long.html).
+// Falls back to the older thumbnail when the pictures cannot be made.
+async function picture(idea, aspect, file) {
+  if (!process.env.VERTEX_API_KEY || !idea) return false;
+  const prompt = `Photorealistic ${aspect === '16:9' ? 'wide 16:9' : '4:3'} photo, bright natural daylight: ${idea}. ${aspect === '16:9' ? 'The top-left area is calm (sky, trees or a plain wall), slightly darker, with nothing important in it. ' : ''}Real place in India, natural people. No text, no letters, no signboards, no flags, no logos, no watermark.`;
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${process.env.VERTEX_API_KEY}`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: aspect } } }) });
+    const j = await r.json().catch(() => ({}));
+    const img = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
+    if (img) { fs.writeFileSync(file, Buffer.from(img, 'base64')); return true; }
+    console.log(`  thumbnail picture: ${r.status} ${JSON.stringify(j.error?.message ?? j.candidates?.[0]?.finishReason ?? '').slice(0, 160)}`);
+    await new Promise((d) => setTimeout(d, r.status === 429 ? 40000 : 3000));
+  }
+  return false;
+}
+async function thumbnailNew(job, dir, logo, file) {
+  const T = job.thumb; const photo = path.join(dir, 'thumb-photo.png'), inset = path.join(dir, 'thumb-inset.png');
+  if (!(await picture(T.photo, '16:9', photo))) return false;
+  const hasInset = await picture(T.inset, '4:3', inset);
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  await p.goto('file://' + path.join(HERE, 'thumb-long.html'));
+  await p.evaluate((o) => window.setup(o), { photo: 'file://' + photo, inset: hasInset ? 'file://' + inset : '', logo, t1: T.top, t2: T.bottom || 'Complete Guide', ribbon: T.ribbon || '',
+    rib: [40, 300], ins: [380, 392, 420, 300], maxw: 800 });
+  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  await p.screenshot({ path: file, type: 'jpeg', quality: 92 }); await b.close();
+  return true;
+}
+
 function description(job, TL) {
   // YouTube chapters: start at 0:00, at least 3, each at least 10 seconds long.
   const ch = [[0, 'Introduction']];
@@ -107,7 +138,8 @@ function description(job, TL) {
     sh('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'segs.txt'), '-i', audio, '-map', '0:v', '-map', '1:a',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', mp4]);
     segs.forEach((s) => fs.rmSync(s, { force: true }));
-    await thumbnail(job, cover, logo, path.join(OUT, `explainer-${id}-thumb.jpg`));
+    const thumbFile = path.join(OUT, `explainer-${id}-thumb.jpg`);
+    if (!(await thumbnailNew(job, dir, logo, thumbFile).catch((e) => { console.log(`  new thumbnail failed: ${e.message}`); return false; }))) await thumbnail(job, cover, logo, thumbFile);
     fs.writeFileSync(path.join(OUT, `explainer-${id}.txt`), `TITLE\n${job.title}\n\nDESCRIPTION\n${description(job, TL)}\n\nTAGS\n${job.tags.join(', ')}\n\nPINNED COMMENT (post it after uploading, then pin it)\n${job.pinned}\n\nEND SCREEN (YouTube Studio > Editor > End screen, last 20 seconds, ${mmss(Math.max(0, END - 20))} to ${mmss(END)})\nPut the Subscribe button and one video on the RIGHT half of the screen (the left half shows the MargDisha logo). Video: your newest Short or long video on ${job.name}, otherwise "Best for viewer".\n`);
     // The narration as plain text, to check the facts quickly before uploading.
     fs.writeFileSync(path.join(OUT, `explainer-${id}-script.txt`), job.scenes.map((s, i) => `[${mmss(Math.max(0, TL.v[i][0] - 0.45))}] ${s.h || (s.type === 'title' ? 'Introduction' : 'End')}\n${s.say}`).join('\n\n') + '\n');
