@@ -47,7 +47,7 @@ async function gemini(prompt) {
 }
 
 /** The script prompt. kind: 'new' (new recruitment), 'last' (last date reminder), 'notice' (an official notice, title only), 'guide' (next to a long video; focus = the one part it covers). */
-export function scriptPrompt({ facts, kind, when, today, focus }) {
+export function scriptPrompt({ facts, kind, when, today, focus, topic }) {
   const angle = {
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
     last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
@@ -66,7 +66,7 @@ The Short has these scenes, each with words on screen and one spoken line:
 3. who: org: the short name, at most 10 characters. orgFull: full name, at most 48 characters. cards: 1 or 2 cards {t: two short lines joined by "|", each at most 26 characters (post name | where), n: posts for that card ONLY if in the facts, else null}. place: where the jobs are, at most 22 characters, or "". say: at most 22 words.
 4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 22 words.
 5. date: ONLY if the facts give a last date or exam date that is today or later, else null. {lt: at most 16 characters ("Last date"/"Exam date"), mon: the month (English: 3 capital letters like "DEC"; Telugu: the month name), day: the day number, yr: the full date at most 30 characters, say: at most 8 words}.
-Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
+Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {topic: the main exam, job or organisation as people search it, with the state for a state job, in English capital letters, at most 14 characters (e.g. "AP GROUP 2", "TG GROUP 1", "AP POLICE SI", "RRB NTPC", "SSC CGL"; the same in both languages)${topic ? `, here exactly "${topic}"` : ''}, big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), big and mid must not repeat the topic, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
 youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
 
 TELUGU: natural spoken Telugu as Telugu news YouTube channels speak, not a word-for-word translation. Keep exam names, post names and abbreviations in English letters as Telugu viewers say them (SSC, TGPSC, Group 2, ICAR, online, apply). Numbers as digits. The Telugu youtube_title mixes Telugu with the English search words (e.g. "TGPSC Group 2 నోటిఫికేషన్ | 783 పోస్టులు").
@@ -157,7 +157,9 @@ export async function prepare(o) {
     writeFileSync(path.join(d, 'script.json'), JSON.stringify(job, null, 1));
     await record(job, d);
     const L = g[lang];
-    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ photo: P(`girl-shock-${theme}.jpg`), lang, pal: theme,
+    // the main exam or job on every thumbnail (user, 4 Dec 2026: "add main theme like AP Group 2"), the same in both languages
+    const topic = cut(String(o.topic || g.en?.thumb?.topic || L.thumb?.topic || '').toUpperCase(), 16);
+    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ photo: P(`girl-shock-${theme}.jpg`), lang, pal: theme, topic,
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
