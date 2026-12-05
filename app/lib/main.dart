@@ -10,6 +10,7 @@ import 'screens/alert_page.dart';
 import 'screens/guide_page.dart';
 import 'screens/guides.dart';
 import 'screens/home.dart';
+import 'screens/notifications.dart';
 import 'screens/saved.dart';
 import 'screens/settings.dart';
 import 'screens/videos.dart';
@@ -62,13 +63,14 @@ class Shell extends StatefulWidget {
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> {
+class _ShellState extends State<Shell> with WidgetsBindingObserver {
   int tab = 0;
   StreamSubscription<Map<String, dynamic>>? _sub;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _sub = Push.opened.stream.listen(_openFromAlert);
     if (Push.initial != null) {
       WidgetsBinding.instance.addPostFrameCallback(
@@ -79,9 +81,27 @@ class _ShellState extends State<Shell> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sub?.cancel();
     super.dispose();
   }
+
+  /// Back in the app after a while: load the latest, so the bell shows new notices.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    final store = StoreScope.of(context);
+    final last = store.lastRefresh;
+    if (!store.loading &&
+        (last == null ||
+            DateTime.now().difference(last) > const Duration(minutes: 10))) {
+      store.refresh();
+    }
+  }
+
+  void _openNotifications() => navigatorKey.currentState?.push(
+    MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+  );
 
   /// Opens what a tapped push alert points to, once the feed is loaded.
   Future<void> _openFromAlert(Map<String, dynamic> data) async {
@@ -105,6 +125,9 @@ class _ShellState extends State<Shell> {
         Uri.parse(data['url'] as String),
         mode: LaunchMode.externalApplication,
       );
+    } else {
+      // An alert about new notices with no single page: show the latest notifications.
+      _openNotifications();
     }
   }
 
@@ -143,6 +166,10 @@ class _ShellState extends State<Shell> {
             Text(titles[tab]),
           ],
         ),
+        actions: [
+          NotificationBell(onTap: _openNotifications),
+          const SizedBox(width: 4),
+        ],
       ),
       body: IndexedStack(index: tab, children: pages),
       bottomNavigationBar: NavigationBar(

@@ -22,6 +22,8 @@ class AppStore extends ChangeNotifier {
     topics = (_prefs.getStringList(_kTopics) ?? defaultTopics).toSet();
     alertsAsked = _prefs.getBool(_kAsked) ?? false;
     onboarded = _prefs.getBool(_kOnboarded) ?? false;
+    final seen = _prefs.getString(_kSeen);
+    noticesSeen = seen == null ? null : DateTime.tryParse(seen);
   }
 
   static const _kFeed = 'feed',
@@ -30,7 +32,8 @@ class AppStore extends ChangeNotifier {
       _kLang = 'lang',
       _kTopics = 'topics',
       _kAsked = 'alertsAsked',
-      _kOnboarded = 'onboarded';
+      _kOnboarded = 'onboarded',
+      _kSeen = 'noticesSeen';
   static const defaultTopics = ['tg', 'ap', 'central'];
 
   final SharedPreferences _prefs;
@@ -44,6 +47,34 @@ class AppStore extends ChangeNotifier {
   bool alertsAsked = false;
   bool onboarded = false;
   bool loading = false;
+  DateTime? lastRefresh;
+
+  /// When the user last opened the Notifications page (null: never).
+  DateTime? noticesSeen;
+
+  /// Not seen yet: newer than the last visit to Notifications. Before the first visit, the last day's.
+  bool isUnseen(DateTime firstSeen) => firstSeen.isAfter(
+    noticesSeen ?? DateTime.now().subtract(const Duration(days: 1)),
+  );
+
+  /// Job alerts posted after the last visit (the date only, so the same day counts as seen).
+  bool isAlertUnseen(JobAlert a) {
+    final p = DateTime.tryParse(a.posted);
+    if (p == null) return false;
+    final s = noticesSeen ?? DateTime.now().subtract(const Duration(days: 1));
+    return p.isAfter(DateTime(s.year, s.month, s.day));
+  }
+
+  /// The number on the bell.
+  int get unseenCount =>
+      notices.where((n) => isUnseen(n.firstSeen)).length +
+      (feed?.alerts.where(isAlertUnseen).length ?? 0);
+
+  Future<void> markNoticesSeen() async {
+    noticesSeen = DateTime.now();
+    await _prefs.setString(_kSeen, noticesSeen!.toIso8601String());
+    notifyListeners();
+  }
 
   /// Text typed in the Home search box; the Guides tab filters by it.
   String search = '';
@@ -106,6 +137,7 @@ class AppStore extends ChangeNotifier {
           : 'Offline: showing what was saved on your phone.';
     }
     loading = false;
+    lastRefresh = DateTime.now();
     notifyListeners();
   }
 

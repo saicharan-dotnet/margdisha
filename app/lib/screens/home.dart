@@ -100,70 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           if (notices.isEmpty && !store.loading)
             const ListTile(title: Text('No new notices right now.')),
-          for (final n in notices)
-            Card(
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => openLink(n.url),
-                child: Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 2,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: md.brandSoft,
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: Text(
-                                    n.sourceName,
-                                    style: TextStyle(
-                                      color: md.brand,
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Text(
-                                  ago(n.firstSeen),
-                                  style: TextStyle(
-                                    color: md.muted,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              n.title,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                                height: 1.35,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Icon(Icons.open_in_new, size: 18, color: md.muted),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+          for (final n in notices) NoticeCard(n),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
             child: Text(
