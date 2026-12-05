@@ -40,8 +40,14 @@ String ago(DateTime d) {
   final m = DateTime.now().difference(d).inMinutes;
   if (m < 60) return '${m < 1 ? 1 : m} min ago';
   if (m < 1440) return '${m ~/ 60} h ago';
-  final days = m ~/ 1440;
-  return days == 1 ? 'yesterday' : '$days days ago';
+  // calendar days, so it matches the Today / Yesterday / Earlier headings
+  final now = DateTime.now();
+  final days = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(d.year, d.month, d.day)).inDays;
+  return days <= 1 ? 'yesterday' : '$days days ago';
 }
 
 String kindLabel(BuildContext context, String kind) => t(
@@ -343,4 +349,96 @@ class Disclaimer extends StatelessWidget {
       style: Theme.of(context).textTheme.bodySmall,
     ),
   );
+}
+
+/// One notice from an official website. [isNew]: not seen yet in the Notifications page.
+class NoticeCard extends StatelessWidget {
+  const NoticeCard(this.n, {super.key, this.isNew = false});
+  final Notice n;
+  final bool isNew;
+  @override
+  Widget build(BuildContext context) {
+    final md = context.md;
+    return Card(
+      shape: isNew
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: md.brand, width: 1.4),
+            )
+          : null,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => openLink(n.url),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        if (isNew) ...[
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: const BoxDecoration(
+                              color: Color(0xFFE0453A),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        Flexible(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: md.brandSoft,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              n.sourceName,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: md.brand,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          ago(n.firstSeen),
+                          style: TextStyle(color: md.muted, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      n.title,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: isNew ? FontWeight.w700 : FontWeight.w600,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(Icons.open_in_new, size: 18, color: md.muted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

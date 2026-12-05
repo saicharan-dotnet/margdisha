@@ -92,6 +92,19 @@ const _t = <String, Map<String, String>>{
   },
   'newGuides': {'en': 'New guides', 'te': 'కొత్త గైడ్‌లు', 'hi': 'नए गाइड'},
   'all': {'en': 'All', 'te': 'అన్నీ', 'hi': 'सभी'},
+  'notifications': {
+    'en': 'Notifications',
+    'te': 'నోటిఫికేషన్లు',
+    'hi': 'सूचनाएँ',
+  },
+  'today': {'en': 'Today', 'te': 'ఈరోజు', 'hi': 'आज'},
+  'yesterday': {'en': 'Yesterday', 'te': 'నిన్న', 'hi': 'कल'},
+  'earlier': {'en': 'Earlier', 'te': 'ఇంతకు ముందు', 'hi': 'पहले'},
+  'noNotifications': {
+    'en': 'No notifications yet. Pull down to check again.',
+    'te': 'ఇంకా నోటిఫికేషన్లు లేవు. మళ్లీ చూడటానికి కిందకు లాగండి.',
+    'hi': 'अभी कोई सूचना नहीं। फिर से देखने के लिए नीचे खींचें।',
+  },
   'schoolAdmissions': {
     'en': 'School admissions',
     'te': 'పాఠశాల ప్రవేశాలు',
