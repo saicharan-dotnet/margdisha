@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "jobs": [
+  {
+   "id": "gh-toast-8348999",
+   "title": "Tax Operations Specialist I",
+   "company": "Toast",
+   "location": "Chennai",
+   "url": "https://careers.toasttab.com/jobs?gh_jid=8348999",
+   "intern": false,
+   "firstSeen": "2026-12-06",
+   "expires": "2026-12-20",
+   "source": "Toast careers"
+  },
   {
    "id": "lv-cred-913a6616-78c9-4ca3-8c92-67ddea8a80df",
    "title": "fraud analytics engineer",
