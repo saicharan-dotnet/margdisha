@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "jobs": [
+  {
+   "id": "gh-stripe-8130876",
+   "title": "Software Engineer, New Grad",
+   "company": "Stripe",
+   "location": "Bangalore",
+   "url": "https://stripe.com/jobs/search?gh_jid=8130876",
+   "intern": false,
+   "firstSeen": "2026-12-07",
+   "expires": "2026-12-21",
+   "source": "Stripe careers"
+  },
   {
    "id": "gh-toast-8348999",
    "title": "Tax Operations Specialist I",
@@ -11,17 +22,6 @@
    "firstSeen": "2026-12-06",
    "expires": "2026-12-20",
    "source": "Toast careers"
-  },
-  {
-   "id": "lv-cred-913a6616-78c9-4ca3-8c92-67ddea8a80df",
-   "title": "fraud analytics engineer",
-   "company": "CRED",
-   "location": "bengaluru",
-   "url": "https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df",
-   "intern": false,
-   "firstSeen": "2026-12-05",
-   "expires": "2026-12-19",
-   "source": "CRED careers"
   },
   {
    "id": "gh-hackerrank-8229735",
@@ -167,17 +167,6 @@
    "source": "Paytm careers"
   },
   {
-   "id": "gh-razorpaysoftwareprivatelimited-4750978005",
-   "title": "Junior Analyst, Risk Management",
-   "company": "Razorpay",
-   "location": "Bengaluru",
-   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4750978005",
-   "intern": false,
-   "firstSeen": "2026-12-04",
-   "expires": "2026-12-18",
-   "source": "Razorpay careers"
-  },
-  {
    "id": "lv-meesho-4699e2bb-8067-46dd-8be7-e8f94e5b476c",
    "title": "Trainee - Recruitment Coordinator",
    "company": "Meesho",
@@ -286,17 +275,6 @@
    "firstSeen": "2026-11-24",
    "expires": "2026-12-08",
    "source": "Paytm careers"
-  },
-  {
-   "id": "lv-cred-70783f5e-1264-4149-b165-bd3b72854da8",
-   "title": "product design",
-   "company": "CRED",
-   "location": "bengaluru",
-   "url": "https://jobs.lever.co/cred/70783f5e-1264-4149-b165-bd3b72854da8",
-   "intern": false,
-   "firstSeen": "2026-11-23",
-   "expires": "2026-12-07",
-   "source": "CRED careers"
   }
  ]
 }
