@@ -55,23 +55,36 @@ class Push {
   }
 
   /// Asks permission (Android 13+ and iPhone need it) and subscribes to the chosen categories.
+  /// The topic subscriptions run in the background: each one is a network call that can take a
+  /// while on a new phone, and nobody should wait on a screen for them.
   static Future<bool> enable(Set<String> chosen) async {
     if (!ready) return false;
     final s = await FirebaseMessaging.instance.requestPermission();
     if (s.authorizationStatus == AuthorizationStatus.denied) return false;
-    await sync(chosen);
+    unawaited(sync(chosen));
     return true;
   }
 
+  /// Subscribes to the chosen topics. One that fails (offline) is skipped; the next sync retries it.
   static Future<void> sync(Set<String> chosen) async {
     if (!ready) return;
     final m = FirebaseMessaging.instance;
+    Future<void> one(Future<void> Function() f) async {
+      try {
+        await f().timeout(const Duration(seconds: 20));
+      } catch (e) {
+        debugPrint('topic: $e');
+      }
+    }
+
     for (final t in topics.keys) {
-      chosen.contains(t)
-          ? await m.subscribeToTopic(t)
-          : await m.unsubscribeFromTopic(t);
+      await one(
+        () => chosen.contains(t)
+            ? m.subscribeToTopic(t)
+            : m.unsubscribeFromTopic(t),
+      );
     }
     // Everyone gets the rare "all" alerts (very big news such as a new state-wide recruitment).
-    await m.subscribeToTopic('all');
+    await one(() => m.subscribeToTopic('all'));
   }
 }
