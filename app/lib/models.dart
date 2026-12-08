@@ -136,8 +136,10 @@ class Notice {
     sourceId: j['source_id'] as String? ?? '',
     sourceName: j['source_name'] as String? ?? '',
     area: j['area'] as String? ?? 'job',
+    // stored in UTC; shown and grouped by the phone's own day (IST)
     firstSeen:
-        DateTime.tryParse(j['first_seen'] as String? ?? '') ?? DateTime.now(),
+        DateTime.tryParse(j['first_seen'] as String? ?? '')?.toLocal() ??
+        DateTime.now(),
   );
 }
 

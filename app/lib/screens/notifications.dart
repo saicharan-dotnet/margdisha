@@ -51,18 +51,15 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       for (final n in store.notices)
         if (region == 'all' || (feed?.regionOf(n) ?? 'central') == region)
           _Item(n.firstSeen, notice: n),
-    ]..sort((a, b) => b.when.compareTo(a.when));
-
+    ];
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    String group(DateTime d) {
-      final day = DateTime(d.year, d.month, d.day);
-      if (!day.isBefore(today)) return t(context, 'today');
-      if (!day.isBefore(today.subtract(const Duration(days: 1)))) {
-        return t(context, 'yesterday');
-      }
-      return t(context, 'earlier');
-    }
+    sortByDay(items, (i) => i.when, now);
+    final names = [
+      t(context, 'today'),
+      t(context, 'yesterday'),
+      t(context, 'earlier'),
+    ];
+    String group(DateTime d) => names[dayGroup(d, now)];
 
     final children = <Widget>[];
     String? last;
@@ -166,6 +163,29 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return 'central';
   }
 }
+
+/// 0 today, 1 yesterday, 2 earlier, by the phone's own calendar day.
+int dayGroup(DateTime when, DateTime now) {
+  final d = when.toLocal();
+  final days = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(d.year, d.month, d.day)).inDays;
+  return days <= 0
+      ? 0
+      : days == 1
+      ? 1
+      : 2;
+}
+
+/// Today first, then yesterday, then earlier; newest first inside each. Job alerts carry only a
+/// date (midnight), so sorting by time alone could put today's alert under yesterday's notices.
+void sortByDay<T>(List<T> items, DateTime Function(T) when, DateTime now) =>
+    items.sort((a, b) {
+      final g = dayGroup(when(a), now).compareTo(dayGroup(when(b), now));
+      return g != 0 ? g : when(b).compareTo(when(a));
+    });
 
 class _Item {
   _Item(this.when, {this.alert, this.notice});
