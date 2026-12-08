@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import 'config.dart';
 
@@ -15,6 +16,11 @@ class Push {
   /// Where a tapped alert should open: {'route': 'job/tg-police'}, {'alert': 'ap-dsc-2026'} or {'url': '...'}.
   static final opened = StreamController<Map<String, dynamic>>.broadcast();
   static Map<String, dynamic>? initial;
+
+  /// Alerts that arrive while the app is open: {'title', 'body', ...data}. The app shows a bar at the
+  /// bottom and plays the chime, because Android shows no notification for the app on screen.
+  static final received = StreamController<Map<String, dynamic>>.broadcast();
+  static const _sound = MethodChannel('margdisha/sound');
 
   static bool get configured {
     if (kIsWeb || firebaseApiKey.isEmpty || firebaseProjectId.isEmpty) {
@@ -47,6 +53,23 @@ class Push {
         return true;
       };
       FirebaseMessaging.onMessageOpenedApp.listen((m) => opened.add(m.data));
+      // iPhone: show the banner and play the sound even when the app is open.
+      await FirebaseMessaging.instance
+          .setForegroundNotificationPresentationOptions(
+            alert: true,
+            badge: true,
+            sound: true,
+          );
+      FirebaseMessaging.onMessage.listen((m) {
+        if (defaultTargetPlatform == TargetPlatform.android) {
+          _sound.invokeMethod('chime').catchError((_) {});
+        }
+        received.add({
+          ...m.data,
+          'title': m.notification?.title ?? '',
+          'body': m.notification?.body ?? '',
+        });
+      });
       initial = (await FirebaseMessaging.instance.getInitialMessage())?.data;
       ready = true;
     } catch (e) {
