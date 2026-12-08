@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../config.dart';
@@ -54,6 +55,12 @@ class SettingsScreen extends StatelessWidget {
             style: TextStyle(fontSize: 12),
           ),
         ),
+        ListTile(
+          leading: const Icon(Icons.notifications_active_outlined),
+          title: const Text('Alert check'),
+          subtitle: const Text('See if alerts can reach this phone'),
+          onTap: () => _alertCheck(context, store),
+        ),
         SectionTitle('About'),
         ListTile(
           leading: const Icon(Icons.privacy_tip_outlined),
@@ -84,6 +91,70 @@ class SettingsScreen extends StatelessWidget {
         ),
         const Disclaimer(),
       ],
+    );
+  }
+
+  /// Shows whether alerts can reach this phone, signs up for the chosen topics again, and offers the
+  /// phone's code so a test alert can be sent to this phone alone.
+  Future<void> _alertCheck(BuildContext context, AppStore store) async {
+    showDialog<void>(
+      context: context,
+      builder: (_) => const Center(child: CircularProgressIndicator()),
+    );
+    final c = await Push.check();
+    if (c.ready && c.permission == 'authorized') {
+      await Push.resync(store.topics);
+    }
+    if (!context.mounted) return;
+    Navigator.pop(context);
+    final ok = c.ready && c.permission == 'authorized' && c.token != null;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          ok ? 'Alerts can reach this phone' : 'Alerts may not arrive',
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Firebase: ${c.ready ? 'on' : 'off in this build'}'),
+              Text('Notifications allowed: ${c.permission}'),
+              Text('Phone code: ${c.token == null ? 'none' : 'yes'}'),
+              Text('Topics: ${store.topics.join(', ')}, all'),
+              if (c.permission == 'denied')
+                const Padding(
+                  padding: EdgeInsets.only(top: 8),
+                  child: Text(
+                    'Turn on notifications for MargDisha in your phone Settings > Apps.',
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          if (c.token != null)
+            TextButton(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: c.token!));
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Phone code copied')),
+                );
+              },
+              child: const Text('Copy phone code'),
+            ),
+          if (c.token != null)
+            TextButton(
+              onPressed: () => shareText(c.token!),
+              child: const Text('Share'),
+            ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
     );
   }
 }

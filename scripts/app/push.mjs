@@ -69,9 +69,10 @@ async function collect() {
     }));
   }
   if (mode === 'custom') {
-    const { TITLE, BODY, TOPIC = 'all', ROUTE = '' } = process.env;
+    const { TITLE, BODY, TOPIC = 'all', ROUTE = '', TOKEN = '' } = process.env;
     if (!TITLE || !BODY) throw new Error('TITLE and BODY are needed');
-    return [{ topic: TOPIC, title: TITLE, body: BODY, data: ROUTE ? { route: ROUTE, url: `${SITE}/${ROUTE}` } : { url: SITE } }];
+    // TOKEN: one phone's code from the app's Settings > Alert check, to test that phone alone
+    return [{ topic: TOPIC, token: TOKEN.trim() || undefined, title: TITLE, body: BODY, data: ROUTE ? { route: ROUTE, url: `${SITE}/${ROUTE}` } : { url: SITE } }];
   }
   throw new Error('Unknown mode: ' + mode);
 }
@@ -101,13 +102,13 @@ async function main() {
     const r = await fetch(`https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`, {
       method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
       body: JSON.stringify({ message: {
-        topic: i.topic, notification: { title: i.title, body: i.body }, data: i.data,
+        ...(i.token ? { token: i.token } : { topic: i.topic }), notification: { title: i.title, body: i.body }, data: i.data,
         // Android: the app's "Job alerts" channel with the MargDisha chime (app/android/.../MainActivity.kt).
         android: { priority: 'high', notification: { channel_id: 'job_alerts_sunrise', sound: 'margdisha_sunrise', default_vibrate_timings: true, notification_priority: 'PRIORITY_HIGH' } },
         apns: { headers: { 'apns-priority': '10' }, payload: { aps: { sound: 'default' } } },
       } }),
     });
-    console.log(r.ok ? `Sent to "${i.topic}": ${i.title}` : `Failed (${r.status}): ${await r.text()}`);
+    console.log(r.ok ? `Sent to ${i.token ? 'one phone' : `"${i.topic}"`}: ${i.title}` : `Failed (${r.status}): ${await r.text()}`);
   }
 }
 
