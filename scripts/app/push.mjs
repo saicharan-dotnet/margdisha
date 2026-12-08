@@ -103,7 +103,7 @@ async function main() {
       body: JSON.stringify({ message: {
         topic: i.topic, notification: { title: i.title, body: i.body }, data: i.data,
         // Android: the app's "Job alerts" channel with the MargDisha chime (app/android/.../MainActivity.kt).
-        android: { priority: 'high', notification: { channel_id: 'job_alerts', sound: 'margdisha_alert', default_vibrate_timings: true, notification_priority: 'PRIORITY_HIGH' } },
+        android: { priority: 'high', notification: { channel_id: 'job_alerts_sunrise', sound: 'margdisha_sunrise', default_vibrate_timings: true, notification_priority: 'PRIORITY_HIGH' } },
         apns: { headers: { 'apns-priority': '10' }, payload: { aps: { sound: 'default' } } },
       } }),
     });

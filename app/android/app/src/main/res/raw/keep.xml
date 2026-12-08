@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The alert chime is named by Firebase pushes (android.notification.sound), not only from code. -->
-<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/margdisha_alert" />
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/margdisha_sunrise" />
