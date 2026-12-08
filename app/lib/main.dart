@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -65,13 +66,14 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> with WidgetsBindingObserver {
   int tab = 0;
-  StreamSubscription<Map<String, dynamic>>? _sub;
+  StreamSubscription<Map<String, dynamic>>? _sub, _live;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _sub = Push.opened.stream.listen(_openFromAlert);
+    _live = Push.received.stream.listen(_showLive);
     if (Push.initial != null) {
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => _openFromAlert(Push.initial!),
@@ -83,6 +85,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _sub?.cancel();
+    _live?.cancel();
     super.dispose();
   }
 
@@ -102,6 +105,29 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void _openNotifications() => navigatorKey.currentState?.push(
     MaterialPageRoute(builder: (_) => const NotificationsScreen()),
   );
+
+  /// An alert while the app is open: a bar with the title and a View button (the chime already played),
+  /// and the latest list loads so the bell count goes up.
+  void _showLive(Map<String, dynamic> data) {
+    final store = StoreScope.of(context);
+    unawaited(store.refresh());
+    if (!mounted || defaultTargetPlatform == TargetPlatform.iOS) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 8),
+        content: Text(
+          '🔔 ${data['title']}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        action: SnackBarAction(
+          label: 'View',
+          onPressed: () => _openFromAlert(data),
+        ),
+      ),
+    );
+  }
 
   /// Opens what a tapped push alert points to, once the feed is loaded.
   Future<void> _openFromAlert(Map<String, dynamic> data) async {
