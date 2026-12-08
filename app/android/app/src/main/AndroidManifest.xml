@@ -21,7 +21,7 @@
         <!-- Pushes go to the "Job alerts" channel (chime, vibration, pop-up), made in MainActivity. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
-            android:value="job_alerts" />
+            android:value="job_alerts_sunrise" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

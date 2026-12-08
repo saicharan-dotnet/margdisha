@@ -14,7 +14,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val chime: Uri
-        get() = Uri.parse("${ContentResolver.SCHEME_ANDROID_RESOURCE}://$packageName/${R.raw.margdisha_alert}")
+        get() = Uri.parse("${ContentResolver.SCHEME_ANDROID_RESOURCE}://$packageName/${R.raw.margdisha_sunrise}")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,13 +22,14 @@ class MainActivity : FlutterActivity() {
     }
 
     /**
-     * "Job alerts" channel: our chime, vibration, and a pop-up banner (high importance). Push alerts are
-     * sent to it (channel_id job_alerts in scripts/app/push.mjs). A channel's sound can't change after
+     * "Job alerts" channel: the MargDisha "Sunrise" tune (chosen by the user, Dec 2026), vibration, and a pop-up banner (high importance). Push alerts are
+     * sent to it (channel_id job_alerts_sunrise in scripts/app/push.mjs). A channel's sound can't change after
      * it is made, so a new sound needs a new channel id.
      */
     private fun createAlertChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(NotificationManager::class.java) ?: return
+        OLD_CHANNELS.forEach { manager.deleteNotificationChannel(it) }
         if (manager.getNotificationChannel(CHANNEL) != null) return
         val channel = NotificationChannel(CHANNEL, "Job alerts", NotificationManager.IMPORTANCE_HIGH).apply {
             description = "New government jobs, exams and last dates"
@@ -63,6 +64,9 @@ class MainActivity : FlutterActivity() {
     }
 
     companion object {
-        const val CHANNEL = "job_alerts"
+        const val CHANNEL = "job_alerts_sunrise"
+
+        /** Earlier channels (their sound can't change), removed so Settings shows one "Job alerts". */
+        val OLD_CHANNELS = listOf("job_alerts")
     }
 }
