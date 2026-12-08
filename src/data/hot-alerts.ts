@@ -34,6 +34,55 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // APPSC Notification 30/2026 (brief notice 13 Oct 2026). Posts, pay, age and dates agree across Adda247, Pareeksha,
+    // GovtJobGuru (updated 2 Dec 2026), Testbook and GovtJobsAlert (read 2026-12-08). The APPSC web note of 20 Nov 2026
+    // extended other notifications (27, 31, 32, 34-36/2026), not this one, so the last date stays 8 Dec 2026.
+    id: 'appsc-diet-lecturer-2026', company: 'APPSC DIET and SCERT Lecturers 2026 · 160 posts', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Posts (Notification 30/2026)', points: [
+        'Senior Lecturer in DIET 46 · pay ₹61,960 to ₹1,51,370',
+        'Lecturer in SCERT 10 · pay ₹57,700 to ₹1,82,400',
+        'Lecturer in DIET 104 · pay ₹54,060 to ₹1,40,540',
+      ] },
+      { title: 'Who can apply', points: [
+        'Age 18 to 44 years as on 1 Jul 2026 (relaxation as per rules)',
+        'Qualifications for each subject: see the detailed notification on the APPSC website',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online until 8 Dec 2026, 11:59 PM (last day)',
+        'One computer-based exam (CBRT), no screening test · exam date to be announced',
+      ] },
+    ],
+    applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
+    source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
+    official: true, topic: 'APPSC', posted: '2026-12-08', expires: '2026-12-08',
+  },
+  {
+    // APPSC Notification 29/2026 (detailed notice 27 Nov 2026). Facts agree across GovtJobsAlert, KarmaSandhan
+    // (updated 30 Nov 2026) and Testkart (2 Dec 2026), read 2026-12-08.
+    id: 'appsc-endowments-dc-2026', company: 'APPSC Deputy Commissioner of Endowments 2026 · 6 posts', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Who can apply', points: [
+        'Advocate with at least 5 years of practice in the AP High Court or the Supreme Court',
+        'Must profess the Hindu religion',
+        'Age 28 to 44 years as on 1 Jul 2026 (SC, ST, BC, EWS +5 years)',
+        'Pay ₹65,360 to ₹1,54,980',
+      ] },
+      { title: 'Fee and exam', points: [
+        'Fee ₹250 + ₹120 exam fee (SC, ST, BC and other exempt groups pay ₹250 only)',
+        'Computer-based test: General Studies, Hindu Law, Endowments Act (450 marks), then a computer proficiency test',
+        'Exam date to be announced',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online from 30 Nov 2026 to 28 Dec 2026, 11:59 PM',
+        'Do the one-time profile registration (OTPR) first, then apply under Notification 29/2026',
+      ] },
+    ],
+    applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
+    source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
+    official: true, topic: 'APPSC', posted: '2026-12-08', expires: '2026-12-28',
+  },
+  {
     // AP DSC 2026 (APTRT-2026) exam dates. Facts agree across Manabadi (updated 3 Dec 2026), KollegeApply (4 Dec 2026),
     // Testbook and FreeJobAlert (4 Dec 2026): computer based test 20 Dec 2026 to 13 Jan 2027, hall tickets from 14 Dec,
     // official mock test from 5 Dec, all on tet2dsc.apcfss.in. No post-wise dates or shift times in any source yet;
