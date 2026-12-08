@@ -88,6 +88,42 @@ class Push {
     return true;
   }
 
+  /// On every start: if alerts are allowed on this phone, sign up for the chosen topics again. A sign-up
+  /// that failed before (offline, slow Play services) or was lost after a reinstall is fixed this way.
+  static Future<void> resync(Set<String> chosen) async {
+    if (!ready) return;
+    try {
+      final s = await FirebaseMessaging.instance.getNotificationSettings();
+      if (s.authorizationStatus == AuthorizationStatus.authorized ||
+          s.authorizationStatus == AuthorizationStatus.provisional) {
+        await sync(chosen);
+      }
+    } catch (e) {
+      debugPrint('resync: $e');
+    }
+  }
+
+  /// For Settings > Alert check: is Firebase running, are notifications allowed, and this phone's code
+  /// (FCM token), which lets us send a test alert to this one phone.
+  static Future<({bool ready, String permission, String? token})>
+  check() async {
+    if (!ready) return (ready: false, permission: 'unknown', token: null);
+    try {
+      final s = await FirebaseMessaging.instance.getNotificationSettings();
+      // ignore: deprecated_member_use
+      final token = await FirebaseMessaging.instance.getToken().timeout(
+        const Duration(seconds: 15),
+      );
+      return (
+        ready: true,
+        permission: s.authorizationStatus.name,
+        token: token,
+      );
+    } catch (e) {
+      return (ready: true, permission: 'error: $e', token: null);
+    }
+  }
+
   /// Subscribes to the chosen topics. One that fails (offline) is skipped; the next sync retries it.
   static Future<void> sync(Set<String> chosen) async {
     if (!ready) return;

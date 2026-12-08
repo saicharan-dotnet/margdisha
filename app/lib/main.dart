@@ -28,6 +28,7 @@ Future<void> main() async {
   runApp(MargDishaApp(store: store));
   unawaited(Ads.init());
   unawaited(store.refresh());
+  if (store.onboarded) unawaited(Push.resync(store.topics));
 }
 
 final navigatorKey = GlobalKey<NavigatorState>();
