@@ -67,12 +67,12 @@ The Short has these scenes, each with words on screen and one spoken line:
 4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 22 words.
 5. date: ONLY if the facts give a last date or exam date that is today or later, else null. {lt: at most 16 characters ("Last date"/"Exam date"), mon: the month (English: 3 capital letters like "DEC"; Telugu: the month name), day: the day number, yr: the full date at most 30 characters, say: at most 8 words}.
 Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {topic: the main exam, job or organisation as people search it, with the state for a state job, in English capital letters, at most 14 characters (e.g. "AP GROUP 2", "TG GROUP 1", "AP POLICE SI", "RRB NTPC", "SSC CGL"; the same in both languages)${topic ? `, here exactly "${topic}"` : ''}, big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), big and mid must not repeat the topic, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
-youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
+youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. Use the short name people type in YouTube search (e.g. "APHC", "MHSRB", "TGPSC", "APPSC", "AP DSC"), not only the full name; most viewers find these Shorts by search. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
 
 TELUGU: natural spoken Telugu as Telugu news YouTube channels speak, not a word-for-word translation. Keep exam names, post names and abbreviations in English letters as Telugu viewers say them (SSC, TGPSC, Group 2, ICAR, online, apply). Numbers as digits. The Telugu youtube_title mixes Telugu with the English search words (e.g. "TGPSC Group 2 నోటిఫికేషన్ | 783 పోస్టులు").
 In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
 
-Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, date, thumb, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
+Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, date, thumb, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags written as students type them in YouTube search, in lowercase, including "<short name> latest news" and "<short name> update today" (e.g. "mhsrb update today", "ap dsc latest news")], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
 }
 
 // A number may be shown only if the facts contain it (Gemini sometimes adds one).
@@ -167,6 +167,15 @@ export async function prepare(o) {
   return { g, theme };
 }
 
+/** Every pinned comment ends with a subscribe + Telegram line: most viewers come from search, get their answer and leave without following. */
+export const FOLLOW = {
+  en: '🔔 Daily TG/AP and central job updates: subscribe to MargDisha and join our Telegram t.me/margdisha',
+  te: '🔔 రోజూ TG/AP & central జాబ్ అప్‌డేట్స్ కోసం MargDisha ని Subscribe చేయండి, Telegram: t.me/margdisha',
+};
+export function pinnedComment(q, lang = 'en') {
+  return `${cut(q, 130) || 'Which exam are you preparing for? Tell us in the comments 👇'}\n${FOLLOW[lang] || FOLLOW.en}`;
+}
+
 /** Upload text (.txt) in the same layout as before: TITLE, DESCRIPTION, TAGS, PINNED COMMENT, RELATED VIDEO. */
 export function uploadText({ lang, g, lines, related }) {
   const L = g[lang];
@@ -175,6 +184,6 @@ export function uploadText({ lang, g, lines, related }) {
   return ['TITLE', cut(String(L.youtube_title || '').replace(/\s*#\S+/g, ''), 90), '', 'DESCRIPTION', cut(L.summary, 450), '', ...lines, '',
     'MargDisha collects official notices and links you to the official website for free. Always read the full official notification before applying. We do not guarantee selection or admission.', '',
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
-    'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', cut(L.pinned_comment, 130) || 'Which exam are you preparing for? Tell us in the comments 👇', '',
+    'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', pinnedComment(L.pinned_comment, lang), '',
     'RELATED VIDEO (in the upload screen)', related, ''].join('\n');
 }
