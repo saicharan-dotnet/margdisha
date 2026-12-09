@@ -74,9 +74,12 @@ jobs:
           # English and Telugu lively Shorts (scripts/shorts/lively): <name>.mp4/-thumb.jpg/.txt and <name>-te.*
           jq '[.[] | {dir, out: .name, outDir: "alert-final"}]' alert-out/made.json > alert-out/manifest.json
           NODE_PATH=$(npm root -g) node scripts/shorts/lively/render-jobs.cjs alert-out/manifest.json
+          # Image card for the Reddit post: alert-final/<name>-reddit.png
+          jq -n '[inputs | {out: (input_filename | sub("\\.json$"; ".png")), card: .}]' alert-final/*-reddit.json > alert-out/cards.json 2>/dev/null || echo '[]' > alert-out/cards.json
+          NODE_PATH=$(npm root -g) node scripts/alerts/reddit-card.cjs alert-out/cards.json || echo "Reddit cards failed"
           jq -c '.[]' alert-out/made.json | while IFS= read -r row; do
             name=$(jq -r .name <<< "$row"); tag=$(jq -r .tag <<< "$row"); title=$(jq -r .title <<< "$row")
-            files=$(ls alert-final/"$name".mp4 alert-final/"$name"-thumb.jpg alert-final/"$name".txt alert-final/"$name"-te.mp4 alert-final/"$name"-te-thumb.jpg alert-final/"$name"-te.txt alert-final/"$name"-reddit.txt 2>/dev/null)
+            files=$(ls alert-final/"$name".mp4 alert-final/"$name"-thumb.jpg alert-final/"$name".txt alert-final/"$name"-te.mp4 alert-final/"$name"-te-thumb.jpg alert-final/"$name"-te.txt alert-final/"$name"-reddit.txt alert-final/"$name"-reddit.png 2>/dev/null)
             [ -n "$files" ] || { echo "render failed: $name"; continue; }
             {
               echo "Ready-to-upload Shorts in **English** ($name.mp4) and **Telugu** ($name-te.mp4). **Check them against the official notification before uploading.** Set each -thumb.jpg as the cover."
