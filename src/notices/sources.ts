@@ -58,7 +58,7 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   { id: 'rrb', india: true, name: 'Railway Recruitment Boards', url: 'https://rrb.indianrailways.gov.in/secunderabad', area: 'job', sector: 'Railways',
     cenMenu: { minYear: 2026, names: { '08/2026': 'Station Master' } } },
   { id: 'ibps', india: true, name: 'IBPS', url: 'https://www.ibps.in/', area: 'job', sector: 'Banking', keywords: ['crp'] },
-  { id: 'sbi', india: true, name: 'State Bank of India', url: 'https://sbi.bank.in/web/careers/current-openings', area: 'job', sector: 'Banking' },
+  { id: 'sbi', name: 'State Bank of India', url: 'https://sbi.bank.in/web/careers/current-openings', area: 'job', sector: 'Banking' },
   { id: 'rbi', name: 'Reserve Bank of India', url: 'https://opportunities.rbi.org.in/Scripts/Vacancies.aspx', area: 'job', sector: 'Banking' },
   // Telangana and Andhra Pradesh recruitment boards (the user's main focus). All refuse servers outside India.
   // TG Medical & Health Services RB builds its page from this feed; each notice's PDF opens at /api/view/notif/<id> (checked 2026-11-23).
