@@ -28,6 +28,9 @@ export function shareMessage(a, kind = a.update ? 'notice' : 'new', when = 'tomo
   ].join('\n');
 }
 
+/** Plain text for the Telegram bot post (no Markdown marks, since the bot sends plain text). */
+export const telegramText = (a, kind, when) => shareMessage(a, kind, when, (t) => t);
+
 export const shareText = (a, kind, when) => [
   'HOW TO POST',
   'WhatsApp Channel: attach the image card (-card.png) and paste the WhatsApp text as its caption.',

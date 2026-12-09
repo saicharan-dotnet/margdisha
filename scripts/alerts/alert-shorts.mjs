@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { HOT_ALERTS } from '../../src/data/hot-alerts.ts';
 import { prepare, uploadText } from '../shorts/lively/build.mjs';
 import { redditCard, redditPost, redditText } from './reddit.mjs';
-import { shareText } from './share.mjs';
+import { shareText, telegramText } from './share.mjs';
 
 const GH = process.env.GH_TOKEN, REPO = process.env.GITHUB_REPOSITORY || 'saicharan-dotnet/margdisha';
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean); // "id:kind" to force one, e.g. ap-police-si-constable-2026:last
@@ -76,9 +76,10 @@ async function make({ a, kind, when }) {
         `${a.update ? 'Official website' : 'Apply on the official website'}: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log(`  ${name}: script came back incomplete, skipped`); return null; }
   // Ready-to-paste Reddit post and WhatsApp/Telegram message, released with the Short (pasted by hand, never posted automatically).
-  mkdirSync('alert-final', { recursive: true });
+  mkdirSync('alert-final', { recursive: true }); mkdirSync('alert-out', { recursive: true });
   writeFileSync(`alert-final/${name}-reddit.txt`, redditText(redditPost(a, kind, when)));
   writeFileSync(`alert-final/${name}-share.txt`, shareText(a, kind, when));
+  writeFileSync(`alert-out/${name}-telegram.txt`, telegramText(a, kind, when));
   writeFileSync(`alert-final/${name}-card.json`, JSON.stringify(redditCard(a, kind, when)));
   const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : kind === 'notice' ? `📢 Exam update Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;
   return { name, tag: `${kind === 'last' ? 'alertlast' : 'alert'}-${a.id}`, title: label, dir };
