@@ -1,0 +1,30 @@
+WHERE: Post in r/MargDisha.
+
+TITLE (copy into the title box):
+IndiaAI Fellowship 2026-27 – for AI projects (All India): who can apply, dates and how to apply. Last date 15 Dec 2026
+
+POST (copy into the text box, Markdown mode):
+**IndiaAI Fellowship 2026-27 · for AI projects** (All India)
+
+**Money you get**
+
+- UG and dual degree students: up to Rs 1 lakh
+- PG students: up to Rs 2 lakh
+- Plus up to Rs 1 lakh once if your paper is accepted at a top AI conference
+
+**Who can apply**
+
+- Full-time Indian students in final-year UG / dual degree, or PG semesters 1 to 3
+- You need an AI project, some AI or data courses and good marks (see the guidelines)
+- Your college must be registered on the IndiaAI fellowship portal
+
+**How to apply**
+
+- Apply online until 15 Dec 2026 (extended from 30 Nov)
+- Your project guide checks and forwards the application
+
+**Apply on the official website:** https://fellowship.indiaai.gov.in/
+
+**All details in one page:** https://margdisha.com/alert/indiaai-fellowship-2026
+
+*Please read the official notification before you apply. Applying is only on the official website, and nobody should ask you for money. I share these on MargDisha (free, not linked to the recruiter); corrections welcome in the comments.*
