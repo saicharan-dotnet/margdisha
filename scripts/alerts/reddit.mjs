@@ -7,7 +7,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const SUBS = [[/Telangana|\bTG\b/, 'r/telangana, r/hyderabad'], [/Andhra|\bAP\b/, 'r/andhra_pradesh']];
 
-/** { title, body, where } for one alert; kind is new | last | notice, when is today | tomorrow. */
+/** Post flair (Reddit's "Add tags"): create these once in Mod tools > Post flair. */
+export const FLAIRS = ['Job Alert', 'Last Date', 'Exam Update', 'Scholarship'];
+
+/** { title, body, where, flair } for one alert; kind is new | last | notice, when is today | tomorrow. */
 export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorrow') {
   const name = a.company.split(' · ')[0];
   const extra = a.company.split(' · ').slice(1).join(' · ');
@@ -29,10 +32,11 @@ export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorr
   ].filter((l, i, all) => l !== '' || all[i - 1] !== '').join('\n');
   const local = SUBS.filter(([re]) => re.test(a.location + ' ' + a.company)).map(([, s]) => s);
   const where = `Post in r/MargDisha.${local.length ? ` Also fits ${local.join(', ')}: read each subreddit's rules first and share there only now and then, as useful news.` : ''}`;
-  return { title, body, where };
+  const flair = kind === 'last' ? 'Last Date' : /fellowship|scholarship/i.test(a.company) ? 'Scholarship' : kind === 'notice' ? 'Exam Update' : 'Job Alert';
+  return { title, body, where, flair };
 }
 
-export const redditText = (p) => `WHERE: ${p.where}\n\nTITLE (copy into the title box):\n${p.title}\n\nPOST (copy into the text box, Markdown mode):\n${p.body}\n`;
+export const redditText = (p) => `WHERE: ${p.where}\n\nTAG (Add tags > flair): ${p.flair}\n\nTITLE (copy into the title box):\n${p.title}\n\nPOST (first click ... > Switch to Markdown editor, then paste):\n${p.body}\n`;
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const { HOT_ALERTS } = await import('../../src/data/hot-alerts.ts');
