@@ -5,6 +5,8 @@ TAG (Add tags > flair): Scholarship
 TITLE (copy into the title box):
 IndiaAI Fellowship 2026-27 – for AI projects (All India): who can apply, dates and how to apply. Last date 15 Dec 2026
 
+IMAGE: pick the "Images & Video" tab, upload the -reddit.png, then fill the title and the text box below it.
+
 POST (first click ... > Switch to Markdown editor, then paste):
 **IndiaAI Fellowship 2026-27 · for AI projects** (All India)
 

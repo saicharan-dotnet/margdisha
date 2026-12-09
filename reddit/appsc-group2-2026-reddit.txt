@@ -5,6 +5,8 @@ TAG (Add tags > flair): Job Alert
 TITLE (copy into the title box):
 APPSC Group-II 2026 – 720 posts (Andhra Pradesh): who can apply, dates and how to apply. Last date 11 Dec 2026
 
+IMAGE: pick the "Images & Video" tab, upload the -reddit.png, then fill the title and the text box below it.
+
 POST (first click ... > Switch to Markdown editor, then paste):
 **APPSC Group-II 2026 · 720 posts** (Andhra Pradesh)
 
