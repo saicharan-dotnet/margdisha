@@ -1,6 +1,61 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "jobs": [
+  {
+   "id": "gh-chargepoint-8969193002",
+   "title": "Associate Technical Support Engineer",
+   "company": "ChargePoint",
+   "location": "IN-Karnataka-Bangalore",
+   "url": "https://www.chargepoint.com/about/opportunities/job/?gh_jid=8969193002",
+   "intern": false,
+   "firstSeen": "2026-12-09",
+   "expires": "2026-12-23",
+   "source": "ChargePoint careers"
+  },
+  {
+   "id": "lv-cred-8a9aaa64-fddd-4369-80f5-44f9bfd463ed",
+   "title": "lending partnerships",
+   "company": "CRED",
+   "location": "bengaluru",
+   "url": "https://jobs.lever.co/cred/8a9aaa64-fddd-4369-80f5-44f9bfd463ed",
+   "intern": false,
+   "firstSeen": "2026-12-09",
+   "expires": "2026-12-23",
+   "source": "CRED careers"
+  },
+  {
+   "id": "lv-paytm-c8082bf7-3201-492a-ac9e-dee0d1af7ed7",
+   "title": "Product Design Intern - Growth & Communication",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/c8082bf7-3201-492a-ac9e-dee0d1af7ed7",
+   "intern": true,
+   "firstSeen": "2026-12-09",
+   "expires": "2026-12-23",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "gh-twilio-8355804",
+   "title": "Onboarding Operations Specialist 1",
+   "company": "Twilio",
+   "location": "Remote - India",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8355804",
+   "intern": false,
+   "firstSeen": "2026-12-09",
+   "expires": "2026-12-23",
+   "source": "Twilio careers"
+  },
+  {
+   "id": "gh-zscaler-5266827007",
+   "title": "Threat Researcher",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5266827007",
+   "intern": false,
+   "firstSeen": "2026-12-09",
+   "expires": "2026-12-23",
+   "source": "Zscaler careers"
+  },
   {
    "id": "lv-cred-913a6616-78c9-4ca3-8c92-67ddea8a80df",
    "title": "fraud analytics engineer",
@@ -22,17 +77,6 @@
    "firstSeen": "2026-12-08",
    "expires": "2026-12-22",
    "source": "CRED careers"
-  },
-  {
-   "id": "gh-razorpaysoftwareprivatelimited-4759101005",
-   "title": "Associate, Performance Marketing",
-   "company": "Razorpay",
-   "location": "Bengaluru",
-   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759101005",
-   "intern": false,
-   "firstSeen": "2026-12-08",
-   "expires": "2026-12-22",
-   "source": "Razorpay careers"
   },
   {
    "id": "gh-stripe-8130876",
@@ -285,17 +329,6 @@
    "intern": true,
    "firstSeen": "2026-11-25",
    "expires": "2026-12-09",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-c8886602-f1b7-4c08-b181-f4d36b2d0e80",
-   "title": "Learning Experience Design Intern",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/c8886602-f1b7-4c08-b181-f4d36b2d0e80",
-   "intern": true,
-   "firstSeen": "2026-11-24",
-   "expires": "2026-12-08",
    "source": "Paytm careers"
   }
  ]
