@@ -68,6 +68,9 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
           TEST_RUN: ${{ github.event.inputs.test }}
+          # Optional: post each new alert to the Telegram channel (bot must be a channel admin). No secret = no posting.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT || '@margdisha' }}
         run: |
           [ -s alert-out/made.json ] && [ "$(cat alert-out/made.json)" != "[]" ] || { echo "No alert Shorts today."; exit 0; }
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
@@ -86,7 +89,10 @@ jobs:
               for l in "" "-te"; do [ -f "alert-final/$name$l.txt" ] || continue; echo; echo "### $([ -z "$l" ] && echo English || echo Telugu)"; echo '```'; cat "alert-final/$name$l.txt"; echo '```'; done
             } > notes.md
             if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp $files test-out/; continue; fi
-            gh release create --repo "$VIDEO_REPO" "$tag" $files --title "$title" --notes-file notes.md || echo "release failed: $tag"
+            if gh release create --repo "$VIDEO_REPO" "$tag" $files --title "$title" --notes-file notes.md; then
+              # Only after a new release, so the same alert is never posted twice.
+              [ -f "alert-final/$name-card.png" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
+            else echo "release failed: $tag"; fi
           done
       - name: Keep test videos on the uploads branch (alert-test/)
         if: github.event.inputs.test == 'true'
