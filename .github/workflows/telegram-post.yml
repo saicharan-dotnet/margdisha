@@ -1,0 +1,38 @@
+name: Post alerts to Telegram
+
+# Sends chosen open alerts (card + text) to the Telegram channel now, e.g. the first posts or a test.
+# New alerts are posted automatically by alert-shorts.yml; this is only for posting by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Alert ids from src/data/hot-alerts.ts, comma-separated (only open alerts are posted)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Draw cards and post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT || '@margdisha' }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] || { echo "::error::The TELEGRAM_BOT_TOKEN secret is missing."; exit 1; }
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji > /dev/null
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+          node --experimental-strip-types scripts/alerts/reddit.mjs out > /dev/null
+          NODE_PATH=$(npm root -g) node scripts/alerts/reddit-card.cjs out/cards.json
+          for id in $(echo "$IDS" | tr ',' ' '); do
+            if [ -f "out/$id-card.png" ]; then node scripts/alerts/telegram.mjs "out/$id-card.png" "out/$id-telegram.txt"; else echo "::warning::$id is not an open alert"; fi
+            sleep 3
+          done

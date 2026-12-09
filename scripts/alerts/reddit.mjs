@@ -3,7 +3,7 @@
 // alert-shorts.mjs adds <name>-reddit.txt to each alert Short release.
 // Run alone to write drafts for every open alert: node --experimental-strip-types scripts/alerts/reddit.mjs [outDir]
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { shareText } from './share.mjs';
+import { shareText, telegramText } from './share.mjs';
 
 const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const SUBS = [[/Telangana|\bTG\b/, 'r/telangana, r/hyderabad'], [/Andhra|\bAP\b/, 'r/andhra_pradesh']];
@@ -68,6 +68,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   for (const a of HOT_ALERTS.filter((x) => x.expires >= today)) {
     writeFileSync(`${out}/${a.id}-reddit.txt`, redditText(redditPost(a)));
     writeFileSync(`${out}/${a.id}-share.txt`, shareText(a));
+    writeFileSync(`${out}/${a.id}-telegram.txt`, telegramText(a));
     cards.push({ out: `${out}/${a.id}-card.png`, card: redditCard(a) });
     console.log(`${out}/${a.id}-reddit.txt`);
   }
