@@ -57,6 +57,13 @@ var NOTICE_SOURCES = [
   { id: "kvs", name: "Kendriya Vidyalaya Sangathan", url: "https://kvs.gov.in/en/", area: "school", sector: "Kendriya Vidyalaya", keywords: ["balvatika", "class i"], everyHours: 3 },
   { id: "rms", name: "Rashtriya Military Schools", url: "https://www.rashtriyamilitaryschools.edu.in/", area: "school", sector: "Military School", keywords: ["cet"], everyHours: 3 },
   { id: "nests", name: "NESTS (Eklavya schools)", url: "https://nests.tribal.gov.in/", area: "school", sector: "EMRS", keywords: ["emrs", "eklavya"], everyHours: 3 },
+  // TG Gurukul societies (user asked 2026-12-09). Their own sites post admission brochures and notices as /uploads/ PDFs;
+  // recruitment goes through TREI-RB and 5th class admissions through TGCET (both above/below).
+  { id: "tgswreis", name: "TG Social Welfare Gurukul (TGSWREIS)", url: "https://tgswreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
+  { id: "tgtwreis", name: "TG Tribal Welfare Gurukul (TGTWREIS)", url: "https://tgtwreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
+  // mjptbcwreis.telangana.gov.in was full of gambling spam on 2026-12-09 (hacked), so the society's CGG site is read instead.
+  { id: "mjpbcwreis", india: true, name: "MJP BC Welfare Gurukul (MJPTBCWREIS)", url: "https://mjpabcwreis.cgg.gov.in/", area: "school", sector: "Telangana" },
+  { id: "tgrjc", india: true, name: "TG Residential Junior Colleges (TREIS, TGRJC CET)", url: "https://tgrjc.cgg.gov.in/", area: "school", sector: "Telangana" },
   { id: "tgcet", india: true, json: { url: "https://tgcet.cgg.gov.in/TGCETWEB/getNotifications", items: "data", title: "DESCRIPTION", prefix: "DEPT_SHORT_NAME", linkTemplate: "https://tgcet.cgg.gov.in/TGCETWEB/?notification={NOTIFICATION_ID}" }, name: "Telangana Gurukul (TGCET)", url: "https://tgcet.cgg.gov.in/", area: "school", sector: "State residential", keywords: ["tgcet", "gurukul"] },
   // Scholarships
   { id: "nsp", name: "National Scholarship Portal", url: "https://scholarships.gov.in/", area: "scholarship", sector: "School scholarship", keywords: ["scheme", "nmms"] }
