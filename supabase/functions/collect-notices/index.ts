@@ -48,13 +48,9 @@ var NOTICE_SOURCES = [
   { id: "sail", india: true, name: "SAIL", url: "https://sailcareers.com/", area: "job", sector: "PSU", keywords: ["advertisement", "apprentice"], linkMust: ["sailcareers.com"], everyHours: 3 },
   { id: "nhpc", india: true, name: "NHPC", url: "https://www.nhpcindia.com/welcome/job", area: "job", sector: "PSU", keywords: ["advertisement", "apprentice"], linkMust: [".pdf"], everyHours: 3 },
   { id: "indiapost", name: "India Post GDS", url: "https://indiapostgdsonline.gov.in/", area: "job", sector: "Departments", keywords: ["gds", "schedule"] },
-  // More sources (user asked 2026-12-09 "can you add more websites?"): TG/AP boards, power companies,
-  // Hyderabad and Vizag central employers, defence and forces, insurance and other central recruiters.
-  { id: "sccl", india: true, name: "Singareni Collieries (SCCL)", url: "https://scclmines.com/careers.asp", area: "job", sector: "Telangana", everyHours: 3 },
-  { id: "tggenco", india: true, name: "TG GENCO", url: "https://tggenco.com/TGGENCO/home.do", area: "job", sector: "Telangana", everyHours: 3 },
-  { id: "tgtransco", name: "TG TRANSCO", url: "https://www.tgtransco.com/", area: "job", sector: "Telangana", everyHours: 3 },
-  { id: "tgspdcl", india: true, name: "TG SPDCL", url: "https://www.tgsouthernpower.org/", area: "job", sector: "Telangana", everyHours: 3, probe: ["https://www.tgsouthernpower.org/api/cms/careers"] },
-  { id: "ecil", india: true, name: "ECIL (Hyderabad)", url: "https://www.ecil.co.in/jobs", area: "job", sector: "PSU", everyHours: 3 },
+  // More sources (user asked 2026-12-09 "can you add more websites?"). Tested 41 sites; these read clean.
+  // Tried and left out (menus only, script-built pages, or blocked even from Mumbai): TG/AP power companies,
+  // SCCL, AP MSRB, TG/AP TET, ECIL, NMDC, BEL, HAL, IOCL, GAIL, AAI, DRDO, BSF, CRPF, ITBP, NABARD, EPFO, FCI.
   { id: "bdl", name: "Bharat Dynamics (Hyderabad)", url: "https://bdl-india.in/recruitments", area: "job", sector: "PSU", linkMust: ["/sites/default/files/"], everyHours: 3 },
   { id: "midhani", name: "MIDHANI (Hyderabad)", url: "https://midhani-india.in/department_hrd/career-", area: "job", sector: "PSU", linkMust: ["advt", "select", "recruit", "notification", "result", "apprentic"], everyHours: 3 },
   { id: "nfc", name: "Nuclear Fuel Complex (Hyderabad)", url: "https://www.nfc.gov.in/recruitment.html", area: "job", sector: "PSU", linkMust: ["/recruitment-advt/"], everyHours: 3 },

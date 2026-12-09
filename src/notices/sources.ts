@@ -91,14 +91,14 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   // More sources (user asked 2026-12-09 "can you add more websites?"). Tested 41 sites; these read clean.
   // Tried and left out (menus only, script-built pages, or blocked even from Mumbai): TG/AP power companies,
   // SCCL, AP MSRB, TG/AP TET, ECIL, NMDC, BEL, HAL, IOCL, GAIL, AAI, DRDO, BSF, CRPF, ITBP, NABARD, EPFO, FCI.
-  { id: 'bdl', name: 'Bharat Dynamics (Hyderabad)', url: 'https://bdl-india.in/recruitments', area: 'job', sector: 'PSU', linkMust: ['/sites/default/files/'], everyHours: 3, probe: ['https://bdl-india.in/sites/default/files/Nofification-Recruitment_contract-Engineer%28field-firing%29.pdf'] },
-  { id: 'midhani', name: 'MIDHANI (Hyderabad)', url: 'https://midhani-india.in/department_hrd/career-', area: 'job', sector: 'PSU', linkMust: ['advt', 'select', 'recruit', 'notification', 'result', 'apprentic'], everyHours: 3, probe: ['https://midhani-india.in/WordPress-content/uploads/2018/11/GAT-ADVT-18-MAY-2026.pdf'] },
-  { id: 'nfc', name: 'Nuclear Fuel Complex (Hyderabad)', url: 'https://www.nfc.gov.in/recruitment.html', area: 'job', sector: 'PSU', linkMust: ['/recruitment-advt/'], everyHours: 3, probe: ['https://www.nfc.gov.in/pdf/recruitment-advt/2026/nfc-r-III-1082026.pdf'] },
-  { id: 'isro', name: 'ISRO', url: 'https://www.isro.gov.in/Careers.html', area: 'job', sector: 'Departments', everyHours: 3, probe: ['https://www.isro.gov.in/ISTRACRecruitment4.html'] },
+  { id: 'bdl', name: 'Bharat Dynamics (Hyderabad)', url: 'https://bdl-india.in/recruitments', area: 'job', sector: 'PSU', linkMust: ['/sites/default/files/'], everyHours: 3 },
+  { id: 'midhani', name: 'MIDHANI (Hyderabad)', url: 'https://midhani-india.in/department_hrd/career-', area: 'job', sector: 'PSU', linkMust: ['advt', 'select', 'recruit', 'notification', 'result', 'apprentic'], everyHours: 3 },
+  { id: 'nfc', name: 'Nuclear Fuel Complex (Hyderabad)', url: 'https://www.nfc.gov.in/recruitment.html', area: 'job', sector: 'PSU', linkMust: ['/recruitment-advt/'], everyHours: 3 },
+  { id: 'isro', name: 'ISRO', url: 'https://www.isro.gov.in/Careers.html', area: 'job', sector: 'Departments', everyHours: 3 },
   { id: 'navy', india: true, name: 'Indian Navy', url: 'https://www.joinindiannavy.gov.in/', area: 'job', sector: 'Defence', keywords: ['agniveer', 'entry', 'ssr', 'mr'], linkMust: ['/en/event/'] },
   { id: 'cisf', india: true, name: 'CISF', url: 'https://cisfrectt.cisf.gov.in/', area: 'job', sector: 'Defence', linkMust: ['file_open.php'],
     titleDrop: '^\\d{1,2} [a-z]{3} |\\s*(new\\s*)?\\d{1,2} [a-z]{3} \\d{4}\\s*pdf.*$' },
-  { id: 'lic', name: 'LIC', url: 'https://licindia.in/careers', area: 'job', sector: 'Insurance', keywords: ['aao', 'ado', 'assistant'], everyHours: 3, probe: ['https://licindia.in/engagement-of-chief-financial-officer-on-contract-basis'] },
+  { id: 'lic', name: 'LIC', url: 'https://licindia.in/careers', area: 'job', sector: 'Insurance', keywords: ['aao', 'ado', 'assistant'], everyHours: 3 },
   { id: 'esic', india: true, name: 'ESIC', url: 'https://www.esic.gov.in/recruitments', area: 'job', sector: 'Departments', linkMust: ['/recruitmentfile/'], everyHours: 3 },
   // Entrance exams
   { id: 'nta', name: 'National Testing Agency', url: 'https://nta.ac.in/', area: 'exam' },
