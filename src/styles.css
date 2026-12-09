@@ -405,6 +405,8 @@ body {
 .abroad-docs { margin: 12px 0 16px; }
 .abroad-docs ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
 .hot-alerts { display: grid; gap: 12px; margin: 18px 0; }
+.tg-join { display: inline-block; justify-self: start; padding: 8px 14px; border-radius: 10px; background: #229ED9; color: #fff; font-weight: 600; text-decoration: none; }
+.tg-join:hover { background: #1b87bb; color: #fff; }
 .hot-alert { border: 2px solid var(--marigold); background: var(--marigold-soft); border-radius: var(--r); padding: 16px; min-width: 0; }
 .hot-alert h3 { margin: 8px 0 10px; }
 .hot-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }

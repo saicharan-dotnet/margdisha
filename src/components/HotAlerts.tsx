@@ -3,6 +3,7 @@ import { daysLeft } from '../engine/match';
 import { liveAlerts } from '../data/hot-alerts';
 import { alertRoute } from '../data/alert-pages';
 import { hrefFor } from '../store';
+import { SITE } from '../site-config';
 
 /** "Hot job alert" cards for short-lived openings; each disappears after its expiry date. */
 export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
@@ -40,6 +41,7 @@ export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
           </article>
         );
       })}
+      <a className="tg-join" href={SITE.telegram} target="_blank" rel="noreferrer">📢 {t('tgJoin')} ↗</a>
     </div>
   );
 }

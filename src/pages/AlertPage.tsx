@@ -3,6 +3,7 @@ import { hrefFor } from '../store';
 import { daysLeft } from '../engine/match';
 import { alertName, isLive, jobPosting } from '../data/alert-pages';
 import { guideFor } from '../data/guides';
+import { SITE } from '../site-config';
 import type { HotAlert } from '../data/hot-alerts';
 
 const fmt = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -38,6 +39,7 @@ export function AlertPage({ a }: { a: HotAlert }) {
           {a.email && live && <p className="hot-apply"><b>{t('applyByEmail')}:</b> <a href={`mailto:${a.email}`}>{a.email}</a>{a.referral && <> · {t('referralId')}: <code>{a.referral}</code></>}</p>}
           {a.source && <p className="small"><b>{t('sourceLbl')}:</b> <a href={a.source.url} target="_blank" rel="noreferrer nofollow">{a.source.label} ↗</a></p>}
           {guide && <p><a className="btn ghost sm" href={hrefFor(guide.route)}>Full guide: {guide.name} →</a></p>}
+          <p><a className="tg-join" href={SITE.telegram} target="_blank" rel="noreferrer">📢 {t('tgJoin')} ↗</a></p>
           <p className="small muted">{t(a.official ? 'officialNote' : 'notRecruiter')}</p>
         </div>
       </div>
