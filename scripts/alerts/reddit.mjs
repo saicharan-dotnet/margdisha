@@ -1,0 +1,46 @@
+// Ready-to-paste Reddit post for a job alert (src/data/hot-alerts.ts). Nothing is posted automatically:
+// Reddit bans accounts that post their own links by bot, so the owner pastes it into r/MargDisha by hand.
+// alert-shorts.mjs adds <name>-reddit.txt to each alert Short release.
+// Run alone to write drafts for every open alert: node --experimental-strip-types scripts/alerts/reddit.mjs [outDir]
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const SUBS = [[/Telangana|\bTG\b/, 'r/telangana, r/hyderabad'], [/Andhra|\bAP\b/, 'r/andhra_pradesh']];
+
+/** { title, body, where } for one alert; kind is new | last | notice, when is today | tomorrow. */
+export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorrow') {
+  const name = a.company.split(' · ')[0];
+  const extra = a.company.split(' · ').slice(1).join(' · ');
+  const title = kind === 'last'
+    ? `Last date ${when}: ${a.company} (${a.location}) – apply before ${nice(a.expires)}`
+    : kind === 'notice'
+      ? `${a.company} (${a.location}): ${a.roles[0]?.points[0] ?? 'update'}`
+      : `${name}${extra ? ` – ${extra}` : ''} (${a.location}): who can apply, dates and how to apply. Last date ${nice(a.expires)}`;
+  const official = a.applyUrl ?? a.source;
+  const body = [
+    `**${a.company}** (${a.location})`,
+    '',
+    ...a.roles.flatMap((r) => [`**${r.title}**`, '', ...r.points.map((p) => `- ${p}`), '']),
+    official ? `**${a.update ? 'Official website' : 'Apply on the official website'}:** ${official.url}` : '',
+    '',
+    `**All details in one page:** https://margdisha.com/alert/${a.id}`,
+    '',
+    `*Please read the official notification before you apply. Applying is only on the official website, and nobody should ask you for money. I share these on MargDisha (free, not linked to the recruiter); corrections welcome in the comments.*`,
+  ].filter((l, i, all) => l !== '' || all[i - 1] !== '').join('\n');
+  const local = SUBS.filter(([re]) => re.test(a.location + ' ' + a.company)).map(([, s]) => s);
+  const where = `Post in r/MargDisha.${local.length ? ` Also fits ${local.join(', ')}: read each subreddit's rules first and share there only now and then, as useful news.` : ''}`;
+  return { title, body, where };
+}
+
+export const redditText = (p) => `WHERE: ${p.where}\n\nTITLE (copy into the title box):\n${p.title}\n\nPOST (copy into the text box, Markdown mode):\n${p.body}\n`;
+
+if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
+  const { HOT_ALERTS } = await import('../../src/data/hot-alerts.ts');
+  const out = process.argv[2] || 'reddit-out';
+  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  mkdirSync(out, { recursive: true });
+  for (const a of HOT_ALERTS.filter((x) => x.expires >= today)) {
+    writeFileSync(`${out}/${a.id}-reddit.txt`, redditText(redditPost(a)));
+    console.log(`${out}/${a.id}-reddit.txt`);
+  }
+}
