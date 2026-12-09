@@ -81,7 +81,7 @@ export async function collectSource(src: NoticeSource, supabaseUrl: string, key:
       if (src.scriptLinks) found = await scriptNotices(html, src.url, src.scriptLinks);
     }
     if (src.titleDrop) {
-      const drop = new RegExp(src.titleDrop, 'i');
+      const drop = new RegExp(src.titleDrop, 'gi');
       found = found.map((f) => ({ ...f, title: f.title.replace(drop, '').trim() })).filter((f) => f.title.length >= 8);
     }
     if (debug && src.probe) {
