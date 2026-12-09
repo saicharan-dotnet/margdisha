@@ -7,6 +7,7 @@ library;
 const siteUrl = 'https://margdisha.com';
 const feedUrl = '$siteUrl/app/feed.json';
 const privacyUrl = '$siteUrl/privacy';
+const telegramUrl = 'https://t.me/margdisha';
 const termsUrl = '$siteUrl/terms';
 const contactEmail = 'contact@margdisha.com';
 

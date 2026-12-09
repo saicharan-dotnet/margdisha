@@ -61,6 +61,12 @@ class SettingsScreen extends StatelessWidget {
           subtitle: const Text('See if alerts can reach this phone'),
           onTap: () => _alertCheck(context, store),
         ),
+        ListTile(
+          leading: const Icon(Icons.send_outlined),
+          title: const Text('Join our Telegram channel'),
+          subtitle: const Text('Every new alert, also on Telegram: t.me/margdisha'),
+          onTap: () => openLink(telegramUrl),
+        ),
         SectionTitle('About'),
         ListTile(
           leading: const Icon(Icons.privacy_tip_outlined),
