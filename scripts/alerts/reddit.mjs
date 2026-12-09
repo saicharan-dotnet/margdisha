@@ -41,15 +41,33 @@ export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorr
   return { title, body, where, flair };
 }
 
-export const redditText = (p) => `WHERE: ${p.where}\n\nTAG (Add tags > flair): ${p.flair}\n\nTITLE (copy into the title box):\n${p.title}\n\nPOST (first click ... > Switch to Markdown editor, then paste):\n${p.body}\n\nTIP: after you upload this alert's Short, you can swap the YouTube link above for the Short's own link.\n`;
+/** Facts for the post's image card (scripts/alerts/reddit-card.cjs draws it). */
+export function redditCard(a, kind = a.update ? 'notice' : 'new', when = 'tomorrow') {
+  const cut = (t, n) => { t = String(t ?? '').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
+  const [name, ...extra] = a.company.split(' · ');
+  const short = name.replace(/\b(Telangana|Andhra Pradesh)\b/, (m) => (m[0] === 'T' ? 'TG' : 'AP'));
+  return {
+    topic: a.topic ?? (/fellowship|scholarship/i.test(a.company) ? 'Fellowship' : /^([A-Z]{2,}(?:\s[A-Z0-9]{2,})?)\b/.exec(short)?.[1] ?? 'Job alert'),
+    kicker: kind === 'last' ? `Last date ${when}!` : kind === 'notice' ? 'Exam update' : /fellowship|scholarship/i.test(a.company) ? 'New fellowship' : 'New job alert',
+    title: cut(name, 46), sub: [extra.join(' · '), a.location].filter(Boolean).join(' · '),
+    rows: a.roles.slice(0, 3).map((r) => ({ h: cut(r.title, 70), t: cut(r.points[0], 92) })),
+    date: kind === 'notice' ? null : { label: kind === 'last' ? `Last date ${when}` : 'Last date', value: nice(a.expires) },
+    fire: kind === 'last', url: `margdisha.com/alert/${a.id}`,
+  };
+}
+
+export const redditText = (p) => `WHERE: ${p.where}\n\nTAG (Add tags > flair): ${p.flair}\n\nTITLE (copy into the title box):\n${p.title}\n\nIMAGE: pick the "Images & Video" tab, upload the -reddit.png, then fill the title and the text box below it.\n\nPOST (first click ... > Switch to Markdown editor, then paste):\n${p.body}\n\nTIP: after you upload this alert's Short, you can swap the YouTube link above for the Short's own link.\n`;
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const { HOT_ALERTS } = await import('../../src/data/hot-alerts.ts');
   const out = process.argv[2] || 'reddit-out';
   const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   mkdirSync(out, { recursive: true });
+  const cards = [];
   for (const a of HOT_ALERTS.filter((x) => x.expires >= today)) {
     writeFileSync(`${out}/${a.id}-reddit.txt`, redditText(redditPost(a)));
+    cards.push({ out: `${out}/${a.id}-reddit.png`, card: redditCard(a) });
     console.log(`${out}/${a.id}-reddit.txt`);
   }
+  writeFileSync(`${out}/cards.json`, JSON.stringify(cards, null, 1)); // then: node scripts/alerts/reddit-card.cjs <out>/cards.json
 }
