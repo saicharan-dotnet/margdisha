@@ -37,6 +37,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # APPSC's site leaves out its intermediate certificate; fetch it the way browsers do (scripts/notices/aia.mjs)
+      - name: Missing certificates for some sites
+        continue-on-error: true
+        run: |
+          node scripts/notices/aia.mjs portal-psc.ap.gov.in > /tmp/extra-ca.pem
+          if [ -s /tmp/extra-ca.pem ]; then echo "NODE_EXTRA_CA_CERTS=/tmp/extra-ca.pem" >> "$GITHUB_ENV"; fi
       - run: npm run notices
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

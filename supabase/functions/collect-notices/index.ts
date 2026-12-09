@@ -33,7 +33,8 @@ var NOTICE_SOURCES = [
   // AP High Court's Recruitment Cell list: Civil Judge, District Judge and district court staff notices.
   { id: "aphc", india: true, name: "AP High Court", url: "https://aphc.gov.in/recruitments.php", area: "job", sector: "Andhra Pradesh", linkMust: ["/docs/notification_"], titleDrop: "^.*?\\d{2}/\\d{2}/\\d{4} Recruitment Cell\\.\\s*" },
   { id: "tgpsc", india: true, name: "Telangana PSC", url: "https://www.tgpsc.gov.in/", area: "job", sector: "State PSC", keywords: ["group"] },
-  { id: "appsc", india: true, name: "Andhra Pradesh PSC", url: "https://portal-psc.ap.gov.in/Default.aspx", area: "job", sector: "State PSC", keywords: ["group"] },
+  // APPSC: read from GitHub, not Mumbai: its site leaves out an intermediate certificate, which notices.yml adds (scripts/notices/aia.mjs)
+  { id: "appsc", name: "Andhra Pradesh PSC", url: "https://portal-psc.ap.gov.in/Default.aspx", area: "job", sector: "State PSC", keywords: ["group"] },
   { id: "army", india: true, name: "Indian Army", url: "https://joinindianarmy.nic.in/", area: "job", sector: "Defence", keywords: ["agniveer", "entry"] },
   // Public sector companies (PSUs): recruitment and apprentice notices
   { id: "ongc", india: true, name: "ONGC", url: "https://ongcindia.com/web/eng/career/recruitment-notice", area: "job", sector: "PSU", keywords: ["apprentice", "advertisement", "engagement"], linkMust: ["/documents/"], everyHours: 3 },
