@@ -7,7 +7,13 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const SUBS = [[/Telangana|\bTG\b/, 'r/telangana, r/hyderabad'], [/Andhra|\bAP\b/, 'r/andhra_pradesh']];
 
-/** { title, body, where } for one alert; kind is new | last | notice, when is today | tomorrow. */
+/** MargDisha YouTube Shorts (the user uploads each alert Short by hand, so the video's own link isn't known here). */
+export const YT = 'https://www.youtube.com/@margdishaindia/shorts';
+
+/** Post flair (Reddit's "Add tags"): create these once in Mod tools > Post flair. */
+export const FLAIRS = ['Job Alert', 'Last Date', 'Exam Update', 'Scholarship'];
+
+/** { title, body, where, flair } for one alert; kind is new | last | notice, when is today | tomorrow. */
 export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorrow') {
   const name = a.company.split(' · ')[0];
   const extra = a.company.split(' · ').slice(1).join(' · ');
@@ -25,14 +31,17 @@ export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorr
     '',
     `**All details in one page:** https://margdisha.com/alert/${a.id}`,
     '',
+    `**Watch it as a 1-minute Short (English and Telugu):** ${YT}`,
+    '',
     `*Please read the official notification before you apply. Applying is only on the official website, and nobody should ask you for money. I share these on MargDisha (free, not linked to the recruiter); corrections welcome in the comments.*`,
   ].filter((l, i, all) => l !== '' || all[i - 1] !== '').join('\n');
   const local = SUBS.filter(([re]) => re.test(a.location + ' ' + a.company)).map(([, s]) => s);
   const where = `Post in r/MargDisha.${local.length ? ` Also fits ${local.join(', ')}: read each subreddit's rules first and share there only now and then, as useful news.` : ''}`;
-  return { title, body, where };
+  const flair = kind === 'last' ? 'Last Date' : /fellowship|scholarship/i.test(a.company) ? 'Scholarship' : kind === 'notice' ? 'Exam Update' : 'Job Alert';
+  return { title, body, where, flair };
 }
 
-export const redditText = (p) => `WHERE: ${p.where}\n\nTITLE (copy into the title box):\n${p.title}\n\nPOST (copy into the text box, Markdown mode):\n${p.body}\n`;
+export const redditText = (p) => `WHERE: ${p.where}\n\nTAG (Add tags > flair): ${p.flair}\n\nTITLE (copy into the title box):\n${p.title}\n\nPOST (first click ... > Switch to Markdown editor, then paste):\n${p.body}\n\nTIP: after you upload this alert's Short, you can swap the YouTube link above for the Short's own link.\n`;
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const { HOT_ALERTS } = await import('../../src/data/hot-alerts.ts');
