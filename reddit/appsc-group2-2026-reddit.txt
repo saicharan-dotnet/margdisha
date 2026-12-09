@@ -1,9 +1,11 @@
 WHERE: Post in r/MargDisha. Also fits r/andhra_pradesh: read each subreddit's rules first and share there only now and then, as useful news.
 
+TAG (Add tags > flair): Job Alert
+
 TITLE (copy into the title box):
 APPSC Group-II 2026 – 720 posts (Andhra Pradesh): who can apply, dates and how to apply. Last date 11 Dec 2026
 
-POST (copy into the text box, Markdown mode):
+POST (first click ... > Switch to Markdown editor, then paste):
 **APPSC Group-II 2026 · 720 posts** (Andhra Pradesh)
 
 **Posts: 471 executive, 249 non-executive**

@@ -1,9 +1,11 @@
 WHERE: Post in r/MargDisha. Also fits r/andhra_pradesh: read each subreddit's rules first and share there only now and then, as useful news.
 
+TAG (Add tags > flair): Job Alert
+
 TITLE (copy into the title box):
 AP Police – SI and Constable 2026 (SLPRB) (Andhra Pradesh): who can apply, dates and how to apply. Last date 16 Dec 2026
 
-POST (copy into the text box, Markdown mode):
+POST (first click ... > Switch to Markdown editor, then paste):
 **AP Police · SI and Constable 2026 (SLPRB)** (Andhra Pradesh)
 
 **Sub-Inspector (Civil 253, RSI AR 116, SPF 9) · 378 posts**

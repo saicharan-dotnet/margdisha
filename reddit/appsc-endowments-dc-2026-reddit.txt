@@ -1,9 +1,11 @@
 WHERE: Post in r/MargDisha. Also fits r/andhra_pradesh: read each subreddit's rules first and share there only now and then, as useful news.
 
+TAG (Add tags > flair): Job Alert
+
 TITLE (copy into the title box):
 APPSC Deputy Commissioner of Endowments 2026 – 6 posts (Andhra Pradesh): who can apply, dates and how to apply. Last date 28 Dec 2026
 
-POST (copy into the text box, Markdown mode):
+POST (first click ... > Switch to Markdown editor, then paste):
 **APPSC Deputy Commissioner of Endowments 2026 · 6 posts** (Andhra Pradesh)
 
 **Who can apply**

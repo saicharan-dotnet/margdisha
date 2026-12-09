@@ -1,9 +1,11 @@
 WHERE: Post in r/MargDisha. Also fits r/andhra_pradesh: read each subreddit's rules first and share there only now and then, as useful news.
 
+TAG (Add tags > flair): Exam Update
+
 TITLE (copy into the title box):
 AP DSC 2026 · written exam (CBT) dates (Andhra Pradesh): Computer based test (CBT): 20 Dec 2026 to 13 Jan 2027, in sessions
 
-POST (copy into the text box, Markdown mode):
+POST (first click ... > Switch to Markdown editor, then paste):
 **AP DSC 2026 · written exam (CBT) dates** (Andhra Pradesh)
 
 **Exam dates**
