@@ -41,7 +41,7 @@ jobs:
       - name: Missing certificates for some sites
         continue-on-error: true
         run: |
-          node scripts/notices/aia.mjs portal-psc.ap.gov.in tgtet.aptonline.in www.nfc.gov.in bel-india.in www.vizagsteel.com > /tmp/extra-ca.pem
+          node scripts/notices/aia.mjs portal-psc.ap.gov.in www.nfc.gov.in > /tmp/extra-ca.pem
           if [ -s /tmp/extra-ca.pem ]; then echo "NODE_EXTRA_CA_CERTS=/tmp/extra-ca.pem" >> "$GITHUB_ENV"; fi
       - run: npm run notices
         env:
