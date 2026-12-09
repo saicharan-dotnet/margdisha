@@ -2,12 +2,14 @@
 // Cloudflare Pages serves dist/exams.html at /exams, so URLs stay the same.
 import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { render, guideRoutes, appFeed } from '../dist-ssr/prerender.js';
+import { render, guideRoutes, alertRoutes, appFeed } from '../dist-ssr/prerender.js';
 
 const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'schools', 'explore', 'updates', 'about', 'privacy', 'terms'];
 // Written guides (exam/jee-main, job/tg-police ...): one ready-made page each, also listed in the sitemap.
 const GUIDES = guideRoutes();
-const ROUTES = [...PAGES, ...GUIDES.map((g) => g.route)];
+// Open job alerts (alert/appsc-group2-2026 ...): a page each, listed in the sitemap until the last date.
+const ALERTS = alertRoutes();
+const ROUTES = [...PAGES, ...GUIDES.map((g) => g.route), ...ALERTS.map((a) => a.route)];
 const template = readFileSync('dist/index.html', 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -29,11 +31,12 @@ for (const route of ROUTES) {
   console.log(`prerendered ${route}: ${Math.round(html.length / 1024)} KB`);
 }
 // Add the guide pages to the sitemap Google reads.
-const urls = GUIDES.map((g) => `  <url><loc>https://margdisha.com/${g.route}</loc><lastmod>${g.updated}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`).join('\n');
+const urls = [...GUIDES.map((g) => `  <url><loc>https://margdisha.com/${g.route}</loc><lastmod>${g.updated}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`),
+  ...ALERTS.map((a) => `  <url><loc>https://margdisha.com/${a.route}</loc><lastmod>${a.updated}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`)].join('\n');
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 if (!sitemap.includes('</urlset>')) throw new Error('sitemap.xml has no </urlset>');
 writeFileSync('dist/sitemap.xml', sitemap.replace('</urlset>', urls + '\n</urlset>'));
-console.log(`sitemap: ${GUIDES.length} guide pages added`);
+console.log(`sitemap: ${GUIDES.length} guide pages and ${ALERTS.length} job alert pages added`);
 // Data for the mobile app (app/): guides, live job alerts and videos in one file.
 mkdirSync('dist/app', { recursive: true });
 const feed = appFeed();

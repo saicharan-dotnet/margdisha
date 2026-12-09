@@ -70,6 +70,7 @@ async function make({ a, kind, when }) {
     fallbackBg: `scripts/shorts/bg/bg-${bgFor(a)}.jpg`,
     txt: (lang, g) => uploadText({ lang, g, related: kind === 'last' ? 'Pick the first Short you made about this recruitment.' : a.update ? 'Pick your first Short on this recruitment.' : 'Pick your newest Short on a similar job.',
       lines: [...a.roles.flatMap((r) => [`${r.title}:`, ...r.points.map((p) => `• ${p}`), '']),
+        `Full details on MargDisha: https://margdisha.com/alert/${a.id}`,
         `${a.update ? 'Official website' : 'Apply on the official website'}: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log(`  ${name}: script came back incomplete, skipped`); return null; }
   const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : kind === 'notice' ? `📢 Exam update Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;

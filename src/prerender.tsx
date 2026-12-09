@@ -7,12 +7,16 @@ import { renderToString } from 'react-dom/server';
 import { App, metaFor } from './App';
 import { INDEXED_GUIDES } from './data/guides';
 import { HOT_ALERTS } from './data/hot-alerts';
+import { alertRoute, isLive } from './data/alert-pages';
 import { APP_VIDEOS, YOUTUBE } from './data/app-videos';
 import { SCHOOL_CALENDAR } from './data/school-calendar';
 import stateSources from './notices/state-sources.json';
 
 /** Guide pages that have a written guide: prerendered and listed in the sitemap. */
 export const guideRoutes = () => INDEXED_GUIDES.map((g) => ({ route: g.route, updated: g.article!.updated }));
+
+/** Open job alerts: one page each (alert/<id>), prerendered and in the sitemap while the alert is open. */
+export const alertRoutes = (now = new Date()) => HOT_ALERTS.filter((a) => isLive(a, now)).map((a) => ({ route: alertRoute(a), updated: a.posted }));
 
 export function render(route: string): { html: string; title: string; description: string } {
   const path = route === 'home' ? '/' : '/' + route;
