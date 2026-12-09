@@ -1,6 +1,8 @@
 import { useApp } from '../app-context';
 import { daysLeft } from '../engine/match';
 import { liveAlerts } from '../data/hot-alerts';
+import { alertRoute } from '../data/alert-pages';
+import { hrefFor } from '../store';
 
 /** "Hot job alert" cards for short-lived openings; each disappears after its expiry date. */
 export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
@@ -18,7 +20,7 @@ export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
               <span className="hot-badge">🔥 {t('hotAlert')}</span>
               <span className="hot-days">{t('alertUntil')} {nice} · {d} {t('daysLeft')}</span>
             </div>
-            <h3>{a.company} · {a.location}</h3>
+            <h3><a href={hrefFor(alertRoute(a))}>{a.company} · {a.location}</a></h3>
             <div className="hot-roles">
               {a.roles.map((r) => (
                 <div key={r.title} className="hot-role">
@@ -33,6 +35,7 @@ export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
               {a.referral && <><br /><b>{t('referralId')}:</b> <code>{a.referral}</code> <span className="muted">({t('mentionRole')})</span></>}
             </p>}
             {a.source && <p className="small"><b>{t('sourceLbl')}:</b> <a href={a.source.url} target="_blank" rel="noreferrer nofollow">{a.source.label} ↗</a></p>}
+            <p className="small"><a href={hrefFor(alertRoute(a))}>Full details: {a.update ? 'dates and what to do' : 'eligibility, dates and how to apply'} →</a></p>
             <p className="small muted">{t(a.official ? 'officialNote' : 'notRecruiter')}</p>
           </article>
         );

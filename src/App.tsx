@@ -22,6 +22,8 @@ import { Search } from './pages/Search';
 import { About, Privacy, Terms } from './pages/Info';
 import { Exams } from './pages/Exams';
 import { GuidePage } from './pages/Guide';
+import { AlertPage } from './pages/AlertPage';
+import { alertFor, alertMeta, alertRoute, isLive } from './data/alert-pages';
 import { guideFor, guideMeta, KIND_LIST } from './data/guides';
 
 /** [route, label, icon, shown in the mobile tab bar] */
@@ -38,6 +40,8 @@ function page(route: string) {
   }
   const guide = guideFor(route);
   if (guide) return <GuidePage key={guide.route} g={guide} />;
+  const alert = alertFor(route);
+  if (alert) return <AlertPage key={alert.id} a={alert} />;
   if (route.startsWith('jobs')) return <Jobs tab={route === 'jobs-private' ? 'private' : 'govt'} />;
   if (route.startsWith('matches')) {
     const k = route.slice('matches-'.length) as OpportunityKind;
@@ -58,6 +62,7 @@ function page(route: string) {
   }
 }
 const section = (r: string) => {
+  if (r.startsWith('alert/')) return 'jobs';
   const g = guideFor(r);
   return (g ? KIND_LIST[g.kind][0] : r).split('-')[0];
 };
@@ -65,6 +70,8 @@ const section = (r: string) => {
 export function metaFor(route: string): [string, string] {
   const key = route.split('?')[0];
   const g = guideFor(key);
+  const al = alertFor(key);
+  if (al) return alertMeta(al);
   return g ? guideMeta(g) : META[key] ?? META[section(key)] ?? META.home;
 }
 
@@ -94,17 +101,19 @@ function useMeta(route: string) {
   useEffect(() => {
     const key = route.split('?')[0];
     const g = guideFor(key);
+    const al = alertFor(key);
     const [title, desc] = metaFor(key);
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
     const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
+    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (al ? '/' + alertRoute(al) : g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
     // Personal pages (profile, admin, dashboard), search results and the per-profile matches
     // pages (empty until listings are verified) stay out of Google.
     // Guide pages are indexed once they have a written guide of their own.
-    const index = g ? !!g.article : !!META[key] && key !== 'search' && !key.startsWith('matches');
+    // Job alert pages are indexed while the alert is open.
+    const index = al ? isLive(al) : g ? !!g.article : !!META[key] && key !== 'search' && !key.startsWith('matches');
     document.querySelector('meta[name="robots"]')?.setAttribute('content', index ? 'index,follow' : 'noindex,follow');
   }, [route]);
 }
