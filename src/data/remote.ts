@@ -99,7 +99,10 @@ export async function fetchNotices(limit = 300): Promise<Notice[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.from('official_notices').select('*').order('first_seen', { ascending: false }).order('id', { ascending: true }).limit(limit);
   if (error || !data) return null;
-  return (data as Notice[]).filter((n) => isWebUrl(n.url) && !isOver(n)).map((n) => ({ ...n, url: openUrl(n.url) }));
+  // A site whose links change on every visit saves the same notice again; show each title from a source once.
+  const seen = new Set<string>();
+  const once = (n: Notice) => { const k = `${n.source_id} ${n.title.trim().toLowerCase()}`; if (seen.has(k)) return false; seen.add(k); return true; };
+  return (data as Notice[]).filter((n) => isWebUrl(n.url) && !isOver(n) && once(n)).map((n) => ({ ...n, url: openUrl(n.url) }));
 }
 
 /** Admin-only (enforced by RLS). */
