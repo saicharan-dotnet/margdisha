@@ -16,29 +16,32 @@ export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
   const allOpen = alerts.every((a) => open[a.id]);
   const setAll = (v: boolean) => setOpen(Object.fromEntries(alerts.map((a) => [a.id, v])));
   return (
-    <div className="hot-alerts">
-      {alerts.length > 1 && (
-        <div className="hot-bar">
-          <span className="hot-count">🔥 {t('hotAlert')} ({alerts.length})</span>
+    <section className="hot-box" aria-label={t('hotAlert')}>
+      <div className="hot-bar">
+        <span className="hot-badge">🔥 {t('hotAlert')} · {alerts.length}</span>
+        {alerts.length > 1 && (
           <button type="button" className="hot-all" onClick={() => setAll(!allOpen)} aria-expanded={allOpen}>
             {allOpen ? t('closeAll') : t('openAll')} {allOpen ? '▴' : '▾'}
           </button>
-        </div>
-      )}
-      {alerts.map((a) => {
+        )}
+      </div>
+      {[...alerts].sort((x, y) => x.expires.localeCompare(y.expires)).map((a) => {
         const d = daysLeft(a.expires);
         const nice = new Date(a.expires + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
         return (
-          <details key={a.id} className="hot-alert" open={!!open[a.id]}
+          <details key={a.id} className="hot-item" open={!!open[a.id]}
             onToggle={(e) => { const v = (e.currentTarget as HTMLDetailsElement).open; if (v !== !!open[a.id]) setOpen((o) => ({ ...o, [a.id]: v })); }}>
             <summary className="hot-sum">
-              <div className="hot-top">
-                <span className="hot-badge">🔥 {t('hotAlert')}</span>
-                <span className={`hot-days${d <= 3 ? ' soon' : ''}`}>{t('alertUntil')} {nice} · {d} {t('daysLeft')}</span>
-              </div>
-              <h3>{a.company} · {a.location}</h3>
-              <span className="hot-more">{open[a.id] ? t('alertClose') : t('alertOpen')}<span className="hot-chev" aria-hidden="true">▾</span></span>
+              <span className="hot-title">
+                <b>{a.company}</b>
+                <span className="hot-loc">{a.location}</span>
+              </span>
+              <span className={`hot-days${d <= 3 ? ' soon' : ''}`} title={`${t('alertUntil')} ${nice}`}>
+                {d} {t('daysLeft')}
+              </span>
+              <span className="hot-chev" aria-hidden="true">▾</span>
             </summary>
+            <p className="hot-until small">{t('alertUntil')} {nice}</p>
             <div className="hot-roles">
               {a.roles.map((r) => (
                 <div key={r.title} className="hot-role">
@@ -59,6 +62,6 @@ export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
         );
       })}
       <a className="tg-join" href={SITE.telegram} target="_blank" rel="noreferrer">📢 {t('tgJoin')} ↗</a>
-    </div>
+    </section>
   );
 }
