@@ -67,14 +67,13 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           if (alerts.isNotEmpty) ...[
             SectionTitle(t(context, 'jobAlerts')),
-            for (final a in alerts)
-              HotAlertCard(
-                a,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => AlertPage(a)),
-                ),
+            HotAlertsBox(
+              alerts,
+              onOpenPage: (a) => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => AlertPage(a)),
               ),
+            ),
           ],
           const Center(child: BannerSlot()),
           SectionTitle(t(context, 'latestNotices'), leading: const LiveDot()),

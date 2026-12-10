@@ -154,7 +154,8 @@ class _PulseState extends State<Pulse> with SingleTickerProviderStateMixin {
 
 /// Red "HOT JOB ALERT" pill with a blinking glow, as on margdisha.com.
 class HotBadge extends StatelessWidget {
-  const HotBadge({super.key});
+  const HotBadge({super.key, this.count});
+  final int? count;
   @override
   Widget build(BuildContext context) => Pulse(
     builder: (context, v) {
@@ -172,7 +173,7 @@ class HotBadge extends StatelessWidget {
           ],
         ),
         child: Text(
-          '🔥 ${t(context, 'hotAlert').toUpperCase()}',
+          '🔥 ${t(context, 'hotAlert').toUpperCase()}${count != null ? ' · $count' : ''}',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 11.5,
@@ -298,6 +299,238 @@ class HotAlertCard extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// All live job alerts in one marigold box (like the website): a header with the count and
+/// Open all / Close all, then one short row per alert that opens in place to show its details.
+class HotAlertsBox extends StatefulWidget {
+  const HotAlertsBox(this.alerts, {super.key, required this.onOpenPage});
+  final List<JobAlert> alerts;
+  final ValueChanged<JobAlert> onOpenPage;
+  @override
+  State<HotAlertsBox> createState() => _HotAlertsBoxState();
+}
+
+class _HotAlertsBoxState extends State<HotAlertsBox> {
+  final Set<String> open = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final md = context.md;
+    final alerts = widget.alerts;
+    final allOpen = alerts.every((a) => open.contains(a.id));
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: md.marigoldSoft,
+        border: Border.all(color: md.marigold, width: 2),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(6),
+                child: HotBadge(count: alerts.length),
+              ),
+              const Spacer(),
+              if (alerts.length > 1)
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: md.marigoldInk,
+                    backgroundColor: md.surface,
+                    side: BorderSide(color: md.marigold),
+                    shape: const StadiumBorder(),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  onPressed: () => setState(() {
+                    if (allOpen) {
+                      open.clear();
+                    } else {
+                      open.addAll(alerts.map((a) => a.id));
+                    }
+                  }),
+                  child: Text(
+                    '${t(context, allOpen ? 'closeAll' : 'openAll')} ${allOpen ? '▴' : '▾'}',
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+            ],
+          ),
+          for (final a in alerts)
+            _AlertRow(
+              a,
+              open: open.contains(a.id),
+              onToggle: () => setState(
+                () => open.contains(a.id) ? open.remove(a.id) : open.add(a.id),
+              ),
+              onOpenPage: () => widget.onOpenPage(a),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AlertRow extends StatelessWidget {
+  const _AlertRow(
+    this.alert, {
+    required this.open,
+    required this.onToggle,
+    required this.onOpenPage,
+  });
+  final JobAlert alert;
+  final bool open;
+  final VoidCallback onToggle, onOpenPage;
+
+  @override
+  Widget build(BuildContext context) {
+    final md = context.md;
+    final left = alert.daysLeft(DateTime.now());
+    final soon = left <= 3;
+    final when = left <= 0
+        ? t(context, 'closesToday')
+        : '$left ${t(context, 'daysLeft')}';
+    return Container(
+      margin: const EdgeInsets.only(top: 8),
+      decoration: BoxDecoration(
+        color: md.surface,
+        border: Border.all(color: open ? md.marigold : md.line),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: onToggle,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            alert.company,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                              color: md.text,
+                              height: 1.25,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            alert.location,
+                            style: TextStyle(fontSize: 12.5, color: md.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: soon ? md.bad : md.marigoldSoft,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        when,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: soon ? Colors.white : md.marigoldInk,
+                        ),
+                      ),
+                    ),
+                    AnimatedRotation(
+                      turns: open ? .5 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: Icon(Icons.expand_more, color: md.marigoldInk),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (open)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${t(context, 'openTill')} ${niceDate(alert.expires)}',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: md.marigoldInk,
+                    ),
+                  ),
+                  for (final r in alert.roles)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(top: 8),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: md.line),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            r.title,
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                          for (final p in r.points)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(
+                                '• $p',
+                                style: const TextStyle(
+                                  fontSize: 13.5,
+                                  height: 1.4,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      if (alert.applyUrl != null)
+                        FilledButton.icon(
+                          onPressed: () => openLink(alert.applyUrl!.url),
+                          icon: const Icon(Icons.open_in_new, size: 18),
+                          label: Text(t(context, 'apply')),
+                        ),
+                      OutlinedButton(
+                        onPressed: onOpenPage,
+                        child: Text(t(context, 'fullDetails')),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }
