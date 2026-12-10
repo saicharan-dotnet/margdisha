@@ -22,6 +22,25 @@ export function alertMeta(a: HotAlert): [string, string] {
 
 const REGIONS = ['Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu', 'Maharashtra', 'Delhi', 'Kerala', 'Odisha'];
 
+const num = (s: string) => Number(s.replace(/,/g, ''));
+/** Pay written in the alert's own lines ("pay ₹54,060 to ₹1,40,540", "Pay Level 5 (Rs 29,200 to 92,300)",
+ *  "CTC up to ₹2 LPA"), as Google's baseSalary. Nothing is guessed: no pay line, no baseSalary. */
+export function salaryOf(a: Pick<HotAlert, 'roles'>): object | null {
+  const lines = a.roles.flatMap((r) => [r.title, ...r.points]);
+  const re = /\b(?:pay|salary|ctc|stipend)\b[^₹\n]{0,24}?(?:₹|\bRs\.?)\s*([\d,]+(?:\.\d+)?)(?:\s*(?:to|-|–)\s*(?:₹|\bRs\.?)?\s*([\d,]+(?:\.\d+)?))?\s*(lpa|lakh)?/gi;
+  const vals: number[] = []; let yearly = false, upTo = false;
+  for (const l of lines) for (const m of l.matchAll(re)) {
+    const k = m[3] ? 1e5 : 1; if (m[3]) yearly = true;
+    if (/up to\s*(?:₹|rs)/i.test(m[0])) upTo = true;
+    vals.push(num(m[1]) * k); if (m[2]) vals.push(num(m[2]) * k);
+  }
+  const ok = vals.filter((v) => v >= 1000);
+  if (!ok.length) return null;
+  const lo = Math.min(...ok), hi = Math.max(...ok);
+  const value = upTo && ok.length === 1 ? { maxValue: hi } : lo === hi ? { value: lo } : { minValue: lo, maxValue: hi };
+  return { '@type': 'MonetaryAmount', currency: 'INR', value: { '@type': 'QuantitativeValue', ...value, unitText: yearly ? 'YEAR' : 'MONTH' } };
+}
+
 /** schema.org JobPosting for Google's job listings. Not for exam-date updates or student fellowships. */
 export function jobPosting(a: HotAlert): object | null {
   if (a.update || isStudy(a)) return null;
@@ -38,7 +57,11 @@ export function jobPosting(a: HotAlert): object | null {
     validThrough: `${a.expires}T23:59:59+05:30`,
     employmentType: 'FULL_TIME',
     hiringOrganization: { '@type': 'Organization', name: a.topic ?? /^([A-Z]{3,})\b/.exec(a.company)?.[1] ?? alertName(a), ...(a.applyUrl ? { sameAs: a.applyUrl.url } : {}) },
-    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...(region ? { addressRegion: region } : {}), addressCountry: 'IN' } },
+    // A single city (private jobs) is the place of work; state-wide government posts have no one office address,
+    // so only the state is given there (Google lists the missing street, city and PIN as optional).
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...(region ? { addressRegion: region } : {}),
+      ...(!region && /^[A-Za-z .]+$/.test(a.location) && !/india/i.test(a.location) ? { addressLocality: a.location } : {}), addressCountry: 'IN' } },
+    ...(salaryOf(a) ? { baseSalary: salaryOf(a) } : {}),
     directApply: false,
     url: `https://margdisha.com/${alertRoute(a)}`,
   };
