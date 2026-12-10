@@ -101,3 +101,16 @@ describe('cenMenuNotices', () => {
       'RRB CEN 08/2026 (Station Master): Notification', 'RRB CEN 03/2026: E-Call Letters']);
   });
 });
+
+describe('dropSeenTitles', () => {
+  it('drops a notice that comes back under a new link, and repeats within one read', async () => {
+    const { dropSeenTitles, titleKey } = await import('./collect');
+    const seen = new Set([titleKey('Withheld cases cleared after verification - CT/GD Exam 2025')]);
+    const found = [
+      { title: 'Withheld Cases Cleared After Verification – CT/GD Exam 2025', url: 'https://x.gov.in/file_open.php?fnm=b' },
+      { title: 'Notification for Paramedical Staff 2026', url: 'https://x.gov.in/file_open.php?fnm=c' },
+      { title: 'Notification for Paramedical Staff 2026', url: 'https://x.gov.in/file_open.php?fnm=d' },
+    ];
+    expect(dropSeenTitles(found, seen).map((f) => f.url)).toEqual(['https://x.gov.in/file_open.php?fnm=c']);
+  });
+});

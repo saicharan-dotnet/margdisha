@@ -56,16 +56,8 @@ var NOTICE_SOURCES = [
   { id: "nfc", name: "Nuclear Fuel Complex (Hyderabad)", url: "https://www.nfc.gov.in/recruitment.html", area: "job", sector: "PSU", linkMust: ["/recruitment-advt/"], everyHours: 3 },
   { id: "isro", name: "ISRO", url: "https://www.isro.gov.in/Careers.html", area: "job", sector: "Departments", everyHours: 3 },
   { id: "navy", india: true, name: "Indian Navy", url: "https://www.joinindiannavy.gov.in/", area: "job", sector: "Defence", keywords: ["agniveer", "entry", "ssr", "mr"], linkMust: ["/en/event/"] },
-  {
-    id: "cisf",
-    india: true,
-    name: "CISF",
-    url: "https://cisfrectt.cisf.gov.in/",
-    area: "job",
-    sector: "Defence",
-    linkMust: ["file_open.php"],
-    titleDrop: "^\\d{1,2} [a-z]{3} |\\s*(new\\s*)?\\d{1,2} [a-z]{3} \\d{4}\\s*pdf.*$"
-  },
+  // CISF (cisfrectt.cisf.gov.in) is off: its file_open.php links change on every visit, so the same notices
+  // were saved again every 30 minutes (2026-12-10). Turn it back on only with links that stay the same.
   { id: "lic", name: "LIC", url: "https://licindia.in/careers", area: "job", sector: "Insurance", keywords: ["aao", "ado", "assistant"], everyHours: 3 },
   { id: "esic", india: true, name: "ESIC", url: "https://www.esic.gov.in/recruitments", area: "job", sector: "Departments", linkMust: ["/recruitmentfile/"], everyHours: 3 },
   // Entrance exams
@@ -318,6 +310,25 @@ async function fetchPage(url, timeoutMs = 25e3, depth = 0, accept = "text/html,a
   }
 }
 var keyHeaders = (key) => key.startsWith("sb_") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
+var titleKey = (t) => t.toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0c00-\u0c7f]+/g, " ").trim();
+function dropSeenTitles(found, seen) {
+  const keys = new Set(seen);
+  return found.filter((f) => {
+    const k = titleKey(f.title);
+    if (!k || keys.has(k)) return false;
+    keys.add(k);
+    return true;
+  });
+}
+async function recentTitles(supabaseUrl, key, sourceId) {
+  const since = new Date(Date.now() - 60 * 864e5).toISOString();
+  const res = await fetch(
+    `${supabaseUrl}/rest/v1/official_notices?source_id=eq.${encodeURIComponent(sourceId)}&first_seen=gte.${since}&select=title&limit=2000`,
+    { headers: keyHeaders(key) }
+  );
+  if (!res.ok) throw new Error(`Supabase ${res.status}`);
+  return new Set((await res.json()).map((r) => titleKey(r.title ?? "")));
+}
 async function saveNotices(supabaseUrl, key, rows) {
   const res = await fetch(`${supabaseUrl}/rest/v1/official_notices?on_conflict=url&select=id`, {
     method: "POST",
@@ -386,7 +397,8 @@ async function collectSource(src, supabaseUrl, key, debug = false) {
         apis: await findApis(html, src.url)
       }
     };
-    const fresh = key && found.length ? await saveNotices(supabaseUrl, key, found.map((f) => ({ url: f.url, title: f.title, source_id: src.id, source_name: src.name, sector: src.sector ?? null, area: areaFor(src, f.title) }))) : 0;
+    const toSave = key && found.length ? dropSeenTitles(found, await recentTitles(supabaseUrl, key, src.id).catch(() => /* @__PURE__ */ new Set())) : [];
+    const fresh = toSave.length ? await saveNotices(supabaseUrl, key, toSave.map((f) => ({ url: f.url, title: f.title, source_id: src.id, source_name: src.name, sector: src.sector ?? null, area: areaFor(src, f.title) }))) : 0;
     return { id: src.id, ok: true, found: found.length, fresh, sample: found.slice(0, 5) };
   } catch (e) {
     return { id: src.id, ok: false, found: 0, fresh: 0, error: errorText(e) };

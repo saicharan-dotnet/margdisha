@@ -21,6 +21,25 @@ export async function fetchPage(url: string, timeoutMs = 25_000, depth = 0, acce
 const keyHeaders = (key: string): Record<string, string> =>
   key.startsWith('sb_') ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` }; // legacy JWT keys need both
 
+/** A notice title reduced to its words, for spotting the same notice under a new link. */
+export const titleKey = (t: string) => t.toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0c00-\u0c7f]+/g, ' ').trim();
+
+/** Drop notices whose title this source already listed (some sites, e.g. CISF, give the same notice a new link on
+ *  every visit, which saved it again every 30 minutes on 9-10 Dec 2026), and repeated titles within one read. */
+export function dropSeenTitles<T extends { title: string }>(found: T[], seen: Set<string>): T[] {
+  const keys = new Set(seen);
+  return found.filter((f) => { const k = titleKey(f.title); if (!k || keys.has(k)) return false; keys.add(k); return true; });
+}
+
+/** Titles this source saved in the last 60 days (any status), so a notice that comes back under a new link is not new. */
+export async function recentTitles(supabaseUrl: string, key: string, sourceId: string): Promise<Set<string>> {
+  const since = new Date(Date.now() - 60 * 864e5).toISOString();
+  const res = await fetch(`${supabaseUrl}/rest/v1/official_notices?source_id=eq.${encodeURIComponent(sourceId)}&first_seen=gte.${since}&select=title&limit=2000`,
+    { headers: keyHeaders(key) });
+  if (!res.ok) throw new Error(`Supabase ${res.status}`);
+  return new Set(((await res.json()) as { title: string }[]).map((r) => titleKey(r.title ?? '')));
+}
+
 /** Insert notices, skipping links already saved. Returns how many were new. */
 export async function saveNotices(supabaseUrl: string, key: string, rows: object[]): Promise<number> {
   const res = await fetch(`${supabaseUrl}/rest/v1/official_notices?on_conflict=url&select=id`, {
@@ -99,8 +118,10 @@ export async function collectSource(src: NoticeSource, supabaseUrl: string, key:
     if (debug) return { id: src.id, ok: true, found: found.length, fresh: 0, sample: found,
       debug: { bytes: html.length, head: src.debugAround ? html.replace(/\s+/g, ' ').slice(Math.max(0, html.replace(/\s+/g, ' ').indexOf(src.debugAround) - 3000), html.replace(/\s+/g, ' ').indexOf(src.debugAround) + 3000) : html.replace(/\s+/g, ' ').slice(0, html.length < 10_000 ? 6000 : 600), links: all.slice(0, 150),
         apis: await findApis(html, src.url) } };
-    const fresh = key && found.length
-      ? await saveNotices(supabaseUrl, key, found.map((f) => ({ url: f.url, title: f.title, source_id: src.id, source_name: src.name, sector: src.sector ?? null, area: areaFor(src, f.title) })))
+    // Same title already saved under another link: not new (links that change on every visit).
+    const toSave = key && found.length ? dropSeenTitles(found, await recentTitles(supabaseUrl, key, src.id).catch(() => new Set<string>())) : [];
+    const fresh = toSave.length
+      ? await saveNotices(supabaseUrl, key, toSave.map((f) => ({ url: f.url, title: f.title, source_id: src.id, source_name: src.name, sector: src.sector ?? null, area: areaFor(src, f.title) })))
       : 0;
     return { id: src.id, ok: true, found: found.length, fresh, sample: found.slice(0, 5) };
   } catch (e) {

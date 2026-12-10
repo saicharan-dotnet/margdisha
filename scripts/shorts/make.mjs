@@ -58,8 +58,22 @@ const guideLink = (n) => {
 // medical rules, centre changes. Shorts are kept for bigger news that many students can act on.
 const minor = (n) => /corrigend|addend|errat|wait(ing)?[\s_-]*list|interaction|medical[\s_-]*exam|change[\s_-]*of[\s_-]*(exam[\s_-]*)?(centre|center|venue)|(centre|center|venue)[\s_-]*change|designation[\s_-]*of[\s_-]*senior/i.test(n.title);
 const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(n) || minor(n);
-const fresh = all.filter((n) => !stale(n) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
-  && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()));
+// The same notice under a new link (sites like CISF change links on every visit): one Short per title per source.
+// Older copies are looked up in any status, so a notice from a source's first (seeded) batch never comes back.
+const tkey = (n) => `t:${n.source_id}:${(n.title || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0c00-\u0c7f]+/g, ' ').trim()}`;
+const olderCopy = new Set();
+{
+  const rr = await fetch(`${SB}/rest/v1/official_notices?select=id,title,source_id,first_seen&order=first_seen.desc&limit=1500`,
+    { headers: { apikey: PUB, Authorization: `Bearer ${PUB}` } }).catch(() => null);
+  const rows = rr && rr.ok ? await rr.json() : [];
+  const first = new Map();
+  for (const x of rows) { const k = tkey(x); const f = first.get(k); if (!f || Date.parse(x.first_seen) < Date.parse(f.first_seen)) first.set(k, x); }
+  for (const n of all) { const f = first.get(tkey(n)); if (f && f.id !== n.id) olderCopy.add(n.id); }
+}
+const seenTitle = new Set();
+const fresh = all.filter((n) => !stale(n) && !olderCopy.has(n.id) && !done.has(tkey(n)) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
+  && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()))
+  .filter((n) => !seenTitle.has(tkey(n)) && seenTitle.add(tkey(n)));
 // One per area in turn, so a day's Shorts are not all from the same site.
 const byArea = {}; for (const n of fresh) (byArea[n.area] ??= []).push(n);
 const picks = []; const areas = Object.keys(byArea);
@@ -118,14 +132,14 @@ for (const n of picks) try {
   console.log(`- [${n.area}] ${n.title} (${n.source_name})`);
   const g = await gemini(n);
   if (!g) { console.log('  skipped (script failed, will retry next run)'); continue; }
-  if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); continue; }
+  if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); done.add(tkey(n)); continue; }
   const guide = guideLink(n);
   const res = await prepare({ id: `short-${n.id}`, dir: `${OUT}/${n.id}`, kind: 'notice', today, fallbackBg: `scripts/shorts/bg/bg-${bgOf(n)}.jpg`,
     facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\nFirst seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`,
     txt: (lang, s) => uploadText({ lang, g: { ...s, hashtags: s.hashtags?.length ? s.hashtags : list(g.hashtags) }, related: 'Pick your newest Short on a similar exam or job.',
       lines: [`Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log('  skipped (lively script failed, will retry next run)'); continue; }
-  console.log(`  ok: ${res.g.en.youtube_title}`); made.push(n.id); done.add(n.id);
+  console.log(`  ok: ${res.g.en.youtube_title}`); made.push(n.id); done.add(n.id); done.add(tkey(n));
 } catch (e) { console.log(`  failed (${e.message}), will retry next run`); }
 mkdirSync(STATE.replace(/\/[^/]+$/, ''), { recursive: true });
 writeFileSync(STATE, JSON.stringify([...done].slice(-2000)));
