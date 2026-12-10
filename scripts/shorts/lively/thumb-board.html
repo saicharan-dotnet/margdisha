@@ -48,6 +48,16 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 .hascut #last{right:auto;left:20px;top:548px;transform:rotate(-3deg);z-index:6;font-size:24px}.te.hascut #last{font-size:21px}
 .wide.hascut #cut{height:700px;right:10px}
 .wide.hascut #last{left:40px;top:610px}
+/* Shorts: the related photo stays in the top part only (behind the text) and fades into a plain palette colour;
+   she stands below it on that colour, so the photo and the person never overlap
+   (user, 10 Dec 2026: "the shorts are still overlaping") */
+body.full.hascut:not(.wide){background:radial-gradient(90% 55% at 72% 100%,var(--b) 0%,var(--ink) 80%)}
+.full.hascut:not(.wide) #pw{top:0;bottom:auto;height:540px;background:transparent;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 70%,transparent 100%)}
+.full.hascut:not(.wide) #ph{filter:brightness(.95) saturate(1.1);transform:none}
+.full.hascut:not(.wide) #cut{height:385px;right:-6px}
+.full.hascut:not(.wide) #glow{width:520px;height:520px;right:-110px;bottom:-90px}
+.full.hascut:not(.wide) #last{top:600px}
 #last{position:absolute;right:24px;top:500px;background:#000;color:var(--b2);font-size:26px;line-height:1;font-weight:900;padding:10px 14px 12px;border-radius:10px;border:3px solid var(--b2);transform:rotate(4deg);white-space:nowrap}
 #logo{position:absolute;left:24px;top:500px;background:rgba(255,255,255,.92);color:var(--ink);font-size:18px;font-weight:900;padding:6px 10px;border-radius:8px;letter-spacing:.5px}
 .te #hl{font-size:40px;line-height:1.3}.te #unit{font-size:36px;line-height:1.35}.te #chips span{font-size:27px;line-height:1.35}.te #last{font-size:23px;line-height:1.3}
