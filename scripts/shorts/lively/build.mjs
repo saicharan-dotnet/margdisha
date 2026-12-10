@@ -65,14 +65,15 @@ The Short has these scenes, each with words on screen and one spoken line:
 2. hook: total: the total number of posts/vacancies/seats ONLY if the facts give it, else null. big: if total is null, the update in 1 to 3 words, at most 14 characters (e.g. "RESULT OUT", "ADMIT CARD", "APPLY NOW"). kw1: at most 18 characters under it (e.g. "Government jobs"). kw2: 2 or 3 short words, at most 22 characters (e.g. "are open now"). stamp: at most 12 characters (e.g. "RIGHT NOW", "NEW"). say: at most 14 words, stressing the number or the update.
 3. who: org: the short name, at most 10 characters. orgFull: full name, at most 48 characters. cards: 1 or 2 cards {t: two short lines joined by "|", each at most 26 characters (post name | where), n: posts for that card ONLY if in the facts, else null}. place: where the jobs are, at most 22 characters, or "". say: at most 22 words.
 4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 22 words.
+4b. docs: ONLY if the facts list the documents or certificates needed to apply (a "Documents needed" line), else null. {qt: at most 24 characters (e.g. "Keep these ready", "ఇవి రెడీగా ఉంచుకోండి"), rows: 1 to 3 {b: a document name at most 22 characters, s: at most 40 characters (what it is for or a tip from the facts)}, say: at most 24 words}. Name only documents the facts list; never add a document that is not in the facts.
 5. date: ONLY if the facts give a last date or exam date that is today or later, else null. {lt: at most 16 characters ("Last date"/"Exam date"), mon: the month (English: 3 capital letters like "DEC"; Telugu: the month name), day: the day number, yr: the full date at most 30 characters, say: at most 8 words}.
-Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {topic: the main exam, job or organisation as people search it, with the state for a state job, in English capital letters, at most 14 characters (e.g. "AP GROUP 2", "TG GROUP 1", "AP POLICE SI", "RRB NTPC", "SSC CGL"; the same in both languages)${topic ? `, here exactly "${topic}"` : ''}, big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), big and mid must not repeat the topic, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
-youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. Use the short name people type in YouTube search (e.g. "APHC", "MHSRB", "TGPSC", "APPSC", "AP DSC"), not only the full name; most viewers find these Shorts by search. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
+Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {topic: the main exam, job or organisation as people search it, with the state for a state job, in English capital letters, at most 14 characters (e.g. "AP GROUP 2", "TG GROUP 1", "AP POLICE SI", "RRB NTPC", "SSC CGL"; the same in both languages)${topic ? `, here exactly "${topic}"` : ''}, big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), big and mid must not repeat the topic, head: the headline banner, at most 28 characters: the department or recruiting body with what happened, as Telugu job channels write it (e.g. "Revenue Dept New Jobs", "రెవెన్యూ శాఖలో ఉద్యోగాలు", "విద్యా శాఖ కొత్త నోటిఫికేషన్", "Group 2 Result Out"), value: the most attractive number: the monthly salary (the starting figure of the pay, e.g. "65,360") if the facts give pay, else the total posts (e.g. "1,393"), else null; never a number that is not in the facts, unit: what value is, at most 10 characters ("Salary"/"జీతం" or "Posts"/"పోస్టులు"), chips: 1 to 3 short eligibility or ease facts from the facts only, each at most 16 characters (e.g. "10th Pass", "Any Degree", "Age 18-44", "No Exam", "No Interview", "No Fee", "Women only"); never say No Exam, No Interview, No Fee or No Experience unless the facts say so, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
+youtube_title: at most 80 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), then " | " and the department and qualification (e.g. "Revenue Dept", "10th Pass", "Any Degree") and the salary or posts if the facts give them (e.g. "₹65,360 Salary", "160 Posts"), no hashtags, no emojis. Use the short name people type in YouTube search (e.g. "APHC", "MHSRB", "TGPSC", "APPSC", "AP DSC"), not only the full name; most viewers find these Shorts by search. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
 
 TELUGU: natural spoken Telugu as Telugu news YouTube channels speak, not a word-for-word translation. Keep exam names, post names and abbreviations in English letters as Telugu viewers say them (SSC, TGPSC, Group 2, ICAR, online, apply). Numbers as digits. The Telugu youtube_title mixes Telugu with the English search words (e.g. "TGPSC Group 2 నోటిఫికేషన్ | 783 పోస్టులు").
 In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
 
-Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, date, thumb, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags written as students type them in YouTube search, in lowercase, including "<short name> latest news" and "<short name> update today" (e.g. "mhsrb update today", "ap dsc latest news")], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
+Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, docs, date, thumb: {topic, big, mid, head, value, unit, chips, hook}, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags written as students type them in YouTube search, in lowercase, including "<short name> latest news" and "<short name> update today" (e.g. "mhsrb update today", "ap dsc latest news")], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
 }
 
 // A number may be shown only if the facts contain it (Gemini sometimes adds one).
@@ -91,13 +92,16 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
   // People apply on the official website: a line that sends them to MargDisha instead is corrected.
   const off = (t) => String(t || '').replace(/\b(check|visit|see|read)\s+(the\s+)?Marg\s?Disha(\s+website)?\b/gi, '$1 the official notification').replace(/\s*\b(on|at|from|via|through|in)\s+(the\s+)?Marg\s?Disha(\s+website)?\b/gi, ' on the official website')
     .replace(/Marg\s?Disha\s*(ద్వారా|లో|వెబ్‌సైట్‌లో|వెబ్‌సైట్)/g, 'అఫీషియల్ వెబ్‌సైట్‌లో').replace(/మార్గ్\s?దిశ\s*(ద్వారా|లో)/g, 'అఫీషియల్ వెబ్‌సైట్‌లో');
-  for (const k of ['hook', 'who', 'check', 'date']) if (L[k]?.say) L[k].say = off(L[k].say);
+  for (const k of ['hook', 'who', 'check', 'docs', 'date']) if (L[k]?.say) L[k].say = off(L[k].say);
+  // documents only when the facts list them (the official notice's own list)
+  const docs = /documents? needed/i.test(facts) && L.docs?.rows?.length && L.docs.say ? L.docs : null;
   if (L.ask_say) L.ask_say = off(L.ask_say);
   const segments = [
     { scene: 'ask', text: L.ask_say || `${L.ask1} ${L.ask2}` },
     { scene: 'hook', text: L.hook?.say },
     { scene: 'who', text: L.who?.say },
     { scene: 'check', text: L.check?.say },
+    ...(docs ? [{ scene: 'docs', text: docs.say }] : []),
     ...(date ? [{ scene: 'date', text: date.say }] : []),
     { scene: 'cta', text: c.say },
   ];
@@ -108,6 +112,7 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
     big: cut(L.hook?.big, 16), kw1: cut(L.hook?.kw1, 20), kw2: cut(L.hook?.kw2, 24), stamp: cut(L.hook?.stamp, 14),
     org: cut(L.who?.org, 12), orgFull: cut(L.who?.orgFull, 52), c1: cut(cards[0]?.t, 56), c2: cut(cards[1]?.t, 56), posts: lang === 'te' ? 'పోస్టులు' : 'posts', india: cut(L.who?.place, 24),
     qt: cut(L.check?.qt, 26), ...Object.fromEntries(rows.flatMap((r, i) => [[`r${i + 1}b`, cut(r.b, 22)], [`r${i + 1}s`, cut(r.s, 44)]])),
+    dq: cut(docs?.qt, 26), ...Object.fromEntries((docs?.rows || []).slice(0, 3).flatMap((r, i) => [[`d${i + 1}b`, cut(r.b, 24)], [`d${i + 1}s`, cut(r.s, 44)]])),
     lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc,
   };
   return {
@@ -116,6 +121,17 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
     nums: { total, p1: num(ecards[0]?.n, facts), p2: cards[1] ? num(ecards[1]?.n, facts) : null, day: date ? eday : null },
     segments, ui,
   };
+}
+
+/** The "board" thumbnail (user, 10 Dec 2026, from Telugu job channels): headline banner, salary or posts as the
+ *  biggest text, eligibility chips, a small last-date tag. Numbers only when the facts contain them. */
+export function board(L, E, lang, job, facts) {
+  const T = L.thumb || {}; const ET = E?.thumb || {};
+  const v = ET.value != null && inFacts(ET.value, facts) ? String(T.value && digits(T.value) === digits(ET.value) ? T.value : ET.value).replace(/[^\d,]/g, '') : '';
+  const unit = v ? cut(T.unit || (lang === 'te' ? 'పోస్టులు' : 'Posts'), 12) : '';
+  const last = job.nums.day && job.ui.lt ? `${job.ui.lt}: ${job.nums.day} ${String(E?.date?.mon || '').toUpperCase().slice(0, 3)}` : '';
+  return { style: 'board', head: cut(T.head || L.hook?.kw1 || '', 30), value: v || cut(L.hook?.big, 12), unit, chips: (T.chips || []).map((c) => cut(c, 18)).filter(Boolean).slice(0, 3),
+    last };
 }
 
 /** A 9:16 photo of the job's workplace for the background (no text). Returns false if no picture came back. */
@@ -159,7 +175,7 @@ export async function prepare(o) {
     const L = g[lang];
     // the main exam or job on every thumbnail (user, 4 Dec 2026: "add main theme like AP Group 2"), the same in both languages
     const topic = cut(String(o.topic || g.en?.thumb?.topic || L.thumb?.topic || '').toUpperCase(), 16);
-    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ photo: P(`girl-shock-${theme}.jpg`), lang, pal: theme, topic,
+    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ ...board(L, g.en, lang, job, o.facts), photo: P(`girl-shock-${theme}.jpg`), lang, pal: theme, topic,
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));

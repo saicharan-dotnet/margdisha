@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@800;900&family=Noto+Sans+Telugu:wght@800;900&display=block" rel="stylesheet">
+<style>
+/* "Board" thumbnail, in the style of the Telugu job channels the user sent (10 Dec 2026): a white board with a thick
+   coloured border, a coloured headline banner (department + "new notification"), the salary or the number of posts as
+   the biggest text, eligibility chips (10th pass, no exam...), a small last-date tag and one person.
+   Two sizes: 9:16 for Shorts (540x960 css px) and 16:9 for long videos (body.wide, 1280x720). */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#fff}
+body.wide,.wide html{width:1280px;height:720px}
+body{--b:#d90429;--b2:#ffd60a;--ink:#0b1f4d;--chip:#0a7d32;--chip2:#0b4fb3}
+.p-electric{--b:#0b4fb3;--b2:#ffd60a;--ink:#0b1f4d;--chip:#d90429;--chip2:#0a7d32}
+.p-lime{--b:#0a7d32;--b2:#ffd60a;--ink:#0b2a12;--chip:#0b4fb3;--chip2:#d90429}
+.p-fire{--b:#d90429;--b2:#ffd60a;--ink:#3a0000;--chip:#0b4fb3;--chip2:#0a7d32}
+body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
+#frame{position:absolute;inset:0;border:12px solid var(--b);z-index:9;pointer-events:none}
+/* person */
+#pw{position:absolute;left:0;right:0;top:470px;bottom:0;overflow:hidden;background:var(--ink)}
+#ph{position:absolute;left:0;top:-250px;width:100%}
+#pw:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 9%)}
+/* headline banner */
+#head{position:absolute;left:12px;right:12px;top:12px;background:var(--b);color:#fff;text-align:center;padding:12px 14px 14px}
+#topic{display:inline-block;background:var(--b2);color:var(--ink);font-size:30px;line-height:1;font-weight:900;padding:7px 16px 8px;border-radius:8px;letter-spacing:.5px;white-space:nowrap}
+#hl{display:block;margin-top:8px;font-size:44px;line-height:1.12;font-weight:900;white-space:nowrap;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+/* the big number: salary or posts */
+#val{position:absolute;left:12px;right:12px;top:186px;text-align:center;white-space:nowrap}
+#num{display:inline-block;font-family:'Anton','Noto Sans Telugu',sans-serif;font-size:132px;line-height:1;color:var(--b);letter-spacing:1px;
+ -webkit-text-stroke:7px #000;paint-order:stroke fill;filter:drop-shadow(0 5px 0 var(--b2))}
+#unit{display:inline-block;vertical-align:top;margin:22px 0 0 10px;background:var(--ink);color:#fff;font-size:40px;line-height:1.1;font-weight:900;padding:8px 14px 10px;border-radius:12px;transform:rotate(-4deg)}
+#val.nonum #num{font-size:96px}
+/* eligibility chips */
+#chips{position:absolute;left:18px;right:18px;top:350px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#chips span{background:var(--chip);color:#fff;font-size:30px;line-height:1.1;font-weight:900;padding:9px 16px 11px;border-radius:999px;border:3px solid #000;white-space:nowrap}
+#chips span:nth-child(2){background:var(--chip2)}#chips span:nth-child(3){background:var(--b2);color:var(--ink)}
+/* last-date tag over the photo, upper middle (the bottom is covered by YouTube's title) */
+#last{position:absolute;right:24px;top:500px;background:#000;color:var(--b2);font-size:26px;line-height:1;font-weight:900;padding:10px 14px 12px;border-radius:10px;border:3px solid var(--b2);transform:rotate(4deg);white-space:nowrap}
+#logo{position:absolute;left:24px;top:500px;background:rgba(255,255,255,.92);color:var(--ink);font-size:18px;font-weight:900;padding:6px 10px;border-radius:8px;letter-spacing:.5px}
+.te #hl{font-size:40px;line-height:1.3}.te #unit{font-size:36px;line-height:1.35}.te #chips span{font-size:27px;line-height:1.35}.te #last{font-size:23px;line-height:1.3}
+/* 16:9: words on the left two thirds, the person on the right */
+.wide #pw{left:auto;width:430px;top:0}
+.wide #ph{top:0;height:100%;object-fit:cover;object-position:var(--px,85%) 20%}
+.wide #pw:after{background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 14%)}
+.wide #head{right:430px;padding:14px 18px 16px}.wide #topic{font-size:40px}.wide #hl{font-size:62px}
+.wide #val{right:430px;top:224px}.wide #num{font-size:170px}.wide #unit{font-size:52px}
+.wide #chips{right:440px;top:440px;justify-content:flex-start}.wide #chips span{font-size:38px}
+.wide #last{right:auto;left:40px;top:610px;font-size:34px;transform:rotate(-2deg)}
+.wide #logo{left:auto;right:28px;top:28px;font-size:22px}
+.wide.te #hl{font-size:54px}.wide.te #chips span{font-size:34px}
+</style></head><body>
+<div id="pw"><img id="ph"></div>
+<div id="head"><span id="topic"></span><span id="hl"></span></div>
+<div id="val"><span id="num"></span><span id="unit"></span></div>
+<div id="chips"></div>
+<div id="last"></div>
+<div id="logo">MARGDISHA</div>
+<div id="frame"></div>
+<script>
+// o: { photo, lang, pal, wide, topic, head, value, unit, chips: [], last, py (photo offset) }
+window.setup=async function(o){
+ const W=o.wide?1280:540;document.documentElement.style.width=W+'px';document.documentElement.style.height=(o.wide?720:960)+'px';
+ document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':''].join(' ');
+ const $=(k)=>document.getElementById(k);
+ $('ph').src=o.photo;if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
+ $('topic').textContent=o.topic||'';$('topic').style.display=o.topic?'':'none';$('hl').textContent=o.head||'';
+ $('num').textContent=o.value||'';$('unit').textContent=o.unit||'';$('unit').style.display=o.unit?'':'none';$('val').className=/\d/.test(o.value||'')?'':'nonum';
+ $('chips').innerHTML='';for(const c of (o.chips||[]).slice(0,3)){const s=document.createElement('span');s.textContent=c;$('chips').appendChild(s);}
+ $('last').textContent=o.last||'';$('last').style.display=o.last?'':'none';
+ await document.fonts.load('130px Anton');await document.fonts.ready;
+ // shrink anything wider than its box (one line each)
+ const fit=(e,max,min)=>{e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);const w=()=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width;};while(w()>max&&f>min){f-=2;e.style.fontSize=f+'px';}};
+ const inner=o.wide?(1280-430-60):(540-60);
+ fit($('hl'),inner,22);fit($('topic'),inner,18);
+ const v=()=>{const r=document.createRange();r.selectNodeContents($('val'));return r.getBoundingClientRect().width;};
+ let f=parseFloat(getComputedStyle($('num')).fontSize);while(v()>inner&&f>50){f-=4;$('num').style.fontSize=f+'px';}
+ for(const s of $('chips').children)fit(s,inner,16);
+ return new Promise(r=>{const i=$('ph');if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r;}});};
+</script></body></html>

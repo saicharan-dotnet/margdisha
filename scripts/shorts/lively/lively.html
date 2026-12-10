@@ -71,6 +71,10 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 .row .tx{font-size:22px;line-height:1.2;font-weight:800}
 .row .tx b{display:block;margin-bottom:3px;font-size:29px;line-height:1.1;font-weight:900;color:var(--c3)}
 #r1{top:240px}#r2{top:396px}#r3{top:552px}
+/* docs: documents needed to apply (only when the official notice lists them) */
+#dq{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:50px;line-height:1.1;font-weight:900;letter-spacing:-1.5px}
+#d1{top:240px}#d2{top:396px}#d3{top:552px}
+.row .dc{flex:none;width:62px;height:62px;border-radius:14px;background:var(--c1);display:flex;align-items:center;justify-content:center}
 /* date */
 #lt{position:absolute;left:0;right:0;top:124px;text-align:center;font-size:50px;font-weight:900;letter-spacing:-1px;text-transform:uppercase}
 #cal{position:absolute;left:105px;top:222px;width:330px;height:370px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 0 34px var(--glow,transparent),0 24px 60px rgba(0,0,0,.5)}
@@ -140,6 +144,15 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
    <div class="tx"><b data-t="r2b"></b><span data-t="r2s"></span></div></div>
   <div class="row" id="r3"><div class="tk"><svg width="34" height="34" viewBox="0 0 34 34"><path id="t3" d="M6 18l7 7L28 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40"/></svg></div>
    <div class="tx"><b data-t="r3b"></b><span data-t="r3s"></span></div></div>
+ </div>
+ <div class="scene" id="s-docs">
+  <div id="dq" data-t="dq"></div>
+  <div class="row" id="d1"><div class="dc"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 3h19l9 9v25H3z" fill="#fff"/><path d="M22 3v9h9" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M9 20h16M9 26h16M9 32h10" stroke="var(--c1)" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <div class="tx"><b data-t="d1b"></b><span data-t="d1s"></span></div></div>
+  <div class="row" id="d2"><div class="dc"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 3h19l9 9v25H3z" fill="#fff"/><path d="M22 3v9h9" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M9 20h16M9 26h16M9 32h10" stroke="var(--c1)" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <div class="tx"><b data-t="d2b"></b><span data-t="d2s"></span></div></div>
+  <div class="row" id="d3"><div class="dc"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M3 3h19l9 9v25H3z" fill="#fff"/><path d="M22 3v9h9" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/><path d="M9 20h16M9 26h16M9 32h10" stroke="var(--c1)" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <div class="tx"><b data-t="d3b"></b><span data-t="d3s"></span></div></div>
  </div>
  <div class="scene" id="s-date">
   <div id="lt" data-t="lt"></div>
@@ -322,6 +335,11 @@ window.setT=function(t){
   if(w.on){const k=w.k,d=w.s.dur;$('qt').style.transform=`scale(${.6+.4*back(ramp(k,-.15,.3))})`;
     [['r1','t1',.25],['r2','t2',d*.55],['r3','t3',d*.8]].forEach(([r,tk,at])=>{const a=back(ramp(k,at-.3,at+.1));$(r).style.opacity=ramp(k,at-.3,at-.15);
       $(r).style.transform=`translateY(${(1-a)*80}px) scale(${.85+.15*a})`;$(tk).style.strokeDashoffset=40*(1-out(ramp(k,at,at+.35)));});}
+  // docs (documents needed): the rows drop in one after another; empty rows stay hidden
+  w=win('docs',t);show('s-docs',w,-1);
+  if(w.on){const k=w.k,d=w.s.dur;$('dq').style.transform=`scale(${.6+.4*back(ramp(k,-.15,.3))})`;
+    [['d1',.25],['d2',d*.4],['d3',d*.7]].forEach(([r,at])=>{const a=back(ramp(k,at-.3,at+.1));$(r).style.opacity=U[r+'b']?ramp(k,at-.3,at-.15):0;
+      $(r).style.transform=`translateY(${(1-a)*-80}px) scale(${.85+.15*a})`;});}
   // date
   w=win('date',t);show('s-date',w,-1);
   if(w.on){const k=w.k,L=DAYAT;$('lt').style.transform=`scale(${.5+.5*back(ramp(k,-.15,.25))})`;

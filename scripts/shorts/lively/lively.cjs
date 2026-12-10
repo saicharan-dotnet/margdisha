@@ -36,6 +36,7 @@ const work = path.join(outDir, `work-${job.id}`); fs.mkdirSync(work, { recursive
     `ding@${(at('cta').start + at('cta').dur * 0.6).toFixed(2)}`];
   ['who', 'check'].forEach((n) => ev.push(`pop@${(at(n).start + (n === 'who' ? 0.6 : 0.25)).toFixed(2)}`));
   ev.push(`pop@${(at('check').start + at('check').dur * 0.62).toFixed(2)}`, `pop@${(at('check').start + at('check').dur * 0.86).toFixed(2)}`, `pop@${(at('who').start + 1.3).toFixed(2)}`);
+  if (at('docs')) ev.push(...[0.25, 0.4, 0.7].map((f, i) => `pop@${(at('docs').start + (i ? at('docs').dur * f : f)).toFixed(2)}`));
   sh('python3', [path.join(HERE, 'sfx.py'), sfx, String(END), ...ev]);
   // Mix: voice (cleaned and compressed) over music that ducks under it, plus the effects.
   const ins = segs.flatMap((s) => ['-i', s.wav]); const n = segs.length;

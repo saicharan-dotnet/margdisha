@@ -2,6 +2,8 @@
 // Each alert hides itself after `expires` (the last day it is shown), so old ones never mislead anyone.
 // These are not verified government notices: the card always says MargDisha is not the recruiter.
 
+/** A role titled "Documents needed" lists the documents to keep ready, copied from the official notification only
+ *  (user, 10 Dec 2026). It shows on the card and adds a "documents" scene to the alert's Short. */
 export interface HotRole { title: string; points: string[] }
 
 export interface HotAlert {

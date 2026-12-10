@@ -18,8 +18,10 @@ for (const m of list) {
       fs.mkdirSync(m.outDir, { recursive: true });
       fs.copyFileSync(path.join(work, `lively-${job.id}.mp4`), path.join(m.outDir, `${base}.mp4`));
       const spec = path.join(work, 'thumb-spec.json');
-      fs.writeFileSync(spec, JSON.stringify([{ ...JSON.parse(fs.readFileSync(path.join(d, 'thumb.json'), 'utf8')), name: `${base}-thumb` }]));
-      run([path.join(HERE, 'thumb.cjs'), spec, m.outDir]);
+      const th = JSON.parse(fs.readFileSync(path.join(d, 'thumb.json'), 'utf8'));
+      fs.writeFileSync(spec, JSON.stringify([{ ...th, name: `${base}-thumb` }]));
+      // "board" thumbnails (Dec 2026) have their own template; older thumb.json files keep the photo style
+      run([path.join(HERE, th.style === 'board' ? 'thumb-board.cjs' : 'thumb.cjs'), spec, m.outDir]);
       fs.copyFileSync(path.join(d, 'upload.txt'), path.join(m.outDir, `${base}.txt`));
       ok++;
     } catch (e) { console.log(`render failed: ${base}: ${e.message}`); }

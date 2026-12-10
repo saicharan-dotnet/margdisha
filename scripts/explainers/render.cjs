@@ -74,6 +74,15 @@ async function thumbnailNew(job, dir, logo, file) {
   if (!(await picture(T.photo, '16:9', photo))) return false;
   const hasInset = await picture(T.inset, '4:3', inset);
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  // the "board" style (user, 10 Dec 2026, like the Telugu job channels) when the script gave a headline for it
+  if (T.head) {
+    await p.goto('file://' + path.resolve(HERE, '../shorts/lively/thumb-board.html'));
+    await p.evaluate((o) => window.setup(o), { wide: true, photo: 'file://' + photo, lang: 'en', pal: 'electric', topic: T.top, head: T.head,
+      value: T.value || T.bottom || '', unit: T.value ? (T.unit || 'Posts') : '', chips: T.chips?.length ? T.chips : (T.ribbon ? T.ribbon.split(' • ') : []), last: '' });
+    await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+    await p.screenshot({ path: file, type: 'jpeg', quality: 92 }); await b.close();
+    return true;
+  }
   await p.goto('file://' + path.join(HERE, 'thumb-long.html'));
   await p.evaluate((o) => window.setup(o), { photo: 'file://' + photo, inset: hasInset ? 'file://' + inset : '', logo, t1: T.top, t2: T.bottom || 'Complete Guide', ribbon: T.ribbon || '',
     rib: [40, 300], ins: [380, 392, 420, 300], maxw: 800 });
