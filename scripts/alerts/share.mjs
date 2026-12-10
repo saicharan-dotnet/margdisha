@@ -12,7 +12,8 @@ export function shareMessage(a, kind = a.update ? 'notice' : 'new', when = 'tomo
   const fellowship = /fellowship|scholarship/i.test(a.company);
   const head = kind === 'last' ? `⏰ ${b(`Last date ${when}!`)} | చివరి తేదీ ${when === 'today' ? 'ఈరోజే' : 'రేపే'}!`
     : kind === 'notice' ? `📢 ${b('Exam update')} | పరీక్ష అప్‌డేట్`
-      : fellowship ? `🎓 ${b('New fellowship')} | కొత్త ఫెలోషిప్` : `🆕 ${b('New job alert')} | కొత్త ఉద్యోగ ప్రకటన`;
+      : fellowship ? `🎓 ${b('New fellowship')} | కొత్త ఫెలోషిప్`
+      : /\bTET\b|eligibility test/i.test(a.company) ? `📝 ${b('Exam alert')} | పరీక్ష అలర్ట్` : `🆕 ${b('New job alert')} | కొత్త ఉద్యోగ ప్రకటన`;
   return [
     head,
     `${b(a.company)} (${a.location})`,

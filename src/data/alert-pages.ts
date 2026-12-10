@@ -11,11 +11,13 @@ const nice = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('e
 /** "APPSC Group-II 2026 · 720 posts" -> "APPSC Group-II 2026" */
 export const alertName = (a: HotAlert) => a.company.split(' · ')[0];
 const isStudy = (a: HotAlert) => /fellowship|scholarship/i.test(a.company);
+/** Eligibility tests such as TET: an exam, not a job, so no JobPosting data. */
+const isExam = (a: HotAlert) => /\bTET\b|eligibility test/i.test(a.company);
 
 export function alertMeta(a: HotAlert): [string, string] {
   const name = alertName(a);
   if (a.update) return [`${name}: dates and what to do now | MargDisha`, `${a.company} (${a.location}): ${a.roles[0]?.points.slice(0, 2).join('; ')}. Official link and what to do next.`];
-  const what = isStudy(a) ? 'who can apply, amount' : 'posts, eligibility, pay';
+  const what = isStudy(a) ? 'who can apply, amount' : isExam(a) ? 'who can write it, fee, exam dates' : 'posts, eligibility, pay';
   return [`${name}: ${what} and last date | MargDisha`,
     `${a.company} (${a.location}): ${what}, dates and how to apply. Last date ${nice(a.expires)}. Apply only on the official website.`];
 }
@@ -43,7 +45,7 @@ export function salaryOf(a: Pick<HotAlert, 'roles'>): object | null {
 
 /** schema.org JobPosting for Google's job listings. Not for exam-date updates or student fellowships. */
 export function jobPosting(a: HotAlert): object | null {
-  if (a.update || isStudy(a)) return null;
+  if (a.update || isStudy(a) || isExam(a)) return null;
   const region = REGIONS.find((r) => a.location.includes(r));
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const description = a.roles.map((r) => `<p><b>${esc(r.title)}</b></p><ul>${r.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')

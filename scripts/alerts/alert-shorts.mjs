@@ -56,7 +56,7 @@ const bgFor = (a) => BGS.find(([re]) => re.test(a.company))?.[1] ?? 'job';
 function factsOf(a, kind, when) {
   const roles = a.roles.map((r) => `${r.title}:\n${r.points.map((p) => '- ' + p).join('\n')}`).join('\n\n');
   return `Recruitment: ${a.company} (${a.location})
-${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}${kind === 'last' ? ` (that is ${when})` : ''}`}
+${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${/\bTET\b|eligibility test/i.test(a.company) ? 'This is a teacher eligibility test (an exam), not a job: never mention posts or vacancies. Passing it lets people apply for teacher jobs.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}${kind === 'last' ? ` (that is ${when})` : ''}`}
 ${roles}`;
 }
 
