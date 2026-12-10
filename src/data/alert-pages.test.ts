@@ -22,7 +22,7 @@ describe('salaryOf', () => {
 
 describe('jobPosting', () => {
   it('adds the city for a one-city job and keeps state-wide posts to the state', () => {
-    const job = HOT_ALERTS.find((a) => !a.update && /^[A-Za-z]+$/.test(a.location));
+    const job = HOT_ALERTS.find((a) => jobPosting(a) !== null && /^[A-Za-z]+$/.test(a.location));
     if (job) expect(JSON.stringify(jobPosting(job))).toContain(`"addressLocality":"${job.location}"`);
     const state = HOT_ALERTS.find((a) => !a.update && a.location === 'Andhra Pradesh' && !/fellowship|scholarship/i.test(a.company));
     if (state) expect(JSON.stringify(jobPosting(state))).not.toContain('addressLocality');

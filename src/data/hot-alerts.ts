@@ -34,6 +34,32 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // TG TET January 2027. Extension: Mana Telangana, 10 Dec 2026 7:50 PM IST, quoting TG TET chairperson and School
+    // Education Director E. Naveen Nicholas: last date now 14 Dec (was 10 Dec), corrections until 12 Dec, 1,03,370 applied
+    // by 10 Dec 6 PM. Fees, exam and hall ticket dates agree across Adda247 (10 Dec), Testbook and FreeJobAlert.
+    id: 'tg-tet-jan-2027', company: 'TG TET January 2027 · last date extended to 14 Dec', location: 'Telangana',
+    roles: [
+      { title: 'Last date extended', points: [
+        'Apply online and pay the fee until 14 Dec 2026 (was 10 Dec)',
+        'Made a mistake in your form? Correct it until 12 Dec 2026',
+        'Over 1 lakh people had applied by 10 Dec',
+      ] },
+      { title: 'Papers and who can write them', points: [
+        'Paper 1 (classes 1 to 5): Intermediate with D.El.Ed or B.El.Ed',
+        'Paper 2 (classes 6 to 8): degree with B.Ed',
+        'Fee: ₹750 for one paper, ₹1,000 for both (SC, ST and PwD: ₹700 and ₹950)',
+      ] },
+      { title: 'Exam dates', points: [
+        'Hall tickets from 28 Dec 2026',
+        'Computer-based exam from 3 to 15 Jan 2027',
+        'You need a TET pass to apply for TG DSC teacher jobs',
+      ] },
+    ],
+    applyUrl: { label: 'tgtet.aptonline.in', url: 'https://tgtet.aptonline.in/' },
+    source: { label: 'TG TET official website', url: 'https://tgtet.aptonline.in/' },
+    official: true, topic: 'TG TET', posted: '2026-12-10', expires: '2026-12-14', guide: 'job/tg-tet',
+  },
+  {
     // APPSC Notification 30/2026 (brief notice 13 Oct 2026). Posts, pay, age and dates agree across Adda247, Pareeksha,
     // GovtJobGuru (updated 2 Dec 2026), Testbook and GovtJobsAlert (read 2026-12-08). The APPSC web note of 20 Nov 2026
     // extended other notifications (27, 31, 32, 34-36/2026), not this one, so the last date stays 8 Dec 2026.
