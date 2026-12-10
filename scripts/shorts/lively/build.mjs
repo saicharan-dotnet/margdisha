@@ -130,7 +130,7 @@ export function board(L, E, lang, job, facts) {
   const v = ET.value != null && inFacts(ET.value, facts) ? String(T.value && digits(T.value) === digits(ET.value) ? T.value : ET.value).replace(/[^\d,]/g, '') : '';
   const unit = v ? cut(T.unit || (lang === 'te' ? 'పోస్టులు' : 'Posts'), 12) : '';
   const last = job.nums.day && job.ui.lt ? `${job.ui.lt}: ${job.nums.day} ${String(E?.date?.mon || '').toUpperCase().slice(0, 3)}` : '';
-  return { style: 'board', head: cut(T.head || L.hook?.kw1 || '', 30), value: v || cut(L.hook?.big, 12), unit, chips: (T.chips || []).map((c) => cut(c, 18)).filter(Boolean).slice(0, 3),
+  return { style: 'board', head: cut(T.head || L.hook?.kw1 || '', 40), value: v || cut(L.hook?.big, 12), unit, chips: (T.chips || []).map((c) => cut(c, 18)).filter(Boolean).slice(0, 3),
     last };
 }
 
