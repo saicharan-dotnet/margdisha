@@ -52,7 +52,7 @@ async function picture(idea, aspect, file) {
   if (!process.env.VERTEX_API_KEY || !idea) return false;
   const prompt = `Photorealistic ${aspect === '16:9' ? 'wide 16:9' : '4:3'} photo, bright natural daylight: ${idea}. ${aspect === '16:9' ? 'The top-left area is calm (sky, trees or a plain wall), slightly darker, with nothing important in it. ' : ''}Real place in India, natural people. No text, no letters, no signboards, no flags, no national emblem or Ashoka lion capital, no logos.`;
   // the last try uses a plain, safe idea in case the written one was refused
-  const safe = aspect === '16:9' ? 'a bright Indian government office campus with green lawns on the left, and a smiling young Indian graduate, about 24, holding a folder, standing chest-up on the right third, looking at the camera'
+  const safe = aspect === '16:9' ? 'a bright Indian government office campus with green lawns and a clear sky, no people close to the camera'
     : 'young Indian candidates writing an exam at desks in a bright exam hall';
   for (let i = 0; i < 4; i++) {
     const pr = i < 3 ? prompt : prompt.replace(idea, safe);
@@ -77,7 +77,7 @@ async function thumbnailNew(job, dir, logo, file) {
   // the "board" style (user, 10 Dec 2026, like the Telugu job channels) when the script gave a headline for it
   if (T.head) {
     await p.goto('file://' + path.resolve(HERE, '../shorts/lively/thumb-board.html'));
-    await p.evaluate((o) => window.setup(o), { wide: true, full: true, photo: 'file://' + photo, lang: 'en', pal: 'electric', topic: T.top, head: T.head,
+    await p.evaluate((o) => window.setup(o), { wide: true, full: true, photo: 'file://' + photo, person: 'file://' + path.resolve(HERE, '../shorts/lively/photos/girl-cut.png'), lang: 'en', pal: 'electric', topic: T.top, head: T.head,
       value: T.value || T.bottom || '', unit: T.value ? (T.unit || 'Posts') : '', chips: T.chips?.length ? T.chips : (T.ribbon ? T.ribbon.split(' • ') : []), last: '' });
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: file, type: 'jpeg', quality: 92 }); await b.close();

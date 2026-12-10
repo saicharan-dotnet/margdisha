@@ -19,6 +19,8 @@ for (const m of list) {
       fs.copyFileSync(path.join(work, `lively-${job.id}.mp4`), path.join(m.outDir, `${base}.mp4`));
       const spec = path.join(work, 'thumb-spec.json');
       const th = JSON.parse(fs.readFileSync(path.join(d, 'thumb.json'), 'utf8'));
+      // board: the related scene photo behind, the cut-out person in front (user, 10 Dec 2026)
+      if (th.style === 'board' && th.scene && fs.existsSync(th.scene)) th.photo = th.scene;
       fs.writeFileSync(spec, JSON.stringify([{ ...th, name: `${base}-thumb` }]));
       // "board" thumbnails (Dec 2026) have their own template; older thumb.json files keep the photo style
       run([path.join(HERE, th.style === 'board' ? 'thumb-board.cjs' : 'thumb.cjs'), spec, m.outDir]);

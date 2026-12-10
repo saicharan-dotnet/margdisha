@@ -34,6 +34,14 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 #chips span{background:var(--chip);color:#fff;font-size:30px;line-height:1.1;font-weight:900;padding:9px 16px 11px;border-radius:999px;border:3px solid #000;white-space:nowrap}
 #chips span:nth-child(2){background:var(--chip2)}#chips span:nth-child(3){background:var(--b2);color:var(--ink)}
 /* last-date tag over the photo, upper middle (the bottom is covered by YouTube's title) */
+/* a cut-out person (no box), standing on the photo at the bottom right, with a white outline like the job channels use */
+#cut{position:absolute;right:-14px;bottom:0;height:470px;display:none;z-index:5;
+ filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 14px 26px rgba(0,0,0,.55))}
+.hascut #cut{display:block}
+.hascut #ph{top:0;height:100%;object-fit:cover}
+.hascut #last{right:auto;left:20px;top:548px;transform:rotate(-3deg);z-index:6;font-size:24px}.te.hascut #last{font-size:21px}
+.wide.hascut #cut{height:700px;right:10px}
+.wide.hascut #last{left:40px;top:610px}
 #last{position:absolute;right:24px;top:500px;background:#000;color:var(--b2);font-size:26px;line-height:1;font-weight:900;padding:10px 14px 12px;border-radius:10px;border:3px solid var(--b2);transform:rotate(4deg);white-space:nowrap}
 #logo{position:absolute;left:24px;top:500px;background:rgba(255,255,255,.92);color:var(--ink);font-size:18px;font-weight:900;padding:6px 10px;border-radius:8px;letter-spacing:.5px}
 .te #hl{font-size:40px;line-height:1.3}.te #unit{font-size:36px;line-height:1.35}.te #chips span{font-size:27px;line-height:1.35}.te #last{font-size:23px;line-height:1.3}
@@ -61,16 +69,16 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 <div id="head"><span id="topic"></span><span id="hl"></span></div>
 <div id="val"><span id="num"></span><span id="unit"></span></div>
 <div id="chips"></div>
-<div id="last"></div>
+<img id="cut"><div id="last"></div>
 <div id="logo">MARGDISHA</div>
 <div id="frame"></div>
 <script>
-// o: { photo, lang, pal, wide, full (16:9: the photo fills the frame), topic, head, value, unit, chips: [], last, py (photo offset) }
+// o: { photo (the related scene, or a person photo), person (a cut-out PNG, optional), lang, pal, wide, full (16:9: the photo fills the frame), topic, head, value, unit, chips: [], last, py (photo offset) }
 window.setup=async function(o){
  const W=o.wide?1280:540;document.documentElement.style.width=W+'px';document.documentElement.style.height=(o.wide?720:960)+'px';
- document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.wide&&o.full?'full':''].join(' ');
+ document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.wide&&o.full?'full':'',o.person?'hascut':''].join(' ');
  const $=(k)=>document.getElementById(k);
- $('ph').src=o.photo;if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
+ $('ph').src=o.photo;$('cut').src=o.person||'';if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
  $('topic').textContent=o.topic||'';$('topic').style.display=o.topic?'':'none';$('hl').textContent=o.head||'';
  $('num').textContent=o.value||'';$('unit').textContent=o.unit||'';$('unit').style.display=o.unit?'':'none';$('val').className=/\d/.test(o.value||'')?'':'nonum';
  $('chips').innerHTML='';for(const c of (o.chips||[]).slice(0,3)){const s=document.createElement('span');s.textContent=c;$('chips').appendChild(s);}
@@ -83,5 +91,6 @@ window.setup=async function(o){
  const v=()=>{const r=document.createRange();r.selectNodeContents($('val'));return r.getBoundingClientRect().width;};
  let f=parseFloat(getComputedStyle($('num')).fontSize);while(v()>inner&&f>50){f-=4;$('num').style.fontSize=f+'px';}
  for(const s of $('chips').children)fit(s,inner,16);
- return new Promise(r=>{const i=$('ph');if(i.complete&&i.naturalWidth)r();else{i.onload=r;i.onerror=r;}});};
+ const imgs=[$('ph'),...(o.person?[$('cut')]:[])];
+ return Promise.all(imgs.map(i=>i.complete&&i.naturalWidth?0:new Promise(r=>{i.onload=r;i.onerror=r;})));};
 </script></body></html>

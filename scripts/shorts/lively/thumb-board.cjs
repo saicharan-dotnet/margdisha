@@ -8,7 +8,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
   for (const s of specs) {
     const pg = await b.newPage(s.wide ? { viewport: { width: 1280, height: 720 } } : { viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
     await pg.goto('file://' + path.join(__dirname, 'thumb-board.html'));
-    await pg.evaluate((o) => window.setup(o), { ...s, photo: 'file://' + path.resolve(s.photo) });
+    await pg.evaluate((o) => window.setup(o), { ...s, photo: 'file://' + path.resolve(s.photo), person: s.person ? 'file://' + path.resolve(s.person) : '' });
     await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(150);
     await pg.screenshot({ path: path.join(out, `${s.name}.jpg`), type: 'jpeg', quality: 92 }); console.log(s.name);
     await pg.close();
