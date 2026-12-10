@@ -57,6 +57,13 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 .wide.te #hl{font-size:54px}.wide.te #chips span{font-size:34px}
 /* 16:9 "photo" look (user, 10 Dec 2026: "make text background transparent, show related images"): the related photo
    fills the whole frame (the place on the left, the person on the right), darkened behind the words, no white board */
+/* 9:16 "photo" look (user, 10 Dec 2026: "shorts remove white background use complete image"): the related photo
+   fills the whole Short, darkened at the top behind the words */
+.full:not(.wide) #pw{top:0}
+.full:not(.wide) #pw:after{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.5) 38%,rgba(0,0,0,.05) 60%,rgba(0,0,0,0) 100%)}
+.full:not(.wide) #head{box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.full #num{color:var(--b2);-webkit-text-stroke:8px #000;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.full #chips span{box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .wide.full #pw{left:0;width:100%}
 .wide.full #ph{object-position:50% 30%}
 .wide.full #pw:after{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.08) 66%,rgba(0,0,0,0) 100%)}
@@ -76,7 +83,7 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 // o: { photo (the related scene, or a person photo), person (a cut-out PNG, optional), lang, pal, wide, full (16:9: the photo fills the frame), topic, head, value, unit, chips: [], last, py (photo offset) }
 window.setup=async function(o){
  const W=o.wide?1280:540;document.documentElement.style.width=W+'px';document.documentElement.style.height=(o.wide?720:960)+'px';
- document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.wide&&o.full?'full':'',o.person?'hascut':''].join(' ');
+ document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.full?'full':'',o.person?'hascut':''].join(' ');
  const $=(k)=>document.getElementById(k);
  $('ph').src=o.photo;$('cut').src=o.person||'';if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
  $('topic').textContent=o.topic||'';$('topic').style.display=o.topic?'':'none';$('hl').textContent=o.head||'';

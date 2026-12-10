@@ -175,7 +175,7 @@ export async function prepare(o) {
     const L = g[lang];
     // the main exam or job on every thumbnail (user, 4 Dec 2026: "add main theme like AP Group 2"), the same in both languages
     const topic = cut(String(o.topic || g.en?.thumb?.topic || L.thumb?.topic || '').toUpperCase(), 16);
-    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ ...board(L, g.en, lang, job, o.facts), photo: P(`girl-shock-${theme}.jpg`), scene, person: P('girl-cut.png'), lang, pal: theme, topic,
+    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ ...board(L, g.en, lang, job, o.facts), photo: P(`girl-shock-${theme}.jpg`), scene, person: P('girl-cut.png'), full: true, lang, pal: theme, topic,
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
