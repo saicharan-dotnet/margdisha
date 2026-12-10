@@ -96,8 +96,8 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   { id: 'nfc', name: 'Nuclear Fuel Complex (Hyderabad)', url: 'https://www.nfc.gov.in/recruitment.html', area: 'job', sector: 'PSU', linkMust: ['/recruitment-advt/'], everyHours: 3 },
   { id: 'isro', name: 'ISRO', url: 'https://www.isro.gov.in/Careers.html', area: 'job', sector: 'Departments', everyHours: 3 },
   { id: 'navy', india: true, name: 'Indian Navy', url: 'https://www.joinindiannavy.gov.in/', area: 'job', sector: 'Defence', keywords: ['agniveer', 'entry', 'ssr', 'mr'], linkMust: ['/en/event/'] },
-  { id: 'cisf', india: true, name: 'CISF', url: 'https://cisfrectt.cisf.gov.in/', area: 'job', sector: 'Defence', linkMust: ['file_open.php'],
-    titleDrop: '^\\d{1,2} [a-z]{3} |\\s*(new\\s*)?\\d{1,2} [a-z]{3} \\d{4}\\s*pdf.*$' },
+  // CISF (cisfrectt.cisf.gov.in) is off: its file_open.php links change on every visit, so the same notices
+  // were saved again every 30 minutes (2026-12-10). Turn it back on only with links that stay the same.
   { id: 'lic', name: 'LIC', url: 'https://licindia.in/careers', area: 'job', sector: 'Insurance', keywords: ['aao', 'ado', 'assistant'], everyHours: 3 },
   { id: 'esic', india: true, name: 'ESIC', url: 'https://www.esic.gov.in/recruitments', area: 'job', sector: 'Departments', linkMust: ['/recruitmentfile/'], everyHours: 3 },
   // Entrance exams
