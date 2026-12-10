@@ -47,6 +47,15 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 .wide #last{right:auto;left:40px;top:610px;font-size:34px;transform:rotate(-2deg)}
 .wide #logo{left:auto;right:28px;top:28px;font-size:22px}
 .wide.te #hl{font-size:54px}.wide.te #chips span{font-size:34px}
+/* 16:9 "photo" look (user, 10 Dec 2026: "make text background transparent, show related images"): the related photo
+   fills the whole frame (the place on the left, the person on the right), darkened behind the words, no white board */
+.wide.full #pw{left:0;width:100%}
+.wide.full #ph{object-position:50% 30%}
+.wide.full #pw:after{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.08) 66%,rgba(0,0,0,0) 100%)}
+.wide.full #head{right:auto;max-width:830px;left:12px;top:12px;border-radius:0 0 22px 0;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.wide.full #num{color:var(--b2);-webkit-text-stroke:8px #000;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.wide.full #val{text-align:left;left:40px}
+.wide.full #chips span{box-shadow:0 6px 14px rgba(0,0,0,.45)}
 </style></head><body>
 <div id="pw"><img id="ph"></div>
 <div id="head"><span id="topic"></span><span id="hl"></span></div>
@@ -56,10 +65,10 @@ body,body *{font-family:'Inter','Noto Sans Telugu',sans-serif}
 <div id="logo">MARGDISHA</div>
 <div id="frame"></div>
 <script>
-// o: { photo, lang, pal, wide, topic, head, value, unit, chips: [], last, py (photo offset) }
+// o: { photo, lang, pal, wide, full (16:9: the photo fills the frame), topic, head, value, unit, chips: [], last, py (photo offset) }
 window.setup=async function(o){
  const W=o.wide?1280:540;document.documentElement.style.width=W+'px';document.documentElement.style.height=(o.wide?720:960)+'px';
- document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':''].join(' ');
+ document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.wide&&o.full?'full':''].join(' ');
  const $=(k)=>document.getElementById(k);
  $('ph').src=o.photo;if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
  $('topic').textContent=o.topic||'';$('topic').style.display=o.topic?'':'none';$('hl').textContent=o.head||'';
