@@ -3,6 +3,7 @@ import { useApp } from '../app-context';
 import { Icon } from '../components/Icon';
 import { CalendarCard, latestNoticeFor } from '../components/CalendarCard';
 import { NoticeFeed } from '../components/NoticeFeed';
+import { ExamDates } from '../components/ExamDates';
 import { EXAM_GUIDE, STAGES, type Stage } from '../data/exam-guide';
 import { calendarOrder } from '../data/school-calendar';
 import type { Level } from '../data/types';
@@ -40,6 +41,10 @@ export function Exams() {
           {REGIONS.map(([r, l]) => <button key={r} className={'chip ' + (region === r ? 'on' : '')} onClick={() => setRegion(r)}>{l}</button>)}
         </div>
       </div>
+
+      <h2 className="section-h"><Icon name="clock" size={20} /> {t('examDatesTitle')}</h2>
+      <p className="small muted">{t('examDatesNote')}</p>
+      <ExamDates region={region} />
 
       <h2 className="section-h"><Icon name="clock" size={20} /> {t('examCalTitle')}</h2>
       <p className="small muted">{t('calNote')}</p>

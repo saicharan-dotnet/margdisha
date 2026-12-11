@@ -62,8 +62,8 @@ export const EXAM_ARTICLES: Record<string, Article> = {
   },
 
   'exam/neet': {
-    summary: 'NEET UG explained: the single entrance for MBBS, BDS, AYUSH and nursing seats in India, eligibility, the 720-mark pattern, cut-offs, counselling and preparation.',
-    updated: '2026-11-29',
+    summary: 'NEET UG explained: the single entrance for MBBS, BDS, AYUSH and nursing seats in India, how to apply step by step, documents to keep ready, fees, the 720-mark pattern, counselling and preparation.',
+    updated: '2026-12-11',
     sections: [
       { h: 'What it is', p: [
         'NEET UG, conducted by the National Testing Agency (NTA), is the only entrance exam for MBBS and BDS in India, including AIIMS and JIPMER. It is also used for BAMS, BHMS, BUMS, BSMS, B.Sc Nursing in many states and veterinary seats.',
@@ -76,6 +76,30 @@ export const EXAM_ARTICLES: Record<string, Article> = {
       { h: 'Eligibility', list: [
         'Intermediate or 12th with Physics, Chemistry, Biology and English; 50% in PCB for general candidates (40% for SC, ST and OBC, 45% for general PwD).',
         'At least 17 years of age by 31 December of the admission year. There is no upper age limit and no attempt limit at present.',
+      ] },
+      { h: 'NEET UG 2027 dates', p: [
+        'NTA has not announced NEET UG 2027 yet (checked on 11 December 2026). In past years the form opened in early February for about a month and the exam was held on the first Sunday of May. Watch neet.nta.nic.in, or the MargDisha Exams page, which shows the dates as soon as NTA announces them.',
+      ] },
+      { h: 'How to apply, step by step', list: [
+        'Open neet.nta.nic.in and click the NEET UG registration link. Register with your own (or a parent\'s) mobile number and email; NTA sends every update there.',
+        'Fill the form: personal details exactly as in your Class 10 certificate, category, Class 12 details, and four exam city choices (Hyderabad, Warangal, Vijayawada, Visakhapatnam and many other Telangana and AP cities are usually available).',
+        'Choose the question paper language. Telugu is offered, and you also get the English paper.',
+        'Upload the photos, signature and finger impressions (see the list below), then pay the fee online by UPI, card or net banking.',
+        'Download and keep the confirmation page. Use the correction window that NTA opens after the last date if you made a mistake.',
+        'Download the admit card from the same website a few days before the exam, and carry it with the same passport photo and an original photo ID.',
+      ] },
+      { h: 'Documents to keep ready (from the NEET UG 2026 bulletin)', list: [
+        'Passport-size colour photo (10 to 200 KB, white background, face covering about 80% of the frame, ears visible). Get 6 to 8 prints of the same photo for the exam day.',
+        'Postcard-size photo, 4 x 6 inches (10 to 200 KB).',
+        'Signature in black ink on white paper (4 to 30 KB).',
+        'Left and right hand finger and thumb impressions (10 to 200 KB each).',
+        'Class 10 certificate (proof of date of birth) and Class 12 marks memo, or a statement that you are appearing.',
+        'Aadhaar card, with name and date of birth matching your Class 10 certificate.',
+        'Category certificate (SC, ST, OBC-NCL or EWS) valid for the admission year, and a PwBD or UDID certificate if it applies to you.',
+      ] },
+      { h: 'Application fee (NEET UG 2026)', list: [
+        'General: ₹1,700. General-EWS and OBC-NCL: ₹1,600. SC, ST, PwBD and third gender: ₹1,000 (exam centre in India; bank charges extra).',
+        'Fees for 2027 will be in the new information bulletin.',
       ] },
       { h: 'Counselling', list: [
         '15% All India Quota seats in government colleges, plus central universities, AIIMS, JIPMER and deemed universities: counselling by the Medical Counselling Committee on mcc.nic.in.',
@@ -94,11 +118,40 @@ export const EXAM_ARTICLES: Record<string, Article> = {
   },
 
   'exam/jee-main': {
-    summary: 'JEE Main explained: the two sessions, the paper pattern and marking, the 75% rule for NITs and IIITs, how it leads to JEE Advanced and JoSAA, and a preparation plan.',
-    updated: '2026-11-29',
+    summary: 'JEE Main 2027 explained: Session 1 and Session 2 dates, how to apply step by step, documents and fees, the paper pattern, the 75% rule for NITs and IIITs, and a preparation plan.',
+    updated: '2026-12-11',
     sections: [
       { h: 'What it gets you', p: [
         'JEE Main, conducted by NTA, decides admission to NITs, IIITs and other centrally funded institutes through JoSAA, and is also accepted by several state and private universities. The top 2.5 lakh candidates in Paper 1 become eligible to write JEE Advanced for the IITs.',
+      ] },
+      { h: 'JEE Main 2027 dates (official, NTA)', list: [
+        'Session 1: forms closed in November 2026. Exam city slip on 30 December 2026, admit card on 13 January 2027, exam on 20, 21, 22, 23, 24 and 28 January 2027.',
+        'Session 2: apply online from 5 January to 3 February 2027 (late form with ₹500 extra from 4 to 7 February). Correction window 8 to 10 February. City slip 12 March, admit card 25 March, exam 2 to 7 April 2027.',
+        'If you missed Session 1, you can still apply for Session 2 in January. Your better score of the two sessions is used.',
+      ] },
+      { h: 'Who can write it in 2027', list: [
+        'Class 12 (Intermediate) passed in 2025 or 2026, or appearing in 2027. Those who passed in 2024 or earlier cannot write JEE Main 2027.',
+        'There is no age limit for JEE Main, though some colleges have their own age rules.',
+      ] },
+      { h: 'How to apply, step by step', list: [
+        'Open jeemain.nta.nic.in and click the online application link for the session. Register with your own (or a parent\'s) mobile number and email.',
+        'Fill the form: details exactly as in your Class 10 certificate, Class 12 details, the papers you want (Paper 1 for B.Tech; Paper 2A for B.Arch; 2B for B.Planning) and four exam cities.',
+        'Upload your photo, signature and Class 10 certificate (see the list below). A live photo is also taken with your webcam or phone while filling the form.',
+        'Pay the fee online by UPI, card or net banking, and download the confirmation page.',
+        'Fill only one form per session. A second form is cancelled.',
+        'Download the city slip and admit card on the dates above, and carry the admit card with an original photo ID.',
+      ] },
+      { h: 'Documents to keep ready (2027 bulletin)', list: [
+        'Recent colour passport-size photo, JPG, 10 to 200 KB, white background, face covering 80% with ears visible, no mask.',
+        'Signature, JPG, 10 to 100 KB.',
+        'Class 10 certificate or marks memo (for date of birth), PDF, 50 to 300 KB.',
+        'If it applies to you: disability (UDID) certificate, and a certificate for help in writing, each PDF 50 to 300 KB.',
+        'Keep your category certificate (OBC-NCL, EWS, SC or ST) ready too: you enter your category in the form and need the certificate for JEE Advanced and JoSAA.',
+      ] },
+      { h: 'Application fee per session (2027, exam centre in India)', list: [
+        'General boys: ₹1,000 for one paper, ₹2,000 for two. General girls: ₹800 for one, ₹1,600 for two.',
+        'EWS and OBC-NCL boys: ₹900 for one paper, ₹2,000 for two. EWS and OBC-NCL girls: ₹800 for one, ₹1,600 for two.',
+        'SC, ST, PwD and third gender: ₹500 for one paper, ₹1,000 for two. Bank charges and GST are extra.',
       ] },
       { h: 'Exam pattern (Paper 1, B.E./B.Tech)', list: [
         'Computer-based, 3 hours, 75 questions: 25 each in Mathematics, Physics and Chemistry (20 multiple-choice and 5 numerical-answer questions per subject).',
