@@ -36,6 +36,105 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // JEE Main 2027: NTA public notice "Inviting Online Application form for JEE (Main) 2027 Session 1" (24 Oct 2026) and
+    // the 2027 Information Bulletin on jeemain.nta.nic.in (read 2026-12-11): Session 1 city slip 30 Dec, admit card 13 Jan,
+    // exam 20-24 and 28 Jan; Session 2 apply 5 Jan to 3 Feb 2027, exam 2-7 Apr; fees and uploads from the bulletin.
+    id: 'jee-main-2027', company: 'JEE Main 2027 · Session 1 exam 20-28 Jan, Session 2 forms from 5 Jan', location: 'All India',
+    roles: [
+      { title: 'Session 1 (forms closed)', points: [
+        'Exam city slip: 30 Dec 2026 · admit card: 13 Jan 2027',
+        'Exam: 20, 21, 22, 23, 24 and 28 Jan 2027',
+      ] },
+      { title: 'Session 2: apply in January', points: [
+        'Apply online from 5 Jan to 3 Feb 2027 on jeemain.nta.nic.in (late form with ₹500 extra until 7 Feb)',
+        'Exam: 2 to 7 Apr 2027 · your better score of the two sessions counts',
+        'Who can write: Class 12 passed in 2025 or 2026, or appearing in 2027 · no age limit',
+        'Fee for one paper: ₹1,000 general boys, ₹800 girls, ₹900 EWS/OBC boys, ₹500 SC, ST and PwD',
+      ] },
+      { title: 'Documents needed', points: [
+        'Passport-size colour photo, JPG 10 to 200 KB, white background, ears visible',
+        'Signature, JPG 10 to 100 KB',
+        'Class 10 certificate or marks memo, PDF 50 to 300 KB',
+        'Disability (UDID) certificate, if it applies to you',
+      ] },
+    ],
+    applyUrl: { label: 'jeemain.nta.nic.in', url: 'https://jeemain.nta.nic.in/' },
+    source: { label: 'NTA JEE Main website', url: 'https://jeemain.nta.nic.in/' },
+    official: true, topic: 'JEE MAIN', posted: '2026-12-11', expires: '2027-02-03', guide: 'exam/jee-main',
+  },
+  {
+    // TG SSC public exams March 2027, timetable released by BSE Telangana about 1 Dec 2026. Subject dates agree across
+    // Channel Hyderabad (1 Dec 2026), Sakshi Education and Shiksha (read 2026-12-11).
+    id: 'tg-ssc-2027-timetable', company: 'Telangana 10th class exams 2027 · time table out (18 Mar to 13 Apr)', location: 'Telangana',
+    roles: [
+      { title: 'Exam dates', points: [
+        'First Language 18 Mar · Second Language 20 Mar · English 24 Mar',
+        'Maths 29 Mar · Physical Science 2 Apr · Biological Science 6 Apr',
+        'Social Studies 10 Apr · OSSC and vocational papers 12 and 13 Apr 2027',
+      ] },
+      { title: 'Timings', points: [
+        'Most papers: 9:30 AM to 12:30 PM',
+        'Physical Science and Biological Science: 9:30 AM to 11:00 AM',
+        'Exams go ahead even on public holidays',
+      ] },
+    ],
+    source: { label: 'BSE Telangana (bse.telangana.gov.in)', url: 'https://bse.telangana.gov.in/' },
+    official: true, update: true, topic: 'TG 10TH', posted: '2026-12-11', expires: '2027-04-13',
+  },
+  {
+    // AP SSC public exams March 2027, timetable released by BSE AP on 30 Nov 2026. Dates agree across Careers360, Shiksha
+    // and FreeJobAlert (read 2026-12-11).
+    id: 'ap-ssc-2027-timetable', company: 'AP 10th class exams 2027 · time table out (15 to 31 Mar)', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Exam dates', points: [
+        'First Language 15 Mar · Second Language 17 Mar · English 19 Mar',
+        'Maths 23 Mar · Physical Science 25 Mar · Biological Science 27 Mar',
+        'Social Studies 29 Mar · composite, OSSC and vocational papers 30 and 31 Mar 2027',
+      ] },
+      { title: 'Timings', points: [
+        'Most papers: 9:30 AM to 12:45 PM',
+        'Physical Science and Biological Science: 9:30 AM to 11:30 AM',
+        'Practicals are set by your school: ask your headmaster',
+      ] },
+    ],
+    source: { label: 'BSE Andhra Pradesh (bse.ap.gov.in)', url: 'https://bse.ap.gov.in/' },
+    official: true, update: true, topic: 'AP 10TH', posted: '2026-12-11', expires: '2027-03-31',
+  },
+  {
+    // TG Inter IPE 2027 tentative timetable from TGBIE (CareerIndia 19 Nov 2026, AglaSem, Aakash, read 2026-12-11).
+    // The board called it tentative, so the Short says so.
+    id: 'tg-inter-2027-timetable', company: 'Telangana Inter exams 2027 · time table (from 24 Feb)', location: 'Telangana',
+    roles: [
+      { title: 'Theory exams (tentative)', points: [
+        'First year: 24 Feb to 19 Mar 2027 · Second year: 25 Feb to 20 Mar 2027',
+        'Time: 9 AM to 12 noon',
+        'The board called this schedule tentative: check tgbie.cgg.gov.in for changes',
+      ] },
+      { title: 'Practicals and other exams', points: [
+        'Second year practicals: 1 to 10 Feb · first year practicals: 11 to 18 Feb 2027',
+        'Environmental Education: 27 Jan · Ethics and Human Values: 29 Jan 2027',
+      ] },
+    ],
+    source: { label: 'TG Board of Intermediate Education (tgbie.cgg.gov.in)', url: 'https://tgbie.cgg.gov.in/' },
+    official: true, update: true, topic: 'TG INTER', posted: '2026-12-11', expires: '2027-03-20',
+  },
+  {
+    // AP Inter IPE 2027 timetable from BIEAP (Jagran 23 Oct 2026, Shiksha, FreeJobAlert, read 2026-12-11).
+    id: 'ap-inter-2027-timetable', company: 'AP Inter exams 2027 · time table out (from 24 Feb)', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Theory exams', points: [
+        'First year: 24 Feb to 15 Mar 2027',
+        'Second year: 25 Feb to 16 Mar 2027',
+      ] },
+      { title: 'Practicals and other exams', points: [
+        'Practicals: 1 to 10 Feb 2027 (vocational courses until 15 Feb)',
+        'Ethics and Human Values: 27 Jan · Environmental Education: 29 Jan 2027',
+      ] },
+    ],
+    source: { label: 'AP Board of Intermediate Education (bie.ap.gov.in)', url: 'https://bie.ap.gov.in/' },
+    official: true, update: true, topic: 'AP INTER', posted: '2026-12-11', expires: '2027-03-16',
+  },
+  {
     // TG TET January 2027. Extension: Mana Telangana, 10 Dec 2026 7:50 PM IST, quoting TG TET chairperson and School
     // Education Director E. Naveen Nicholas: last date now 14 Dec (was 10 Dec), corrections until 12 Dec, 1,03,370 applied
     // by 10 Dec 6 PM. Fees, exam and hall ticket dates agree across Adda247 (10 Dec), Testbook and FreeJobAlert.
