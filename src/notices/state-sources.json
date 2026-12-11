@@ -1,4 +1,4 @@
 {
-  "Telangana": ["tgpsc", "tgmhsrb", "treirb", "tghc", "tgprb", "tgcet", "tgswreis", "tgtwreis", "mjpbcwreis", "tgrjc", "tgche", "bse-tg", "tgbie"],
-  "Andhra Pradesh": ["appsc", "apslprb", "apslprb-rec", "apslprb-press", "aphc", "apsche", "bse-ap", "bieap"]
+  "Telangana": ["tgpsc", "tgmhsrb", "treirb", "tghc", "tgprb", "tgcet", "tgswreis", "tgtwreis", "mjpbcwreis", "tgrjc", "tgche", "tgbie"],
+  "Andhra Pradesh": ["appsc", "apslprb", "apslprb-rec", "apslprb-press", "aphc", "apsche", "bse-ap"]
 }

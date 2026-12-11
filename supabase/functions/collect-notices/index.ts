@@ -62,16 +62,13 @@ var NOTICE_SOURCES = [
   { id: "esic", india: true, name: "ESIC", url: "https://www.esic.gov.in/recruitments", area: "job", sector: "Departments", linkMust: ["/recruitmentfile/"], everyHours: 3 },
   // Entrance exams
   { id: "nta", name: "National Testing Agency", url: "https://nta.ac.in/", area: "exam" },
-  // Exam pages of NTA's two biggest exams (user asked 2026-12-11 to track NEET, JEE, EAPCET and board exams).
-  { id: "jeemain", india: true, name: "JEE Main (NTA)", url: "https://jeemain.nta.nic.in/", area: "exam", sector: "JEE", keywords: ["jee", "session"] },
-  { id: "neet", india: true, name: "NEET UG (NTA)", url: "https://neet.nta.nic.in/", area: "exam", sector: "NEET", keywords: ["neet"] },
+  // jeemain.nta.nic.in and neet.nta.nic.in refuse both GitHub and Mumbai (403, 2026-12-11); NTA news comes from nta.ac.in above.
   // Telangana and Andhra Pradesh entrance councils (EAPCET, ECET, ICET, PGECET, LAWCET, EdCET) and school boards.
   { id: "tgche", name: "TG Council of Higher Education (TG CETs)", url: "https://tgche.ac.in/", area: "exam", sector: "Telangana", keywords: ["cet", "eapcet", "schedule"], linkMust: ["/wp-content/uploads/"] },
-  { id: "apsche", india: true, name: "AP Council of Higher Education (AP CETs)", url: "https://apsche.ap.gov.in/", area: "exam", sector: "Andhra Pradesh", keywords: ["cet", "eapcet", "schedule"] },
-  { id: "bse-tg", india: true, name: "BSE Telangana (10th class exams)", url: "https://bse.telangana.gov.in/", area: "exam", sector: "Telangana", keywords: ["ssc", "time table", "hall ticket"] },
-  { id: "bse-ap", india: true, name: "BSE Andhra Pradesh (10th class exams)", url: "https://bse.ap.gov.in/", area: "exam", sector: "Andhra Pradesh", keywords: ["ssc", "time table", "hall ticket"] },
+  { id: "apsche", india: true, name: "AP Council of Higher Education (AP CETs)", url: "https://apsche.ap.gov.in/circ.php", area: "exam", sector: "Andhra Pradesh", keywords: ["cet", "eapcet", "schedule"] },
+  // bse.telangana.gov.in resets connections from GitHub and Mumbai (2026-12-11); AP Inter (bie.ap.gov.in) lists no notice links.
+  { id: "bse-ap", india: true, name: "BSE Andhra Pradesh (10th class exams)", url: "https://bse.ap.gov.in/Notifications.aspx", area: "exam", sector: "Andhra Pradesh", keywords: ["ssc", "time table", "hall ticket"] },
   { id: "tgbie", india: true, name: "TG Board of Intermediate Education", url: "https://tgbie.cgg.gov.in/", area: "exam", sector: "Telangana", keywords: ["ipe", "time table", "hall ticket"] },
-  { id: "bieap", india: true, name: "AP Board of Intermediate Education", url: "https://bie.ap.gov.in/", area: "exam", sector: "Andhra Pradesh", keywords: ["ipe", "time table", "hall ticket"] },
   // Other states' engineering entrance boards. Left out: Kerala CEE (cee.kerala.gov.in lists portals, not notices).
   { id: "kea", india: true, name: "Karnataka Examinations Authority (KCET)", url: "https://cetonline.karnataka.gov.in/kea/", area: "exam", sector: "Karnataka", keywords: ["cet", "ugcet"], everyHours: 3 },
   { id: "mhtcet", name: "Maharashtra State CET Cell (MHT CET)", url: "https://cetcell.mahacet.org/notices/", area: "exam", sector: "Maharashtra", keywords: ["cet"], linkMust: ["/wp-content/uploads/"], everyHours: 3 },
