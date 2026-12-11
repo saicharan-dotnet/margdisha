@@ -62,6 +62,20 @@ var NOTICE_SOURCES = [
   { id: "esic", india: true, name: "ESIC", url: "https://www.esic.gov.in/recruitments", area: "job", sector: "Departments", linkMust: ["/recruitmentfile/"], everyHours: 3 },
   // Entrance exams
   { id: "nta", name: "National Testing Agency", url: "https://nta.ac.in/", area: "exam" },
+  // Exam pages of NTA's two biggest exams (user asked 2026-12-11 to track NEET, JEE, EAPCET and board exams).
+  { id: "jeemain", india: true, name: "JEE Main (NTA)", url: "https://jeemain.nta.nic.in/", area: "exam", sector: "JEE", keywords: ["jee", "session"] },
+  { id: "neet", india: true, name: "NEET UG (NTA)", url: "https://neet.nta.nic.in/", area: "exam", sector: "NEET", keywords: ["neet"] },
+  // Telangana and Andhra Pradesh entrance councils (EAPCET, ECET, ICET, PGECET, LAWCET, EdCET) and school boards.
+  { id: "tgche", name: "TG Council of Higher Education (TG CETs)", url: "https://tgche.ac.in/", area: "exam", sector: "Telangana", keywords: ["cet", "eapcet", "schedule"], linkMust: ["/wp-content/uploads/"] },
+  { id: "apsche", india: true, name: "AP Council of Higher Education (AP CETs)", url: "https://apsche.ap.gov.in/", area: "exam", sector: "Andhra Pradesh", keywords: ["cet", "eapcet", "schedule"] },
+  { id: "bse-tg", india: true, name: "BSE Telangana (10th class exams)", url: "https://bse.telangana.gov.in/", area: "exam", sector: "Telangana", keywords: ["ssc", "time table", "hall ticket"] },
+  { id: "bse-ap", india: true, name: "BSE Andhra Pradesh (10th class exams)", url: "https://bse.ap.gov.in/", area: "exam", sector: "Andhra Pradesh", keywords: ["ssc", "time table", "hall ticket"] },
+  { id: "tgbie", india: true, name: "TG Board of Intermediate Education", url: "https://tgbie.cgg.gov.in/", area: "exam", sector: "Telangana", keywords: ["ipe", "time table", "hall ticket"] },
+  { id: "bieap", india: true, name: "AP Board of Intermediate Education", url: "https://bie.ap.gov.in/", area: "exam", sector: "Andhra Pradesh", keywords: ["ipe", "time table", "hall ticket"] },
+  // Other states' engineering entrance boards. Left out: Kerala CEE (cee.kerala.gov.in lists portals, not notices).
+  { id: "kea", india: true, name: "Karnataka Examinations Authority (KCET)", url: "https://cetonline.karnataka.gov.in/kea/", area: "exam", sector: "Karnataka", keywords: ["cet", "ugcet"], everyHours: 3 },
+  { id: "mhtcet", name: "Maharashtra State CET Cell (MHT CET)", url: "https://cetcell.mahacet.org/notices/", area: "exam", sector: "Maharashtra", keywords: ["cet"], linkMust: ["/wp-content/uploads/"], everyHours: 3 },
+  { id: "wbjeeb", name: "WB Joint Entrance Examinations Board (WBJEE)", url: "https://wbjeeb.nic.in/wbjee/", area: "exam", sector: "West Bengal", keywords: ["wbjee"], everyHours: 3 },
   // School admissions
   { id: "navodaya", india: true, json: { url: "https://navodaya.gov.in/api/public/media?page=1&limit=30", items: "data.items", title: "title_english", link: ["external_url", "download_url"], prefix: "media_type_name" }, name: "Navodaya Vidyalaya Samiti", url: "https://navodaya.gov.in/", area: "school", sector: "Navodaya", keywords: ["jnvst", "lateral"] },
   { id: "aissee", india: true, name: "AISSEE (Sainik Schools)", url: "https://exams.nta.nic.in/sainik-school-society/", area: "school", sector: "Sainik", keywords: ["aissee", "sainik"] },
