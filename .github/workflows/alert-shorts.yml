@@ -53,7 +53,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
           TODAY: ${{ github.event.inputs.today }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
           node --experimental-strip-types scripts/alerts/alert-shorts.mjs
       - name: Robot key for the private videos repo (GitHub App, so you get the release emails)
         id: app

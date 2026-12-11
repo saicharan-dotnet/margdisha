@@ -67,7 +67,7 @@ jobs:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}   # the thumbnail pictures
         run: |
           if [ "$(cat explainer-out/made.json)" = "[]" ]; then echo "No explainer video to make."; exit 0; fi
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-core > /dev/null
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-core > /dev/null
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
           case "${{ github.event.inputs.quality || '1440' }}" in 1080) S=1;; 2160) S=2;; *) S=1.3333333;; esac
           SCALE=$S WORKERS=4 NODE_PATH=$(npm root -g) node scripts/explainers/render.cjs

@@ -62,7 +62,7 @@ jobs:
       - name: Install video tools
         if: steps.pick.outputs.from != ''
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
       - name: Write the Shorts and record the voice
         if: steps.pick.outputs.from != '' && github.event.inputs.english != 'false'
