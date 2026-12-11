@@ -285,7 +285,9 @@ export const HOT_ALERTS: HotAlert[] = [
   {
     // Facts from Deccan Chronicle (10 Nov 2026) and The Hans India (11 Nov 2026) reports of the APPSC Group-II notification;
     // both give 720 posts (471 executive, 249 non-executive), 10 Nov to 11 Dec 2026 and the 21 Feb 2027 screening test.
-    id: 'appsc-group2-2026', company: 'APPSC Group-II 2026 · 720 posts', location: 'Andhra Pradesh',
+    // APPSC web note of 11 Dec 2026 (Group_II_Extenstion_Webnote_11122026.pdf, read by the user in India) extended the
+    // last date to 21 Dec 2026, 11:59 PM.
+    id: 'appsc-group2-2026', company: 'APPSC Group-II 2026 · 720 posts · last date extended to 21 Dec', location: 'Andhra Pradesh',
     roles: [
       { title: 'Posts: 471 executive, 249 non-executive', points: [
         'Deputy Tahsildar 203 · Deputy MPDO 176 · GST officer 40 · Prohibition and Excise SI 29',
@@ -296,14 +298,14 @@ export const HOT_ALERTS: HotAlert[] = [
         'Age limits and fees: see the detailed notification',
       ] },
       { title: 'Dates', points: [
-        'Apply online until 11 Dec 2026, 11:59 PM',
+        'Last date extended: apply online until 21 Dec 2026, 11:59 PM (was 11 Dec)',
         'Screening test (offline, OMR): 21 Feb 2027',
         'Main exam (computer-based): date to be announced',
       ] },
     ],
     applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
     source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
-    official: true, posted: '2026-11-30', expires: '2026-12-11', guide: 'job/ap-group2',
+    official: true, posted: '2026-11-30', expires: '2026-12-21', guide: 'job/ap-group2',
   },
   {
     // Facts from the DSC-TRC-1/2026 notifications as reported by FreeJobAlert, Testbook and CareerPower (read 2026-11-29);
