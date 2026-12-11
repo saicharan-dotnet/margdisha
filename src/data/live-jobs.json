@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "jobs": [
+  {
+   "id": "gh-mongodb-8468330",
+   "title": "Renewals Specialist",
+   "company": "MongoDB",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8468330",
+   "intern": false,
+   "firstSeen": "2026-12-11",
+   "expires": "2026-12-25",
+   "source": "MongoDB careers"
+  },
+  {
+   "id": "lv-paytm-088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "title": "Talent Acquisition Intern- Product  hiring",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "intern": true,
+   "firstSeen": "2026-12-11",
+   "expires": "2026-12-25",
+   "source": "Paytm careers"
+  },
   {
    "id": "lv-paytm-21b116ee-3e3b-4abe-a104-31f2a456ca4d",
    "title": "Service Operation - Associate",
@@ -308,28 +330,6 @@
    "firstSeen": "2026-11-27",
    "expires": "2026-12-11",
    "source": "Paytm careers"
-  },
-  {
-   "id": "gh-rubrik-8413157",
-   "title": "Software Engineer (UI) - Winter Intern",
-   "company": "Rubrik",
-   "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8413157?gh_jid=8413157",
-   "intern": true,
-   "firstSeen": "2026-11-26",
-   "expires": "2026-12-10",
-   "source": "Rubrik careers"
-  },
-  {
-   "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
-   "title": "Intern - People Partner",
-   "company": "Zeta",
-   "location": "Bangalore - DD",
-   "url": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
-   "intern": true,
-   "firstSeen": "2026-11-26",
-   "expires": "2026-12-10",
-   "source": "Zeta careers"
   }
  ]
 }
