@@ -28,7 +28,7 @@ jobs:
           IDS: ${{ github.event.inputs.ids }}
         run: |
           [ -n "$TELEGRAM_BOT_TOKEN" ] || { echo "::error::The TELEGRAM_BOT_TOKEN secret is missing."; exit 1; }
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji > /dev/null
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji > /dev/null
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
           node --experimental-strip-types scripts/alerts/reddit.mjs out > /dev/null
           NODE_PATH=$(npm root -g) node scripts/alerts/reddit-card.cjs out/cards.json
