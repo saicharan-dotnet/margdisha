@@ -36,6 +36,34 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // TG KGBV + URS contract teaching posts 2026 (Samagra Shiksha). schooledu.telangana.gov.in lists "Filling of Online fee
+    // Payment and Application Submission for KGBVs & URSs - Engagement of Staff on Contract Basis - 2026" -> myapplication.in/TGSR
+    // and an "Exam Dates and Tentative Vacancies" PDF (read via the Mumbai function 2026-12-12). Post counts, 10-20 Dec (5 PM),
+    // women-only KGBV, age and ₹600 per post agree across Deccan Chronicle, way2news, berojgarpur and sarkarijobway.
+    // The notification PDF itself could not be opened from our servers, so no "Documents needed" yet.
+    id: 'tg-kgbv-urs-2026', company: 'Telangana KGBV & URS · 501 contract teacher posts', location: 'Telangana',
+    roles: [
+      { title: 'Posts', points: [
+        'KGBV (496): PGCRT 261 · CRT 199 · PET 29 · Special Officer 7',
+        'Urban Residential Schools (URS): CRT 5',
+        'Temporary contract posts under Samagra Shiksha',
+      ] },
+      { title: 'Who can apply', points: [
+        'KGBV posts: women only (girls\' schools)',
+        'Age 18 to 44 as on 1 Jul 2026, with more years for SC, ST, BC, EWS, ex-servicemen and disabled',
+        'Degree or PG in the subject with B.Ed (PET: physical education course); full rules in the notification',
+      ] },
+      { title: 'How to apply', points: [
+        'Apply online from 10 Dec to 20 Dec 2026, 5 PM, on myapplication.in/TGSR',
+        'Fee ₹600 for each post; pay first, then fill the form with the payment ID',
+        'Selection by an online written test',
+      ] },
+    ],
+    applyUrl: { label: 'myapplication.in/TGSR', url: 'https://myapplication.in/TGSR' },
+    source: { label: 'TG School Education website', url: 'https://schooledu.telangana.gov.in/' },
+    official: true, topic: 'TG KGBV', posted: '2026-12-12', expires: '2026-12-20',
+  },
+  {
     // JEE Main 2027: NTA public notice "Inviting Online Application form for JEE (Main) 2027 Session 1" (24 Oct 2026) and
     // the 2027 Information Bulletin on jeemain.nta.nic.in (read 2026-12-11): Session 1 city slip 30 Dec, admit card 13 Jan,
     // exam 20-24 and 28 Jan; Session 2 apply 5 Jan to 3 Feb 2027, exam 2-7 Apr; fees and uploads from the bulletin.
