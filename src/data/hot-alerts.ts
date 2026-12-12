@@ -36,6 +36,33 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // TG Police Constable prelims 2026: TGPRB press note dated 10-12-2026 (tgprb.in/SI_PC_2026/Press Note dated 10-12-2026.pdf,
+    // read 2026-12-12): Preliminary Written Test for 7,112 SCT PC (Civil) and equivalent posts on Sun 20 Dec 2026, 10 AM-1 PM,
+    // ~920 centres, ~3.89 lakh candidates; hall tickets 12 Dec 8 AM to 19 Dec midnight. Every rule below is from that note.
+    id: 'tg-police-constable-hall-ticket-2026', company: 'TG Police Constable prelims · 7,112 posts · hall tickets out, exam 20 Dec', location: 'Telangana',
+    roles: [
+      { title: 'Hall ticket', points: [
+        'Download from 12 Dec (8 AM) to 19 Dec 2026 (midnight) on tgprb.in, logging in with your registered details and password',
+        'Print it on A4 paper, both sides if you can',
+        'Help: support@tslprb.in or 040-41895151',
+      ] },
+      { title: 'Exam day', points: [
+        'Preliminary written test: Sunday 20 Dec 2026, 10 AM to 1 PM, at about 920 centres in Telangana (about 3.89 lakh candidates)',
+        'Reach early: entry starts one hour before the exam; even 1 minute late, you are not let in',
+        'Wrong answers carry negative marks · questions in English, Telugu and Urdu',
+        'Fingerprints, photo and Aadhaar face check at the centre: no mehendi or tattoos on hands',
+        'Phones, watches, wallets, notes and gadgets are not allowed; there is no cloak room',
+      ] },
+      { title: 'Documents needed', points: [
+        'Printed hall ticket with the same passport photo you uploaded pasted at the bottom left of page 1 (gum only, no pins or staples); without the photo you are not allowed in',
+        'Black or blue ballpoint pen (only the pen and hall ticket are allowed)',
+      ] },
+    ],
+    applyUrl: { label: 'tgprb.in', url: 'https://www.tgprb.in/' },
+    source: { label: 'TGPRB press note, 10 Dec 2026', url: 'https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2010-12-2026.pdf' },
+    official: true, update: true, topic: 'TG POLICE', posted: '2026-12-12', expires: '2026-12-20', guide: 'job/tg-police',
+  },
+  {
     // TG KGBV + URS contract teaching posts 2026 (Samagra Shiksha). schooledu.telangana.gov.in lists "Filling of Online fee
     // Payment and Application Submission for KGBVs & URSs - Engagement of Staff on Contract Basis - 2026" -> myapplication.in/TGSR
     // and an "Exam Dates and Tentative Vacancies" PDF (read via the Mumbai function 2026-12-12). Post counts, 10-20 Dec (5 PM),
