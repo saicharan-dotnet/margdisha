@@ -88,6 +88,9 @@ var NOTICE_SOURCES = [
   { id: "mjpbcwreis", india: true, name: "MJP BC Welfare Gurukul (MJPTBCWREIS)", url: "https://mjpabcwreis.cgg.gov.in/", area: "school", sector: "Telangana" },
   { id: "tgrjc", india: true, name: "TG Residential Junior Colleges (TREIS, TGRJC CET)", url: "https://tgrjc.cgg.gov.in/", area: "school", sector: "Telangana" },
   { id: "tgcet", india: true, json: { url: "https://tgcet.cgg.gov.in/TGCETWEB/getNotifications", items: "data", title: "DESCRIPTION", prefix: "DEPT_SHORT_NAME", linkTemplate: "https://tgcet.cgg.gov.in/TGCETWEB/?notification={NOTIFICATION_ID}" }, name: "Telangana Gurukul (TGCET)", url: "https://tgcet.cgg.gov.in/", area: "school", sector: "State residential", keywords: ["tgcet", "gurukul"] },
+  // TG School Education / Samagra Shiksha (user sent a KGBV/URS teacher recruitment tip 2026-12-12). Posts KGBV, URS,
+  // TET/DSC and school notices under News & Updates; applications go through myapplication.in/TGSR.
+  { id: "tgschooledu", name: "TG School Education (KGBV, Samagra Shiksha)", url: "https://schooledu.telangana.gov.in/", area: "job", sector: "Telangana" },
   // Scholarships
   { id: "nsp", name: "National Scholarship Portal", url: "https://scholarships.gov.in/", area: "scholarship", sector: "School scholarship", keywords: ["scheme", "nmms"] }
 ];
