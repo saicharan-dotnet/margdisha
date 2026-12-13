@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "jobs": [
+  {
+   "id": "gh-groww-5049076101",
+   "title": "Content - Intern",
+   "company": "Groww",
+   "location": "Bengaluru, India",
+   "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5049076101",
+   "intern": true,
+   "firstSeen": "2026-12-13",
+   "expires": "2026-12-27",
+   "source": "Groww careers"
+  },
+  {
+   "id": "lv-paytm-c6b86cd8-7f07-4469-992b-8968ed92739e",
+   "title": "Talent  Acquisition Internship",
+   "company": "Paytm",
+   "location": "Gurugram, Haryana",
+   "url": "https://jobs.lever.co/paytm/c6b86cd8-7f07-4469-992b-8968ed92739e",
+   "intern": true,
+   "firstSeen": "2026-12-13",
+   "expires": "2026-12-27",
+   "source": "Paytm careers"
+  },
   {
    "id": "gh-rubrik-8413157",
    "title": "Software Engineer (UI) - Winter Intern",
