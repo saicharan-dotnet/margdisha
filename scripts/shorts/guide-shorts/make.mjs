@@ -1,4 +1,5 @@
 // Exam-guide Shorts (user asked 14 Dec 2026: exam pattern, exam day, how to calculate marks, what happens after).
+// kind "howto" (default for new plans): a 2-second hook, then numbered steps, a short end (user: openings were too long).
 // A plan file in this folder holds the official facts and one "part" per Short; each part becomes an English and a
 // Telugu lively Short (scripts/shorts/lively). Run by .github/workflows/guide-shorts.yml with PLAN=<plan id>.
 // Output: guide-out/made.json for scripts/shorts/lively/render-jobs.cjs.
@@ -19,7 +20,7 @@ for (const [k, part] of plan.parts.entries()) {
   const id = `guide-${plan.id}-${k + 1}`;
   console.log(`- ${id}: ${part}`);
   try {
-    const res = await prepare({ id, dir: `guide-work/${id}`, kind: 'notice', today, facts, focus: part, topic: plan.topic,
+    const res = await prepare({ id, dir: `guide-work/${id}`, kind: plan.kind || 'notice', today, facts, focus: part, topic: plan.topic,
       fallbackBg: 'scripts/shorts/bg/bg-police.jpg',
       txt: (lang, g) => uploadText({ lang, g, related: `Pick your newest ${plan.name} Short.`,
         lines: [`Score calculator, exam-day checklist and full guide (free): ${guide}`, `Official website: ${plan.official}`, 'More free updates: https://margdisha.com'] }) });

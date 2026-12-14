@@ -5,6 +5,7 @@
   "guide": "job/tg-police",
   "official": "https://www.tgprb.in/",
   "until": "2026-12-20",
+  "kind": "howto",
   "facts": [
     "Source: TGPRB notification for SCT Police Constable (Civil) and equivalent posts dated 29 July 2026, and TGPRB press note dated 10 December 2026.",
     "7,112 constable-level posts in Telangana: Civil 3,697, AR 1,052, SAR CPL 24, Special Protection Force 1,380, Fire Fighter 751, Warder male 196, Warder female 12.",
@@ -25,8 +26,8 @@
     "Free score calculator and exam-day checklist: margdisha.com/job/tg-police"
   ],
   "parts": [
-    "Exam day rules that can send you out: photo pasted on the hall ticket, entry from 9 AM and no entry even 1 minute late, only hall ticket and black or blue pen, no mehendi on fingers",
-    "Negative marking and qualifying marks: minus 0.2 for each wrong answer, how to calculate your score with an example, and the 60 / 50 / 40 marks needed",
-    "What happens after the prelims: physical tests (height and run), final written exam and how the merit list and district posts are decided"
+    "Exam day: 5 rules for first-time writers, in order: paste the photo on the hall ticket, reach by 9 AM (no entry even 1 minute late), carry only the hall ticket and a black or blue pen, no mehendi or tattoos on fingers (biometric), hand the OMR sheet back before leaving",
+    "How to calculate your prelims marks step by step: 1 mark for right, minus 0.2 for wrong, 0 for blank, the example 110 right and 40 wrong = 102, then compare with 60 / 50 / 40 for OC / BC / SC-ST",
+    "What happens after the prelims, step by step: key released, qualify by category marks, physical tests (height, 1,600 m run in 7:15 for men, 800 m in 5:20 for women, long jump, shot put), final written exam, merit list and district-wise posts"
   ]
 }
