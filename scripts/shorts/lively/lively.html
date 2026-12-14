@@ -111,14 +111,27 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 .te .step.vis .stt{font-size:32px}
 .step.vis .sts{top:262px;left:24px;right:24px;font-size:22px;padding:12px 16px}
 .te .step.vis .sts{font-size:20px}
-.vbox{position:absolute;left:34px;right:34px;top:372px;height:380px}
-.omr{position:absolute;inset:0;background:#fffdf5;border-radius:14px;box-shadow:0 0 18px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5);overflow:hidden;color:#b0122b}
-.omr .hd{height:44px;background:#f6d7dd;border-bottom:2px solid #d9a2ad;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:16px;font-weight:900;letter-spacing:1.5px}
-.omr .hd small{font-size:12px;letter-spacing:1px}
-.omr .rw{display:flex;align-items:center;gap:22px;height:64px;padding-left:22px;border-bottom:1px dashed #efc7cf}
-.omr .qn{width:34px;font-size:22px;font-weight:900}
-.omr .bb{position:relative;width:44px;height:44px;border-radius:50%;border:2.5px solid #c2344f;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
-.omr .bb i{position:absolute;inset:3px;border-radius:50%;background:#14206b;transform:scale(0)}
+.vbox{position:absolute;left:34px;right:34px;top:372px;height:380px;overflow:hidden;border-radius:6px}
+.omr{position:absolute;inset:0;background:#fdfaf2;border-radius:6px;box-shadow:0 0 18px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5);overflow:hidden;color:#c2344f;font-weight:800;transform-origin:30% 75%}
+.omr .tmk{position:absolute;left:5px;top:36px;bottom:8px;width:9px;background:repeating-linear-gradient(#111 0 5px,transparent 5px 14px)}
+.omr .ttl{position:absolute;left:0;right:0;top:5px;text-align:center;font-size:15px;font-weight:900;letter-spacing:2px}
+.omr .ttl small{display:block;font-size:8.5px;letter-spacing:.6px;font-weight:800}
+.omr .lb{position:absolute;font-size:8px;font-weight:900;letter-spacing:.5px}
+.omr .box{position:absolute;border:1.5px solid #c2344f}
+.omr .bx{position:absolute;width:14px;height:14px;border-radius:50%;border:1.2px solid #c2344f;font-size:7px;line-height:11.5px;text-align:center;font-weight:900}
+.omr .bx i{position:absolute;inset:1.2px;border-radius:50%;background:#14206b;transform:scale(0)}
+.omr .dg{position:absolute;width:14px;height:15px;border:1.2px solid #c2344f;font:900 11px/13px 'Inter';color:#14206b;text-align:center}
+.omr .qn{position:absolute;width:20px;text-align:right;font-size:9px;font-weight:900}
+.omr .sep{position:absolute;left:18px;right:6px;height:1.5px;background:#c2344f}
+.ochk{position:absolute;inset:0;background:#fdfaf2;border-radius:10px;box-shadow:0 0 18px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5);padding:10px 14px;color:#1b2430}
+.ochk .h{font-size:17px;font-weight:900;color:#c2344f;margin-bottom:4px;text-align:center}
+.ochk .r{position:relative;display:flex;align-items:center;height:53px;border-bottom:1px dashed #e2c3ca}
+.ochk .nm{width:128px;font-size:15px;font-weight:900}
+.ochk .bs{display:flex;gap:9px}
+.ochk .b{position:relative;width:27px;height:27px;border-radius:50%;border:2px solid #c2344f;font-size:11px;font-weight:900;color:#c2344f;display:flex;align-items:center;justify-content:center}
+.ochk .b svg{position:absolute;inset:-3px;width:33px;height:33px}
+.ochk .st{position:absolute;right:0;padding:5px 9px;border-radius:8px;font-size:13px;font-weight:900;color:#fff;transform:rotate(-6deg)}
+.ochk .st.ok{background:#1f9d55}.ochk .st.no{background:#e01b1b}
 .pen{position:absolute;width:150px;height:150px;left:0;top:0;transform-origin:8px 142px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .cbt{position:absolute;inset:0;background:#1d232b;border-radius:16px;padding:14px;box-shadow:0 0 18px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5)}
 .cbt .scr{position:absolute;left:14px;right:14px;top:14px;bottom:44px;background:#f4f6f9;border-radius:6px;overflow:hidden;color:#1b2430}
@@ -246,8 +259,8 @@ window.init=function(job,segs,end){
   // how-to Shorts: one scene per step (step1..stepN), built from ui.steps
   document.querySelectorAll('.step').forEach(e=>e.remove());
   (U.steps||[]).forEach((x,i)=>{const d=document.createElement('div');d.className='scene step';d.id='s-step'+(i+1);
-    d.innerHTML=`<div class="stn">${i+1}</div><div class="stof">${esc(U.of||'STEP')} ${i+1} / ${U.steps.length}</div><div class="stt">${esc(x.t)}</div><div class="sts">${esc(x.s)}</div>`+(x.v==='omr'?OMRV:x.v==='cbt'?CBTV:'');
-    if(x.v==='omr'||x.v==='cbt')d.classList.add('vis');$('s-cta').before(d);});
+    d.innerHTML=`<div class="stn">${i+1}</div><div class="stof">${esc(U.of||'STEP')} ${i+1} / ${U.steps.length}</div><div class="stt">${esc(x.t)}</div><div class="sts">${esc(x.s)}</div>`+(x.v==='omr'?OMRV:x.v==='omrcheck'?OCHKV(job.lang):x.v==='cbt'?CBTV:'');
+    if(x.v)d.classList.add('vis');$('s-cta').before(d);});
   $('bars').innerHTML=segs.map((_,i)=>`<div><i id="b${i}"></i></div>`).join('');
   // word timing: each word gets a share of its segment by length (plus a little for a pause after punctuation)
   segs.forEach((s,si)=>{const w=s.text.replace(/Marg Disha/g,'MargDisha').split(/\s+/);const wt=w.map(x=>x.length+2+(/[,.!?]$/.test(x)?3:0));const tot=wt.reduce((a,b)=>a+b,0);
@@ -259,11 +272,31 @@ window.init=function(job,segs,end){
   return Promise.all(Object.entries(job.bgs||{}).map(([k,u])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[k]=im;r();};im.onerror=r;im.src=u;})));
 };
 const seg=n=>S.find(s=>s.scene===n);
-// OMR sheet: 4 questions, bubbles A-D; the pen fills one bubble per question (answers below), fully and dark.
-const OMRA=[1,3,0,2];
-const OMRV='<div class="vbox"><div class="omr"><div class="hd">OMR ANSWER SHEET<small>BLUE / BLACK BALLPOINT ONLY</small></div>'+
-  OMRA.map((a,q)=>`<div class="rw"><div class="qn">${q+1}</div>${'ABCD'.split('').map((l,j)=>`<div class="bb" data-q="${q}" data-o="${j}">${l}<i></i></div>`).join('')}</div>`).join('')+
-  '</div><svg class="pen" viewBox="0 0 150 150"><path d="M8 142l10-34 96-96 24 24-96 96z" fill="#1f3fb5"/><path d="M8 142l10-34 24 24z" fill="#f2d3a0"/><path d="M8 142l4-14 10 10z" fill="#14206b"/><path d="M114 12l24 24 6-6a6 6 0 0 0 0-8l-16-16a6 6 0 0 0-8 0z" fill="#0b1b66"/></svg></div>';
+// A realistic OMR sheet: timing marks, hall ticket number (written digits + 0-9 bubble columns), booklet series,
+// signature boxes and 3 columns of answers. The pen fills the hall ticket number, then the first answers.
+const HTN=[2,6,1,4,0,8,7],OMRA=[1,3,0,2,1,3];
+const OMRV=(()=>{let h='<div class="vbox"><div class="omr"><div class="tmk"></div><div class="ttl">OMR ANSWER SHEET<small>USE BLUE / BLACK BALL POINT PEN ONLY</small></div>';
+  h+='<div class="lb" style="left:24px;top:40px">HALL TICKET NUMBER</div><div class="box" style="left:22px;top:50px;width:132px;height:166px"></div>';
+  HTN.forEach((d,c)=>{const x=28+c*17.5;h+=`<div class="dg" style="left:${x}px;top:55px" data-c="${c}"></div>`;
+    for(let n=0;n<10;n++)h+=`<div class="bx" style="left:${x}px;top:${74+n*14}px" data-h="${c}-${n}">${n}<i></i></div>`;});
+  h+='<div class="lb" style="left:166px;top:40px">BOOKLET SERIES</div><div class="box" style="left:164px;top:50px;width:96px;height:30px"></div>';
+  'ABCD'.split('').forEach((l,j)=>{h+=`<div class="bx" style="left:${170+j*22}px;top:58px" data-s="${j}">${l}<i></i></div>`;});
+  h+='<div class="lb" style="left:270px;top:40px">CANDIDATE\'S SIGNATURE</div><div class="box" style="left:268px;top:50px;width:180px;height:30px"></div>';
+  h+='<div class="lb" style="left:166px;top:90px">INVIGILATOR\'S SIGNATURE</div><div class="box" style="left:164px;top:100px;width:284px;height:30px"></div>';
+  h+='<div class="lb" style="left:166px;top:140px;color:#14206b">✓ RIGHT: ●  &nbsp; ✗ WRONG: ✓ ✗ ◐ •</div>';
+  h+='<div class="sep" style="top:224px"></div>';
+  for(let col=0;col<3;col++)for(let r=0;r<10;r++){const q=col*10+r,x=24+col*142,y=232+r*14.3;h+=`<div class="qn" style="left:${x}px;top:${y+2}px">${q+1}</div>`;
+    'ABCD'.split('').forEach((l,j)=>{h+=`<div class="bx" style="left:${x+26+j*22}px;top:${y}px" data-q="${q}" data-o="${j}">${l}<i></i></div>`;});}
+  h+='</div><svg class="pen" viewBox="0 0 150 150"><path d="M8 142l10-34 96-96 24 24-96 96z" fill="#1f3fb5"/><path d="M8 142l10-34 24 24z" fill="#f2d3a0"/><path d="M8 142l4-14 10 10z" fill="#14206b"/><path d="M114 12l24 24 6-6a6 6 0 0 0 0-8l-16-16a6 6 0 0 0-8 0z" fill="#0b1b66"/></svg></div>';return h;})();
+// Counted or not: the same answer (B) marked 6 ways; only the fully filled circle is read.
+const OCHK=[['full',1],['half',0],['tick',0],['cross',0],['two',0],['dot',0]];
+const OCHKL={en:{h:'Answer is B: which marks count?',full:'Fully filled',half:'Half filled',tick:'Tick mark',cross:'Cross mark',two:'Two circles',dot:'Only a dot',ok:'✓ COUNTED',no:'✗ NOT COUNTED'},
+  te:{h:'జవాబు B: ఏది లెక్కలోకి వస్తుంది?',full:'పూర్తిగా నింపారు',half:'సగం నింపారు',tick:'టిక్ మార్క్',cross:'క్రాస్ మార్క్',two:'రెండు సర్కిల్స్',dot:'చుక్క మాత్రమే',ok:'✓ లెక్కలోకి వస్తుంది',no:'✗ లెక్కలోకి రాదు'}};
+const MARK={full:'<circle cx="16.5" cy="16.5" r="11.5" fill="#14206b"/>',half:'<path d="M16.5 5a11.5 11.5 0 0 0 0 23z" fill="#14206b"/>',
+  tick:'<path d="M9 17l5 6 11-13" fill="none" stroke="#14206b" stroke-width="3.5" stroke-linecap="round"/>',cross:'<path d="M9 9l15 15M24 9L9 24" stroke="#14206b" stroke-width="3.5" stroke-linecap="round"/>',
+  dot:'<circle cx="16.5" cy="16.5" r="3.5" fill="#14206b"/>'};
+const OCHKV=lang=>{const L=OCHKL[lang]||OCHKL.en;return '<div class="vbox"><div class="ochk"><div class="h">'+esc(L.h)+'</div>'+OCHK.map(([m,ok],i)=>`<div class="r" data-r="${i}"><div class="nm">${esc(L[m])}</div><div class="bs">`+
+  'ABCD'.split('').map((l,j)=>`<div class="b">${l}${(j===1||(m==='two'&&j===3))?`<svg viewBox="0 0 33 33">${MARK[m==='two'?'full':m]}</svg>`:''}</div>`).join('')+`</div><div class="st ${ok?'ok':'no'}">${esc(ok?L.ok:L.no)}</div></div>`).join('')+'</div></div>';};
 // Computer-based test: question, 4 options, the cursor picks one and presses Save & Next; the timer counts down.
 const CBTV='<div class="vbox"><div class="cbt"><div class="scr"><div class="bar"><span class="qno">Question 12</span><span class="tm">02:59:40</span></div>'+
   '<div class="q">Q.12</div><div class="ln" style="width:88%"></div><div class="ln" style="width:62%"></div>'+
@@ -273,12 +306,20 @@ const CBTV='<div class="vbox"><div class="cbt"><div class="scr"><div class="bar"
   '<svg class="cur" viewBox="0 0 26 34"><path d="M2 2v26l7-6 5 10 5-2-5-10h9z" fill="#fff" stroke="#000" stroke-width="2"/></svg></div>';
 // position of el inside root, through the offsetParent chain (unaffected by the scene's scale/slide transforms)
 const rel=(el,root)=>{let x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}return [x,y];};
-function omrAnim(e,k,d){const box=e.querySelector('.vbox');if(!box)return;const pen=box.querySelector('.pen');const bb=[...box.querySelectorAll('.bb')];
-  const T=OMRA.map((_,q)=>.5+q*(d-1.2)/OMRA.length);let px=470,py=-60;
-  OMRA.forEach((a,q)=>{const b=bb.find(x=>+x.dataset.q===q&&+x.dataset.o===a);const f=out(ramp(k,T[q],T[q]+.45));b.querySelector('i').style.transform=`scale(${f})`;
-    if(k>=T[q]-.45){const [bx,by]=rel(b,box),cx=bx+22,cy=by+22,m=out(ramp(k,T[q]-.45,T[q]));
-      px=px+(cx-px)*m+(k>T[q]&&k<T[q]+.45?Math.sin(k*60)*4:0);py=py+(cy-py)*m+(k>T[q]&&k<T[q]+.45?Math.cos(k*55)*4:0);}});
-  pen.style.transform=`translate(${px-8}px,${py-142}px)`;pen.style.opacity=ramp(k,.1,.35);}
+function omrAnim(e,k,d){const box=e.querySelector('.vbox');if(!box)return;const pen=box.querySelector('.pen'),sh=box.querySelector('.omr');
+  // the hall ticket number first (quick), then the answers, then a slow zoom on the answers
+  const acts=[];HTN.forEach((n,c)=>acts.push({el:box.querySelector(`[data-h="${c}-${n}"]`),dg:box.querySelector(`[data-c="${c}"]`),n,dur:.22}));
+  acts.push({el:box.querySelector('[data-s="1"]'),dur:.3});OMRA.forEach((a,q)=>acts.push({el:box.querySelector(`[data-q="${q}"][data-o="${a}"]`),dur:.42}));
+  const span=Math.max(2.5,d-.9),tot=acts.reduce((m,a)=>m+a.dur,0),sc=Math.min(1,span/tot);let t0=.45,px=470,py=-60;
+  acts.forEach(a=>{const dd=a.dur*sc,f=out(ramp(k,t0+dd*.35,t0+dd));a.el.querySelector('i').style.transform=`scale(${f})`;if(a.dg)a.dg.textContent=k>t0?a.n:'';
+    if(k>=t0-dd*.4){const [bx,by]=rel(a.el,box),m=out(ramp(k,t0-dd*.4,t0+dd*.3));px=px+(bx+7-px)*m;py=py+(by+7-py)*m;}t0+=dd;});
+  const z=out(ramp(k,t0-1.2,t0+.6));sh.style.transform=`scale(${1+.35*z})`;
+  // the pen follows the zoom (sheet scales around 30% 75%)
+  const W=box.offsetWidth,H=box.offsetHeight,ox=W*.3,oy=H*.75,s2=1+.35*z;px=ox+(px-ox)*s2;py=oy+(py-oy)*s2;
+  pen.style.transform=`translate(${px-8}px,${py-142}px) scale(.8)`;pen.style.transformOrigin='8px 142px';pen.style.opacity=ramp(k,.1,.35)*(1-ramp(k,d-.3,d));}
+function chkAnim(e,k,d){const box=e.querySelector('.vbox');if(!box)return;const rows=[...box.querySelectorAll('.r')];
+  rows.forEach((r,i)=>{const at=.3+i*(d-.9)/rows.length,a=ramp(k,at,at+.25);r.style.opacity=a;r.style.transform=`translateX(${(1-out(a))*-40}px)`;
+    const st=r.querySelector('.st'),b=ramp(k,at+.3,at+.5);st.style.opacity=b;st.style.transform=`rotate(-6deg) scale(${1.8-.8*out(b)})`;});}
 function cbtAnim(e,k,d){const box=e.querySelector('.vbox');if(!box)return;const cur=box.querySelector('.cur');const ops=[...box.querySelectorAll('.op')];const sv=box.querySelector('.sv');
   const pick=2,t1=d*.3,t2=d*.62;const tm=Math.max(0,10780-Math.floor(k));box.querySelector('.tm').textContent=[Math.floor(tm/3600),Math.floor(tm/60)%60,tm%60].map(n=>String(n).padStart(2,'0')).join(':');
   const o=ops[pick],[ox,oy]=rel(o,box),[vx,vy]=rel(sv,box),tx=ox+16,ty=oy+14,sx=vx+sv.offsetWidth/2,sy=vy+12;
@@ -429,7 +470,7 @@ window.setT=function(t){
     const sc=e.querySelector('.sts');sc.style.opacity=ramp(k,.35,.55);sc.style.transform=`translateY(${(1-back(ramp(k,.35,.75)))*-40}px) scale(${.9+.1*back(ramp(k,.35,.75))})`;
     if(k>.05&&k<.06+1/30)rays(t,270,230,.5);
     if(e.classList.contains('vis')){const vb=e.querySelector('.vbox');vb.style.opacity=ramp(k,.15,.4);vb.style.transform=`translateY(${(1-out(ramp(k,.15,.55)))*60}px)`;
-      (U.steps[i].v==='omr'?omrAnim:cbtAnim)(e,k,w.s.dur);}});
+      ({omr:omrAnim,omrcheck:chkAnim,cbt:cbtAnim}[U.steps[i].v]||(()=>{}))(e,k,w.s.dur);}});
   // cta
   w=win('cta',t);show('s-cta',w,1);
   if(w.on){const k=w.k,d=w.s.dur,tap=d*.55;

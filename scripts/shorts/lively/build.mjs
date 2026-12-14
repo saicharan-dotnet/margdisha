@@ -97,7 +97,9 @@ THIS SHORT TEACHES: ${focus}
 Scenes:
 1. ask: the hook, spoken in about 2 seconds. ask1 MUST be one of: ${HOOKS.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${HOOKS.te.map((h) => `"${h}"`).join(', ')}); for rules and mistakes use "Don't make this mistake!", for marks use "Did you know?". ask2: what this Short teaches, at most 30 characters (e.g. "5 exam day rules", "Calculate your marks"). ask_say: at most 9 words.
 2. steps: 4 or 5 steps, in the order a student does them. Each step {t: the instruction as a short command, at most 24 characters (e.g. "Paste your photo", "Reach by 9 AM"), s: the exact detail from the facts, at most 46 characters (e.g. "Bottom left of page 1, with gum, no pins"), say: one spoken line of 10 to 16 words that tells the student exactly what to do and why}. For marks, the steps walk through the calculation with the example numbers from the facts.${mode === 'omr' || mode === 'cbt' ? `
-   This exam is ${mode === 'omr' ? 'written on an OMR sheet with a pen' : 'a computer-based test'}. If a step is about ${mode === 'omr' ? 'answering on the OMR sheet' : 'answering on the computer'}, give exactly that one step v: "${mode}" and the screen shows an animated ${mode === 'omr' ? 'OMR sheet with a pen filling one bubble per question' : 'exam screen where an option is clicked and Save & Next is pressed'} under its text; every other step has v: null.` : ''}
+   This exam is ${mode === 'omr' ? 'written on an OMR sheet with a pen' : 'a computer-based test'}. ${mode === 'omr'
+    ? 'The step about answering on the OMR sheet gets v: "omr" (the screen shows a real-looking OMR sheet being filled with a pen). If the facts say which marks are read, one more step gets v: "omrcheck" (the screen shows the same answer marked 6 ways: fully filled is COUNTED; half filled, tick, cross, two circles and a dot are NOT COUNTED); its say line explains that. '
+    : 'The step about answering on the computer gets v: "cbt" (the screen shows an option being clicked and Save & Next pressed). '}every other step has v: null.` : ''}
 Also per language: tag: at most 12 characters (e.g. "EXAM TIPS", "MARKS"). thumb: {topic: ${topic ? `exactly "${topic}"` : 'the exam in English capital letters, at most 14 characters'}, big: 1 word or number at most 8 characters, mid: at most 18 characters, head: the headline banner, at most 28 characters (e.g. "Exam Day Rules", "ఎగ్జామ్ డే రూల్స్"), value: a number from the facts that fits the topic or null, unit: what value is, at most 10 characters, chips: 1 to 3 short facts from the facts, each at most 16 characters, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}) but never "HURRY UP!" or "APPLIED YET?"}.
 youtube_title: at most 80 characters, start with the search words people type (e.g. "TS Police Constable Exam Day Rules 2026", "TG Police Constable Marks Calculation"), no hashtags or emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
 
@@ -122,7 +124,7 @@ function howtoJob(g, lang, { id, theme, bgs, mode }) {
     nums: { total: null, p1: null, p2: null, day: null }, segments,
     ui: { tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 36),
       // a visual step (OMR sheet or computer screen) only when the plan says how the exam is written
-      steps: steps.map((x, i) => ({ t: cut(x.t, 28), s: cut(x.s, 52), v: mode && (g.en.steps?.[i]?.v === mode) ? mode : null })),
+      steps: steps.map((x, i) => ({ t: cut(x.t, 28), s: cut(x.s, 52), v: mode && [mode, ...(mode === 'omr' ? ['omrcheck'] : [])].includes(g.en.steps?.[i]?.v) ? g.en.steps[i].v : null })),
       of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc },
   };
 }
