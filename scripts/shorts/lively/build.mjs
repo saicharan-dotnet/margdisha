@@ -52,8 +52,8 @@ async function gemini(prompt) {
 }
 
 /** The script prompt. kind: 'new' (new recruitment), 'last' (last date reminder), 'notice' (an official notice, title only), 'guide' (next to a long video; focus = the one part it covers). */
-export function scriptPrompt({ facts, kind, when, today, focus, topic }) {
-  if (kind === 'howto') return howtoPrompt({ facts, today, focus, topic });
+export function scriptPrompt({ facts, kind, when, today, focus, topic, mode }) {
+  if (kind === 'howto') return howtoPrompt({ facts, today, focus, topic, mode });
   const angle = {
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
     last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
@@ -84,7 +84,7 @@ Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stam
 
 /** How-to Short (user, 14 Dec 2026: "small info but the opening is so long; focus on how, like instructions for
  *  first-time students"): a 2-second hook, then 4 or 5 numbered steps that each teach one thing, then a short end. */
-export function howtoPrompt({ facts, today, focus, topic }) {
+export function howtoPrompt({ facts, today, focus, topic, mode }) {
   return `You write a 28 to 34 second vertical YouTube Short for MargDisha (free Indian website for exams and jobs), in ENGLISH and in TELUGU.
 It is a HOW-TO for students writing this exam for the FIRST time: almost the whole Short is clear instructions, like a senior telling a junior exactly what to do. No news intro, no talk about the number of posts, no "who is recruiting".
 Today is ${today}. Use ONLY the facts below from the official notification and press note. Never invent numbers, times, rules or marks. A number may appear only if it is in the facts, and the Telugu numbers must be exactly the English ones. Never promise selection.
@@ -96,18 +96,21 @@ THIS SHORT TEACHES: ${focus}
 
 Scenes:
 1. ask: the hook, spoken in about 2 seconds. ask1 MUST be one of: ${HOOKS.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${HOOKS.te.map((h) => `"${h}"`).join(', ')}); for rules and mistakes use "Don't make this mistake!", for marks use "Did you know?". ask2: what this Short teaches, at most 30 characters (e.g. "5 exam day rules", "Calculate your marks"). ask_say: at most 9 words.
-2. steps: 4 or 5 steps, in the order a student does them. Each step {t: the instruction as a short command, at most 24 characters (e.g. "Paste your photo", "Reach by 9 AM"), s: the exact detail from the facts, at most 46 characters (e.g. "Bottom left of page 1, with gum, no pins"), say: one spoken line of 10 to 16 words that tells the student exactly what to do and why}. For marks, the steps walk through the calculation with the example numbers from the facts.
+2. steps: 4 or 5 steps, in the order a student does them. Each step {t: the instruction as a short command, at most 24 characters (e.g. "Paste your photo", "Reach by 9 AM"), s: the exact detail from the facts, at most 46 characters (e.g. "Bottom left of page 1, with gum, no pins"), say: one spoken line of 10 to 16 words that tells the student exactly what to do and why}. For marks, the steps walk through the calculation with the example numbers from the facts.${mode === 'omr' || mode === 'cbt' ? `
+   This exam is ${mode === 'omr' ? 'written on an OMR sheet with a pen' : 'a computer-based test'}. ${mode === 'omr'
+    ? 'The step about answering on the OMR sheet gets v: "omr" (the screen shows a real-looking OMR sheet being filled with a pen). If the facts say which marks are read, one more step gets v: "omrcheck" (the screen shows the same answer marked 6 ways: fully filled is COUNTED; half filled, tick, cross, two circles and a dot are NOT COUNTED); its say line explains that. '
+    : 'The step about answering on the computer gets v: "cbt" (the screen shows an option being clicked and Save & Next pressed). '}every other step has v: null.` : ''}
 Also per language: tag: at most 12 characters (e.g. "EXAM TIPS", "MARKS"). thumb: {topic: ${topic ? `exactly "${topic}"` : 'the exam in English capital letters, at most 14 characters'}, big: 1 word or number at most 8 characters, mid: at most 18 characters, head: the headline banner, at most 28 characters (e.g. "Exam Day Rules", "ఎగ్జామ్ డే రూల్స్"), value: a number from the facts that fits the topic or null, unit: what value is, at most 10 characters, chips: 1 to 3 short facts from the facts, each at most 16 characters, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}) but never "HURRY UP!" or "APPLIED YET?"}.
 youtube_title: at most 80 characters, start with the search words people type (e.g. "TS Police Constable Exam Day Rules 2026", "TG Police Constable Marks Calculation"), no hashtags or emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
 
 TELUGU: natural spoken Telugu as Telugu exam-tips channels speak, not word-for-word. Keep exam words in English letters as students say them (hall ticket, OMR, negative marking, OC, BC). Numbers as digits.
 In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
 
-Return JSON: {"en": {tag, ask1, ask2, ask_say, steps: [{t, s, say}], thumb: {topic, big, mid, head, value, unit, chips, hook}, youtube_title, summary, pinned_comment}, "te": {same keys, the same number of steps}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags in lowercase as students type them], "photo": "a photo idea for the background: the real scene of this exam in India, at most 35 words (e.g. 'Indian students checking their hall tickets outside an exam centre in the morning'), no text or logos"}`;
+Return JSON: {"en": {tag, ask1, ask2, ask_say, steps: [{t, s, say, v}], thumb: {topic, big, mid, head, value, unit, chips, hook}, youtube_title, summary, pinned_comment}, "te": {same keys, the same number of steps}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags in lowercase as students type them], "photo": "a photo idea for the background: the real scene of this exam in India, at most 35 words (e.g. 'Indian students checking their hall tickets outside an exam centre in the morning'), no text or logos"}`;
 }
 
 /** How-to script -> lively job: ask, step1..stepN, cta. */
-function howtoJob(g, lang, { id, theme, bgs }) {
+function howtoJob(g, lang, { id, theme, bgs, mode }) {
   const L = g[lang]; const c = CTA_HOWTO[lang];
   const steps = (L.steps || []).filter((x) => x?.t && x?.say).slice(0, 5);
   if (steps.length < 3 || steps.length !== Math.min(5, (g.en.steps || []).filter((x) => x?.t && x?.say).length)) throw new Error(`${lang}: steps missing`);
@@ -119,7 +122,9 @@ function howtoJob(g, lang, { id, theme, bgs }) {
     id: `${id}-${lang}`, lang, theme, bg: 'scenes', bgs, emotion: true, languageCode: lang === 'te' ? 'te-IN' : 'en-IN',
     voices: lang === 'te' ? ['te-IN-Chirp3-HD-Kore', 'te-IN-Standard-A'] : ['en-IN-Chirp3-HD-Kore'], speed: lang === 'te' ? 1.12 : 1.05,
     nums: { total: null, p1: null, p2: null, day: null }, segments,
-    ui: { tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 36), steps: steps.map((x) => ({ t: cut(x.t, 28), s: cut(x.s, 52) })),
+    ui: { tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 36),
+      // a visual step (OMR sheet or computer screen) only when the plan says how the exam is written
+      steps: steps.map((x, i) => ({ t: cut(x.t, 28), s: cut(x.s, 52), v: mode && [mode, ...(mode === 'omr' ? ['omrcheck'] : [])].includes(g.en.steps?.[i]?.v) ? g.en.steps[i].v : null })),
       of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc },
   };
 }
@@ -217,7 +222,7 @@ export async function prepare(o) {
   if (o.kind === 'notice') bgs.check = scene;
   for (const lang of o.langs || LANGS) {
     const d = path.join(o.dir, lang); mkdirSync(d, { recursive: true });
-    let job; try { job = o.kind === 'howto' ? howtoJob(g, lang, { id: o.id, theme, bgs }) : toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs, kind: o.kind }); } catch (e) { console.log(`  ${e.message}`); return null; }
+    let job; try { job = o.kind === 'howto' ? howtoJob(g, lang, { id: o.id, theme, bgs, mode: o.mode }) : toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs, kind: o.kind }); } catch (e) { console.log(`  ${e.message}`); return null; }
     if (o.kind === 'last') job.moods = { ask: 'Sound worried and urgent, like warning a friend who has not applied yet.' };
     writeFileSync(path.join(d, 'script.json'), JSON.stringify(job, null, 1));
     await record(job, d);

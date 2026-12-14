@@ -19,6 +19,7 @@
     "Entry starts one hour before the exam (9 AM). Even one minute late, you are not allowed in. Visit the centre one day before.",
     "Biometrics at the centre: photo, fingerprints, signature and Aadhaar face check, so no mehendi or tattoos on the fingers.",
     "OMR sheet: only black or blue ballpoint pen; writing any extra marks, symbols or religious marks is malpractice. Hand the OMR sheet to the invigilator before leaving.",
+    "General OMR rule (how OMR scanners read answers): fill one circle completely and dark with the pen. A half-filled circle, a tick, a cross, only a dot, or two circles for one question are not counted as a correct answer.",
     "After the prelims: TGPRB releases the key; everyone who crosses the qualifying marks goes to the physical tests.",
     "Physical tests: height at least 167.6 cm for men, 152.5 cm for women. Run: men 1,600 metres within 7 minutes 15 seconds, women 800 metres within 5 minutes 20 seconds. Long jump: men 4 metres, women 2.5 metres. Shot put: men 6 metres (7.26 kg), women 4 metres (4 kg).",
     "Final written exam: 3 hours, 200 marks for Civil, Fire Fighter and Warder (100 marks for AR, SAR CPL and SPF); qualifying marks 40% OC, 35% BC, 30% SC and ST.",
@@ -26,8 +27,20 @@
     "Free score calculator and exam-day checklist: margdisha.com/job/tg-police"
   ],
   "parts": [
-    "Exam day: 5 rules for first-time writers, in order: paste the photo on the hall ticket, reach by 9 AM (no entry even 1 minute late), carry only the hall ticket and a black or blue pen, no mehendi or tattoos on fingers (biometric), hand the OMR sheet back before leaving",
-    "How to calculate your prelims marks step by step: 1 mark for right, minus 0.2 for wrong, 0 for blank, the example 110 right and 40 wrong = 102, then compare with 60 / 50 / 40 for OC / BC / SC-ST",
-    "What happens after the prelims, step by step: key released, qualify by category marks, physical tests (height, 1,600 m run in 7:15 for men, 800 m in 5:20 for women, long jump, shot put), final written exam, merit list and district-wise posts"
-  ]
+    {
+      "focus": "The exam day process for first-time writers, in order: hall ticket printed with the photo pasted, reach early (entry from 9 AM, no entry even 1 minute late) with only the hall ticket and a black or blue ballpoint pen and clean fingers for biometrics, how to fill the OMR sheet with the pen, which OMR marks are counted and not counted, hand the OMR sheet back before leaving",
+      "until": "2026-12-20"
+    },
+    {
+      "focus": "How to calculate your prelims marks step by step: 1 mark for right, minus 0.2 for wrong, 0 for blank, the example 110 right and 40 wrong = 102, then compare with 60 / 50 / 40 for OC / BC / SC-ST",
+      "from": "2026-12-21",
+      "until": "2027-01-31"
+    },
+    {
+      "focus": "What happens after the prelims, step by step: key released, qualify by category marks, physical tests (height, 1,600 m run in 7:15 for men, 800 m in 5:20 for women, long jump, shot put), final written exam, merit list and district-wise posts",
+      "from": "2026-12-21",
+      "until": "2027-01-31"
+    }
+  ],
+  "mode": "omr"
 }
