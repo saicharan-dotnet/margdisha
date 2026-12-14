@@ -95,6 +95,15 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 #url{position:absolute;left:0;right:0;top:600px;text-align:center}
 #url span{position:relative;display:inline-block;overflow:hidden;font-size:44px;font-weight:900;padding:12px 34px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 12px 34px rgba(0,0,0,.4)}
 #url i{position:absolute;top:-20px;bottom:-20px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,225,77,.8),transparent);transform:skewX(-20deg)}
+/* how-to steps: a big step number, the instruction, and the exact detail on a white card */
+.step .stn{position:absolute;left:190px;top:150px;width:160px;height:160px;border-radius:50%;background:var(--hi);color:var(--ink);display:flex;align-items:center;justify-content:center;
+ font-size:104px;font-weight:900;line-height:1;box-shadow:0 0 0 8px rgba(255,255,255,.9),0 0 34px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5)}
+.step .stof{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:20px;font-weight:900;letter-spacing:3px;color:rgba(255,255,255,.85)}
+.step .stt{position:absolute;left:22px;right:22px;top:368px;text-align:center;font-size:52px;line-height:1.08;font-weight:900;letter-spacing:-1.2px;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.te .step .stt{font-size:44px;line-height:1.3;letter-spacing:0}
+.step .sts{position:absolute;left:30px;right:30px;top:540px;padding:18px 22px;border-radius:22px;background:#fff;color:var(--ink);text-align:center;font-size:27px;line-height:1.25;font-weight:800;
+ box-shadow:0 0 18px var(--glow,transparent),0 12px 30px rgba(0,0,0,.4)}
+.te .step .sts{font-size:24px;line-height:1.4}
 /* captions */
 #cap{position:absolute;left:16px;right:16px;top:770px;height:160px;text-align:center}
 .cw{display:inline-block;margin:0 9px;font-size:40px;line-height:1.25;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;
@@ -204,6 +213,10 @@ window.init=function(job,segs,end){
   $('stopt').textContent=U.stop;$('stopt').setAttribute('font-size',U.stop.length>5?44:60);
   // icon 'q': a yellow circle with a big question mark (for 'Did you know?' hooks) instead of the stop sign
   if(U.icon==='q'){$('oct').style.display='none';$('qc').style.display='';$('stopt').setAttribute('font-size',170);$('stopt').setAttribute('y',178);$('stopt').setAttribute('fill','#181A1B');}
+  // how-to Shorts: one scene per step (step1..stepN), built from ui.steps
+  document.querySelectorAll('.step').forEach(e=>e.remove());
+  (U.steps||[]).forEach((x,i)=>{const d=document.createElement('div');d.className='scene step';d.id='s-step'+(i+1);
+    d.innerHTML=`<div class="stn">${i+1}</div><div class="stof">${esc(U.of||'STEP')} ${i+1} / ${U.steps.length}</div><div class="stt">${esc(x.t)}</div><div class="sts">${esc(x.s)}</div>`;$('s-cta').before(d);});
   $('bars').innerHTML=segs.map((_,i)=>`<div><i id="b${i}"></i></div>`).join('');
   // word timing: each word gets a share of its segment by length (plus a little for a pause after punctuation)
   segs.forEach((s,si)=>{const w=s.text.replace(/Marg Disha/g,'MargDisha').split(/\s+/);const wt=w.map(x=>x.length+2+(/[,.!?]$/.test(x)?3:0));const tot=wt.reduce((a,b)=>a+b,0);
@@ -349,6 +362,12 @@ window.setT=function(t){
     $('ringp').style.strokeDashoffset=100*(1-out(ramp(k,0,L+.2)));
     $('yr').style.opacity=ramp(k,L,L+.2);$('yr').style.transform=`translateY(${(1-out(ramp(k,L,L+.3)))*30}px)`;
     if(k>L)confetti(t,w.s.start+L,270,360);}
+  // how-to steps: the number pops, the instruction slides up, the detail card drops in
+  (U.steps||[]).forEach((_,i)=>{const w=win('step'+(i+1),t);show('s-step'+(i+1),w,i%2?-1:1);if(!w.on)return;const k=w.k,e=$('s-step'+(i+1));
+    const n=e.querySelector('.stn');n.style.transform=`scale(${(.3+.7*back(ramp(k,-.15,.25)))*(1+.06*Math.sin(t*5))}) rotate(${(1-out(ramp(k,-.15,.3)))*-40}deg)`;
+    const tt=e.querySelector('.stt');tt.style.opacity=ramp(k,.05,.25);tt.style.transform=`translateY(${(1-back(ramp(k,.05,.45)))*50}px)`;
+    const sc=e.querySelector('.sts');sc.style.opacity=ramp(k,.35,.55);sc.style.transform=`translateY(${(1-back(ramp(k,.35,.75)))*-40}px) scale(${.9+.1*back(ramp(k,.35,.75))})`;
+    if(k>.05&&k<.06+1/30)rays(t,270,230,.5);});
   // cta
   w=win('cta',t);show('s-cta',w,1);
   if(w.on){const k=w.k,d=w.s.dur,tap=d*.55;
@@ -365,7 +384,7 @@ window.setT=function(t){
   $('cap').innerHTML=L?L.map(i=>{const x=W[i],a=ramp(t,x.t0-.06,x.t0+.08),now=t>=x.t0&&t<x.t1+.05;
     return `<span class="cw" style="opacity:${a};transform:scale(${(.6+.4*back(a))*(now?1.12:1)}) rotate(${now?-2:0}deg);color:${now?PAL.hi:(PAL.cap||'#fff')}">${esc(x.w)}</span>`;}).join(' '):'';
   const pk=S.reduce((m,s)=>m+(s.scene==='ask'?0:Math.exp(-Math.pow((t-s.start-.05)/.09,2))),0);$('stage').style.transform=`scale(${1+.035*pk})`;
-  $('flash').style.opacity=.35*Math.exp(-Math.pow((t-seg('hook').start-.75)/.08,2))+(seg('date')?.25*Math.exp(-Math.pow((t-seg('date').start-DAYAT)/.07,2)):0);
+  $('flash').style.opacity=(seg('hook')?.35*Math.exp(-Math.pow((t-seg('hook').start-.75)/.08,2)):0)+(seg('date')?.25*Math.exp(-Math.pow((t-seg('date').start-DAYAT)/.07,2)):0);
 };
 // Thumbnail: one still with the question, the big number, the job and the last date.
 window.thumb=function(){document.body.classList.add('thumb');cx.setTransform(2,0,0,2,0,0);bg(1.3);rays(1.3,270,360,1);};
