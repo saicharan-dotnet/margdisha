@@ -5,43 +5,69 @@ import type { Article } from './types';
 
 export const JOB_ARTICLES: Record<string, Article> = {
   'job/tg-police': {
-    summary: 'How Telangana Police Constable and Sub-Inspector recruitment works: who can apply, the three selection stages (preliminary test, physical tests, final exam), the physical standards and how to prepare.',
-    updated: '2026-11-29',
+    summary: 'How Telangana Police Constable and Sub-Inspector recruitment works, with the 2026 drive: the preliminary test pattern and negative marking, qualifying marks, exam-day rules, the physical tests, the final exam and how posts are given district by district.',
+    updated: '2026-12-14',
     sections: [
-      { h: 'Who recruits and which posts', p: [
-        'The Telangana State Level Police Recruitment Board (TGSLPRB, tgprb.in) recruits Stipendiary Cadet Trainee Police Constables (Civil, Armed Reserve, TGSP battalions, Special Protection Force), Firemen, Jail Warders and Sub-Inspectors (Civil, AR, TGSP, SPF, Fire Station Officer, Deputy Jailor) in one combined drive. The last big drive was notified in 2022 with more than 17,000 posts; a new one is announced when the government approves vacancies.',
+      { h: 'The 2026 drive in short', p: [
+        'The Telangana State Level Police Recruitment Board (TGSLPRB, tgprb.in) notified 7,437 posts on 29 July 2026. Of these, 7,112 are constable-level posts: SCT Police Constable (Civil) 3,697, Police Constable (AR) 1,052, Police Constable (SAR CPL, men only) 24, Constable in the Telangana Special Protection Force 1,380, Fire Fighter 751, Warder (Male) 196 and Warder (Female) 12. Pay is ₹24,280 to ₹72,850. Applicants had to be Intermediate (10+2) pass and 18 to 22 years old on 1 July 2026, with more years for reserved categories.',
+        'The constable preliminary written test is on Sunday 20 December 2026, 10 AM to 1 PM, at about 920 centres for about 3.89 lakh candidates. Hall tickets can be downloaded on tgprb.in until midnight on 19 December.',
       ] },
-      { h: 'Eligibility in short', list: [
-        'Constable: Intermediate (10+2) pass. Age usually 18 to 22 years, with 5 extra years for SC, ST and BC candidates and the state relaxation the government announces with each notification.',
-        'Sub-Inspector: any degree. Age usually 21 to 25 years, with the same relaxations.',
-        'You must meet the height and chest standards and pass the physical efficiency test (below).',
-        'Telangana local candidates get the local reservation under the Presidential Order; others can apply for the open quota.',
+      { h: 'Preliminary test pattern (2026 notification)', list: [
+        'One paper of 200 objective questions for 200 marks (1 mark each), 3 hours, answered on an OMR sheet.',
+        'Subjects: English, Arithmetic, General Science, History of India, Indian culture and the national movement, Geography, Polity and Economy, current events, Reasoning and mental ability, and Telangana topics.',
+        'Questions come in English, Telugu and Urdu. The English questions are in English in every version, and if anything is unclear the English version is final.',
+        'Negative marking: each wrong answer loses 20% of its mark, that is 0.2 marks. A question you leave blank loses nothing.',
+        'Qualifying marks: OC and EWS 60 of 200 (30%), BC 50 (25%), SC, ST, ex-servicemen and Home Guards 40 (20%).',
+        'The prelims only decide who goes on. Its marks are not added to the final merit list.',
       ] },
-      { h: 'Selection process', p: [
-        'Selection has three stages, and you must qualify in each one to reach the next.',
-      ], list: [
-        'Preliminary written test (qualifying): 200 objective questions in 3 hours on Arithmetic and Reasoning (Mental Ability) and General Studies. In the 2022 drive wrong answers carried a negative mark of 0.2. In 2022 the qualifying marks were 30% for OC, 25% for BC and 20% for SC, ST and ex-servicemen; check your notification.',
-        'Physical Measurement Test and Physical Efficiency Test: height and chest are measured, and you run 1,600 metres (men) or 800 metres (women) within the time limit and do the long jump and shot put.',
-        'Final written examination: decides the merit list. Constables write one paper (Arithmetic and Reasoning, General Studies); Sub-Inspectors write four papers (English, Telugu or Urdu, Arithmetic and Reasoning, General Studies), of which English and Telugu/Urdu are qualifying.',
-        'Medical test and verification of certificates and character before appointment.',
+      { h: 'How the scoring works, with an example', p: [
+        'Score = correct answers − 0.2 × wrong answers. Say you answer 150 questions and leave 50 blank. If 110 are right and 40 are wrong, your score is 110 − (0.2 × 40) = 110 − 8 = 102. That clears every category\'s qualifying mark.',
+        'Should you guess? With four choices, a blind guess is right one time in four: on average it gains 0.25 and loses 0.15 (0.2 for each of the 3 wrong chances in 4), so it adds about 0.1 mark. If you can rule out one option, the average gain doubles to 0.2. Many wrong guesses still pull your score down, so guess only after you have done every question you know. Use the score calculator on this page to check your own numbers with the answer key.',
       ] },
-      { h: 'Physical standards (last notification)', list: [
-        'Height: 167.6 cm for men and 152.5 cm for women, with lower limits for some tribal areas.',
-        'Chest for men: 86.3 cm with at least 5 cm expansion.',
-        'Run: 1,600 m for men and 800 m for women, timed. Long jump: 4 metres for men, 2.5 metres for women. Shot put: 6 metres (7.26 kg) for men, 4 metres (4 kg) for women.',
-        'Ex-servicemen get relaxed run timings. Always use the figures in your notification, as they can change.',
+      { h: 'Exam day, step by step (TGPRB press note, 10 Dec 2026)', list: [
+        'Before the day: print the hall ticket on A4 paper (both sides if you can) and paste the same passport photo you uploaded at the bottom left of page 1, with gum only, no pins or staples. A hall ticket without the photo is not accepted. Visit your centre a day before so you know the way.',
+        'Bring only the hall ticket and a black or blue ballpoint pen. Phones, smart watches, any watch, wallets, notes, loose papers and gadgets are banned, and there is no cloak room, so leave them at home.',
+        'Reach early. Entry starts one hour before the exam (9 AM for the 10 AM test), and you will not be let in even one minute late.',
+        'At the gate your photo, fingerprints and signature are taken and your face is checked with Aadhaar. Do not put mehendi, tattoos or anything on your fingers.',
+        'On the OMR sheet use only the black or blue ballpoint pen. Writing anything that is not asked, such as symbols, religious marks or your name in odd places, is treated as malpractice. Read the instructions printed on the sheet before you start.',
+        'Hand your OMR sheet to the invigilator before you leave the hall. Keep your hall ticket safe until the whole recruitment is over.',
+      ] },
+      { h: 'After the prelims: answer key and result', list: [
+        'TGPRB publishes a key. If a question is wrong it can be deleted, and marks for deleted questions are made up in proportion. The board\'s subject expert committee has the final word on any question.',
+        'Everyone who clears the qualifying mark for their category is called to the physical tests. There is no ratio or cut-off beyond the qualifying mark.',
+      ] },
+      { h: 'Physical tests (PMT and PET)', list: [
+        'Height: at least 167.6 cm for men and 152.5 cm for women (160 cm and 150 cm for ST candidates from the listed agency areas).',
+        'Run: men 1,600 metres within 7 minutes 15 seconds (ex-servicemen 9 minutes 30 seconds); women 800 metres within 5 minutes 20 seconds.',
+        'Long jump: 4 metres for men (ex-servicemen 3.5 m), 2.5 metres for women. Shot put: 6 metres with 7.26 kg for men, 4 metres with 4 kg for women. These two are pass or fail only.',
+        'For Civil, Fire Fighter and Warder posts the run is pass or fail. For AR, SAR CPL and SPF constables the run also gives up to 100 marks, with full marks for 4 minutes 15 seconds or less (men, 1,600 m) or 3 minutes 5 seconds or less (women, 800 m).',
+        'Start running practice now, not after the result. Most people who fail the physical test started too late.',
+      ] },
+      { h: 'Final written exam', list: [
+        'One objective paper of 3 hours on an OMR sheet, on the prelims subjects plus a part on ethics, gender and weaker-section sensitivity, social awareness and emotional intelligence.',
+        'Out of 200 marks for Civil constables, Fire Fighters and Warders, and 100 marks for AR, SAR CPL and SPF constables.',
+        'Qualifying marks: OC and EWS 40%, BC 35%, SC, ST and ex-servicemen 30%.',
+      ] },
+      { h: 'How the merit list and posts are decided', list: [
+        'Civil constables, Fire Fighters and Warders are ranked on the final written exam marks alone.',
+        'AR and SPF constables are ranked on the final exam plus their run marks, and SAR CPL on the total of the final exam and the run.',
+        'Posts are filled district by district: for Civil and AR constables, 95% of each police district or commissionerate\'s posts go to local candidates of that unit. Fire Fighter posts go by district, and Warder posts by district within each contiguous district cadre.',
+        'Women get 33⅓% of posts in Civil, SPF and Fire Fighter, and 10% in AR. There are also quotas for Home Guards (15% in Civil and AR), NCC (3%), police martyrs\' children and others, plus sports persons.',
+        'The post preferences you gave in your application are final. If two people have the same marks, the older one is placed higher.',
+        'Selected candidates then go through the medical test and certificate and character verification before training.',
       ] },
       { h: 'How to prepare', list: [
-        'Start running now, not after the prelims result. Most candidates who fail the physical test started too late. Build to 1,600 metres in under 6 minutes 30 seconds with 3 or 4 practice days a week.',
-        'For arithmetic, revise percentages, ratio, time and work, speed and distance, simple and compound interest and averages from Class 8 to 10 level.',
-        'For General Studies, read Telangana history, the Telangana movement, state government schemes, Indian polity, geography and the last 6 months of current affairs.',
-        'Practise previous TGSLPRB papers, which are on tgprb.in, under a 3-hour timer, and skip questions you are unsure of because of negative marking.',
+        'For arithmetic, revise percentages, ratio, time and work, speed and distance, simple and compound interest and averages at Class 8 to 10 level.',
+        'For General Studies, read Telangana history, the Telangana movement, state schemes, Indian polity, geography and the last 6 months of current affairs.',
+        'Practise previous TGSLPRB papers, which are on tgprb.in, with a 3-hour timer. Finish the questions you know first, then guess only where you can rule out an option.',
       ] },
     ],
     faq: [
-      ['Can I apply for both Constable and SI?', 'Yes. If you hold a degree and meet both age limits you can apply for both. The preliminary tests and final exams are separate, but you attend one physical test.'],
-      ['Is there negative marking?', 'In the 2022 preliminary tests, each wrong answer cost 0.2 marks. Read the instructions in your notification.'],
-      ['When will the next notification come?', 'Only when the government sanctions new posts. Watch tgprb.in and the MargDisha Telangana updates, which collect new notices automatically.'],
+      ['How many marks do I need to pass the 2026 prelims?', '60 of 200 for OC and EWS, 50 for BC, and 40 for SC, ST, ex-servicemen and Home Guards. Wrong answers cut 0.2 marks each, so count those too.'],
+      ['Do prelims marks count in the final selection?', 'No. The prelims only decide who goes to the physical tests. The final list is made from the final written exam (plus run marks for AR, SAR CPL and SPF constables).'],
+      ['Is there negative marking?', 'Yes. In the 2026 prelims each wrong answer loses 0.2 marks (20% of the mark). Blank answers lose nothing.'],
+      ['What if I forget to paste my photo on the hall ticket?', 'You will not be allowed in. Paste the same photo you uploaded, at the bottom left of the first page, with gum.'],
+      ['Can I apply for both Constable and SI?', 'Yes, if you meet both sets of rules. The written tests are separate, but you attend one physical test.'],
     ],
   },
 

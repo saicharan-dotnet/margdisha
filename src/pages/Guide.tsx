@@ -4,6 +4,8 @@ import { latestNoticeFor } from '../components/CalendarCard';
 import { calendarStatus, monthName } from '../data/school-calendar';
 import { KIND_LIST, relatedGuides, stageLabel, type Guide } from '../data/guides';
 import { SITE } from '../site-config';
+import { ExamTools } from '../components/ExamTools';
+import { examToolFor } from '../data/exam-tools';
 
 const fmtDate = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -12,6 +14,7 @@ export function GuidePage({ g }: { g: Guide }) {
   const { t, notices } = useApp();
   const { cal, sch, article: a } = g;
   const [listRoute, listName] = KIND_LIST[g.kind];
+  const tool = examToolFor(g.route);
   const latest = cal ? latestNoticeFor(notices, cal, (x) => (g.kind === 'exam' ? x === 'exam' || x === 'school' : x !== 'school'), g.kind === 'exam') : undefined;
   const span = cal && (cal.irregular ? t('noFixedMonth') : cal.formsFrom === cal.formsTo ? monthName(cal.formsFrom) : `${monthName(cal.formsFrom)} – ${monthName(cal.formsTo)}`);
   const st = cal && calendarStatus(cal);
@@ -28,6 +31,8 @@ export function GuidePage({ g }: { g: Guide }) {
         {a && <p className="lede">{a.summary}</p>}
         {a && <p className="small muted">Written by the {SITE.name} team · facts last checked {fmtDate(a.updated)}</p>}
       </div>
+
+      {tool && <ExamTools t={tool} />}
 
       <div className="prose">
         <h2>At a glance</h2>

@@ -479,3 +479,23 @@ body {
 :root[data-theme="dark"] .xd-pill.official { background: #14532d; color: #bbf7d0; }
 :root[data-theme="dark"] .xd-pill.tentative { background: #78350f; color: #fde68a; }
 :root[data-theme="dark"] .xd-days { background: #7f1d1d; color: #fecaca; }
+
+/* Exam tools on a guide page: countdown, score calculator, checklist */
+.exam-tools { display: grid; gap: 14px; margin-block: 8px 20px; }
+.exam-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 16px; border-radius: 12px; background: var(--marigold-soft); color: var(--marigold-ink); }
+.exam-count b { font-size: 1.25rem; }
+.exam-card { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.exam-card h2 { margin-top: 0; font-size: 1.15rem; }
+.exam-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.exam-inputs label { display: grid; gap: 4px; font-size: .85rem; font-weight: 600; }
+.exam-result { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px; border-radius: 12px; }
+.exam-result.ok { background: var(--brand-soft); }
+.exam-result.no { background: var(--marigold-soft); }
+.exam-score { font: 700 2rem var(--body); line-height: 1; white-space: nowrap; }
+.exam-score small { font-size: .9rem; font-weight: 500; }
+.exam-pass { width: 100%; margin-top: 12px; border-collapse: collapse; }
+.exam-pass th, .exam-pass td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.exam-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.exam-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.exam-check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.exam-check input:checked + span { text-decoration: line-through; color: var(--muted); }
