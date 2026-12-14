@@ -17,6 +17,10 @@ on:
         description: 'Sample only: put the videos on the uploads branch (guide-test/), no release'
         type: boolean
         default: false
+      publish_sample:
+        description: 'Publish the last sample (uploads branch guide-test/) as the release, exactly as reviewed (nothing is remade)'
+        type: boolean
+        default: false
   # Parts with a "from" day (e.g. marks Shorts the day after the exam) are made on that morning.
   schedule:
     - cron: '45 1 * * *'   # 07:15 IST
@@ -48,6 +52,7 @@ jobs:
       - name: Choose plans
         id: pick
         run: |
+          if [ "${{ github.event.inputs.publish_sample }}" = "true" ]; then echo "plans=" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -n "${{ github.event.inputs.plan }}" ]; then plans="${{ github.event.inputs.plan }}"
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             plans=$(node -e '
@@ -111,3 +116,27 @@ jobs:
           rm -rf up/guide-test && mkdir -p up/guide-test && cp test-out/* up/guide-test/ && cd up
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Exam guide Short sample from run ${{ github.run_id }}" && git push -q origin HEAD:uploads
+      - name: Robot key for publishing the reviewed sample
+        id: app2
+        if: github.event.inputs.publish_sample == 'true' && env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
+      - name: Publish the reviewed sample
+        if: github.event.inputs.publish_sample == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app2.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          files=(up/guide-test/*); [ -e "${files[0]}" ] || { echo "No sample on the uploads branch."; exit 1; }
+          plan="${{ github.event.inputs.plan }}"; name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json")
+          {
+            echo "Exam guide Short on **$name** (the sample you approved), in English and Telugu (-te). Set each -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
+            for f in up/guide-test/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done
+          } > guide-notes.md
+          tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
+          gh release create --repo "$VIDEO_REPO" "$tag" up/guide-test/* --title "📘 Exam guide Short: $name" --notes-file guide-notes.md
+          echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"
