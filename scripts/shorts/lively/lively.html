@@ -104,6 +104,36 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 .step .sts{position:absolute;left:30px;right:30px;top:540px;padding:18px 22px;border-radius:22px;background:#fff;color:var(--ink);text-align:center;font-size:27px;line-height:1.25;font-weight:800;
  box-shadow:0 0 18px var(--glow,transparent),0 12px 30px rgba(0,0,0,.4)}
 .te .step .sts{font-size:24px;line-height:1.4}
+/* step visuals: an OMR sheet being filled, or a computer-based test screen (how the exam actually works) */
+.step.vis .stn{left:24px;top:110px;width:96px;height:96px;font-size:60px}
+.step.vis .stof{left:136px;right:auto;top:118px;text-align:left}
+.step.vis .stt{left:136px;right:20px;top:146px;text-align:left;font-size:38px}
+.te .step.vis .stt{font-size:32px}
+.step.vis .sts{top:262px;left:24px;right:24px;font-size:22px;padding:12px 16px}
+.te .step.vis .sts{font-size:20px}
+.vbox{position:absolute;left:34px;right:34px;top:372px;height:380px}
+.omr{position:absolute;inset:0;background:#fffdf5;border-radius:14px;box-shadow:0 0 18px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5);overflow:hidden;color:#b0122b}
+.omr .hd{height:44px;background:#f6d7dd;border-bottom:2px solid #d9a2ad;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:16px;font-weight:900;letter-spacing:1.5px}
+.omr .hd small{font-size:12px;letter-spacing:1px}
+.omr .rw{display:flex;align-items:center;gap:22px;height:64px;padding-left:22px;border-bottom:1px dashed #efc7cf}
+.omr .qn{width:34px;font-size:22px;font-weight:900}
+.omr .bb{position:relative;width:44px;height:44px;border-radius:50%;border:2.5px solid #c2344f;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900}
+.omr .bb i{position:absolute;inset:3px;border-radius:50%;background:#14206b;transform:scale(0)}
+.pen{position:absolute;width:150px;height:150px;left:0;top:0;transform-origin:8px 142px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.cbt{position:absolute;inset:0;background:#1d232b;border-radius:16px;padding:14px;box-shadow:0 0 18px var(--glow,transparent),0 16px 40px rgba(0,0,0,.5)}
+.cbt .scr{position:absolute;left:14px;right:14px;top:14px;bottom:44px;background:#f4f6f9;border-radius:6px;overflow:hidden;color:#1b2430}
+.cbt .bar{height:38px;background:#20409a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:15px;font-weight:800}
+.cbt .q{margin:12px 14px 6px;font-size:16px;font-weight:800}
+.cbt .ln{height:9px;border-radius:5px;background:#c9d0da;margin:7px 14px}
+.cbt .op{display:flex;align-items:center;gap:10px;margin:9px 14px;padding:7px 10px;border-radius:8px;background:#fff;border:1.5px solid #d6dce5;font-size:15px;font-weight:800}
+.cbt .op .rd{width:18px;height:18px;border-radius:50%;border:2.5px solid #20409a;position:relative}
+.cbt .op .rd i{position:absolute;inset:2.5px;border-radius:50%;background:#20409a;transform:scale(0)}
+.cbt .btns{position:absolute;left:14px;right:14px;bottom:10px;display:flex;gap:8px}
+.cbt .btn2{padding:7px 10px;border-radius:7px;font-size:13px;font-weight:900;background:#e3e7ee;color:#1b2430}
+.cbt .btn2.sv{background:#1f9d55;color:#fff;margin-left:auto}
+.cbt .pal{position:absolute;left:18px;right:18px;bottom:9px;display:flex;gap:6px;justify-content:center}
+.cbt .pal b{width:26px;height:22px;border-radius:5px;background:#5b6573;font-size:11px;display:flex;align-items:center;justify-content:center}
+.vbox .cur{position:absolute;width:26px;height:34px;left:0;top:0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 /* captions */
 #cap{position:absolute;left:16px;right:16px;top:770px;height:160px;text-align:center}
 .cw{display:inline-block;margin:0 9px;font-size:40px;line-height:1.25;font-weight:900;text-transform:uppercase;letter-spacing:-.5px;
@@ -216,7 +246,8 @@ window.init=function(job,segs,end){
   // how-to Shorts: one scene per step (step1..stepN), built from ui.steps
   document.querySelectorAll('.step').forEach(e=>e.remove());
   (U.steps||[]).forEach((x,i)=>{const d=document.createElement('div');d.className='scene step';d.id='s-step'+(i+1);
-    d.innerHTML=`<div class="stn">${i+1}</div><div class="stof">${esc(U.of||'STEP')} ${i+1} / ${U.steps.length}</div><div class="stt">${esc(x.t)}</div><div class="sts">${esc(x.s)}</div>`;$('s-cta').before(d);});
+    d.innerHTML=`<div class="stn">${i+1}</div><div class="stof">${esc(U.of||'STEP')} ${i+1} / ${U.steps.length}</div><div class="stt">${esc(x.t)}</div><div class="sts">${esc(x.s)}</div>`+(x.v==='omr'?OMRV:x.v==='cbt'?CBTV:'');
+    if(x.v==='omr'||x.v==='cbt')d.classList.add('vis');$('s-cta').before(d);});
   $('bars').innerHTML=segs.map((_,i)=>`<div><i id="b${i}"></i></div>`).join('');
   // word timing: each word gets a share of its segment by length (plus a little for a pause after punctuation)
   segs.forEach((s,si)=>{const w=s.text.replace(/Marg Disha/g,'MargDisha').split(/\s+/);const wt=w.map(x=>x.length+2+(/[,.!?]$/.test(x)?3:0));const tot=wt.reduce((a,b)=>a+b,0);
@@ -228,6 +259,35 @@ window.init=function(job,segs,end){
   return Promise.all(Object.entries(job.bgs||{}).map(([k,u])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[k]=im;r();};im.onerror=r;im.src=u;})));
 };
 const seg=n=>S.find(s=>s.scene===n);
+// OMR sheet: 4 questions, bubbles A-D; the pen fills one bubble per question (answers below), fully and dark.
+const OMRA=[1,3,0,2];
+const OMRV='<div class="vbox"><div class="omr"><div class="hd">OMR ANSWER SHEET<small>BLUE / BLACK BALLPOINT ONLY</small></div>'+
+  OMRA.map((a,q)=>`<div class="rw"><div class="qn">${q+1}</div>${'ABCD'.split('').map((l,j)=>`<div class="bb" data-q="${q}" data-o="${j}">${l}<i></i></div>`).join('')}</div>`).join('')+
+  '</div><svg class="pen" viewBox="0 0 150 150"><path d="M8 142l10-34 96-96 24 24-96 96z" fill="#1f3fb5"/><path d="M8 142l10-34 24 24z" fill="#f2d3a0"/><path d="M8 142l4-14 10 10z" fill="#14206b"/><path d="M114 12l24 24 6-6a6 6 0 0 0 0-8l-16-16a6 6 0 0 0-8 0z" fill="#0b1b66"/></svg></div>';
+// Computer-based test: question, 4 options, the cursor picks one and presses Save & Next; the timer counts down.
+const CBTV='<div class="vbox"><div class="cbt"><div class="scr"><div class="bar"><span class="qno">Question 12</span><span class="tm">02:59:40</span></div>'+
+  '<div class="q">Q.12</div><div class="ln" style="width:88%"></div><div class="ln" style="width:62%"></div>'+
+  ['A','B','C','D'].map((l,j)=>`<div class="op" data-o="${j}"><div class="rd"><i></i></div>${l}<div class="ln" style="flex:1;margin:0 0 0 6px;width:auto;max-width:${60+j*9}%"></div></div>`).join('')+
+  '<div class="btns" style="bottom:8px"><span class="btn2">Mark for Review</span><span class="btn2">Clear</span><span class="btn2 sv">Save &amp; Next</span></div></div>'+
+  '<div class="pal">'+[...Array(10)].map((_,i)=>`<b>${i+8}</b>`).join('')+'</div></div>'+
+  '<svg class="cur" viewBox="0 0 26 34"><path d="M2 2v26l7-6 5 10 5-2-5-10h9z" fill="#fff" stroke="#000" stroke-width="2"/></svg></div>';
+// position of el inside root, through the offsetParent chain (unaffected by the scene's scale/slide transforms)
+const rel=(el,root)=>{let x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}return [x,y];};
+function omrAnim(e,k,d){const box=e.querySelector('.vbox');if(!box)return;const pen=box.querySelector('.pen');const bb=[...box.querySelectorAll('.bb')];
+  const T=OMRA.map((_,q)=>.5+q*(d-1.2)/OMRA.length);let px=470,py=-60;
+  OMRA.forEach((a,q)=>{const b=bb.find(x=>+x.dataset.q===q&&+x.dataset.o===a);const f=out(ramp(k,T[q],T[q]+.45));b.querySelector('i').style.transform=`scale(${f})`;
+    if(k>=T[q]-.45){const [bx,by]=rel(b,box),cx=bx+22,cy=by+22,m=out(ramp(k,T[q]-.45,T[q]));
+      px=px+(cx-px)*m+(k>T[q]&&k<T[q]+.45?Math.sin(k*60)*4:0);py=py+(cy-py)*m+(k>T[q]&&k<T[q]+.45?Math.cos(k*55)*4:0);}});
+  pen.style.transform=`translate(${px-8}px,${py-142}px)`;pen.style.opacity=ramp(k,.1,.35);}
+function cbtAnim(e,k,d){const box=e.querySelector('.vbox');if(!box)return;const cur=box.querySelector('.cur');const ops=[...box.querySelectorAll('.op')];const sv=box.querySelector('.sv');
+  const pick=2,t1=d*.3,t2=d*.62;const tm=Math.max(0,10780-Math.floor(k));box.querySelector('.tm').textContent=[Math.floor(tm/3600),Math.floor(tm/60)%60,tm%60].map(n=>String(n).padStart(2,'0')).join(':');
+  const o=ops[pick],[ox,oy]=rel(o,box),[vx,vy]=rel(sv,box),tx=ox+16,ty=oy+14,sx=vx+sv.offsetWidth/2,sy=vy+12;
+  let x=380,y=330;const m1=out(ramp(k,t1-.7,t1)),m2=out(ramp(k,t2-.7,t2));x=x+(tx-x)*m1;y=y+(ty-y)*m1;x=x+(sx-x)*m2;y=y+(sy-y)*m2;
+  cur.style.transform=`translate(${x}px,${y}px) scale(${(k>t1&&k<t1+.12)||(k>t2&&k<t2+.12)?.85:1})`;
+  o.querySelector('i').style.transform=`scale(${out(ramp(k,t1,t1+.2))})`;o.style.borderColor=k>t1?'#20409a':'';o.style.background=k>t1?'#e8eeff':'';
+  sv.style.transform=`scale(${k>t2&&k<t2+.15?.9:1})`;const done=k>t2+.1;box.querySelector('.qno').textContent=done?'Question 13':'Question 12';
+  [...box.querySelectorAll('.pal b')].forEach((b,i)=>{b.style.background=i<4||(i===4&&done)?'#1f9d55':i===4||(i===5&&done)?'#20409a':'#5b6573';});
+  if(done){o.querySelector('i').style.transform='scale(0)';o.style.borderColor='';o.style.background='';}}
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const SP=[...Array(60)].map(()=>({x:rnd()*540,y:rnd()*960,v:20+rnd()*50,r:1+rnd()*2.5,ph:rnd()*6.28}));
 const CF=[...Array(80)].map(()=>({a:rnd()*6.28,v:250+rnd()*420,r:4+rnd()*6,c:rnd(),s:rnd()*12-6}));
@@ -367,7 +427,9 @@ window.setT=function(t){
     const n=e.querySelector('.stn');n.style.transform=`scale(${(.3+.7*back(ramp(k,-.15,.25)))*(1+.06*Math.sin(t*5))}) rotate(${(1-out(ramp(k,-.15,.3)))*-40}deg)`;
     const tt=e.querySelector('.stt');tt.style.opacity=ramp(k,.05,.25);tt.style.transform=`translateY(${(1-back(ramp(k,.05,.45)))*50}px)`;
     const sc=e.querySelector('.sts');sc.style.opacity=ramp(k,.35,.55);sc.style.transform=`translateY(${(1-back(ramp(k,.35,.75)))*-40}px) scale(${.9+.1*back(ramp(k,.35,.75))})`;
-    if(k>.05&&k<.06+1/30)rays(t,270,230,.5);});
+    if(k>.05&&k<.06+1/30)rays(t,270,230,.5);
+    if(e.classList.contains('vis')){const vb=e.querySelector('.vbox');vb.style.opacity=ramp(k,.15,.4);vb.style.transform=`translateY(${(1-out(ramp(k,.15,.55)))*60}px)`;
+      (U.steps[i].v==='omr'?omrAnim:cbtAnim)(e,k,w.s.dur);}});
   // cta
   w=win('cta',t);show('s-cta',w,1);
   if(w.on){const k=w.k,d=w.s.dur,tap=d*.55;

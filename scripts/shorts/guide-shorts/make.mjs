@@ -9,18 +9,23 @@ import { prepare, uploadText } from '../lively/build.mjs';
 const plan = JSON.parse(readFileSync(new URL(`./${process.env.PLAN}.json`, import.meta.url), 'utf8'));
 const only = (process.env.PARTS || '').split(',').map((x) => Number(x.trim())).filter(Boolean);
 const istToday = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-if (plan.until && istToday > plan.until) { console.log(`${plan.id}: over on ${plan.until}, no Shorts (never post outdated news).`); process.exit(0); }
+if (plan.until && istToday > plan.until && !plan.parts.some((p) => p.until && p.until >= istToday)) { console.log(`${plan.id}: over on ${plan.until}, no Shorts (never post outdated news).`); process.exit(0); }
 const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 const facts = plan.facts.join('\n');
 const guide = `https://margdisha.com/${plan.guide}`;
 mkdirSync('guide-out', { recursive: true });
 const made = [];
-for (const [k, part] of plan.parts.entries()) {
-  if (only.length && !only.includes(k + 1)) continue;
+// A part is a string, or {focus, from, until}: "from" holds it back until that day (e.g. marks Shorts the day after the
+// exam, when students search for them); "until" stops it after that day. Parts asked for by number (PARTS) ignore "from".
+for (const [k, p] of plan.parts.entries()) {
+  const part = typeof p === 'string' ? p : p.focus;
+  // the daily scheduled run makes only the parts whose day is today, so nothing is made twice
+  if (only.length ? !only.includes(k + 1) : process.env.SCHEDULED ? p.from !== istToday : (p.from && p.from > istToday)) continue;
+  if (p.until && istToday > p.until) { console.log(`- part ${k + 1}: over on ${p.until}`); continue; }
   const id = `guide-${plan.id}-${k + 1}`;
   console.log(`- ${id}: ${part}`);
   try {
-    const res = await prepare({ id, dir: `guide-work/${id}`, kind: plan.kind || 'notice', today, facts, focus: part, topic: plan.topic,
+    const res = await prepare({ id, dir: `guide-work/${id}`, kind: plan.kind || 'notice', mode: plan.mode, today, facts, focus: part, topic: plan.topic,
       fallbackBg: 'scripts/shorts/bg/bg-police.jpg',
       txt: (lang, g) => uploadText({ lang, g, related: `Pick your newest ${plan.name} Short.`,
         lines: [`Score calculator, exam-day checklist and full guide (free): ${guide}`, `Official website: ${plan.official}`, 'More free updates: https://margdisha.com'] }) });
