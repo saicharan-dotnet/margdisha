@@ -12,7 +12,7 @@ const nice = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('e
 export const alertName = (a: HotAlert) => a.company.split(' · ')[0];
 const isStudy = (a: HotAlert) => /fellowship|scholarship/i.test(a.company);
 /** Eligibility tests such as TET: an exam, not a job, so no JobPosting data. */
-const isExam = (a: HotAlert) => /\bTET\b|eligibility test/i.test(a.company);
+const isExam = (a: HotAlert) => /\b(TET|JEE|NEET|CUET|EAPCET|SSC|Inter)\b.*\b(20\d\d|exam|timetable)|\bTET\b|eligibility test|entrance/i.test(a.company) && !/\bposts?\b/i.test(a.company);
 
 export function alertMeta(a: HotAlert): [string, string] {
   const name = alertName(a);
@@ -23,6 +23,8 @@ export function alertMeta(a: HotAlert): [string, string] {
 }
 
 const REGIONS = ['Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu', 'Maharashtra', 'Delhi', 'Kerala', 'Odisha'];
+
+const CITY_STATE: Record<string, string> = { Bengaluru: 'Karnataka', Hyderabad: 'Telangana', Chennai: 'Tamil Nadu', Mumbai: 'Maharashtra', Pune: 'Maharashtra', 'New Delhi': 'Delhi', Kolkata: 'West Bengal', Visakhapatnam: 'Andhra Pradesh', Vijayawada: 'Andhra Pradesh' };
 
 const num = (s: string) => Number(s.replace(/,/g, ''));
 /** Pay written in the alert's own lines ("pay ₹54,060 to ₹1,40,540", "Pay Level 5 (Rs 29,200 to 92,300)",
@@ -46,7 +48,9 @@ export function salaryOf(a: Pick<HotAlert, 'roles'>): object | null {
 /** schema.org JobPosting for Google's job listings. Not for exam-date updates or student fellowships. */
 export function jobPosting(a: HotAlert): object | null {
   if (a.update || isStudy(a) || isExam(a)) return null;
-  const region = REGIONS.find((r) => a.location.includes(r));
+  // Google wants a state (addressRegion). All-India posts name the recruiting office's state in `region`.
+  const state = REGIONS.find((r) => a.location.includes(r));
+  const region = a.region ?? state ?? CITY_STATE[a.location];
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const description = a.roles.map((r) => `<p><b>${esc(r.title)}</b></p><ul>${r.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')
     + `<p>${a.official ? 'Apply only on the official website. MargDisha is a free guide and is not the recruiter.' : 'Shared by the employer. MargDisha is not the recruiter.'}</p>`;
@@ -62,7 +66,7 @@ export function jobPosting(a: HotAlert): object | null {
     // A single city (private jobs) is the place of work; state-wide government posts have no one office address,
     // so only the state is given there (Google lists the missing street, city and PIN as optional).
     jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...(region ? { addressRegion: region } : {}),
-      ...(!region && /^[A-Za-z .]+$/.test(a.location) && !/india/i.test(a.location) ? { addressLocality: a.location } : {}), addressCountry: 'IN' } },
+      ...(!state && !a.region && /^[A-Za-z .]+$/.test(a.location) && !/india/i.test(a.location) ? { addressLocality: a.location } : {}), addressCountry: 'IN' } },
     ...(salaryOf(a) ? { baseSalary: salaryOf(a) } : {}),
     directApply: false,
     url: `https://margdisha.com/${alertRoute(a)}`,
