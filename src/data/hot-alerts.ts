@@ -10,6 +10,8 @@ export interface HotAlert {
   id: string;
   company: string;
   location: string;
+  /** State for Google's job listing when `location` names none (e.g. All India posts: the recruiting office's state). */
+  region?: string;
   roles: HotRole[];
   /** Apply by email: the address and the referral ID to mention. */
   email?: string;
@@ -290,7 +292,7 @@ export const HOT_ALERTS: HotAlert[] = [
     // ASRB Centralized Combined Examination-2026 (F. No. 2(2)/2025-Exam, 11 Nov 2026). Facts agree across Testbook (30 Nov 2026),
     // PW (12 Nov 2026), SarkariJobs (26 Nov 2026) and Biotecnika: 1,254 T-3 + 139 T-4 posts, apply 18 Nov to 17 Dec 2026.
     // asrb.gov.in can't be read from the US or this session; the user checks it opens in India.
-    id: 'asrb-t3-t4-2026', company: 'ASRB (ICAR) Technical Assistant 2026 · 1,393 posts', location: 'All India (ICAR institutes and KVKs)',
+    id: 'asrb-t3-t4-2026', company: 'ASRB (ICAR) Technical Assistant 2026 · 1,393 posts', location: 'All India (ICAR institutes and KVKs)', region: 'Delhi',
     roles: [
       { title: 'Posts', points: [
         'Technical Assistant (T-3): 1,254 posts in ICAR institutes, Pay Level 5 (Rs 29,200 to 92,300)',
