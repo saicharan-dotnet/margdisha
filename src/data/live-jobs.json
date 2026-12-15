@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "jobs": [
+  {
+   "id": "gh-toast-8473481",
+   "title": "EasyPay Operations Specialist 1",
+   "company": "Toast",
+   "location": "Bengaluru, Karnataka, India",
+   "url": "https://careers.toasttab.com/jobs?gh_jid=8473481",
+   "intern": false,
+   "firstSeen": "2026-12-15",
+   "expires": "2026-12-29",
+   "source": "Toast careers"
+  },
   {
    "id": "lv-cred-3a967a7c-333b-439f-b5e5-5773489bcf20",
    "title": "associate legal counsel",
@@ -11,17 +22,6 @@
    "firstSeen": "2026-12-14",
    "expires": "2026-12-28",
    "source": "CRED careers"
-  },
-  {
-   "id": "gh-groww-5049076101",
-   "title": "Content - Intern",
-   "company": "Groww",
-   "location": "Bengaluru, India",
-   "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5049076101",
-   "intern": true,
-   "firstSeen": "2026-12-13",
-   "expires": "2026-12-27",
-   "source": "Groww careers"
   },
   {
    "id": "lv-paytm-c6b86cd8-7f07-4469-992b-8968ed92739e",
@@ -330,17 +330,6 @@
    "firstSeen": "2026-12-01",
    "expires": "2026-12-15",
    "source": "Paytm careers"
-  },
-  {
-   "id": "gh-zscaler-5307240007",
-   "title": "Professional Services Consultant",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
-   "intern": false,
-   "firstSeen": "2026-11-30",
-   "expires": "2026-12-14",
-   "source": "Zscaler careers"
   }
  ]
 }
