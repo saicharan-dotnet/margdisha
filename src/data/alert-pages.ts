@@ -49,7 +49,8 @@ export function salaryOf(a: Pick<HotAlert, 'roles'>): object | null {
 export function jobPosting(a: HotAlert): object | null {
   if (a.update || isStudy(a) || isExam(a)) return null;
   // Google wants a state (addressRegion). All-India posts name the recruiting office's state in `region`.
-  const region = a.region ?? REGIONS.find((r) => a.location.includes(r)) ?? CITY_STATE[a.location];
+  const state = REGIONS.find((r) => a.location.includes(r));
+  const region = a.region ?? state ?? CITY_STATE[a.location];
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const description = a.roles.map((r) => `<p><b>${esc(r.title)}</b></p><ul>${r.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('')
     + `<p>${a.official ? 'Apply only on the official website. MargDisha is a free guide and is not the recruiter.' : 'Shared by the employer. MargDisha is not the recruiter.'}</p>`;
@@ -65,7 +66,7 @@ export function jobPosting(a: HotAlert): object | null {
     // A single city (private jobs) is the place of work; state-wide government posts have no one office address,
     // so only the state is given there (Google lists the missing street, city and PIN as optional).
     jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', ...(region ? { addressRegion: region } : {}),
-      ...(!region && /^[A-Za-z .]+$/.test(a.location) && !/india/i.test(a.location) ? { addressLocality: a.location } : {}), addressCountry: 'IN' } },
+      ...(!state && !a.region && /^[A-Za-z .]+$/.test(a.location) && !/india/i.test(a.location) ? { addressLocality: a.location } : {}), addressCountry: 'IN' } },
     ...(salaryOf(a) ? { baseSalary: salaryOf(a) } : {}),
     directApply: false,
     url: `https://margdisha.com/${alertRoute(a)}`,
