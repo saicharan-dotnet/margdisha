@@ -134,9 +134,9 @@ export const JOB_CALENDAR: CalendarEntry[] = [
     steps: ['Register on joinindianarmy.nic.in with your 10th details.', 'Choose your trade and pay ₹250 online.', 'Write the online Common Entrance Exam; selected candidates get a rally call letter.'] },
   { id: 'agniveervayu', school: 'Indian Air Force Agniveervayu', sector: 'Defence', joins: '12th pass',
     who: '12th pass (Maths, Physics, English for science) or a 3-year diploma. Age 17½ to 21', formsFrom: 1, formsTo: 2,
-    selection: 'Online test, physical fitness test, adaptability test and medical', url: 'https://agnipathvayu.cdac.in', match: 'agniveervayu|air force',
+    selection: 'Online test, physical fitness test, adaptability test and medical', url: 'https://iafrecruitment.edcil.co.in', match: 'agniveervayu|air force',
     note: 'Usually a second window around July.',
-    steps: ['Register on agnipathvayu.cdac.in.', 'Fill the form, upload documents and pay the fee.', 'Download the admit card for the online test.'] },
+    steps: ['Register on iafrecruitment.edcil.co.in.', 'Fill the form, upload documents and pay the fee.', 'Download the admit card for the online test.'] },
 
   // ---------- Telangana ----------
   { id: 'tg-group1', school: 'TGPSC Group 1 (Deputy Collector, DSP, CTO and more)', sector: 'State PSC', joins: 'Graduate', state: 'Telangana',
