@@ -1,16 +1,27 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "jobs": [
   {
-   "id": "gh-toast-8473481",
-   "title": "EasyPay Operations Specialist 1",
-   "company": "Toast",
-   "location": "Bengaluru, Karnataka, India",
-   "url": "https://careers.toasttab.com/jobs?gh_jid=8473481",
+   "id": "lv-paytm-572e7bf8-6a5b-4393-b550-f66fa409fb02",
+   "title": "Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent)",
+   "company": "Paytm",
+   "location": "Bengaluru, Karnataka",
+   "url": "https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02",
+   "intern": true,
+   "firstSeen": "2026-12-16",
+   "expires": "2026-12-30",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "gh-zscaler-5307240007",
+   "title": "Professional Services Consultant",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
    "intern": false,
-   "firstSeen": "2026-12-15",
-   "expires": "2026-12-29",
-   "source": "Toast careers"
+   "firstSeen": "2026-12-16",
+   "expires": "2026-12-30",
+   "source": "Zscaler careers"
   },
   {
    "id": "lv-cred-3a967a7c-333b-439f-b5e5-5773489bcf20",
@@ -22,17 +33,6 @@
    "firstSeen": "2026-12-14",
    "expires": "2026-12-28",
    "source": "CRED careers"
-  },
-  {
-   "id": "lv-paytm-c6b86cd8-7f07-4469-992b-8968ed92739e",
-   "title": "Talent  Acquisition Internship",
-   "company": "Paytm",
-   "location": "Gurugram, Haryana",
-   "url": "https://jobs.lever.co/paytm/c6b86cd8-7f07-4469-992b-8968ed92739e",
-   "intern": true,
-   "firstSeen": "2026-12-13",
-   "expires": "2026-12-27",
-   "source": "Paytm careers"
   },
   {
    "id": "gh-rubrik-8413157",
@@ -308,28 +308,6 @@
    "firstSeen": "2026-12-02",
    "expires": "2026-12-16",
    "source": "Meesho careers"
-  },
-  {
-   "id": "lv-paytm-7da888f0-9a71-4941-a0c9-db906eb89447",
-   "title": "Talent Acquisition Intern",
-   "company": "Paytm",
-   "location": "Gurugram, Haryana",
-   "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
-   "intern": true,
-   "firstSeen": "2026-12-01",
-   "expires": "2026-12-15",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
-   "title": "Talent Acquisition Intern - Noida",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
-   "intern": true,
-   "firstSeen": "2026-12-01",
-   "expires": "2026-12-15",
-   "source": "Paytm careers"
   }
  ]
 }
