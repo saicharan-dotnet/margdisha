@@ -34,7 +34,11 @@ async function download(url) {
 let out = '';
 for (const host of process.argv.slice(2)) {
   try {
-    let cert = await leaf(host);
+    // The runner's DNS sometimes fails once (EAI_AGAIN); try a few times before giving up on a host.
+    let cert;
+    for (let t = 1; ; t++) {
+      try { cert = await leaf(host); break; } catch (e) { if (t >= 3) throw e; await new Promise((r) => setTimeout(r, 3000 * t)); }
+    }
     for (let i = 0; i < 3; i++) {
       const url = issuerUrl(cert);
       if (!url) break;
