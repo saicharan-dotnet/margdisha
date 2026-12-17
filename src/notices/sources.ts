@@ -60,7 +60,7 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   { id: 'ibps', india: true, name: 'IBPS', url: 'https://www.ibps.in/', area: 'job', sector: 'Banking', keywords: ['crp'] },
   { id: 'sbi', india: true, name: 'State Bank of India', url: 'https://sbi.bank.in/web/careers/current-openings', area: 'job', sector: 'Banking' },
   // GitHub's servers get a bot check page from RBI (F5); read it via the Mumbai function.
-  { id: 'rbi', debugAround: 'Grade', name: 'Reserve Bank of India', url: 'https://m.rbi.org.in/scripts/Vaccancies.aspx', area: 'job', sector: 'Banking', linkMust: ['bs_viewcontent'] },
+  { id: 'rbi', debugAround: 'Medical', name: 'Reserve Bank of India', url: 'https://www.rbi.org.in/scripts/Vaccancies.aspx', area: 'job', sector: 'Banking', linkMust: ['bs_viewcontent'] },
   // Telangana and Andhra Pradesh recruitment boards (the user's main focus). All refuse servers outside India.
   // TG Medical & Health Services RB builds its page from this feed; each notice's PDF opens at /api/view/notif/<id> (checked 2026-11-23).
   // linkMust hides the first links saved without /api/, which did not open.
