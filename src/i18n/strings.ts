@@ -6,6 +6,7 @@ export type Lang = 'en' | 'te' | 'hi';
 export const LANG_NAMES: Record<Lang, string> = { en: 'English', te: 'తెలుగు', hi: 'हिन्दी' };
 
 const en = {
+  indiaTab: 'All India', indiaTitle: 'Jobs outside AP & TG you can apply for', indiaIntro: 'Central government, bank, PSU and all-India jobs that Telangana and Andhra Pradesh candidates can apply for. No state domicile needed. Many of these get fewer applicants from our states, so your chances can be better.', indiaOpen: 'Open now', indiaLatest: 'Latest from central recruiters', indiaTips: 'How to face less competition', indiaCal: 'All-India jobs: when forms usually open', canApply: 'TG/AP can apply',
   signIn: 'Sign in', signOut: 'Sign out', emailLabel: 'Email', sendLink: 'Send sign-in link', linkSent: 'Check your email and open the link to sign in.', signedInAs: 'Signed in as', guestNote: 'Sign in to keep your profile and saved items on every device. You can also use the site without signing in.',
   navJobs: 'Jobs', govtTab: 'Government', privateTab: 'Private', onlyMine: 'Only jobs I may qualify for', searchJobs: 'Search by post, recruiter or place',
   allSectors: 'All sectors', remote: 'Work from home', hybrid: 'Hybrid', onsite: 'On-site', qualNeeded: 'Qualification', ageLimit: 'Age', location: 'Location', experience: 'Experience',
@@ -60,6 +61,7 @@ const en = {
 export type Key = keyof typeof en;
 
 const te: Record<Key, string> = {
+  indiaTab: 'దేశవ్యాప్తం', indiaTitle: 'AP, TG బయట మీరు అప్లై చేయగల ఉద్యోగాలు', indiaIntro: 'తెలంగాణ, ఆంధ్రప్రదేశ్ అభ్యర్థులు కూడా అప్లై చేయగల కేంద్ర ప్రభుత్వ, బ్యాంక్, PSU, దేశవ్యాప్త ఉద్యోగాలు. రాష్ట్ర స్థానికత అవసరం లేదు. మన రాష్ట్రాల నుంచి తక్కువ మంది అప్లై చేస్తారు, కాబట్టి మీ అవకాశాలు ఎక్కువగా ఉండొచ్చు.', indiaOpen: 'ఇప్పుడు ఓపెన్', indiaLatest: 'కేంద్ర సంస్థల తాజా నోటీసులు', indiaTips: 'తక్కువ పోటీ ఉండేలా ఎలా ప్లాన్ చేయాలి', indiaCal: 'దేశవ్యాప్త ఉద్యోగాలు: దరఖాస్తులు సాధారణంగా ఎప్పుడు', canApply: 'TG/AP వారు అప్లై చేయొచ్చు',
   signIn: 'సైన్ ఇన్', signOut: 'సైన్ అవుట్', emailLabel: 'ఈమెయిల్', sendLink: 'సైన్-ఇన్ లింక్ పంపండి', linkSent: 'మీ ఈమెయిల్ చూసి లింక్ తెరవండి.', signedInAs: 'సైన్ ఇన్ అయిన ఖాతా', guestNote: 'మీ ప్రొఫైల్, సేవ్ చేసినవి అన్ని పరికరాల్లో ఉండాలంటే సైన్ ఇన్ చేయండి. సైన్ ఇన్ లేకుండా కూడా వాడవచ్చు.',
   navJobs: 'ఉద్యోగాలు', govtTab: 'ప్రభుత్వ', privateTab: 'ప్రైవేట్', onlyMine: 'నాకు అర్హత ఉండే ఉద్యోగాలు మాత్రమే', searchJobs: 'పోస్టు, సంస్థ లేదా ప్రాంతంతో వెతకండి',
   allSectors: 'అన్ని రంగాలు', remote: 'ఇంటి నుండి పని', hybrid: 'హైబ్రిడ్', onsite: 'ఆఫీసులో', qualNeeded: 'విద్యార్హత', ageLimit: 'వయస్సు', location: 'ప్రాంతం', experience: 'అనుభవం',
@@ -112,6 +114,7 @@ const te: Record<Key, string> = {
 };
 
 const hi: Record<Key, string> = {
+  indiaTab: 'पूरे भारत', indiaTitle: 'AP और TG के बाहर की नौकरियाँ जिनके लिए आप आवेदन कर सकते हैं', indiaIntro: 'केंद्र सरकार, बैंक, PSU और अखिल भारतीय नौकरियाँ जिनके लिए तेलंगाना और आंध्र प्रदेश के उम्मीदवार आवेदन कर सकते हैं। राज्य का डोमिसाइल ज़रूरी नहीं।', indiaOpen: 'अभी खुले', indiaLatest: 'केंद्रीय भर्ती संस्थाओं की ताज़ा सूचनाएँ', indiaTips: 'कम प्रतियोगिता वाली योजना कैसे बनाएँ', indiaCal: 'अखिल भारतीय नौकरियाँ: फ़ॉर्म आमतौर पर कब खुलते हैं', canApply: 'TG/AP वाले आवेदन कर सकते हैं',
   signIn: 'साइन इन', signOut: 'साइन आउट', emailLabel: 'ईमेल', sendLink: 'साइन-इन लिंक भेजें', linkSent: 'अपना ईमेल देखें और लिंक खोलें।', signedInAs: 'साइन इन खाता', guestNote: 'अपनी प्रोफ़ाइल और सहेजे गए अवसर हर डिवाइस पर रखने के लिए साइन इन करें। बिना साइन इन के भी इस्तेमाल कर सकते हैं।',
   navJobs: 'नौकरियाँ', govtTab: 'सरकारी', privateTab: 'प्राइवेट', onlyMine: 'केवल वे नौकरियाँ जिनके लिए मैं पात्र हो सकता हूँ', searchJobs: 'पद, भर्ती संस्था या जगह से खोजें',
   allSectors: 'सभी क्षेत्र', remote: 'घर से काम', hybrid: 'हाइब्रिड', onsite: 'ऑफ़िस में', qualNeeded: 'योग्यता', ageLimit: 'आयु', location: 'स्थान', experience: 'अनुभव',

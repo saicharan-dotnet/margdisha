@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { render, guideRoutes, alertRoutes, appFeed } from '../dist-ssr/prerender.js';
 
-const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'schools', 'explore', 'updates', 'about', 'privacy', 'terms'];
+const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'jobs-india', 'schools', 'explore', 'updates', 'about', 'privacy', 'terms'];
 // Written guides (exam/jee-main, job/tg-police ...): one ready-made page each, also listed in the sitemap.
 const GUIDES = guideRoutes();
 // Open job alerts (alert/appsc-group2-2026 ...): a page each, listed in the sitemap until the last date.

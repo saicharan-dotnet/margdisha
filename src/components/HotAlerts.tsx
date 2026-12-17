@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { useApp } from '../app-context';
 import { daysLeft } from '../engine/match';
-import { liveAlerts } from '../data/hot-alerts';
+import { liveAlerts, type HotAlert } from '../data/hot-alerts';
 import { alertRoute } from '../data/alert-pages';
 import { hrefFor } from '../store';
 import { SITE } from '../site-config';
 
 /** "Hot job alert" cards for short-lived openings; each disappears after its expiry date. */
-export function HotAlerts({ only }: { only?: 'official' | 'company' } = {}) {
+export function HotAlerts({ only, filter }: { only?: 'official' | 'company'; filter?: (a: HotAlert) => boolean } = {}) {
   const { t } = useApp();
-  const alerts = liveAlerts().filter((a) => !only || (only === 'official') === !!a.official);
+  const alerts = liveAlerts().filter((a) => (!only || (only === 'official') === !!a.official) && (!filter || filter(a)));
   // Each card starts folded to one line (badge, days left, title); tap it, or "Open all", to see the details.
   const [open, setOpen] = useState<Record<string, boolean>>({});
   if (!alerts.length) return null;

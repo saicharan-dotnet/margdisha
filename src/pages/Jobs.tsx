@@ -13,6 +13,7 @@ import { PRIVATE_JOBS, PRIV_SECTORS, type PrivQual } from '../data/private-jobs'
 import { PrivateCard } from '../components/PrivateCard';
 import { HotAlerts } from '../components/HotAlerts';
 import { LiveJobs } from '../components/LiveJobs';
+import { ALL_INDIA_SECTORS, LESS_COMPETITION, isAllIndiaAlert } from '../data/all-india';
 
 /** Minimum qualification of a calendar entry, and what a profile level counts as. */
 const QUAL_RANK: Record<string, number> = { '10th pass': 1, '12th pass': 2, Graduate: 3 };
@@ -20,8 +21,8 @@ const LEVEL_RANK: Partial<Record<Level, number>> = { class10: 1, diploma: 1, int
 /** Private tab: which qualification chip a profile level starts on. */
 const PRIV_QUAL_FOR: Partial<Record<Level, PrivQual>> = { class10: '10th', inter: '12th', diploma: 'Diploma', ug: 'Degree', pg: 'Degree' };
 
-export function Jobs({ tab }: { tab: 'govt' | 'private' }) {
-  const { t, profile, opps, go, notices } = useApp();
+export function Jobs({ tab }: { tab: 'govt' | 'private' | 'india' }) {
+  const { t, profile, opps, go, notices, lang } = useApp();
   const [sector, setSector] = useState<string>('all');
   const [mine, setMine] = useState(false);
   const [q, setQ] = useState('');
@@ -44,7 +45,7 @@ export function Jobs({ tab }: { tab: 'govt' | 'private' }) {
   const REGIONS: [string, string][] = [['all', t('all')], ['All India', t('allIndia')], ['Telangana', 'Telangana'], ['Andhra Pradesh', 'Andhra Pradesh']];
 
   const all = useMemo(() => matchAll(profile, opps, { includeUnverified: true }), [profile, opps]);
-  const inTab = all.filter((m) => (tab === 'govt' ? m.opp.kind === 'govt-job' : m.opp.kind === 'private-job' || m.opp.kind === 'internship'));
+  const inTab = tab === 'india' ? [] : all.filter((m) => (tab === 'govt' ? m.opp.kind === 'govt-job' : m.opp.kind === 'private-job' || m.opp.kind === 'internship'));
   const sectors = tab === 'govt' ? GOVT_SECTORS : PRIVATE_SECTORS;
   const count = (s: string) => inTab.filter((m) => m.opp.sector === s).length;
   const needle = q.trim().toLowerCase();
@@ -63,7 +64,34 @@ export function Jobs({ tab }: { tab: 'govt' | 'private' }) {
       <div className="segmented" role="tablist">
         <button role="tab" aria-selected={tab === 'govt'} className={tab === 'govt' ? 'on' : ''} onClick={() => { setSector('all'); go('jobs-govt'); }}>{t('govtTab')}</button>
         <button role="tab" aria-selected={tab === 'private'} className={tab === 'private' ? 'on' : ''} onClick={() => { setSector('all'); go('jobs-private'); }}>{t('privateTab')}</button>
+        <button role="tab" aria-selected={tab === 'india'} className={tab === 'india' ? 'on' : ''} onClick={() => { setSector('all'); go('jobs-india'); }}>{t('indiaTab')}</button>
       </div>
+      {tab === 'india' && <>
+        <h2 className="section-h"><Icon name="compass" size={20} /> {t('indiaTitle')}</h2>
+        <p className="lede small">{t('indiaIntro')}</p>
+        <HotAlerts only="official" filter={isAllIndiaAlert} />
+        <NoticeFeed sectors={ALL_INDIA_SECTORS} areas={['job']} limit={8} heading={t('indiaLatest')} pinMain />
+        <h2 className="section-h"><Icon name="check" size={20} /> {t('indiaTips')}</h2>
+        <div className="tips-grid">
+          {(LESS_COMPETITION[lang].length ? LESS_COMPETITION[lang] : LESS_COMPETITION.en).map((x) => (
+            <div key={x.h} className="tip-card"><b>{x.h}</b><p className="small">{x.p}</p></div>
+          ))}
+        </div>
+        <h2 className="section-h"><Icon name="clock" size={20} /> {t('indiaCal')}</h2>
+        <p className="small muted">{t('jobCalNote')}</p>
+        <div className="filter-block">
+          <span className="filter-label">{t('myQual')}</span>
+          <div className="chips scroll">
+            {([[0, t('all')], [1, t('qual10')], [2, t('qual12')], [3, t('qualDeg')]] as [number, string][]).map(([r, l]) => (
+              <button key={r} className={'chip ' + (qual === r ? 'on' : '')} onClick={() => setQual(r)}>{l}</button>
+            ))}
+          </div>
+        </div>
+        <div className="cal-grid">
+          {JOB_CALENDAR.filter((e) => !e.state && (!qual || QUAL_RANK[e.joins] <= qual)).sort((a, b) => order(a) - order(b))
+            .map((e) => <CalendarCard key={e.id} e={e} badge={t('canApply')} whoLabel={t('eligibilityLbl')} latest={latestNoticeFor(notices, e, (a) => a !== 'school')} />)}
+        </div>
+      </>}
       {tab === 'private' && <><HotAlerts only="company" /><LiveJobs /></>}
       {tab === 'govt' && <HotAlerts only="official" />}
       {tab === 'govt' && <>
