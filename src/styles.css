@@ -499,3 +499,9 @@ body {
 .exam-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
 .exam-check input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .exam-check input:checked + span { text-decoration: line-through; color: var(--muted); }
+/* Jobs outside AP & TG tab */
+.segmented:has(> button:nth-child(3)) { grid-template-columns: 1fr 1fr 1fr; }
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+.tip-card { background: var(--surface); border: 1px solid var(--line, rgba(127,127,127,.2)); border-radius: 12px; padding: 14px 16px; }
+.tip-card p { margin: 6px 0 0; }
+.can-apply { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: rgba(57,180,80,.15); color: #2e9e4a; font-weight: 700; }

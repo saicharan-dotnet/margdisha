@@ -4,14 +4,14 @@ import { guideRouteForEntry } from '../data/guides';
 import { hrefFor } from '../store';
 
 /** One row of a "when do forms usually open" calendar, with the latest matching official notice. */
-export function CalendarCard({ e, latest, whoLabel }: { e: CalendarEntry; latest?: { title: string; url: string }; whoLabel?: string }) {
+export function CalendarCard({ e, latest, whoLabel, badge }: { e: CalendarEntry; latest?: { title: string; url: string }; whoLabel?: string; badge?: string }) {
   const { t } = useApp();
   const st = calendarStatus(e);
   const span = e.formsFrom === e.formsTo ? monthName(e.formsFrom) : `${monthName(e.formsFrom)} – ${monthName(e.formsTo)}`;
   return (
     <article className={'cal-card cal-' + st}>
       <span className={'cal-pill ' + st}>{st === 'open' ? t('openNow') : st === 'soon' ? t('opensSoon') : st === 'irregular' ? t('whenVacancies') : `${t('usuallyOpens')} ${monthName(e.formsFrom)}`}</span>
-      <div className="cal-joins">{e.joins}</div>
+      <div className="cal-joins">{e.joins}{badge && <span className="can-apply">✓ {badge}</span>}</div>
       <h3>{e.school}</h3>
       {e.gives && <p className="cal-gives"><b>{t('givesYou')}:</b> {e.gives}</p>}
       <dl className="facts">

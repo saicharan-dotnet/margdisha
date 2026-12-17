@@ -42,7 +42,7 @@ function page(route: string) {
   if (guide) return <GuidePage key={guide.route} g={guide} />;
   const alert = alertFor(route);
   if (alert) return <AlertPage key={alert.id} a={alert} />;
-  if (route.startsWith('jobs')) return <Jobs tab={route === 'jobs-private' ? 'private' : 'govt'} />;
+  if (route.startsWith('jobs')) return <Jobs tab={route === 'jobs-private' ? 'private' : route === 'jobs-india' ? 'india' : 'govt'} />;
   if (route.startsWith('matches')) {
     const k = route.slice('matches-'.length) as OpportunityKind;
     return <Matches key={route} initialKind={route.includes('-') ? k : 'all'} />;
@@ -85,6 +85,8 @@ export const META: Record<string, [string, string]> = {
     'When forms usually open, who can apply and how to apply for UPSC, SSC, RRB, IBPS, SBI, TGPSC, APPSC, police, teachers, BHEL, DRDO, ISRO, doctors and nurses, TTD and more.'],
   exams: ['Entrance exams after 10th, Inter and degree: JEE, EAPCET, NEET, POLYCET, GATE | MargDisha',
     'How to apply for JEE Main, JEE Advanced, TG and AP EAPCET, NEET, POLYCET, RGUKT IIIT, ECET, GATE, ICET and more, what each gets you, and how to get into IITs, NITs and IIITs.'],
+  'jobs-india': ['Jobs outside AP and TG that Telangana and Andhra Pradesh candidates can apply for | MargDisha',
+    'Central government, bank, railway, PSU and all-India jobs open to TG and AP candidates: latest notices, when forms usually open, and tips to face less competition.'],
   'jobs-private': ['Private jobs by qualification and sector | MargDisha', 'Private jobs, apprenticeships and internships for 10th, ITI, 12th, diploma, degree and B.Tech: typical jobs, selection and how to apply.'],
   schools: ['School admissions: Navodaya, Sainik, KV, Gurukul | MargDisha',
     'When admission forms open for Kendriya Vidyalaya Class 1, Gurukul Class 5 (TGCET, AP), Navodaya Class 6 and 9, Sainik and Military Schools, EMRS and the NMMS scholarship.'],
