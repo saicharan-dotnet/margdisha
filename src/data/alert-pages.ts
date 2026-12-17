@@ -1,7 +1,7 @@
 // One Google-ready page per job alert (margdisha.com/alert/<id>): title, description and JobPosting data.
 // Live alerts are prerendered and listed in the sitemap (scripts/prerender.mjs); expired ones stay reachable
 // but say "closed" and are kept out of Google (noindex).
-import { HOT_ALERTS, type HotAlert } from './hot-alerts';
+import { HOT_ALERTS, type HotAlert } from './hot-alerts.ts';
 
 export const alertRoute = (a: Pick<HotAlert, 'id'>) => `alert/${a.id}`;
 export const alertFor = (route: string) => (route.startsWith('alert/') ? HOT_ALERTS.find((a) => a.id === route.slice(6)) : undefined);

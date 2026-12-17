@@ -59,6 +59,9 @@ jobs:
               const fs=require("fs"),d="scripts/shorts/guide-shorts/",today=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
               console.log(fs.readdirSync(d).filter(f=>f.endsWith(".json")).filter(f=>JSON.parse(fs.readFileSync(d+f)).parts.some(p=>p.from===today)).map(f=>f.slice(0,-5)).join(" "))')
           else plans=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'scripts/shorts/guide-shorts/*.json' | xargs -r -n1 basename | sed 's/\.json$//' | paste -sd' ' -); fi
+          # Sundays: the weekly "Jobs Telugu students are missing" Short (scripts/shorts/guide-shorts/missing-jobs.mjs)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Kolkata date +%u)" = "7" ]; then plans="$plans missing-jobs"; fi
+          if [[ " $plans " == *" missing-jobs "* ]]; then MIN=${{ github.event_name == 'schedule' && '2' || '1' }} node scripts/shorts/guide-shorts/missing-jobs.mjs; [ -f scripts/shorts/guide-shorts/missing-jobs.json ] || plans=$(echo " $plans " | sed 's/ missing-jobs / /' | xargs); fi
           echo "Plans: ${plans:-none (only new plan files make Shorts on push)}"
           echo "plans=$plans" >> "$GITHUB_OUTPUT"
       - name: Write scripts and record voices
@@ -132,7 +135,8 @@ jobs:
         run: |
           git fetch -q origin uploads && git worktree add -q up origin/uploads
           files=(up/guide-test/*); [ -e "${files[0]}" ] || { echo "No sample on the uploads branch."; exit 1; }
-          plan="${{ github.event.inputs.plan }}"; name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json")
+          plan="${{ github.event.inputs.plan }}"; [ "$plan" = "missing-jobs" ] && node scripts/shorts/guide-shorts/missing-jobs.mjs
+          name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json" 2>/dev/null || echo "$plan")
           {
             echo "Exam guide Short on **$name** (the sample you approved), in English and Telugu (-te). Set each -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
             for f in up/guide-test/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done

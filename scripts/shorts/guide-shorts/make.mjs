@@ -26,9 +26,10 @@ for (const [k, p] of plan.parts.entries()) {
   console.log(`- ${id}: ${part}`);
   try {
     const res = await prepare({ id, dir: `guide-work/${id}`, kind: plan.kind || 'notice', mode: plan.mode, today, facts, focus: part, topic: plan.topic,
-      fallbackBg: 'scripts/shorts/bg/bg-police.jpg',
+      fallbackBg: plan.fallbackBg || 'scripts/shorts/bg/bg-police.jpg',
       txt: (lang, g) => uploadText({ lang, g, related: `Pick your newest ${plan.name} Short.`,
-        lines: [`Score calculator, exam-day checklist and full guide (free): ${guide}`, `Official website: ${plan.official}`, 'More free updates: https://margdisha.com'] }) });
+        lines: plan.links ? [...plan.links, 'More free updates: https://margdisha.com']
+          : [`Score calculator, exam-day checklist and full guide (free): ${guide}`, `Official website: ${plan.official}`, 'More free updates: https://margdisha.com'] }) });
     if (res) made.push({ dir: `guide-work/${id}`, out: id, outDir: 'guide-final' });
     else console.log(`  ${id}: script came back incomplete, skipped`);
   } catch (e) { console.log(`  ${id} failed: ${e.message}`); }
