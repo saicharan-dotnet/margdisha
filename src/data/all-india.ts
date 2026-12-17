@@ -1,7 +1,7 @@
 // "Jobs outside AP & TG" (margdisha.com/jobs-india): all-India jobs that Telangana and Andhra Pradesh
 // candidates can apply for, kept apart from the Government jobs tab (user asked 2026-12-17).
-import type { HotAlert } from './hot-alerts';
-import { jobPosting } from './alert-pages';
+import type { HotAlert } from './hot-alerts.ts';
+import { jobPosting } from './alert-pages.ts';
 import type { Lang } from '../i18n/strings';
 
 /** Notice sectors (src/notices/sources.ts) of recruiters that hire from all over India. */
