@@ -83,7 +83,8 @@ var NOTICE_SOURCES = [
   { id: "nests", name: "NESTS (Eklavya schools)", url: "https://nests.tribal.gov.in/", area: "school", sector: "EMRS", keywords: ["emrs", "eklavya"], everyHours: 3 },
   // TG Gurukul societies (user asked 2026-12-09). Their own sites post admission brochures and notices as /uploads/ PDFs;
   // recruitment goes through TREI-RB and 5th class admissions through TGCET (both above/below).
-  { id: "tgswreis", name: "TG Social Welfare Gurukul (TGSWREIS)", url: "https://tgswreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
+  // GitHub's servers time out on tgswreis since ~16 Dec 2026 (found by the source health check); read it from India.
+  { id: "tgswreis", india: true, name: "TG Social Welfare Gurukul (TGSWREIS)", url: "https://tgswreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
   { id: "tgtwreis", name: "TG Tribal Welfare Gurukul (TGTWREIS)", url: "https://tgtwreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
   // mjptbcwreis.telangana.gov.in was full of gambling spam on 2026-12-09 (hacked), so the society's CGG site is read instead.
   { id: "mjpbcwreis", india: true, name: "MJP BC Welfare Gurukul (MJPTBCWREIS)", url: "https://mjpabcwreis.cgg.gov.in/", area: "school", sector: "Telangana" },

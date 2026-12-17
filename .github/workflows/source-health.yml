@@ -1,0 +1,25 @@
+name: Notice source health
+
+# Once a day: fails (so GitHub emails the owner) when a notice source read nothing for 24 hours,
+# e.g. a site started showing a bot check or changed its page. See scripts/notices/health.mjs.
+on:
+  schedule:
+    - cron: '0 4 * * *' # 09:30 IST
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/notices/health.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
