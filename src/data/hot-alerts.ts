@@ -38,6 +38,33 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // RBI Officers in Grade 'A' (DR) (General) CSG cadre PY 2026, Advt. RBISB/DA/03/2026-27, read from
+    // opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241 on 2026-12-17 (the collector can't read RBI: bot check).
+    id: 'rbi-grade-a-csg-2026', company: "RBI Officers in Grade 'A' (General) 2026 · 40 posts", location: 'All India', region: 'Maharashtra',
+    roles: [
+      { title: "Officer in Grade 'A' (DR) General, CSG cadre · 40 posts", points: [
+        'GEN 17, EWS 4, OBC 10, SC 6, ST 3',
+        'Pay ₹62,500 basic a month (about ₹1,33,730 gross without HRA)',
+      ] },
+      { title: 'Who can apply', points: [
+        'Any degree with 55% marks (45% for SC/ST/PwBD), or a pass in a PG degree',
+        'Age 21 to 28 years as on 1 Dec 2026 (born 2 Dec 1998 to 1 Dec 2005; relaxation for SC/ST, OBC, PwBD, ex-servicemen)',
+        'Fee ₹850 + GST; ₹100 + GST for SC/ST/PwBD',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online from 4 Dec 2026 to 24 Dec 2026, 6 PM',
+        'Online exam (CBT) on 18 Jan 2027, then Personal Interaction (group activity and interview)',
+      ] },
+      { title: 'Documents needed', points: [
+        'Photo, signature, left thumb impression and a handwritten declaration (uploaded while applying)',
+        'SC/ST, OBC (non-creamy layer), EWS or PwBD certificate dated on or before 24 Dec 2026 (shown at the interview)',
+      ] },
+    ],
+    applyUrl: { label: 'ibpsreg.ibps.in (RBI apply link)', url: 'https://ibpsreg.ibps.in/rbiocsgaug26/' },
+    source: { label: 'RBI Opportunities (Advt. RBISB/DA/03/2026-27)', url: 'https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241' },
+    official: true, topic: 'RBI GRADE A', posted: '2026-12-17', expires: '2026-12-24',
+  },
+  {
     // TG Police Constable prelims 2026: TGPRB press note dated 10-12-2026 (tgprb.in/SI_PC_2026/Press Note dated 10-12-2026.pdf,
     // read 2026-12-12): Preliminary Written Test for 7,112 SCT PC (Civil) and equivalent posts on Sun 20 Dec 2026, 10 AM-1 PM,
     // ~920 centres, ~3.89 lakh candidates; hall tickets 12 Dec 8 AM to 19 Dec midnight. Every rule below is from that note.
