@@ -38,6 +38,65 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // UPSC NDA & NA (I) 2027, Examination Notice No. 03/2027-NDA-I dated 2 Dec 2026. upsc.gov.in and upsconline.nic.in
+    // can't be read from our servers (403), so every fact below is one that 2+ sources state the same way, read 2026-12-18:
+    // ssbcrackexams.com/nda-1-notification-2027, adda247.com/exams/defence/nda-1-notification-2027,
+    // studyiq.com/articles/upsc-nda-1-notification-2027 (plus careerindia.com and careers360 for 394 posts, 22 Dec, 11 Apr).
+    id: 'upsc-nda-na-1-2027', company: 'UPSC NDA & NA (I) 2027 · 394 posts', location: 'All India', region: 'Delhi',
+    roles: [
+      { title: 'NDA & Naval Academy (I) 2027 · 394 posts (370 men, 24 women)', points: [
+        'NDA Army 208, Navy 42, Air Force Flying 92, Ground Duties (Tech) 18, Ground Duties (Non-Tech) 10; Naval Academy (10+2 Cadet Entry) 24',
+        '159th NDA Course and 121st INAC start on 1 Jan 2028 · stipend ₹56,100 a month during training',
+      ] },
+      { title: 'Who can apply', points: [
+        'Unmarried men and women born from 1 July 2008 to 1 July 2011 (both days included)',
+        'Army wing: 12th class pass; Air Force, Navy and Naval Academy: 12th with Physics, Chemistry and Maths; students now in 12th can apply',
+        'Fee ₹100; no fee for SC/ST and all women',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online on upsconline.nic.in until 22 Dec 2026, 6 PM',
+        'Written exam on Sunday 11 Apr 2027: Maths (300) + General Ability Test (600), then SSB interview and medical',
+      ] },
+      { title: 'Documents needed', points: [
+        'Recent photo (plus a live photo taken while filling the form)',
+        'Signature done three times on plain white paper in black ink (scanned)',
+        'A photo ID (Aadhaar advised); carry the same original ID to the exam',
+      ] },
+    ],
+    applyUrl: { label: 'upsconline.nic.in (UPSC apply site)', url: 'https://upsconline.nic.in/' },
+    source: { label: 'UPSC (Notice 03/2027-NDA-I)', url: 'https://upsc.gov.in' },
+    official: true, topic: 'UPSC NDA', posted: '2026-12-18', expires: '2026-12-22', guide: 'job/upsc-nda',
+  },
+  {
+    // UPSC CDS (I) 2027, Examination Notice No. 04/2027-CDS-I dated 2 Dec 2026. Facts are ones 2+ sources state the same way,
+    // read 2026-12-18 (UPSC sites give 403 to our servers): indgovtjobs.in/2026/12/upsc-cds-1-notification-2027.html,
+    // ssbcrackexams.com/upsc-published-cds-1-2027-notification, careerindia.com (NDA & CDS 2027), careers360.
+    id: 'upsc-cds-1-2027', company: 'UPSC CDS (I) 2027 · 451 posts', location: 'All India', region: 'Delhi',
+    roles: [
+      { title: 'Combined Defence Services (I) 2027 · 451 posts', points: [
+        'IMA Dehradun 100, Naval Academy Ezhimala 26, Air Force Academy Hyderabad 32',
+        'OTA Chennai (short service): 275 men, 18 women',
+      ] },
+      { title: 'Who can apply', points: [
+        'IMA and OTA: any degree; Naval Academy: engineering degree, or B.Sc with Physics (Physics and Maths in 12th); Air Force Academy: degree with Physics and Maths in 12th, or B.E.',
+        'Age: IMA and Naval Academy 19 to 24 years, OTA 19 to 25, Air Force Academy 20 to 24 on 1 Jan 2028 (exact birth dates in the notice)',
+        'Final-year degree students can apply · fee ₹200; no fee for women and SC/ST',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online on upsconline.nic.in until 22 Dec 2026, 6 PM',
+        'Written exam on Sunday 11 Apr 2027 (English, General Knowledge, Maths; 100 marks each, negative marking), then SSB interview',
+      ] },
+      { title: 'Documents needed', points: [
+        'Recent photo (plus a live photo taken while filling the form)',
+        'Signature done three times on plain white paper in black ink (scanned)',
+        'A photo ID (Aadhaar advised); carry the same original ID to the exam',
+      ] },
+    ],
+    applyUrl: { label: 'upsconline.nic.in (UPSC apply site)', url: 'https://upsconline.nic.in/' },
+    source: { label: 'UPSC (Notice 04/2027-CDS-I)', url: 'https://upsc.gov.in' },
+    official: true, topic: 'UPSC CDS', posted: '2026-12-18', expires: '2026-12-22', guide: 'job/upsc-cds',
+  },
+  {
     // RBI Officers in Grade 'A' (DR) (General) CSG cadre PY 2026, Advt. RBISB/DA/03/2026-27, read from
     // opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241 on 2026-12-17 (the collector can't read RBI: bot check).
     id: 'rbi-grade-a-csg-2026', company: "RBI Officers in Grade 'A' (General) 2026 · 40 posts", location: 'All India', region: 'Maharashtra',
