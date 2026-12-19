@@ -25,14 +25,22 @@ const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
 const DONE = new Set(JSON.parse(readFileSync(new URL('./done.json', import.meta.url), 'utf8')));
 // Releases are in this repo (older ones) or in the private videos repo (VIDEO_REPO, with VIDEOS_TOKEN).
 const PLACES = [[REPO, GH], [process.env.VIDEO_REPO, process.env.VIDEOS_TOKEN]].filter(([r, t]) => r && t);
-async function released(tag) {
+// `since` (yyyy-mm-dd): only a release made on or after that day counts (an older one was for an earlier last date).
+async function released(tag, since = '') {
   if (DONE.has(tag)) return true;
   for (const [repo, tok] of PLACES) {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
-    if (r.status === 200) return true;
+    if (r.status === 200 && (!since || String((await r.json()).created_at).slice(0, 10) >= since)) return true;
   }
   return false;
 }
+
+// Release tag of a Short. "Last date" Shorts carry the last date, so an extended last date gets a new Short.
+export const tagOf = (a, kind) => kind === 'last' ? `alertlast-${a.id}-${a.expires}` : `alert-${a.id}`;
+// Made already? Older "last date" Shorts were tagged without the date: they count only if made close to this last date.
+const madeAlready = (a, kind) => kind === 'last'
+  ? released(tagOf(a, kind)).then((x) => x || released(`alertlast-${a.id}`, addDays(a.expires, -3)))
+  : released(tagOf(a, kind));
 
 /** Which Shorts are due today. */
 export function due(alerts, today) {
@@ -82,7 +90,7 @@ async function make({ a, kind, when }) {
   writeFileSync(`alert-out/${name}-telegram.txt`, telegramText(a, kind, when));
   writeFileSync(`alert-final/${name}-card.json`, JSON.stringify(redditCard(a, kind, when)));
   const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : kind === 'notice' ? `📢 Exam update Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;
-  return { name, tag: `${kind === 'last' ? 'alertlast' : 'alert'}-${a.id}`, title: label, dir };
+  return { name, tag: tagOf(a, kind), title: label, dir };
 }
 
 // Guide page for an alert: its own "guide" field, else the first title rule the notice Shorts use that matches.
@@ -99,8 +107,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   if (ONLY.length) jobs = ONLY.map((x) => { const [id, kind] = x.split(':'); const a = HOT_ALERTS.find((h) => h.id === id); return a && { a, kind: kind || (a.update ? 'notice' : 'new'), when: a.expires === TODAY ? 'today' : 'tomorrow' }; }).filter(Boolean);
   const todo = [];
   for (const j of jobs) {
-    const tag = `${j.kind === 'last' ? 'alertlast' : 'alert'}-${j.a.id}`;
-    if (!TEST && await released(tag)) { console.log(`- ${tag}: already made`); continue; }
+    const tag = tagOf(j.a, j.kind);
+    if (!TEST && await madeAlready(j.a, j.kind)) { console.log(`- ${tag}: already made`); continue; }
     todo.push(j); console.log(`- ${tag}: to make`);
   }
   console.log(`${todo.length} alert Shorts to make (today ${TODAY}).`);
