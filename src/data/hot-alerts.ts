@@ -278,6 +278,28 @@ export const HOT_ALERTS: HotAlert[] = [
     official: true, update: true, topic: 'AP INTER', posted: '2026-12-11', expires: '2027-03-16',
   },
   {
+    // TG TET January 2027 exam schedule (School Education Dept, 19 Dec 2026). Way2News (19 Dec, ~6 PM IST, user screenshot) and
+    // Disha Daily (19 Dec 2026 6:52 PM IST) agree: online exam 3 to 7 Jan 2027, 5 days, 10 sessions, session 1 9-11:30 AM,
+    // session 2 2-4:30 PM (the notification had said 3-15 Jan). Paper-wise dates not in either report yet. Hall tickets from
+    // 28 Dec 2026 as per the TGTET January 2027 notification.
+    id: 'tg-tet-jan-2027-schedule', company: 'TG TET January 2027 · exam schedule out · 3 to 7 Jan', location: 'Telangana',
+    roles: [
+      { title: 'Exam schedule', points: [
+        'Computer-based exam on 5 days: 3 to 7 Jan 2027 (earlier the window was 3 to 15 Jan)',
+        '10 sessions, 2 a day: session 1 from 9 AM to 11:30 AM, session 2 from 2 PM to 4:30 PM',
+        'Your own date, session and centre will be on your hall ticket',
+      ] },
+      { title: 'What to do now', points: [
+        'Hall tickets from 28 Dec 2026 (as per the notification)',
+        'Paper 1 (classes 1 to 5) and Paper 2 (classes 6 to 8): check the full schedule on the official website',
+        'You need a TET pass to apply for TG DSC teacher jobs',
+      ] },
+    ],
+    applyUrl: { label: 'tgtet.aptonline.in', url: 'https://tgtet.aptonline.in/' },
+    source: { label: 'TG School Education Department', url: 'https://schooledu.telangana.gov.in/SCHOOLEDUCATION/' },
+    official: true, update: true, topic: 'TG TET', posted: '2026-12-19', expires: '2027-01-07', guide: 'job/tg-tet',
+  },
+  {
     // TG TET January 2027. Extension: Mana Telangana, 10 Dec 2026 7:50 PM IST, quoting TG TET chairperson and School
     // Education Director E. Naveen Nicholas: last date now 14 Dec (was 10 Dec), corrections until 12 Dec, 1,03,370 applied
     // by 10 Dec 6 PM. Fees, exam and hall ticket dates agree across Adda247 (10 Dec), Testbook and FreeJobAlert.
