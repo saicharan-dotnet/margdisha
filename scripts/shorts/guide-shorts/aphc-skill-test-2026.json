@@ -1,0 +1,34 @@
+{
+  "id": "aphc-skill-test-2026",
+  "name": "AP High Court skill test list 2026",
+  "topic": "APHC",
+  "guide": "",
+  "official": "https://aphc.gov.in/recruitments.php",
+  "until": "2027-01-31",
+  "kind": "howto",
+  "fallbackBg": "scripts/shorts/bg/bg-result.jpg",
+  "links": [
+    "Skill test list (official PDF): https://aphc.gov.in/docs/notification_1797679637_0.pdf",
+    "Sports quota list, Assistant / Examiner / Office Subordinate (official PDF): https://aphc.gov.in/docs/notification_1797679508_0.pdf",
+    "Section Officer and Librarian selected list (official PDF): https://aphc.gov.in/docs/notification_1797679683_0.pdf",
+    "All AP High Court recruitment notices: https://aphc.gov.in/recruitments.php"
+  ],
+  "facts": [
+    "Source: High Court of Andhra Pradesh, Notification No.1/2026-Estt dated 20.03.2026. Three lists and the final key were put on aphc.gov.in (Recruitments page) on 19 December 2026. The computer based exams (CBT) were held from 23 May 2026 to 25 May 2026.",
+    "List 1, skill test list: 'Provisional Selection List of Candidates for skill test' for Senior System Officer, Computer Operator, U.D. Stenographer, Stenographer, Typist, Copyist and Data Entry Operator. These candidates qualified in the CBT and now must write the skill test. It is NOT the final selection.",
+    "Skill test list numbers (counted from the official PDF annexures): Senior System Officer 194 candidates, Computer Operator 1,543, U.D. Stenographer 247, Stenographer 223, Typist, Copyist and Data Entry Operator one combined list of 4,348.",
+    "The official PDF says: the date, time and venue of the skill test will be notified later on the official website of the High Court. The syllabus for Senior System Officer and Computer Operator skill tests will be notified in due course. No skill test date is given yet.",
+    "How to check: open aphc.gov.in, Recruitments page, the 19/12/2026 Establishment Section entry 'Provisional Selection List of Candidates for skill test', open the PDF, find your post's annexure and search your hall ticket number (the list shows Sl. No, hall ticket number and name).",
+    "List 2, Assistant, Examiner and Office Subordinate: a 'list of meritorious sports persons called for Form-1, Form-2, Form-3, Form-4 certificates'. 725 candidates for Assistant and Examiner and 53 for Office Subordinate who qualified in the CBT must send attested copies of educational and technical qualifications, caste, EWS and sports certificates, and Form-1 to Form-4 (G.O.Ms.No.74 of 09.09.2012) with the application form, on or before 31.12.2026, to the Registrar (Administration), High Court of Andhra Pradesh, Amaravati-522239. This is ONLY for the sports quota (meritorious sportspersons). It is NOT the final selection list.",
+    "The final selection list for Assistant, Examiner and Office Subordinate is not out yet, and the High Court has not given a date for it. Keep checking aphc.gov.in.",
+    "List 3, the only final list so far: provisionally selected candidates for Section Officer (5), Assistant Librarian (1) and Librarian Grade-II (1). They must report to the Registrar (Administration), High Court of Andhra Pradesh, Amaravati on or before 31.12.2026 with original certificates and a Physical Fitness Certificate from a Civil Surgeon.",
+    "Also released on 19 December 2026: master question papers with the final key for the CBT of 23 to 25 May 2026. The High Court accepted objections for 8 questions: for most of them marks are given to all candidates.",
+    "Viewer doubts this Short answers: Is the Assistant / Examiner list final? No, it is only the sports quota certificate list. When is the Assistant / Examiner final result? No official date yet. Is the skill test list out? Yes, on 19 December 2026."
+  ],
+  "parts": [
+    {
+      "focus": "Clear the confusion about the 3 AP High Court lists of 19 December 2026, as steps a candidate follows: (1) the skill test list is out for Senior System Officer, Computer Operator, U.D. Stenographer, Stenographer, Typist, Copyist and Data Entry Operator, check your hall ticket number in the PDF; (2) it is a skill test list, not the final job list; (3) skill test date, time and venue will be announced later on aphc.gov.in, no date yet; (4) the Assistant, Examiner and Office Subordinate list is only for sports quota certificates (send by 31 December 2026), not the final result; (5) the Assistant / Examiner final result has no official date yet, keep checking aphc.gov.in. Hook: 'Did you know?' with 'Skill test list is out'.",
+      "until": "2027-01-31"
+    }
+  ]
+}
