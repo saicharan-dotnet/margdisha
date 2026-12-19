@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "jobs": [
+  {
+   "id": "lv-paytm-e3c540e6-83f6-442e-a8ad-4943d0e49aba",
+   "title": "Intern - Business Growth(Broking) - Paytm Money",
+   "company": "Paytm",
+   "location": "Mumbai, Maharashtra, Bangalore, Karnataka",
+   "url": "https://jobs.lever.co/paytm/e3c540e6-83f6-442e-a8ad-4943d0e49aba",
+   "intern": true,
+   "firstSeen": "2026-12-19",
+   "expires": "2027-01-02",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "gh-rubrik-8166537",
+   "title": "Software Engineer (CPD) - Winter Intern",
+   "company": "Rubrik",
+   "location": "Bangalore",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+   "intern": true,
+   "firstSeen": "2026-12-19",
+   "expires": "2027-01-02",
+   "source": "Rubrik careers"
+  },
   {
    "id": "lv-cred-7fb37860-3138-4ea7-9a16-06ab8aabd498",
    "title": "influencer marketing",
@@ -143,17 +165,6 @@
    "firstSeen": "2026-12-10",
    "expires": "2026-12-24",
    "source": "Stripe careers"
-  },
-  {
-   "id": "gh-chargepoint-8969193002",
-   "title": "Associate Technical Support Engineer",
-   "company": "ChargePoint",
-   "location": "IN-Karnataka-Bangalore",
-   "url": "https://www.chargepoint.com/about/opportunities/job/?gh_jid=8969193002",
-   "intern": false,
-   "firstSeen": "2026-12-09",
-   "expires": "2026-12-23",
-   "source": "ChargePoint careers"
   },
   {
    "id": "lv-paytm-c8082bf7-3201-492a-ac9e-dee0d1af7ed7",
