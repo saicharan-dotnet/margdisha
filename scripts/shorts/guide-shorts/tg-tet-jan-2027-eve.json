@@ -1,0 +1,41 @@
+{
+  "id": "tg-tet-jan-2027-eve",
+  "name": "TG TET January 2027 (exam tomorrow)",
+  "topic": "TG TET",
+  "guide": "job/tg-tet",
+  "official": "https://tgtet.aptonline.in/",
+  "exam": "2027-01-03",
+  "until": "2027-01-02",
+  "kind": "howto",
+  "mode": "cbt",
+  "links": [
+    "Official TG TET website (hall ticket, exam schedule, information bulletin): https://tgtet.aptonline.in/",
+    "TG TET guide on MargDisha (free): https://margdisha.com/job/tg-tet"
+  ],
+  "facts": [
+    "Source: TGTET-January-2027 Information Bulletin and TGTET-JAN-2027 Schedule of Examination, Department of School Education, Telangana (TGTET Cell, SCERT), on tgtet.aptonline.in.",
+    "TG TET January 2027 is a Computer Based Test (CBT) from 3 to 7 January 2027, 2 shifts a day: Shift 1 from 9:00 AM to 11:30 AM, Shift 2 from 2:00 PM to 4:30 PM. Your own date, shift and centre are on your hall ticket.",
+    "Hall tickets: download from tgtet.aptonline.in. Check your photo, signature and details on it.",
+    "A candidate who does not have the Hall Ticket issued by the TGTET Office is not allowed into the exam under any circumstances. Show the hall ticket whenever asked.",
+    "Follow the instructions printed on the hall ticket.",
+    "No candidate is allowed into the exam hall after the exam starts, under any circumstances. The test starts exactly at the time on the hall ticket.",
+    "Banned in the exam hall: calculators, maths or log tables, pagers, cell phones, wrist watches, any other electronic gadget and personal belongings. Items carried must be kept outside the hall at your own risk. Having a banned item cancels your candidature and you can be debarred.",
+    "Tea, coffee, cold drinks and snacks are not allowed in the exam room. Smoking is banned.",
+    "Keep perfect silence; talking, signs or disturbance count as misbehaviour. Unfair means or impersonation cancels the candidature (TGTET is covered by Act No. 25 of 1997 on malpractice).",
+    "Sign the Attendance Sheet at the right place.",
+    "Blank white papers are given for rough work; hand the rough sheets to the invigilator after the exam.",
+    "Do not leave your seat or the room until the full 2 hours 30 minutes are over, unless the invigilator allows it.",
+    "On screen: the timer is at the top right; click an option, then Save & Next to save. An answer that is Marked for Review is still counted.",
+    "150 questions, 150 marks, 1 mark each, 2 hours 30 minutes. No negative marking, so do not leave any question blank.",
+    "Pass marks: General and EWS 60% and above, BC 50%, SC, ST and differently abled 40%."
+  ],
+  "parts": [
+    {
+      "eve": true,
+      "focus": "All the best for tomorrow, then the exam-day precautions in order: carry the hall ticket (no hall ticket, no entry), reach early because no one enters after the exam starts, leave the phone, watch and gadgets outside (a banned item cancels the candidature), on the screen use Save & Next and answer every question because there is no negative marking, hand back the rough sheets and sign the attendance sheet",
+      "from": "2027-01-02",
+      "until": "2027-01-02",
+      "related": "Pick the newest TG TET Short."
+    }
+  ]
+}

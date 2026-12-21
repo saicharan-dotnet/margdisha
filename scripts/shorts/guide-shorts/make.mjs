@@ -15,7 +15,7 @@ const facts = plan.facts.join('\n');
 const guide = `https://margdisha.com/${plan.guide}`;
 mkdirSync('guide-out', { recursive: true });
 const made = [];
-// A part is a string, or {focus, from, until}: "from" holds it back until that day (e.g. marks Shorts the day after the
+// A part is a string, or {focus, from, until, eve, related}: "from" holds it back until that day (e.g. marks Shorts the day after the
 // exam, when students search for them); "until" stops it after that day. Parts asked for by number (PARTS) ignore "from".
 for (const [k, p] of plan.parts.entries()) {
   const part = typeof p === 'string' ? p : p.focus;
@@ -25,9 +25,11 @@ for (const [k, p] of plan.parts.entries()) {
   const id = `guide-${plan.id}-${k + 1}`;
   console.log(`- ${id}: ${part}`);
   try {
-    const res = await prepare({ id, dir: `guide-work/${id}`, kind: plan.kind || 'notice', mode: plan.mode, today, facts, focus: part, topic: plan.topic,
+    // exam-eve part ({eve: true}): the "All the best + precautions" Short made the day before plan.exam (first exam day)
+    const eve = p.eve ? new Date(`${plan.exam}T12:00:00+05:30`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }) : undefined;
+    const res = await prepare({ id, dir: `guide-work/${id}`, kind: p.eve ? 'howto' : plan.kind || 'notice', mode: plan.mode, eve, today, facts, focus: part, topic: plan.topic,
       fallbackBg: plan.fallbackBg || 'scripts/shorts/bg/bg-police.jpg',
-      txt: (lang, g) => uploadText({ lang, g, related: `Pick your newest ${plan.name} Short.`,
+      txt: (lang, g) => uploadText({ lang, g, related: p.related || `Pick your newest ${plan.name} Short.`,
         lines: plan.links ? [...plan.links, 'More free updates: https://margdisha.com']
           : [`Score calculator, exam-day checklist and full guide (free): ${guide}`, `Official website: ${plan.official}`, 'More free updates: https://margdisha.com'] }) });
     if (res) made.push({ dir: `guide-work/${id}`, out: id, outDir: 'guide-final' });
