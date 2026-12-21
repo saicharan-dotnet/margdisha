@@ -17,9 +17,24 @@ export function ExamTools({ t }: { t: ExamTool }) {
           <span>{t.exam} · {t.when}</span>
         </div>
       )}
+      {t.key && !before && <OfficialKey k={t.key} />}
       <ScoreCalc t={t} />
       {(days === null || before) && <Checklist t={t} />}
       <p className="small muted">Numbers from the <a href={t.source.url} target="_blank" rel="noreferrer">{t.source.label}</a>. Your official score comes only from the board.</p>
+    </div>
+  );
+}
+
+function OfficialKey({ k }: { k: NonNullable<ExamTool['key']> }) {
+  return (
+    <div className="exam-card">
+      <h2>Official question paper and key</h2>
+      {k.files.length > 0 ? (
+        <ul>{k.files.map((f) => <li key={f.url}><a href={f.url} target="_blank" rel="noreferrer">{f.label}</a></li>)}</ul>
+      ) : (
+        <p><b>Not released yet.</b></p>
+      )}
+      <p className="small muted">{k.note} Use only the board's own key: keys on coaching websites are unofficial and can be wrong.</p>
     </div>
   );
 }

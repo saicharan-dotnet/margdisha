@@ -17,6 +17,9 @@ export interface ExamTool {
   pass: { group: string; marks: number }[];
   checklist: string[];
   source: { label: string; url: string };
+  /** After the exam: the board's own question paper and preliminary key, and how to object. No files yet = the
+   *  card says the board has not released them (only official links, never coaching-site keys). */
+  key?: { note: string; files: { label: string; url: string }[] };
 }
 
 export const EXAM_TOOLS: ExamTool[] = [
@@ -44,6 +47,11 @@ export const EXAM_TOOLS: ExamTool[] = [
       'Leave home early: entry from 9 AM, no entry after 10 AM',
     ],
     source: { label: 'TGPRB notification (29 Jul 2026) and press note (10 Dec 2026)', url: 'https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2010-12-2026.pdf' },
+    // tgprb.in read 2026-12-21: only the SI prelims key is up (SI exam 29 Nov, key 9 Dec). Add the PC files here when they appear.
+    key: {
+      note: 'TGPRB has not released the official question paper and preliminary key yet. For the SI prelims the key came 10 days after the exam, so expect it around the end of December. The link will appear here the day it is out.',
+      files: [],
+    },
   },
 ];
 
