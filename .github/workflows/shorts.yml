@@ -56,7 +56,7 @@ jobs:
           if git fetch -q origin shorts-state 2>/dev/null; then git show origin/shorts-state:processed.json > state/processed.json || true; fi
       - name: Pick notices, write scripts, record voices
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-noto-core > /dev/null
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-noto-core > /dev/null
           node scripts/shorts/make.mjs
         env:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}

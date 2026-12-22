@@ -20,6 +20,9 @@ on:
       route:
         description: 'Page it opens, such as job/tg-police (blank = home)'
         default: ''
+      token:
+        description: 'Send to one phone only: its code from the app (Settings > Alert check). Blank = the topic'
+        default: ''
 
 jobs:
   push:
@@ -52,4 +55,5 @@ jobs:
           BODY: ${{ inputs.body }}
           TOPIC: ${{ inputs.topic }}
           ROUTE: ${{ inputs.route }}
+          TOKEN: ${{ inputs.token }}
         run: node scripts/app/push.mjs custom

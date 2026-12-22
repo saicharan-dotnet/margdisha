@@ -22,9 +22,22 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     curve: Curves.easeOutCubic,
   );
 
+  bool _busy = false;
+
+  /// Always goes on to Home. Turning on alerts asks the phone's permission and subscribes to the
+  /// chosen topics; that can be slow or fail (no internet, Play services busy), so it never holds
+  /// up the welcome screen: a few seconds at most, then the rest carries on in the background.
   Future<void> _finish({required bool alerts}) async {
+    if (_busy) return;
+    setState(() => _busy = true);
     final store = StoreScope.of(context);
-    if (alerts) await Push.enable(store.topics);
+    if (alerts) {
+      try {
+        await Push.enable(store.topics).timeout(const Duration(seconds: 8));
+      } catch (e) {
+        debugPrint('Alerts not fully turned on yet: $e');
+      }
+    }
     await store.markAlertsAsked();
     await store.finishOnboarding();
   }
@@ -259,8 +272,14 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             ),
             const Spacer(),
             FilledButton.icon(
-              onPressed: () => _finish(alerts: true),
-              icon: const Icon(Icons.notifications_active_outlined),
+              onPressed: _busy ? null : () => _finish(alerts: true),
+              icon: _busy
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.notifications_active_outlined),
               label: Text(
                 Push.ready
                     ? t(context, 'turnOnAlerts')
@@ -270,7 +289,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             const SizedBox(height: 4),
             Center(
               child: TextButton(
-                onPressed: () => _finish(alerts: false),
+                onPressed: _busy ? null : () => _finish(alerts: false),
                 child: Text(t(context, 'later')),
               ),
             ),

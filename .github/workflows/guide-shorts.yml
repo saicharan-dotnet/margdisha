@@ -1,0 +1,146 @@
+name: Exam guide Shorts
+
+# English + Telugu lively Shorts from a plan in scripts/shorts/guide-shorts/<plan>.json (official facts and one part per
+# Short: exam day rules, marks and negative marking, what happens next). One release with all of them, which emails you.
+# Nothing is uploaded to YouTube.
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Plan file name in scripts/shorts/guide-shorts (without .json)'
+        required: true
+        default: 'tg-police-exam-2026'
+      parts:
+        description: 'Only these parts, e.g. 1,3 (blank = all that are due)'
+        required: false
+      test:
+        description: 'Sample only: put the videos on the uploads branch (guide-test/), no release'
+        type: boolean
+        default: false
+      publish_sample:
+        description: 'Publish the last sample (uploads branch guide-test/) as the release, exactly as reviewed (nothing is remade)'
+        type: boolean
+        default: false
+  # Parts with a "from" day (e.g. marks Shorts the day after the exam) are made on that morning.
+  schedule:
+    - cron: '45 1 * * *'   # 07:15 IST
+  push:
+    branches: [main]
+    paths: ['scripts/shorts/guide-shorts/*.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guide-shorts
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    env:
+      VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Choose plans
+        id: pick
+        run: |
+          if [ "${{ github.event.inputs.publish_sample }}" = "true" ]; then echo "plans=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -n "${{ github.event.inputs.plan }}" ]; then plans="${{ github.event.inputs.plan }}"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            plans=$(node -e '
+              const fs=require("fs"),d="scripts/shorts/guide-shorts/",today=new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
+              console.log(fs.readdirSync(d).filter(f=>f.endsWith(".json")).filter(f=>JSON.parse(fs.readFileSync(d+f)).parts.some(p=>p.from===today)).map(f=>f.slice(0,-5)).join(" "))')
+          else plans=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'scripts/shorts/guide-shorts/*.json' | xargs -r -n1 basename | sed 's/\.json$//' | paste -sd' ' -); fi
+          # Sundays: the weekly "Jobs Telugu students are missing" Short (scripts/shorts/guide-shorts/missing-jobs.mjs)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Kolkata date +%u)" = "7" ]; then plans="$plans missing-jobs"; fi
+          if [[ " $plans " == *" missing-jobs "* ]]; then MIN=${{ github.event_name == 'schedule' && '2' || '1' }} node scripts/shorts/guide-shorts/missing-jobs.mjs; [ -f scripts/shorts/guide-shorts/missing-jobs.json ] || plans=$(echo " $plans " | sed 's/ missing-jobs / /' | xargs); fi
+          echo "Plans: ${plans:-none (only new plan files make Shorts on push)}"
+          echo "plans=$plans" >> "$GITHUB_OUTPUT"
+      - name: Write scripts and record voices
+        if: steps.pick.outputs.plans != ''
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          PARTS: ${{ github.event.inputs.parts }}
+          SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: |
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
+          mkdir -p guide-all
+          for p in ${{ steps.pick.outputs.plans }}; do
+            PLAN="$p" node scripts/shorts/guide-shorts/make.mjs && [ -f guide-out/made.json ] && mv guide-out/made.json "guide-all/$p.json"
+          done
+      - name: Robot key for the private videos repo (GitHub App, so you get the release emails)
+        id: app
+        if: env.HAS_APP == 'true' && steps.pick.outputs.plans != ''
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
+      - name: Render and publish
+        if: steps.pick.outputs.plans != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          ls guide-all/*.json >/dev/null 2>&1 || { echo "Nothing to render."; exit 0; }
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+          for m in guide-all/*.json; do
+            plan=$(basename "$m" .json)
+            [ "$(cat "$m")" = "[]" ] && continue
+            NODE_PATH=$(npm root -g) node scripts/shorts/lively/render-jobs.cjs "$m"
+            files=(); for out in $(jq -r '.[].out' "$m"); do
+              for f in "guide-final/$out".mp4 "guide-final/$out"-thumb.jpg "guide-final/$out".txt "guide-final/$out"-te.mp4 "guide-final/$out"-te-thumb.jpg "guide-final/$out"-te.txt; do [ -f "$f" ] && files+=("$f"); done
+            done
+            [ ${#files[@]} -eq 0 ] && continue
+            if [ "${{ github.event.inputs.test }}" = "true" ]; then mkdir -p test-out && cp "${files[@]}" test-out/; continue; fi
+            name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json")
+            {
+              echo "Exam guide Shorts on **$name**, in English and Telugu (-te). Set each -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
+              for f in "${files[@]}"; do case "$f" in *.txt) echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```';; esac; done
+            } > guide-notes.md
+            tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
+            gh release create --repo "$VIDEO_REPO" "$tag" "${files[@]}" --title "📘 Exam guide Shorts: $name" --notes-file guide-notes.md || echo "release failed: $tag"
+            echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Keep sample videos on the uploads branch (guide-test/)
+        if: github.event.inputs.test == 'true'
+        run: |
+          [ -d test-out ] || exit 0
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          rm -rf up/guide-test && mkdir -p up/guide-test && cp test-out/* up/guide-test/ && cd up
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Exam guide Short sample from run ${{ github.run_id }}" && git push -q origin HEAD:uploads
+      - name: Robot key for publishing the reviewed sample
+        id: app2
+        if: github.event.inputs.publish_sample == 'true' && env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
+      - name: Publish the reviewed sample
+        if: github.event.inputs.publish_sample == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app2.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          files=(up/guide-test/*); [ -e "${files[0]}" ] || { echo "No sample on the uploads branch."; exit 1; }
+          plan="${{ github.event.inputs.plan }}"; [ "$plan" = "missing-jobs" ] && node scripts/shorts/guide-shorts/missing-jobs.mjs
+          name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json" 2>/dev/null || echo "$plan")
+          {
+            echo "Exam guide Short on **$name** (the sample you approved), in English and Telugu (-te). Set each -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
+            for f in up/guide-test/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done
+          } > guide-notes.md
+          tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
+          gh release create --repo "$VIDEO_REPO" "$tag" up/guide-test/* --title "📘 Exam guide Short: $name" --notes-file guide-notes.md
+          echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,46 @@
+{
+  "id": "tg-police-exam-2026",
+  "name": "TG Police Constable prelims 2026",
+  "topic": "TG POLICE",
+  "guide": "job/tg-police",
+  "official": "https://www.tgprb.in/",
+  "until": "2026-12-20",
+  "kind": "howto",
+  "facts": [
+    "Source: TGPRB notification for SCT Police Constable (Civil) and equivalent posts dated 29 July 2026, and TGPRB press note dated 10 December 2026.",
+    "7,112 constable-level posts in Telangana: Civil 3,697, AR 1,052, SAR CPL 24, Special Protection Force 1,380, Fire Fighter 751, Warder male 196, Warder female 12.",
+    "Preliminary written test: Sunday 20 December 2026, 10 AM to 1 PM, about 920 centres, about 3.89 lakh candidates.",
+    "Hall tickets: download on tgprb.in until 19 December 2026 midnight.",
+    "Paper: 200 objective questions, 200 marks, 1 mark each, 3 hours, OMR sheet. Subjects: English, Arithmetic, General Science, History, Geography, Polity, Economy, current events, Reasoning, Telangana topics. Questions in English, Telugu and Urdu.",
+    "Negative marking: each wrong answer loses 0.2 marks (20% of the mark). A blank answer loses nothing. Score = right answers minus 0.2 times wrong answers. Example: 110 right and 40 wrong = 110 - 8 = 102 marks.",
+    "Qualifying marks: OC and EWS 60 out of 200 (30%), BC 50 (25%), SC, ST, ex-servicemen and Home Guards 40 (20%). Prelims marks are not added to the final merit; they only decide who goes on.",
+    "Hall ticket rules: print on A4 paper; paste the same passport photo you uploaded at the bottom left of page 1 with gum, no pins or staples; without the photo you are not allowed in.",
+    "Bring only the hall ticket and a black or blue ballpoint pen. Phones, any watch, wallets, notes and gadgets are banned; there is no cloak room.",
+    "Entry starts one hour before the exam (9 AM). Even one minute late, you are not allowed in. Visit the centre one day before.",
+    "Biometrics at the centre: photo, fingerprints, signature and Aadhaar face check, so no mehendi or tattoos on the fingers.",
+    "OMR sheet: only black or blue ballpoint pen; writing any extra marks, symbols or religious marks is malpractice. Hand the OMR sheet to the invigilator before leaving.",
+    "General OMR rule (how OMR scanners read answers): fill one circle completely and dark with the pen. A half-filled circle, a tick, a cross, only a dot, or two circles for one question are not counted as a correct answer.",
+    "After the prelims: TGPRB releases the key; everyone who crosses the qualifying marks goes to the physical tests.",
+    "Physical tests: height at least 167.6 cm for men, 152.5 cm for women. Run: men 1,600 metres within 7 minutes 15 seconds, women 800 metres within 5 minutes 20 seconds. Long jump: men 4 metres, women 2.5 metres. Shot put: men 6 metres (7.26 kg), women 4 metres (4 kg).",
+    "Final written exam: 3 hours, 200 marks for Civil, Fire Fighter and Warder (100 marks for AR, SAR CPL and SPF); qualifying marks 40% OC, 35% BC, 30% SC and ST.",
+    "Merit: Civil constables are ranked on the final exam marks alone; AR and SPF add run marks. 95% of each police district's Civil and AR posts go to local candidates of that district. Women get 33 percent of Civil posts. If marks are equal, the older candidate is placed higher.",
+    "Free score calculator and exam-day checklist: margdisha.com/job/tg-police"
+  ],
+  "parts": [
+    {
+      "focus": "The exam day process for first-time writers, in order: hall ticket printed with the photo pasted, reach early (entry from 9 AM, no entry even 1 minute late) with only the hall ticket and a black or blue ballpoint pen and clean fingers for biometrics, how to fill the OMR sheet with the pen, which OMR marks are counted and not counted, hand the OMR sheet back before leaving",
+      "until": "2026-12-20"
+    },
+    {
+      "focus": "How to calculate your prelims marks step by step: 1 mark for right, minus 0.2 for wrong, 0 for blank, the example 110 right and 40 wrong = 102, then compare with 60 / 50 / 40 for OC / BC / SC-ST",
+      "from": "2026-12-21",
+      "until": "2027-01-31"
+    },
+    {
+      "focus": "What happens after the prelims, step by step: key released, qualify by category marks, physical tests (height, 1,600 m run in 7:15 for men, 800 m in 5:20 for women, long jump, shot put), final written exam, merit list and district-wise posts",
+      "from": "2026-12-21",
+      "until": "2027-01-31"
+    }
+  ],
+  "mode": "omr"
+}

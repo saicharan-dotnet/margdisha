@@ -4,7 +4,8 @@
 var NOTICE_SOURCES = [
   // Government jobs
   // ssc.gov.in builds its page with scripts; this is the feed behind its Notice Board.
-  { id: "ssc", json: { url: "https://ssc.gov.in/api/general-website/portal/records?page=1&limit=25&contentType=notice-boards&key=createdAt&order=DESC&isPaginationRequired=true&isAttachment=true&language=english&attributes=id,headline,examId,contentType,redirectUrl,language,createdAt", items: "data", title: "headline", link: ["redirectUrl"], linkTemplate: "https://ssc.gov.in/api/attachment/{attachments.0.path}" }, name: "Staff Selection Commission", url: "https://ssc.gov.in/", area: "job", sector: "SSC" },
+  // ssc.gov.in times out from GitHub since 18-19 Dec 2026 (connect timeout), so it is read from the Mumbai function.
+  { id: "ssc", india: true, json: { url: "https://ssc.gov.in/api/general-website/portal/records?page=1&limit=25&contentType=notice-boards&key=createdAt&order=DESC&isPaginationRequired=true&isAttachment=true&language=english&attributes=id,headline,examId,contentType,redirectUrl,language,createdAt", items: "data", title: "headline", link: ["redirectUrl"], linkTemplate: "https://ssc.gov.in/api/attachment/{attachments.0.path}" }, name: "Staff Selection Commission", url: "https://ssc.gov.in/", area: "job", sector: "SSC" },
   { id: "upsc", india: true, name: "UPSC", url: "https://upsc.gov.in/whats-new", area: "job", sector: "UPSC" },
   // All RRBs now share one website; the old regional sites (rrbsecunderabad.gov.in, rrbcdg.gov.in ...) fail or block us.
   // Its menu lists every CEN's notices (notification, exam schedule, admit cards, results ...). CEN names: from the notice PDFs.
@@ -18,8 +19,9 @@ var NOTICE_SOURCES = [
     cenMenu: { minYear: 2026, names: { "08/2026": "Station Master" } }
   },
   { id: "ibps", india: true, name: "IBPS", url: "https://www.ibps.in/", area: "job", sector: "Banking", keywords: ["crp"] },
-  { id: "sbi", india: true, name: "State Bank of India", url: "https://sbi.co.in/web/careers/current-openings", area: "job", sector: "Banking" },
-  { id: "rbi", name: "Reserve Bank of India", url: "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx", area: "job", sector: "Banking" },
+  { id: "sbi", india: true, name: "State Bank of India", url: "https://sbi.bank.in/web/careers/current-openings", area: "job", sector: "Banking" },
+  // GitHub's servers get a bot check page from RBI (F5); read it via the Mumbai function.
+  { id: "rbi", india: true, name: "Reserve Bank of India", url: "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx", area: "job", sector: "Banking", linkMust: ["bs_viewcontent"] },
   // Telangana and Andhra Pradesh recruitment boards (the user's main focus). All refuse servers outside India.
   // TG Medical & Health Services RB builds its page from this feed; each notice's PDF opens at /api/view/notif/<id> (checked 2026-11-23).
   // linkMust hides the first links saved without /api/, which did not open.
@@ -33,7 +35,8 @@ var NOTICE_SOURCES = [
   // AP High Court's Recruitment Cell list: Civil Judge, District Judge and district court staff notices.
   { id: "aphc", india: true, name: "AP High Court", url: "https://aphc.gov.in/recruitments.php", area: "job", sector: "Andhra Pradesh", linkMust: ["/docs/notification_"], titleDrop: "^.*?\\d{2}/\\d{2}/\\d{4} Recruitment Cell\\.\\s*" },
   { id: "tgpsc", india: true, name: "Telangana PSC", url: "https://www.tgpsc.gov.in/", area: "job", sector: "State PSC", keywords: ["group"] },
-  { id: "appsc", india: true, name: "Andhra Pradesh PSC", url: "https://portal-psc.ap.gov.in/Default.aspx", area: "job", sector: "State PSC", keywords: ["group"] },
+  // APPSC: read from GitHub, not Mumbai: its site leaves out an intermediate certificate, which notices.yml adds (scripts/notices/aia.mjs)
+  { id: "appsc", name: "Andhra Pradesh PSC", url: "https://portal-psc.ap.gov.in/Default.aspx", area: "job", sector: "State PSC", keywords: ["group"] },
   { id: "army", india: true, name: "Indian Army", url: "https://joinindianarmy.nic.in/", area: "job", sector: "Defence", keywords: ["agniveer", "entry"] },
   // Public sector companies (PSUs): recruitment and apprentice notices
   { id: "ongc", india: true, name: "ONGC", url: "https://ongcindia.com/web/eng/career/recruitment-notice", area: "job", sector: "PSU", keywords: ["apprentice", "advertisement", "engagement"], linkMust: ["/documents/"], everyHours: 3 },
@@ -47,8 +50,31 @@ var NOTICE_SOURCES = [
   { id: "sail", india: true, name: "SAIL", url: "https://sailcareers.com/", area: "job", sector: "PSU", keywords: ["advertisement", "apprentice"], linkMust: ["sailcareers.com"], everyHours: 3 },
   { id: "nhpc", india: true, name: "NHPC", url: "https://www.nhpcindia.com/welcome/job", area: "job", sector: "PSU", keywords: ["advertisement", "apprentice"], linkMust: [".pdf"], everyHours: 3 },
   { id: "indiapost", name: "India Post GDS", url: "https://indiapostgdsonline.gov.in/", area: "job", sector: "Departments", keywords: ["gds", "schedule"] },
+  // More sources (user asked 2026-12-09 "can you add more websites?"). Tested 41 sites; these read clean.
+  // Tried and left out (menus only, script-built pages, or blocked even from Mumbai): TG/AP power companies,
+  // SCCL, AP MSRB, TG/AP TET, ECIL, NMDC, BEL, HAL, IOCL, GAIL, AAI, DRDO, BSF, CRPF, ITBP, NABARD, EPFO, FCI.
+  { id: "bdl", name: "Bharat Dynamics (Hyderabad)", url: "https://bdl-india.in/recruitments", area: "job", sector: "PSU", linkMust: ["/sites/default/files/"], everyHours: 3 },
+  { id: "midhani", name: "MIDHANI (Hyderabad)", url: "https://midhani-india.in/department_hrd/career-", area: "job", sector: "PSU", linkMust: ["advt", "select", "recruit", "notification", "result", "apprentic"], everyHours: 3 },
+  { id: "nfc", name: "Nuclear Fuel Complex (Hyderabad)", url: "https://www.nfc.gov.in/recruitment.html", area: "job", sector: "PSU", linkMust: ["/recruitment-advt/"], everyHours: 3 },
+  { id: "isro", name: "ISRO", url: "https://www.isro.gov.in/Careers.html", area: "job", sector: "Departments", everyHours: 3 },
+  { id: "navy", india: true, name: "Indian Navy", url: "https://www.joinindiannavy.gov.in/", area: "job", sector: "Defence", keywords: ["agniveer", "entry", "ssr", "mr"], linkMust: ["/en/event/"] },
+  // CISF (cisfrectt.cisf.gov.in) is off: its file_open.php links change on every visit, so the same notices
+  // were saved again every 30 minutes (2026-12-10). Turn it back on only with links that stay the same.
+  { id: "lic", name: "LIC", url: "https://licindia.in/careers", area: "job", sector: "Insurance", keywords: ["aao", "ado", "assistant"], everyHours: 3 },
+  { id: "esic", india: true, name: "ESIC", url: "https://www.esic.gov.in/recruitments", area: "job", sector: "Departments", linkMust: ["/recruitmentfile/"], everyHours: 3 },
   // Entrance exams
   { id: "nta", name: "National Testing Agency", url: "https://nta.ac.in/", area: "exam" },
+  // jeemain.nta.nic.in and neet.nta.nic.in refuse both GitHub and Mumbai (403, 2026-12-11); NTA news comes from nta.ac.in above.
+  // Telangana and Andhra Pradesh entrance councils (EAPCET, ECET, ICET, PGECET, LAWCET, EdCET) and school boards.
+  { id: "tgche", name: "TG Council of Higher Education (TG CETs)", url: "https://tgche.ac.in/", area: "exam", sector: "Telangana", keywords: ["cet", "eapcet", "schedule"], linkMust: ["/wp-content/uploads/"] },
+  { id: "apsche", india: true, name: "AP Council of Higher Education (AP CETs)", url: "https://apsche.ap.gov.in/circ.php", area: "exam", sector: "Andhra Pradesh", keywords: ["cet", "eapcet", "schedule"] },
+  // bse.telangana.gov.in resets connections from GitHub and Mumbai (2026-12-11); AP Inter (bie.ap.gov.in) lists no notice links.
+  { id: "bse-ap", india: true, name: "BSE Andhra Pradesh (10th class exams)", url: "https://bse.ap.gov.in/Notifications.aspx", area: "exam", sector: "Andhra Pradesh", keywords: ["ssc", "time table", "hall ticket"] },
+  { id: "tgbie", india: true, name: "TG Board of Intermediate Education", url: "https://tgbie.cgg.gov.in/", area: "exam", sector: "Telangana", keywords: ["ipe", "time table", "hall ticket"] },
+  // Other states' engineering entrance boards. Left out: Kerala CEE (cee.kerala.gov.in lists portals, not notices).
+  { id: "kea", india: true, name: "Karnataka Examinations Authority (KCET)", url: "https://cetonline.karnataka.gov.in/kea/", area: "exam", sector: "Karnataka", keywords: ["cet", "ugcet"], everyHours: 3 },
+  { id: "mhtcet", name: "Maharashtra State CET Cell (MHT CET)", url: "https://cetcell.mahacet.org/notices/", area: "exam", sector: "Maharashtra", keywords: ["cet"], linkMust: ["/wp-content/uploads/"], everyHours: 3 },
+  { id: "wbjeeb", name: "WB Joint Entrance Examinations Board (WBJEE)", url: "https://wbjeeb.nic.in/wbjee/", area: "exam", sector: "West Bengal", keywords: ["wbjee"], everyHours: 3 },
   // School admissions
   { id: "navodaya", india: true, json: { url: "https://navodaya.gov.in/api/public/media?page=1&limit=30", items: "data.items", title: "title_english", link: ["external_url", "download_url"], prefix: "media_type_name" }, name: "Navodaya Vidyalaya Samiti", url: "https://navodaya.gov.in/", area: "school", sector: "Navodaya", keywords: ["jnvst", "lateral"] },
   { id: "aissee", india: true, name: "AISSEE (Sainik Schools)", url: "https://exams.nta.nic.in/sainik-school-society/", area: "school", sector: "Sainik", keywords: ["aissee", "sainik"] },
@@ -56,7 +82,18 @@ var NOTICE_SOURCES = [
   { id: "kvs", name: "Kendriya Vidyalaya Sangathan", url: "https://kvs.gov.in/en/", area: "school", sector: "Kendriya Vidyalaya", keywords: ["balvatika", "class i"], everyHours: 3 },
   { id: "rms", name: "Rashtriya Military Schools", url: "https://www.rashtriyamilitaryschools.edu.in/", area: "school", sector: "Military School", keywords: ["cet"], everyHours: 3 },
   { id: "nests", name: "NESTS (Eklavya schools)", url: "https://nests.tribal.gov.in/", area: "school", sector: "EMRS", keywords: ["emrs", "eklavya"], everyHours: 3 },
+  // TG Gurukul societies (user asked 2026-12-09). Their own sites post admission brochures and notices as /uploads/ PDFs;
+  // recruitment goes through TREI-RB and 5th class admissions through TGCET (both above/below).
+  // GitHub's servers time out on tgswreis since ~16 Dec 2026 (found by the source health check); read it from India.
+  { id: "tgswreis", india: true, name: "TG Social Welfare Gurukul (TGSWREIS)", url: "https://tgswreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
+  { id: "tgtwreis", name: "TG Tribal Welfare Gurukul (TGTWREIS)", url: "https://tgtwreis.telangana.gov.in/", area: "school", sector: "Telangana", linkMust: ["/uploads/"] },
+  // mjptbcwreis.telangana.gov.in was full of gambling spam on 2026-12-09 (hacked), so the society's CGG site is read instead.
+  { id: "mjpbcwreis", india: true, name: "MJP BC Welfare Gurukul (MJPTBCWREIS)", url: "https://mjpabcwreis.cgg.gov.in/", area: "school", sector: "Telangana" },
+  { id: "tgrjc", india: true, name: "TG Residential Junior Colleges (TREIS, TGRJC CET)", url: "https://tgrjc.cgg.gov.in/", area: "school", sector: "Telangana" },
   { id: "tgcet", india: true, json: { url: "https://tgcet.cgg.gov.in/TGCETWEB/getNotifications", items: "data", title: "DESCRIPTION", prefix: "DEPT_SHORT_NAME", linkTemplate: "https://tgcet.cgg.gov.in/TGCETWEB/?notification={NOTIFICATION_ID}" }, name: "Telangana Gurukul (TGCET)", url: "https://tgcet.cgg.gov.in/", area: "school", sector: "State residential", keywords: ["tgcet", "gurukul"] },
+  // TG School Education / Samagra Shiksha (user sent a KGBV/URS teacher recruitment tip 2026-12-12). Posts KGBV, URS,
+  // TET/DSC and school notices under News & Updates; applications go through myapplication.in/TGSR.
+  { id: "tgschooledu", india: true, name: "TG School Education (KGBV, Samagra Shiksha)", url: "https://schooledu.telangana.gov.in/", area: "job", sector: "Telangana" },
   // Scholarships
   { id: "nsp", name: "National Scholarship Portal", url: "https://scholarships.gov.in/", area: "scholarship", sector: "School scholarship", keywords: ["scheme", "nmms"] }
 ];
@@ -176,7 +213,7 @@ function extractLinks(html, base) {
         const attrTitle = /title\s*=\s*"([^"]*)"/i.exec(attrs)?.[1];
         title = attrTitle && !GENERIC.test(attrTitle) ? text(attrTitle) : anchors.length === 1 ? blockText : title;
       }
-      title = title.replace(/\b(click here|download|view)\b/gi, "").replace(/\(\s*\d+(\.\d+)?\s*(kb|mb)\s*\)/gi, "").replace(/\s+/g, " ").replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g, "");
+      title = title.replace(/\b(click here|download|view)\b/gi, "").replace(/\(\s*\d+(\.\d+)?\s*(kb|mb)\s*\)/gi, "").replace(/\s+/g, " ").replace(/\s*\bread more\s*$/i, "").replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g, "");
       out.push({ title, url });
     }
   }
@@ -290,6 +327,25 @@ async function fetchPage(url, timeoutMs = 25e3, depth = 0, accept = "text/html,a
   }
 }
 var keyHeaders = (key) => key.startsWith("sb_") ? { apikey: key } : { apikey: key, Authorization: `Bearer ${key}` };
+var titleKey = (t) => t.toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0c00-\u0c7f]+/g, " ").trim();
+function dropSeenTitles(found, seen) {
+  const keys = new Set(seen);
+  return found.filter((f) => {
+    const k = titleKey(f.title);
+    if (!k || keys.has(k)) return false;
+    keys.add(k);
+    return true;
+  });
+}
+async function recentTitles(supabaseUrl, key, sourceId) {
+  const since = new Date(Date.now() - 60 * 864e5).toISOString();
+  const res = await fetch(
+    `${supabaseUrl}/rest/v1/official_notices?source_id=eq.${encodeURIComponent(sourceId)}&first_seen=gte.${since}&select=title&limit=2000`,
+    { headers: keyHeaders(key) }
+  );
+  if (!res.ok) throw new Error(`Supabase ${res.status}`);
+  return new Set((await res.json()).map((r) => titleKey(r.title ?? "")));
+}
 async function saveNotices(supabaseUrl, key, rows) {
   const res = await fetch(`${supabaseUrl}/rest/v1/official_notices?on_conflict=url&select=id`, {
     method: "POST",
@@ -329,7 +385,7 @@ async function collectSource(src, supabaseUrl, key, debug = false) {
       if (src.scriptLinks) found = await scriptNotices(html, src.url, src.scriptLinks);
     }
     if (src.titleDrop) {
-      const drop = new RegExp(src.titleDrop, "i");
+      const drop = new RegExp(src.titleDrop, "gi");
       found = found.map((f) => ({ ...f, title: f.title.replace(drop, "").trim() })).filter((f) => f.title.length >= 8);
     }
     if (debug && src.probe) {
@@ -358,7 +414,8 @@ async function collectSource(src, supabaseUrl, key, debug = false) {
         apis: await findApis(html, src.url)
       }
     };
-    const fresh = key && found.length ? await saveNotices(supabaseUrl, key, found.map((f) => ({ url: f.url, title: f.title, source_id: src.id, source_name: src.name, sector: src.sector ?? null, area: areaFor(src, f.title) }))) : 0;
+    const toSave = key && found.length ? dropSeenTitles(found, await recentTitles(supabaseUrl, key, src.id).catch(() => /* @__PURE__ */ new Set())) : [];
+    const fresh = toSave.length ? await saveNotices(supabaseUrl, key, toSave.map((f) => ({ url: f.url, title: f.title, source_id: src.id, source_name: src.name, sector: src.sector ?? null, area: areaFor(src, f.title) }))) : 0;
     return { id: src.id, ok: true, found: found.length, fresh, sample: found.slice(0, 5) };
   } catch (e) {
     return { id: src.id, ok: false, found: 0, fresh: 0, error: errorText(e) };

@@ -57,7 +57,7 @@ export function extractLinks(html: string, base: string): FoundNotice[] {
         const attrTitle = /title\s*=\s*"([^"]*)"/i.exec(attrs)?.[1];
         title = attrTitle && !GENERIC.test(attrTitle) ? text(attrTitle) : (anchors.length === 1 ? blockText : title);
       }
-      title = title.replace(/\b(click here|download|view)\b/gi, '').replace(/\(\s*\d+(\.\d+)?\s*(kb|mb)\s*\)/gi, '').replace(/\s+/g, ' ').replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g, '');
+      title = title.replace(/\b(click here|download|view)\b/gi, '').replace(/\(\s*\d+(\.\d+)?\s*(kb|mb)\s*\)/gi, '').replace(/\s+/g, ' ').replace(/\s*\bread more\s*$/i, '').replace(/^[\s\-–:|•]+|[\s\-–:|•]+$/g, '');
       out.push({ title, url });
     }
   }

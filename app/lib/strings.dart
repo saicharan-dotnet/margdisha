@@ -140,6 +140,13 @@ const _t = <String, Map<String, String>>{
     'te': 'అధికారిక వెబ్‌సైట్‌లో దరఖాస్తు చేయండి',
     'hi': 'आधिकारिक वेबसाइट पर आवेदन करें',
   },
+  'openAll': {'en': 'Open all', 'te': 'అన్నీ తెరవండి', 'hi': 'सभी खोलें'},
+  'closeAll': {'en': 'Close all', 'te': 'అన్నీ మూసివేయండి', 'hi': 'सभी बंद करें'},
+  'fullDetails': {
+    'en': 'Full details',
+    'te': 'పూర్తి వివరాలు',
+    'hi': 'पूरी जानकारी',
+  },
   'readGuide': {
     'en': 'Read the guide',
     'te': 'గైడ్ చదవండి',

@@ -8,6 +8,7 @@
 //      FAKE=1 for a local test without Google (simple hooks, silent voice).
 import { mkdirSync, writeFileSync, readFileSync, existsSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { pinnedComment } from '../shorts/lively/build.mjs';
 
 const VKEY = process.env.VERTEX_API_KEY, TTS = process.env.GOOGLE_TTS_API_KEY, GH = process.env.GH_TOKEN;
 const REPO = process.env.GITHUB_REPOSITORY || 'saicharan-dotnet/margdisha';
@@ -151,7 +152,7 @@ export async function makeTopic(job) {
       ...(guide ? [`Read the full guide: ${guide}`] : []), ...(job.url ? [`Official website: ${job.url}`] : []), 'More free updates: https://margdisha.com', '',
       'MargDisha is free and links you to the official websites. Rules change every year, so always read the latest official notification. We do not guarantee selection or admission.', '',
       'Subscribe for every new notification, explained free: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
-      'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', cut(c.pinned_comment, 120), '',
+      'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', pinnedComment(c.pinned_comment), '',
       'RELATED VIDEO (in the upload screen)', `Pick the long ${job.name} explainer video, so viewers can go from this Short to the full video.`, ''].join('\n'));
     clips.push({ name, work: W, title: script.title });
   }

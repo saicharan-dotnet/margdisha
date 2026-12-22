@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:margdisha/screens/notifications.dart';
 import 'package:margdisha/store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -45,5 +46,25 @@ void main() {
     });
     final store = AppStore(await SharedPreferences.getInstance());
     expect(store.unseenCount, 1);
+  });
+
+  test('today comes first, even a notice stored in UTC late last night', () {
+    final now = DateTime(2026, 12, 8, 8, 25); // 8:25 AM on the phone
+    final items = [
+      DateTime(2026, 12, 7, 22), // yesterday 10 PM
+      DateTime(2026, 12, 8), // a job alert posted today (date only)
+      DateTime(
+        2026,
+        12,
+        8,
+        1,
+        30,
+      ).toUtc(), // today 1:30 AM, kept in UTC (7 Dec)
+      DateTime(2026, 12, 8, 7), // today 7 AM
+      DateTime(2026, 12, 5), // earlier
+    ];
+    sortByDay(items, (d) => d, now);
+    expect(items.map((d) => dayGroup(d, now)).toList(), [0, 0, 0, 1, 2]);
+    expect(items.first, DateTime(2026, 12, 8, 7));
   });
 }

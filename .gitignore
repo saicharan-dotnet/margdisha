@@ -4,3 +4,4 @@ dist-single
 scripts/.gen-seed.mjs
 scripts/.collect-notices.mjs
 dist-ssr
+scripts/shorts/guide-shorts/missing-jobs.json

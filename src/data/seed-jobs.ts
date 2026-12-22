@@ -23,7 +23,7 @@ export const SEED_JOBS: Opportunity[] = [
     selection: 'Prelims → Mains → Local language test',
     criteria: { minLevel: 'ug', allowPursuing: true, minAge: 20, maxAge: 28, ageRelaxation: { OBC: 3, SC: 5, ST: 5 },
       manualChecks: ['Knowledge of the local language of the state applied for'] },
-    deadline: '2027-01-05', source: { url: 'https://sbi.co.in/web/careers', label: 'SBI careers' } }),
+    deadline: '2027-01-05', source: { url: 'https://sbi.bank.in/web/careers/current-openings', label: 'SBI careers' } }),
   g({ id: 'job-army-agniveer', sector: 'Defence', scope: 'Central', location: 'All India',
     title: 'Armed forces entry after Class 10 / 12 (sample entry)', provider: 'Indian Army',
     summary: 'Illustrative entry for soldier-level recruitment with physical and medical standards.',

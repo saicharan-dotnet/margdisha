@@ -58,8 +58,22 @@ const guideLink = (n) => {
 // medical rules, centre changes. Shorts are kept for bigger news that many students can act on.
 const minor = (n) => /corrigend|addend|errat|wait(ing)?[\s_-]*list|interaction|medical[\s_-]*exam|change[\s_-]*of[\s_-]*(exam[\s_-]*)?(centre|center|venue)|(centre|center|venue)[\s_-]*change|designation[\s_-]*of[\s_-]*senior/i.test(n.title);
 const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(n) || minor(n);
-const fresh = all.filter((n) => !stale(n) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
-  && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()));
+// The same notice under a new link (sites like CISF change links on every visit): one Short per title per source.
+// Older copies are looked up in any status, so a notice from a source's first (seeded) batch never comes back.
+const tkey = (n) => `t:${n.source_id}:${(n.title || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0c00-\u0c7f]+/g, ' ').trim()}`;
+const olderCopy = new Set();
+{
+  const rr = await fetch(`${SB}/rest/v1/official_notices?select=id,title,source_id,first_seen&order=first_seen.desc&limit=1500`,
+    { headers: { apikey: PUB, Authorization: `Bearer ${PUB}` } }).catch(() => null);
+  const rows = rr && rr.ok ? await rr.json() : [];
+  const first = new Map();
+  for (const x of rows) { const k = tkey(x); const f = first.get(k); if (!f || Date.parse(x.first_seen) < Date.parse(f.first_seen)) first.set(k, x); }
+  for (const n of all) { const f = first.get(tkey(n)); if (f && f.id !== n.id) olderCopy.add(n.id); }
+}
+const seenTitle = new Set();
+const fresh = all.filter((n) => !stale(n) && !olderCopy.has(n.id) && !done.has(tkey(n)) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
+  && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()))
+  .filter((n) => !seenTitle.has(tkey(n)) && seenTitle.add(tkey(n)));
 // One per area in turn, so a day's Shorts are not all from the same site.
 const byArea = {}; for (const n of fresh) (byArea[n.area] ??= []).push(n);
 const picks = []; const areas = Object.keys(byArea);
@@ -76,17 +90,17 @@ console.log(`${all.length} notices read, ${fresh.length} new and usable, making 
 const RULES = `You write scripts for 15-second vertical YouTube Shorts for MargDisha.com, a free Indian website that helps students and parents find school admissions, entrance exams, scholarships and government and private jobs, and links to official notices.
 Use ONLY the facts in the notice title and source below. Never invent dates, numbers of posts, fees, eligibility or deadlines. Never promise selection, admission or a job. Today is ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}. Expand common abbreviations only if certain (for example SSC = Staff Selection Commission). Keep it energetic, clear Indian English.
 Return JSON with:
-- usable: false if the notice is about something already over (an exam, interview, deadline or event whose date in the title is before today). Otherwise true ONLY if the notice is something a student, parent or job seeker can act on: an application or registration opening, recruitment, admission, admit card, exam date or schedule, result, answer key, merit list, counselling, cut-off or scholarship. false for news stories, events, speeches, visits, awards, tenders, RTI, court cases, internal circulars, user guides or manuals on how to fill a form, menu links or unclear text. Also false for small notices most viewers would skip: corrigenda and addenda, wait lists, small changes of venue, centre or timing, and results or lists for a single niche post with only a few vacancies or for a tiny group (for example senior advocate designation, law clerks, legal officers, departmental promotions)
+- usable: false if the notice is about something already over (an exam, interview, deadline or event whose date in the title is before today). Otherwise true ONLY if the notice is something a student, parent or job seeker can act on: an application or registration opening, recruitment, admission, admit card, exam date or schedule, result, answer key, merit list, counselling, cut-off or scholarship. false for news stories, events, speeches, visits, awards, tenders, RTI, court cases, internal circulars, user guides or manuals on how to fill a form, menu links or unclear text. Also false for small notices most viewers would skip: corrigenda and addenda, wait lists, small changes of venue, centre or timing, and lists for a tiny group (for example senior advocate designation, departmental promotions). Results, merit lists, selection lists and answer keys from Telangana and Andhra Pradesh recruitment boards, courts and commissions (TGPSC, APPSC, TGPRB, APSLPRB, MHSRB, AP/TG High Court and district courts, DSC) ARE usable even for a few posts, because many viewers search for them
 - name: the exam, scheme or organisation in at most 22 characters (for example "NVS", "SSC CGL 2026", "TS ePASS")
 - badge: what happened in at most 18 characters, chosen from words in the title (for example "Result Out", "Admit Card", "Apply Now", "Answer Key", "New Notice")
 - hook: a punchy hook of at most 34 characters
 - update: the key update in at most 70 characters, using only the title's facts
 - voiceover: at most 38 words; the very first words are the hook (viewers decide to stay or swipe in the first two seconds, so no greeting and no channel name first), then the update, and end exactly with "Official link in the description. Subscribe to Marg Disha for daily updates."
-- youtube_title: at most 70 characters, truthful, without hashtags. Most viewers find these videos by searching, so start with the exact words a student would type: the exam or organisation short name, then the year ONLY if it is in the notice title, then the update in plain search words (Admit Card Out, Result Out, Apply Online, Notification, Answer Key, Exam Date, Interview Schedule, Merit List). After that, a few words of detail may follow a " | ". No clickbait words, no emojis, no ALL CAPS sentences. Examples: "SSC CGL 2026 Admit Card Out | Download Steps", "NTPC Deputy Manager Interview Schedule ", "UPSC Online Application Open | ORA Portal "
+- youtube_title: at most 70 characters, truthful, without hashtags. Most viewers find these videos by searching, so start with the exact words a student would type: the exam or organisation short name as people search it (for example APHC, MHSRB, TGPSC, APPSC), then the year ONLY if it is in the notice title, then the update in plain search words (Admit Card Out, Result Out, Apply Online, Notification, Answer Key, Exam Date, Interview Schedule, Merit List). After that, a few words of detail may follow a " | ". No clickbait words, no emojis, no ALL CAPS sentences. Examples: "SSC CGL 2026 Admit Card Out | Download Steps", "NTPC Deputy Manager Interview Schedule ", "UPSC Online Application Open | ORA Portal "
 - summary: two sentences summarising the notice for the video description, only from the title and source; the first sentence starts with the same search words as youtube_title
 - pinned_comment: one friendly question (at most 110 characters) that invites viewers to comment, about this exam or update, for example "Which post are you applying for? Tell us in the comments 👇". No promises, no links
 - hashtags: exactly 3 hashtags without #, most specific first: the exam or organisation with the update (for example "SSCCHSLAdmitCard"), the exam or organisation (for example "SSCCHSL"), and the broad area (for example "GovernmentJobs")
-- tags: 6 to 10 short tags without # (include MargDisha, the exam or organisation name, and 2 or 3 phrases students would search, for example "ssc cgl admit card")`;
+- tags: 6 to 10 short tags without # (include MargDisha, the exam or organisation name, and 2 or 3 phrases students would search, for example "ssc cgl admit card", "mhsrb update today", "ap dsc latest news")`;
 
 // Text models to try, newest first; the first one this Google project can use is kept.
 const MODELS = (process.env.TEXT_MODELS || 'gemini-3-flash-preview,gemini-3.0-flash,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash-001,gemini-flash-latest').split(',');
@@ -118,14 +132,14 @@ for (const n of picks) try {
   console.log(`- [${n.area}] ${n.title} (${n.source_name})`);
   const g = await gemini(n);
   if (!g) { console.log('  skipped (script failed, will retry next run)'); continue; }
-  if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); continue; }
+  if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); done.add(tkey(n)); continue; }
   const guide = guideLink(n);
   const res = await prepare({ id: `short-${n.id}`, dir: `${OUT}/${n.id}`, kind: 'notice', today, fallbackBg: `scripts/shorts/bg/bg-${bgOf(n)}.jpg`,
     facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\nFirst seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`,
     txt: (lang, s) => uploadText({ lang, g: { ...s, hashtags: s.hashtags?.length ? s.hashtags : list(g.hashtags) }, related: 'Pick your newest Short on a similar exam or job.',
       lines: [`Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log('  skipped (lively script failed, will retry next run)'); continue; }
-  console.log(`  ok: ${res.g.en.youtube_title}`); made.push(n.id); done.add(n.id);
+  console.log(`  ok: ${res.g.en.youtube_title}`); made.push(n.id); done.add(n.id); done.add(tkey(n));
 } catch (e) { console.log(`  failed (${e.message}), will retry next run`); }
 mkdirSync(STATE.replace(/\/[^/]+$/, ''), { recursive: true });
 writeFileSync(STATE, JSON.stringify([...done].slice(-2000)));

@@ -53,7 +53,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
           TODAY: ${{ github.event.inputs.today }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
+          (sudo apt-get update -qq || echo "apt update had errors (often a broken extra repo on the runner); installing anyway") && sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
           node --experimental-strip-types scripts/alerts/alert-shorts.mjs
       - name: Robot key for the private videos repo (GitHub App, so you get the release emails)
         id: app
@@ -68,22 +68,31 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
           TEST_RUN: ${{ github.event.inputs.test }}
+          # Optional: post each new alert to the Telegram channel (bot must be a channel admin). No secret = no posting.
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT || '@margdisha' }}
         run: |
           [ -s alert-out/made.json ] && [ "$(cat alert-out/made.json)" != "[]" ] || { echo "No alert Shorts today."; exit 0; }
           npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
           # English and Telugu lively Shorts (scripts/shorts/lively): <name>.mp4/-thumb.jpg/.txt and <name>-te.*
           jq '[.[] | {dir, out: .name, outDir: "alert-final"}]' alert-out/made.json > alert-out/manifest.json
           NODE_PATH=$(npm root -g) node scripts/shorts/lively/render-jobs.cjs alert-out/manifest.json
+          # Image card for Reddit, WhatsApp and Telegram posts: alert-final/<name>-card.png
+          jq -n '[inputs | {out: (input_filename | sub("\\.json$"; ".png")), card: .}]' alert-final/*-card.json > alert-out/cards.json 2>/dev/null || echo '[]' > alert-out/cards.json
+          NODE_PATH=$(npm root -g) node scripts/alerts/reddit-card.cjs alert-out/cards.json || echo "Image cards failed"
           jq -c '.[]' alert-out/made.json | while IFS= read -r row; do
             name=$(jq -r .name <<< "$row"); tag=$(jq -r .tag <<< "$row"); title=$(jq -r .title <<< "$row")
-            files=$(ls alert-final/"$name".mp4 alert-final/"$name"-thumb.jpg alert-final/"$name".txt alert-final/"$name"-te.mp4 alert-final/"$name"-te-thumb.jpg alert-final/"$name"-te.txt 2>/dev/null)
+            files=$(ls alert-final/"$name".mp4 alert-final/"$name"-thumb.jpg alert-final/"$name".txt alert-final/"$name"-te.mp4 alert-final/"$name"-te-thumb.jpg alert-final/"$name"-te.txt alert-final/"$name"-reddit.txt alert-final/"$name"-share.txt alert-final/"$name"-card.png 2>/dev/null)
             [ -n "$files" ] || { echo "render failed: $name"; continue; }
             {
               echo "Ready-to-upload Shorts in **English** ($name.mp4) and **Telugu** ($name-te.mp4). **Check them against the official notification before uploading.** Set each -thumb.jpg as the cover."
               for l in "" "-te"; do [ -f "alert-final/$name$l.txt" ] || continue; echo; echo "### $([ -z "$l" ] && echo English || echo Telugu)"; echo '```'; cat "alert-final/$name$l.txt"; echo '```'; done
             } > notes.md
             if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp $files test-out/; continue; fi
-            gh release create --repo "$VIDEO_REPO" "$tag" $files --title "$title" --notes-file notes.md || echo "release failed: $tag"
+            if gh release create --repo "$VIDEO_REPO" "$tag" $files --title "$title" --notes-file notes.md; then
+              # Only after a new release, so the same alert is never posted twice.
+              [ -f "alert-final/$name-card.png" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
+            else echo "release failed: $tag"; fi
           done
       - name: Keep test videos on the uploads branch (alert-test/)
         if: github.event.inputs.test == 'true'

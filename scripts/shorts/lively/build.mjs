@@ -26,6 +26,22 @@ const CTA_GUIDE = {
   en: { ...CTA.en, say: 'Watch the full guide on our channel. Subscribe to Marg Disha for daily updates.', desc: 'Full guide on our channel' },
   te: { ...CTA.te, say: 'పూర్తి గైడ్ మా ఛానెల్‌లో చూడండి. రోజూ అప్‌డేట్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', desc: 'పూర్తి గైడ్ మా ఛానెల్‌లో' },
 };
+// How-to Shorts (exam day rules, marks...) end quickly and point to the free tools on the guide page.
+const CTA_HOWTO = {
+  en: { ...CTA.en, say: 'Free score calculator on Marg Disha. Subscribe for more tips.', desc: 'Free calculator + checklist' },
+  te: { ...CTA.te, say: 'ఫ్రీ స్కోర్ కాలిక్యులేటర్ మార్గ్‌దిశలో ఉంది. ఇలాంటి టిప్స్ కోసం సబ్‌స్క్రైబ్ చేయండి.', desc: 'ఫ్రీ కాలిక్యులేటర్ + చెక్‌లిస్ట్' },
+};
+// Exam-eve Shorts (user, 21 Dec 2026: "one day before any exam, post a Short: all the best and precautions"):
+// a worried hook, the official exam-day precautions as steps, then a warm "All the best".
+const EVE = {
+  ask: { en: 'Exam tomorrow?', te: 'రేపే ఎగ్జామ్?!' },
+  bubble: { en: 'EXAM TOMORROW?', te: 'రేపే ఎగ్జామ్?!' },
+  wish: { en: 'ALL THE BEST', te: 'ఆల్ ది బెస్ట్' },
+};
+const CTA_EVE = {
+  en: { ...CTA.en, say: 'All the best for your exam tomorrow! Subscribe to Marg Disha for more exam tips.', desc: 'All the best! 👍' },
+  te: { ...CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
+};
 // The three colour styles the user picked (Dec 2026). A last-date reminder is always red (urgent).
 export const THEMES = ['electric', 'lime', 'fire'];
 export const themeFor = (id, kind) => (kind === 'last' ? 'fire' : THEMES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % THEMES.length]);
@@ -47,7 +63,8 @@ async function gemini(prompt) {
 }
 
 /** The script prompt. kind: 'new' (new recruitment), 'last' (last date reminder), 'notice' (an official notice, title only), 'guide' (next to a long video; focus = the one part it covers). */
-export function scriptPrompt({ facts, kind, when, today, focus, topic }) {
+export function scriptPrompt({ facts, kind, when, today, focus, topic, mode, eve }) {
+  if (kind === 'howto') return howtoPrompt({ facts, today, focus, topic, mode, eve });
   const angle = {
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
     last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
@@ -65,14 +82,88 @@ The Short has these scenes, each with words on screen and one spoken line:
 2. hook: total: the total number of posts/vacancies/seats ONLY if the facts give it, else null. big: if total is null, the update in 1 to 3 words, at most 14 characters (e.g. "RESULT OUT", "ADMIT CARD", "APPLY NOW"). kw1: at most 18 characters under it (e.g. "Government jobs"). kw2: 2 or 3 short words, at most 22 characters (e.g. "are open now"). stamp: at most 12 characters (e.g. "RIGHT NOW", "NEW"). say: at most 14 words, stressing the number or the update.
 3. who: org: the short name, at most 10 characters. orgFull: full name, at most 48 characters. cards: 1 or 2 cards {t: two short lines joined by "|", each at most 26 characters (post name | where), n: posts for that card ONLY if in the facts, else null}. place: where the jobs are, at most 22 characters, or "". say: at most 22 words.
 4. check: qt: a question at most 24 characters (e.g. "Who can apply?", "What to do now?"). rows: exactly 3 {b: at most 20 characters, s: at most 40 characters} (eligibility, age, how to apply, or steps to download / check). say: at most 22 words.
+4b. docs: ONLY if the facts list the documents or certificates needed to apply (a "Documents needed" line), else null. {qt: at most 24 characters (e.g. "Keep these ready", "ఇవి రెడీగా ఉంచుకోండి"), rows: 1 to 3 {b: a document name at most 22 characters, s: at most 40 characters (what it is for or a tip from the facts)}, say: at most 24 words}. Name only documents the facts list; never add a document that is not in the facts.
 5. date: ONLY if the facts give a last date or exam date that is today or later, else null. {lt: at most 16 characters ("Last date"/"Exam date"), mon: the month (English: 3 capital letters like "DEC"; Telugu: the month name), day: the day number, yr: the full date at most 30 characters, say: at most 8 words}.
-Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {topic: the main exam, job or organisation as people search it, with the state for a state job, in English capital letters, at most 14 characters (e.g. "AP GROUP 2", "TG GROUP 1", "AP POLICE SI", "RRB NTPC", "SSC CGL"; the same in both languages)${topic ? `, here exactly "${topic}"` : ''}, big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), big and mid must not repeat the topic, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
-youtube_title: at most 70 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), no hashtags, no emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
+Also per language: tag: at most 12 characters for a corner badge (e.g. "JOB ALERT", "RESULT", "LAST DATE"). thumb: {topic: the main exam, job or organisation as people search it, with the state for a state job, in English capital letters, at most 14 characters (e.g. "AP GROUP 2", "TG GROUP 1", "AP POLICE SI", "RRB NTPC", "SSC CGL"; the same in both languages)${topic ? `, here exactly "${topic}"` : ''}, big: the total posts with commas (e.g. "1,393") or 1 word at most 8 characters, mid: at most 18 characters (e.g. "Govt jobs"), big and mid must not repeat the topic, head: the headline banner, at most 28 characters: the department or recruiting body with what happened, as Telugu job channels write it (e.g. "Revenue Dept New Jobs", "రెవెన్యూ శాఖలో ఉద్యోగాలు", "విద్యా శాఖ కొత్త నోటిఫికేషన్", "Group 2 Result Out"), value: the most attractive number: the monthly salary (the starting figure of the pay, e.g. "65,360") if the facts give pay, else the total posts (e.g. "1,393"), else null; never a number that is not in the facts, unit: what value is, at most 10 characters ("Salary"/"జీతం" or "Posts"/"పోస్టులు"), chips: 1 to 3 short eligibility or ease facts from the facts only, each at most 16 characters (e.g. "10th Pass", "Any Degree", "Age 18-44", "No Exam", "No Interview", "No Fee", "Women only"); never say No Exam, No Interview, No Fee or No Experience unless the facts say so, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}); "HURRY UP!" and "APPLIED YET?" only when applications are open}.
+youtube_title: at most 80 characters, start with the search words (exam or organisation, the year only if in the facts, then "Notification"/"Last Date"/"Result Out"/"Admit Card" etc.), then " | " and the department and qualification (e.g. "Revenue Dept", "10th Pass", "Any Degree") and the salary or posts if the facts give them (e.g. "₹65,360 Salary", "160 Posts"), no hashtags, no emojis. Use the short name people type in YouTube search (e.g. "APHC", "MHSRB", "TGPSC", "APPSC", "AP DSC"), not only the full name; most viewers find these Shorts by search. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
 
 TELUGU: natural spoken Telugu as Telugu news YouTube channels speak, not a word-for-word translation. Keep exam names, post names and abbreviations in English letters as Telugu viewers say them (SSC, TGPSC, Group 2, ICAR, online, apply). Numbers as digits. The Telugu youtube_title mixes Telugu with the English search words (e.g. "TGPSC Group 2 నోటిఫికేషన్ | 783 పోస్టులు").
 In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
 
-Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, date, thumb, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
+Return JSON: {"en": {tag, ask1, ask2, ask_say, hook: {total, big, kw1, kw2, stamp, say}, who: {org, orgFull, cards, place, say}, check: {qt, rows, say}, docs, date, thumb: {topic, big, mid, head, value, unit, chips, hook}, youtube_title, summary, pinned_comment}, "te": {same keys}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags written as students type them in YouTube search, in lowercase, including "<short name> latest news" and "<short name> update today" (e.g. "mhsrb update today", "ap dsc latest news")], "photo": "a photo idea for the background: the real workplace or scene of these jobs or this exam in India, at most 35 words (e.g. 'Indian police constables on duty at a busy city junction'), no text or logos"}`;
+}
+
+/** How-to Short (user, 14 Dec 2026: "small info but the opening is so long; focus on how, like instructions for
+ *  first-time students"): a 2-second hook, then 4 or 5 numbered steps that each teach one thing, then a short end. */
+export function howtoPrompt({ facts, today, focus, topic, mode, eve }) {
+  if (eve) return evePrompt({ facts, today, focus, topic, eve, mode });
+  return `You write a 28 to 34 second vertical YouTube Short for MargDisha (free Indian website for exams and jobs), in ENGLISH and in TELUGU.
+It is a HOW-TO for students writing this exam for the FIRST time: almost the whole Short is clear instructions, like a senior telling a junior exactly what to do. No news intro, no talk about the number of posts, no "who is recruiting".
+Today is ${today}. Use ONLY the facts below from the official notification and press note. Never invent numbers, times, rules or marks. A number may appear only if it is in the facts, and the Telugu numbers must be exactly the English ones. Never promise selection.
+
+FACTS:
+${facts}
+
+THIS SHORT TEACHES: ${focus}
+
+Scenes:
+1. ask: the hook, spoken in about 2 seconds. ask1 MUST be one of: ${HOOKS.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${HOOKS.te.map((h) => `"${h}"`).join(', ')}); for rules and mistakes use "Don't make this mistake!", for marks use "Did you know?". ask2: what this Short teaches, at most 30 characters (e.g. "5 exam day rules", "Calculate your marks"). ask_say: at most 9 words.
+2. steps: 4 or 5 steps, in the order a student does them. Each step {t: the instruction as a short command, at most 24 characters (e.g. "Paste your photo", "Reach by 9 AM"), s: the exact detail from the facts, at most 46 characters (e.g. "Bottom left of page 1, with gum, no pins"), say: one spoken line of 10 to 16 words that tells the student exactly what to do and why}. For marks, the steps walk through the calculation with the example numbers from the facts.${mode === 'omr' || mode === 'cbt' ? `
+   This exam is ${mode === 'omr' ? 'written on an OMR sheet with a pen' : 'a computer-based test'}. ${mode === 'omr'
+    ? 'The step about answering on the OMR sheet gets v: "omr" (the screen shows a real-looking OMR sheet being filled with a pen). If the facts say which marks are read, one more step gets v: "omrcheck" (the screen shows the same answer marked 6 ways: fully filled is COUNTED; half filled, tick, cross, two circles and a dot are NOT COUNTED); its say line explains that. '
+    : 'The step about answering on the computer gets v: "cbt" (the screen shows an option being clicked and Save & Next pressed). '}every other step has v: null.` : ''}
+Also per language: tag: at most 12 characters (e.g. "EXAM TIPS", "MARKS"). thumb: {topic: ${topic ? `exactly "${topic}"` : 'the exam in English capital letters, at most 14 characters'}, big: 1 word or number at most 8 characters, mid: at most 18 characters, head: the headline banner, at most 28 characters (e.g. "Exam Day Rules", "ఎగ్జామ్ డే రూల్స్"), value: a number from the facts that fits the topic or null, unit: what value is, at most 10 characters, chips: 1 to 3 short facts from the facts, each at most 16 characters, hook: at most 16 characters, one of ${BUBBLES.en.map((h) => `"${h}"`).join(', ')} (Telugu: ${BUBBLES.te.map((h) => `"${h}"`).join(', ')}) but never "HURRY UP!" or "APPLIED YET?"}.
+youtube_title: at most 80 characters, start with the search words people type (e.g. "TS Police Constable Exam Day Rules 2026", "TG Police Constable Marks Calculation"), no hashtags or emojis. summary: two sentences for the description, facts only. pinned_comment: one friendly question, at most 110 characters, ending with 👇.
+
+TELUGU: natural spoken Telugu as Telugu exam-tips channels speak, not word-for-word. Keep exam words in English letters as students say them (hall ticket, OMR, negative marking, OC, BC). Numbers as digits.
+In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
+
+Return JSON: {"en": {tag, ask1, ask2, ask_say, steps: [{t, s, say, v}], thumb: {topic, big, mid, head, value, unit, chips, hook}, youtube_title, summary, pinned_comment}, "te": {same keys, the same number of steps}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags in lowercase as students type them], "photo": "a photo idea for the background: the real scene of this exam in India, at most 35 words (e.g. 'Indian students checking their hall tickets outside an exam centre in the morning'), no text or logos"}`;
+}
+
+/** Exam-eve Short: posted the day before the exam. "All the best" plus the official exam-day precautions, as steps. */
+export function evePrompt({ facts, today, focus, topic, eve, mode }) {
+  return `You write a 28 to 34 second vertical YouTube Short for MargDisha (free Indian website for exams and jobs), in ENGLISH and in TELUGU.
+It goes out the DAY BEFORE the exam (exam day: ${eve}). It wishes every candidate "All the best" and gives the precautions for tomorrow, like a caring senior speaking to a nervous junior the night before. No news intro, no number of posts, no "who is recruiting", no syllabus or study tips.
+Today is ${today}. Use ONLY the facts below from the official notification, information bulletin and hall ticket. Never invent times, rules, items or numbers. A number may appear only if it is in the facts, and the Telugu numbers must be exactly the English ones. Never promise selection.
+
+FACTS:
+${facts}
+
+THIS SHORT COVERS: ${focus || 'the most important exam-day precautions in the order a candidate meets them: what to carry, when to reach, what is not allowed, the rules inside the hall'}
+
+Scenes:
+1. ask: the hook, spoken in about 2 seconds. ask1 MUST be exactly "${EVE.ask.en}" (Telugu: exactly "${EVE.ask.te}"). ask2: at most 30 characters, e.g. "All the best + 5 checks" / "ఆల్ ది బెస్ట్ + 5 జాగ్రత్తలు". ask_say: at most 10 words and it wishes all the best (e.g. "Exam tomorrow? All the best! Check these 5 things.").
+2. steps: 4 or 5 precautions, in the order the candidate meets them tomorrow (night before / leaving home, at the gate, inside the hall). Each step {t: a short command, at most 24 characters (e.g. "Print the hall ticket", "Reach by 8:30 AM", "No phone, no watch"), s: the exact detail from the facts, at most 46 characters, say: one spoken line of 10 to 16 words that says what to do and why, v: null}. Pick the precautions where a mistake costs the exam (late entry, missing ID or photo, banned items, biometrics) first.${mode === 'cbt' ? ' If one step is about answering on the computer, it gets v: "cbt" (the screen shows an option being clicked and Save & Next pressed).' : mode === 'omr' ? ' If one step is about filling the OMR sheet, it gets v: "omr" (the screen shows a real-looking OMR sheet being filled with a pen).' : ''}
+Also per language: tag: at most 12 characters (e.g. "EXAM TOMORROW", "రేపే ఎగ్జామ్"). thumb: {topic: ${topic ? `exactly "${topic}"` : 'the exam in English capital letters, at most 14 characters'}, big: "ALL THE BEST" in English and "ఆల్ ది బెస్ట్" in Telugu, mid: at most 18 characters (e.g. "Exam tomorrow"), head: the headline banner, at most 28 characters (e.g. "Exam Tomorrow: 5 Checks", "రేపే ఎగ్జామ్: 5 జాగ్రత్తలు"), value: null, unit: null, chips: 1 to 3 short precautions from the facts, each at most 16 characters (e.g. "Reach by 8:30", "Photo ID", "No phone"), hook: exactly "${EVE.bubble.en}" (Telugu: exactly "${EVE.bubble.te}")}.
+youtube_title: at most 80 characters, start with the search words people type the day before (e.g. "TG TET Exam Tomorrow: Exam Day Rules and Instructions 2027", "TG TET రేపే ఎగ్జామ్: All the best, ఈ జాగ్రత్తలు తీసుకోండి"), no hashtags or emojis. summary: two sentences for the description, wishing all the best and naming the key precautions, facts only. pinned_comment: a warm wish and one question, at most 110 characters, ending with 👇 (e.g. "All the best for tomorrow! Which centre did you get? 👇").
+
+TELUGU: natural spoken Telugu as Telugu exam-tips channels speak, not word-for-word. Keep exam words in English letters as students say them (hall ticket, ID proof, biometric, CBT, OMR). Numbers and times as digits.
+In "say" lines: no emojis, no brackets, no web addresses; write "Marg Disha" for the site.
+
+Return JSON: {"en": {tag, ask1, ask2, ask_say, steps: [{t, s, say, v}], thumb: {topic, big, mid, head, value, unit, chips, hook}, youtube_title, summary, pinned_comment}, "te": {same keys, the same number of steps}, "hashtags": [3 hashtags without #, most specific first], "tags": [6 to 10 search tags in lowercase as students type them, including "<exam> exam tomorrow" and "<exam> exam day instructions"], "photo": "a photo idea for the background: hopeful candidates outside an exam centre in India the morning of this exam, at most 35 words, no text or logos"}`;
+}
+
+/** How-to script -> lively job: ask, step1..stepN, cta. */
+function howtoJob(g, lang, { id, theme, bgs, mode, eve }) {
+  const L = g[lang]; const c = (eve ? CTA_EVE : CTA_HOWTO)[lang];
+  // the eve hook is fixed (worry first, then the wish), whatever the script says
+  if (eve) { L.ask1 = EVE.ask[lang]; L.thumb = { ...(L.thumb || {}), hook: EVE.bubble[lang], value: null, unit: null, wish: EVE.wish[lang] }; }
+  const steps = (L.steps || []).filter((x) => x?.t && x?.say).slice(0, 5);
+  if (steps.length < 3 || steps.length !== Math.min(5, (g.en.steps || []).filter((x) => x?.t && x?.say).length)) throw new Error(`${lang}: steps missing`);
+  const segments = [{ scene: 'ask', text: L.ask_say || `${L.ask1} ${L.ask2}` },
+    ...steps.map((x, i) => ({ scene: `step${i + 1}`, text: x.say, mood: 'Speak clearly and warmly, like a caring senior giving an important tip. Not too slow.' })),
+    { scene: 'cta', text: c.say, ...(eve ? { mood: 'Warm, happy and encouraging, like wishing a younger sibling luck the night before.' } : {}) }];
+  if (segments.some((x) => !String(x.text || '').trim())) throw new Error(`${lang}: a spoken line is missing`);
+  return {
+    id: `${id}-${lang}`, lang, theme, bg: 'scenes', bgs, emotion: true, languageCode: lang === 'te' ? 'te-IN' : 'en-IN',
+    voices: lang === 'te' ? ['te-IN-Chirp3-HD-Kore', 'te-IN-Standard-A'] : ['en-IN-Chirp3-HD-Kore'], speed: lang === 'te' ? 1.12 : 1.05,
+    nums: { total: null, p1: null, p2: null, day: null }, segments,
+    ui: { tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 36),
+      // a visual step (OMR sheet or computer screen) only when the plan says how the exam is written
+      steps: steps.map((x, i) => ({ t: cut(x.t, 28), s: cut(x.s, 52), v: mode && [mode, ...(mode === 'omr' ? ['omrcheck'] : [])].includes(g.en.steps?.[i]?.v) ? g.en.steps[i].v : null })),
+      of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc },
+  };
 }
 
 // A number may be shown only if the facts contain it (Gemini sometimes adds one).
@@ -91,13 +182,16 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
   // People apply on the official website: a line that sends them to MargDisha instead is corrected.
   const off = (t) => String(t || '').replace(/\b(check|visit|see|read)\s+(the\s+)?Marg\s?Disha(\s+website)?\b/gi, '$1 the official notification').replace(/\s*\b(on|at|from|via|through|in)\s+(the\s+)?Marg\s?Disha(\s+website)?\b/gi, ' on the official website')
     .replace(/Marg\s?Disha\s*(ద్వారా|లో|వెబ్‌సైట్‌లో|వెబ్‌సైట్)/g, 'అఫీషియల్ వెబ్‌సైట్‌లో').replace(/మార్గ్\s?దిశ\s*(ద్వారా|లో)/g, 'అఫీషియల్ వెబ్‌సైట్‌లో');
-  for (const k of ['hook', 'who', 'check', 'date']) if (L[k]?.say) L[k].say = off(L[k].say);
+  for (const k of ['hook', 'who', 'check', 'docs', 'date']) if (L[k]?.say) L[k].say = off(L[k].say);
+  // documents only when the facts list them (the official notice's own list)
+  const docs = /documents? needed/i.test(facts) && L.docs?.rows?.length && L.docs.say ? L.docs : null;
   if (L.ask_say) L.ask_say = off(L.ask_say);
   const segments = [
     { scene: 'ask', text: L.ask_say || `${L.ask1} ${L.ask2}` },
     { scene: 'hook', text: L.hook?.say },
     { scene: 'who', text: L.who?.say },
     { scene: 'check', text: L.check?.say },
+    ...(docs ? [{ scene: 'docs', text: docs.say }] : []),
     ...(date ? [{ scene: 'date', text: date.say }] : []),
     { scene: 'cta', text: c.say },
   ];
@@ -108,6 +202,7 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
     big: cut(L.hook?.big, 16), kw1: cut(L.hook?.kw1, 20), kw2: cut(L.hook?.kw2, 24), stamp: cut(L.hook?.stamp, 14),
     org: cut(L.who?.org, 12), orgFull: cut(L.who?.orgFull, 52), c1: cut(cards[0]?.t, 56), c2: cut(cards[1]?.t, 56), posts: lang === 'te' ? 'పోస్టులు' : 'posts', india: cut(L.who?.place, 24),
     qt: cut(L.check?.qt, 26), ...Object.fromEntries(rows.flatMap((r, i) => [[`r${i + 1}b`, cut(r.b, 22)], [`r${i + 1}s`, cut(r.s, 44)]])),
+    dq: cut(docs?.qt, 26), ...Object.fromEntries((docs?.rows || []).slice(0, 3).flatMap((r, i) => [[`d${i + 1}b`, cut(r.b, 24)], [`d${i + 1}s`, cut(r.s, 44)]])),
     lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc,
   };
   return {
@@ -116,6 +211,17 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
     nums: { total, p1: num(ecards[0]?.n, facts), p2: cards[1] ? num(ecards[1]?.n, facts) : null, day: date ? eday : null },
     segments, ui,
   };
+}
+
+/** The "board" thumbnail (user, 10 Dec 2026, from Telugu job channels): headline banner, salary or posts as the
+ *  biggest text, eligibility chips, a small last-date tag. Numbers only when the facts contain them. */
+export function board(L, E, lang, job, facts) {
+  const T = L.thumb || {}; const ET = E?.thumb || {};
+  const v = ET.value != null && inFacts(ET.value, facts) ? String(T.value && digits(T.value) === digits(ET.value) ? T.value : ET.value).replace(/[^\d,]/g, '') : '';
+  const unit = v ? cut(T.unit || (lang === 'te' ? 'పోస్టులు' : 'Posts'), 12) : '';
+  const last = job.nums.day && job.ui.lt ? `${job.ui.lt}: ${job.nums.day} ${String(E?.date?.mon || '').toUpperCase().slice(0, 3)}` : '';
+  return { style: 'board', head: cut(T.head || L.hook?.kw1 || '', 40), value: v || T.wish || cut(L.hook?.big, 12), unit, chips: (T.chips || []).map((c) => cut(c, 18)).filter(Boolean).slice(0, 3),
+    last };
 }
 
 /** A 9:16 photo of the job's workplace for the background (no text). Returns false if no picture came back. */
@@ -149,22 +255,32 @@ export async function prepare(o) {
   if (!(g.photo && await photo(g.photo, scene))) copyFileSync(path.resolve(o.fallbackBg), scene);
   const P = (n) => path.join(HERE, 'photos', n);
   const bgs = { ask: scene, hook: scene, who: scene, check: P('bg-apply.jpg'), date: P('bg-calendar.jpg'), cta: scene };
+  if (o.kind === 'howto') for (let i = 1; i <= 5; i++) bgs[`step${i}`] = i % 2 ? scene : P('bg-apply.jpg');
   if (o.kind === 'notice') bgs.check = scene;
   for (const lang of o.langs || LANGS) {
     const d = path.join(o.dir, lang); mkdirSync(d, { recursive: true });
-    let job; try { job = toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs, kind: o.kind }); } catch (e) { console.log(`  ${e.message}`); return null; }
+    let job; try { job = o.kind === 'howto' ? howtoJob(g, lang, { id: o.id, theme, bgs, mode: o.mode, eve: o.eve }) : toJob(g, lang, { id: o.id, theme, facts: o.facts, bgs, kind: o.kind }); } catch (e) { console.log(`  ${e.message}`); return null; }
     if (o.kind === 'last') job.moods = { ask: 'Sound worried and urgent, like warning a friend who has not applied yet.' };
     writeFileSync(path.join(d, 'script.json'), JSON.stringify(job, null, 1));
     await record(job, d);
     const L = g[lang];
     // the main exam or job on every thumbnail (user, 4 Dec 2026: "add main theme like AP Group 2"), the same in both languages
     const topic = cut(String(o.topic || g.en?.thumb?.topic || L.thumb?.topic || '').toUpperCase(), 16);
-    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ photo: P(`girl-shock-${theme}.jpg`), lang, pal: theme, topic,
+    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ ...board(L, g.en, lang, job, o.facts), photo: P(`girl-shock-${theme}.jpg`), scene, person: P('girl-cut.png'), full: true, lang, pal: theme, topic,
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
   }
   return { g, theme };
+}
+
+/** Every pinned comment ends with a subscribe + Telegram line: most viewers come from search, get their answer and leave without following. */
+export const FOLLOW = {
+  en: '🔔 Daily TG/AP and central job updates: subscribe to MargDisha and join our Telegram t.me/margdisha',
+  te: '🔔 రోజూ TG/AP & central జాబ్ అప్‌డేట్స్ కోసం MargDisha ని Subscribe చేయండి, Telegram: t.me/margdisha',
+};
+export function pinnedComment(q, lang = 'en') {
+  return `${cut(q, 130) || 'Which exam are you preparing for? Tell us in the comments 👇'}\n${FOLLOW[lang] || FOLLOW.en}`;
 }
 
 /** Upload text (.txt) in the same layout as before: TITLE, DESCRIPTION, TAGS, PINNED COMMENT, RELATED VIDEO. */
@@ -175,6 +291,6 @@ export function uploadText({ lang, g, lines, related }) {
   return ['TITLE', cut(String(L.youtube_title || '').replace(/\s*#\S+/g, ''), 90), '', 'DESCRIPTION', cut(L.summary, 450), '', ...lines, '',
     'MargDisha collects official notices and links you to the official website for free. Always read the full official notification before applying. We do not guarantee selection or admission.', '',
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
-    'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', cut(L.pinned_comment, 130) || 'Which exam are you preparing for? Tell us in the comments 👇', '',
+    'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', pinnedComment(L.pinned_comment, lang), '',
     'RELATED VIDEO (in the upload screen)', related, ''].join('\n');
 }

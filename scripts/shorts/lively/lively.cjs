@@ -18,7 +18,8 @@ const work = path.join(outDir, `work-${job.id}`); fs.mkdirSync(work, { recursive
   const END = +(t - GAP + 0.75).toFixed(2); const at = (n) => segs.find((s) => s.scene === n);
   // Background music (scripts/shorts/score.py) and sound effects on the scene changes.
   const music = path.join(work, 'music.wav'), sfx = path.join(work, 'sfx.wav');
-  sh('python3', [path.join(HERE, '..', 'score.py'), String(at('hook').start), String(at('cta').start), String(END), music]);
+  const hk = at('hook') || segs[1]; // how-to Shorts have no hook scene: the music lifts on the first step
+  sh('python3', [path.join(HERE, '..', 'score.py'), String(hk.start), String(at('cta').start), String(END), music]);
   // Frames.
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   pg.on('pageerror', (e) => { throw e; });
@@ -31,11 +32,15 @@ const work = path.join(outDir, `work-${job.id}`); fs.mkdirSync(work, { recursive
   await pg.evaluate(() => window.thumb()); await pg.waitForTimeout(200);
   await pg.screenshot({ path: path.join(outDir, `lively-${job.id}-thumb.jpg`), type: 'jpeg', quality: 92 });
   await b.close();
-  const ev = [`thud@${V0}`, `ding@${(at('hook').start + 0.75).toFixed(2)}`, `thud@${(at('hook').start + 0.75).toFixed(2)}`, ...segs.slice(1).map((s) => `whoosh@${(s.start - 0.3).toFixed(2)}`),
+  const ev = [`thud@${V0}`, `ding@${(hk.start + 0.75).toFixed(2)}`, `thud@${(hk.start + 0.75).toFixed(2)}`, ...segs.slice(1).map((s) => `whoosh@${(s.start - 0.3).toFixed(2)}`),
     ...(at('date') ? [`thud@${(at('date').start + dayAt).toFixed(2)}`, `ding@${(at('date').start + dayAt).toFixed(2)}`] : []), `pop@${(at('cta').start + at('cta').dur * 0.55).toFixed(2)}`,
     `ding@${(at('cta').start + at('cta').dur * 0.6).toFixed(2)}`];
-  ['who', 'check'].forEach((n) => ev.push(`pop@${(at(n).start + (n === 'who' ? 0.6 : 0.25)).toFixed(2)}`));
-  ev.push(`pop@${(at('check').start + at('check').dur * 0.62).toFixed(2)}`, `pop@${(at('check').start + at('check').dur * 0.86).toFixed(2)}`, `pop@${(at('who').start + 1.3).toFixed(2)}`);
+  if (at('who') && at('check')) {
+    ['who', 'check'].forEach((n) => ev.push(`pop@${(at(n).start + (n === 'who' ? 0.6 : 0.25)).toFixed(2)}`));
+    ev.push(`pop@${(at('check').start + at('check').dur * 0.62).toFixed(2)}`, `pop@${(at('check').start + at('check').dur * 0.86).toFixed(2)}`, `pop@${(at('who').start + 1.3).toFixed(2)}`);
+  }
+  segs.filter((s) => /^step\d/.test(s.scene)).forEach((s) => ev.push(`pop@${(s.start + 0.05).toFixed(2)}`, `pop@${(s.start + 0.5).toFixed(2)}`));
+  if (at('docs')) ev.push(...[0.25, 0.4, 0.7].map((f, i) => `pop@${(at('docs').start + (i ? at('docs').dur * f : f)).toFixed(2)}`));
   sh('python3', [path.join(HERE, 'sfx.py'), sfx, String(END), ...ev]);
   // Mix: voice (cleaned and compressed) over music that ducks under it, plus the effects.
   const ins = segs.flatMap((s) => ['-i', s.wav]); const n = segs.length;

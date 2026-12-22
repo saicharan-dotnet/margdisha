@@ -15,6 +15,7 @@ const MOODS = {
   hook: 'Sound amazed and excited, with energy, stressing the number.',
   who: 'Sound clear, bright and friendly, like telling a friend good news.',
   check: 'Sound helpful and encouraging, at a quick but clear pace.',
+  docs: 'Sound helpful and careful, like a friend telling you what to keep ready.',
   date: 'Sound urgent and a little worried, like warning a friend not to miss the deadline.',
   cta: 'Sound warm and upbeat, smiling as you speak.',
 };

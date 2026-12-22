@@ -19,23 +19,27 @@ const PIN_HOURS = 72;
 const isMain = (x: Notice) => MAIN_SOURCES.has(x.source_id) && Date.now() - new Date(x.first_seen).getTime() < PIN_HOURS * 3_600_000;
 
 /** Notices collected automatically from official websites. Always labelled as not checked. */
-export function NoticeFeed({ areas, limit = 8, title = true, more, pinMain = false, state }: {
+export function NoticeFeed({ areas, limit = 8, title = true, more, pinMain = false, state, sectors, heading }: {
   areas?: Notice['area'][]; limit?: number; title?: boolean; more?: () => void;
   /** Put new notices from the big exam bodies (SSC, UPSC, RRB, IBPS, NTA ...) first, marked "Important". */
   pinMain?: boolean;
   /** Only notices from this state's own boards (list in src/notices/state-sources.json). */
   state?: string;
+  /** Only notices whose source sector is one of these (e.g. the all-India recruiters). */
+  sectors?: string[];
+  /** Heading text instead of "Latest updates". */
+  heading?: string;
 }) {
   const { t, notices } = useApp();
   const [n, setN] = useState(limit);
   const own = state ? new Set<string>((stateSources as Record<string, string[]>)[state] ?? []) : null;
-  const all = notices.filter((x) => x.status !== 'ignored' && (!areas || areas.includes(x.area)) && (!own || own.has(x.source_id)));
+  const all = notices.filter((x) => x.status !== 'ignored' && (!areas || areas.includes(x.area)) && (!own || own.has(x.source_id)) && (!sectors || sectors.includes(x.sector ?? '')));
   const list = pinMain ? [...all.filter(isMain), ...all.filter((x) => !isMain(x))] : all;
   return (
     <section className="feed" aria-labelledby="feed-h">
       {title && (
         <div className="feed-head">
-          <h2 id="feed-h" className="section-h"><span className="live-dot" aria-hidden /> {t('latestTitle')}</h2>
+          <h2 id="feed-h" className="section-h"><span className="live-dot" aria-hidden /> {heading ?? t('latestTitle')}</h2>
           {more && list.length > 0 && <button className="link" onClick={more}>{t('seeAll')} →</button>}
         </div>
       )}

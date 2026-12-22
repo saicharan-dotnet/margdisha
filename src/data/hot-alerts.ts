@@ -2,12 +2,16 @@
 // Each alert hides itself after `expires` (the last day it is shown), so old ones never mislead anyone.
 // These are not verified government notices: the card always says MargDisha is not the recruiter.
 
+/** A role titled "Documents needed" lists the documents to keep ready, copied from the official notification only
+ *  (user, 10 Dec 2026). It shows on the card and adds a "documents" scene to the alert's Short. */
 export interface HotRole { title: string; points: string[] }
 
 export interface HotAlert {
   id: string;
   company: string;
   location: string;
+  /** State for Google's job listing when `location` names none (e.g. All India posts: the recruiting office's state). */
+  region?: string;
   roles: HotRole[];
   /** Apply by email: the address and the referral ID to mention. */
   email?: string;
@@ -34,6 +38,343 @@ export interface HotAlert {
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // UPSC NDA & NA (I) 2027, Examination Notice No. 03/2027-NDA-I dated 2 Dec 2026. upsc.gov.in and upsconline.nic.in
+    // can't be read from our servers (403), so every fact below is one that 2+ sources state the same way, read 2026-12-18:
+    // ssbcrackexams.com/nda-1-notification-2027, adda247.com/exams/defence/nda-1-notification-2027,
+    // studyiq.com/articles/upsc-nda-1-notification-2027 (plus careerindia.com and careers360 for 394 posts, 22 Dec, 11 Apr).
+    id: 'upsc-nda-na-1-2027', company: 'UPSC NDA & NA (I) 2027 · 394 posts', location: 'All India', region: 'Delhi',
+    roles: [
+      { title: 'NDA & Naval Academy (I) 2027 · 394 posts (370 men, 24 women)', points: [
+        'NDA Army 208, Navy 42, Air Force Flying 92, Ground Duties (Tech) 18, Ground Duties (Non-Tech) 10; Naval Academy (10+2 Cadet Entry) 24',
+        '159th NDA Course and 121st INAC start on 1 Jan 2028 · stipend ₹56,100 a month during training',
+      ] },
+      { title: 'Who can apply', points: [
+        'Unmarried men and women born from 1 July 2008 to 1 July 2011 (both days included)',
+        'Army wing: 12th class pass; Air Force, Navy and Naval Academy: 12th with Physics, Chemistry and Maths; students now in 12th can apply',
+        'Fee ₹100; no fee for SC/ST and all women',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online on upsconline.nic.in until 22 Dec 2026, 6 PM',
+        'Written exam on Sunday 11 Apr 2027: Maths (300) + General Ability Test (600), then SSB interview and medical',
+      ] },
+      { title: 'Documents needed', points: [
+        'Recent photo (plus a live photo taken while filling the form)',
+        'Signature done three times on plain white paper in black ink (scanned)',
+        'A photo ID (Aadhaar advised); carry the same original ID to the exam',
+      ] },
+    ],
+    applyUrl: { label: 'upsconline.nic.in (UPSC apply site)', url: 'https://upsconline.nic.in/' },
+    source: { label: 'UPSC (Notice 03/2027-NDA-I)', url: 'https://upsc.gov.in' },
+    official: true, topic: 'UPSC NDA', posted: '2026-12-18', expires: '2026-12-22', guide: 'job/upsc-nda',
+  },
+  {
+    // UPSC CDS (I) 2027, Examination Notice No. 04/2027-CDS-I dated 2 Dec 2026. Facts are ones 2+ sources state the same way,
+    // read 2026-12-18 (UPSC sites give 403 to our servers): indgovtjobs.in/2026/12/upsc-cds-1-notification-2027.html,
+    // ssbcrackexams.com/upsc-published-cds-1-2027-notification, careerindia.com (NDA & CDS 2027), careers360.
+    id: 'upsc-cds-1-2027', company: 'UPSC CDS (I) 2027 · 451 posts', location: 'All India', region: 'Delhi',
+    roles: [
+      { title: 'Combined Defence Services (I) 2027 · 451 posts', points: [
+        'IMA Dehradun 100, Naval Academy Ezhimala 26, Air Force Academy Hyderabad 32',
+        'OTA Chennai (short service): 275 men, 18 women',
+      ] },
+      { title: 'Who can apply', points: [
+        'IMA and OTA: any degree; Naval Academy: engineering degree, or B.Sc with Physics (Physics and Maths in 12th); Air Force Academy: degree with Physics and Maths in 12th, or B.E.',
+        'Age: IMA and Naval Academy 19 to 24 years, OTA 19 to 25, Air Force Academy 20 to 24 on 1 Jan 2028 (exact birth dates in the notice)',
+        'Final-year degree students can apply · fee ₹200; no fee for women and SC/ST',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online on upsconline.nic.in until 22 Dec 2026, 6 PM',
+        'Written exam on Sunday 11 Apr 2027 (English, General Knowledge, Maths; 100 marks each, negative marking), then SSB interview',
+      ] },
+      { title: 'Documents needed', points: [
+        'Recent photo (plus a live photo taken while filling the form)',
+        'Signature done three times on plain white paper in black ink (scanned)',
+        'A photo ID (Aadhaar advised); carry the same original ID to the exam',
+      ] },
+    ],
+    applyUrl: { label: 'upsconline.nic.in (UPSC apply site)', url: 'https://upsconline.nic.in/' },
+    source: { label: 'UPSC (Notice 04/2027-CDS-I)', url: 'https://upsc.gov.in' },
+    official: true, topic: 'UPSC CDS', posted: '2026-12-18', expires: '2026-12-22', guide: 'job/upsc-cds',
+  },
+  {
+    // RBI Officers in Grade 'A' (DR) (General) CSG cadre PY 2026, Advt. RBISB/DA/03/2026-27, read from
+    // opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241 on 2026-12-17 (the collector can't read RBI: bot check).
+    id: 'rbi-grade-a-csg-2026', company: "RBI Officers in Grade 'A' (General) 2026 · 40 posts", location: 'All India', region: 'Maharashtra',
+    roles: [
+      { title: "Officer in Grade 'A' (DR) General, CSG cadre · 40 posts", points: [
+        'GEN 17, EWS 4, OBC 10, SC 6, ST 3',
+        'Pay ₹62,500 basic a month (about ₹1,33,730 gross without HRA)',
+      ] },
+      { title: 'Who can apply', points: [
+        'Any degree with 55% marks (45% for SC/ST/PwBD), or a pass in a PG degree',
+        'Age 21 to 28 years as on 1 Dec 2026 (born 2 Dec 1998 to 1 Dec 2005; relaxation for SC/ST, OBC, PwBD, ex-servicemen)',
+        'Fee ₹850 + GST; ₹100 + GST for SC/ST/PwBD',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online from 4 Dec 2026 to 24 Dec 2026, 6 PM',
+        'Online exam (CBT) on 18 Jan 2027, then Personal Interaction (group activity and interview)',
+      ] },
+      { title: 'Documents needed', points: [
+        'Photo, signature, left thumb impression and a handwritten declaration (uploaded while applying)',
+        'SC/ST, OBC (non-creamy layer), EWS or PwBD certificate dated on or before 24 Dec 2026 (shown at the interview)',
+      ] },
+    ],
+    applyUrl: { label: 'ibpsreg.ibps.in (RBI apply link)', url: 'https://ibpsreg.ibps.in/rbiocsgaug26/' },
+    source: { label: 'RBI Opportunities (Advt. RBISB/DA/03/2026-27)', url: 'https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241' },
+    official: true, topic: 'RBI GRADE A', posted: '2026-12-17', expires: '2026-12-24',
+  },
+  {
+    // TG Police Constable prelims 2026: TGPRB press note dated 10-12-2026 (tgprb.in/SI_PC_2026/Press Note dated 10-12-2026.pdf,
+    // read 2026-12-12): Preliminary Written Test for 7,112 SCT PC (Civil) and equivalent posts on Sun 20 Dec 2026, 10 AM-1 PM,
+    // ~920 centres, ~3.89 lakh candidates; hall tickets 12 Dec 8 AM to 19 Dec midnight. Every rule below is from that note.
+    id: 'tg-police-constable-hall-ticket-2026', company: 'TG Police Constable prelims · 7,112 posts · hall tickets out, exam 20 Dec', location: 'Telangana',
+    roles: [
+      { title: 'Hall ticket', points: [
+        'Download from 12 Dec (8 AM) to 19 Dec 2026 (midnight) on tgprb.in, logging in with your registered details and password',
+        'Print it on A4 paper, both sides if you can',
+        'Help: support@tslprb.in or 040-41895151',
+      ] },
+      { title: 'Exam day', points: [
+        'Preliminary written test: Sunday 20 Dec 2026, 10 AM to 1 PM, at about 920 centres in Telangana (about 3.89 lakh candidates)',
+        'Reach early: entry starts one hour before the exam; even 1 minute late, you are not let in',
+        'Wrong answers carry negative marks · questions in English, Telugu and Urdu',
+        'Fingerprints, photo and Aadhaar face check at the centre: no mehendi or tattoos on hands',
+        'Phones, watches, wallets, notes and gadgets are not allowed; there is no cloak room',
+      ] },
+      { title: 'Documents needed', points: [
+        'Printed hall ticket with the same passport photo you uploaded pasted at the bottom left of page 1 (gum only, no pins or staples); without the photo you are not allowed in',
+        'Black or blue ballpoint pen (only the pen and hall ticket are allowed)',
+      ] },
+    ],
+    applyUrl: { label: 'tgprb.in', url: 'https://www.tgprb.in/' },
+    source: { label: 'TGPRB press note, 10 Dec 2026', url: 'https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2010-12-2026.pdf' },
+    official: true, update: true, topic: 'TG POLICE', posted: '2026-12-12', expires: '2026-12-20', guide: 'job/tg-police',
+  },
+  {
+    // TG KGBV + URS contract teaching posts 2026 (Samagra Shiksha). schooledu.telangana.gov.in lists "Filling of Online fee
+    // Payment and Application Submission for KGBVs & URSs - Engagement of Staff on Contract Basis - 2026" -> myapplication.in/TGSR
+    // and an "Exam Dates and Tentative Vacancies" PDF (read via the Mumbai function 2026-12-12). Post counts, 10-20 Dec (5 PM),
+    // women-only KGBV, age and ₹600 per post agree across Deccan Chronicle, way2news, berojgarpur and sarkarijobway.
+    // The notification PDF itself could not be opened from our servers, so no "Documents needed" yet.
+    id: 'tg-kgbv-urs-2026', company: 'Telangana KGBV & URS · 501 contract teacher posts', location: 'Telangana',
+    roles: [
+      { title: 'Posts', points: [
+        'KGBV (496): PGCRT 261 · CRT 199 · PET 29 · Special Officer 7',
+        'Urban Residential Schools (URS): CRT 5',
+        'Temporary contract posts under Samagra Shiksha',
+      ] },
+      { title: 'Who can apply', points: [
+        'KGBV posts: women only (girls\' schools)',
+        'Age 18 to 44 as on 1 Jul 2026, with more years for SC, ST, BC, EWS, ex-servicemen and disabled',
+        'Degree or PG in the subject with B.Ed (PET: physical education course); full rules in the notification',
+      ] },
+      { title: 'How to apply', points: [
+        'Apply online from 10 Dec to 20 Dec 2026, 5 PM, on myapplication.in/TGSR',
+        'Fee ₹600 for each post; pay first, then fill the form with the payment ID',
+        'Selection by an online written test',
+      ] },
+    ],
+    applyUrl: { label: 'myapplication.in/TGSR', url: 'https://myapplication.in/TGSR' },
+    source: { label: 'TG School Education website', url: 'https://schooledu.telangana.gov.in/' },
+    official: true, topic: 'TG KGBV', posted: '2026-12-12', expires: '2026-12-20',
+  },
+  {
+    // JEE Main 2027: NTA public notice "Inviting Online Application form for JEE (Main) 2027 Session 1" (24 Oct 2026) and
+    // the 2027 Information Bulletin on jeemain.nta.nic.in (read 2026-12-11): Session 1 city slip 30 Dec, admit card 13 Jan,
+    // exam 20-24 and 28 Jan; Session 2 apply 5 Jan to 3 Feb 2027, exam 2-7 Apr; fees and uploads from the bulletin.
+    id: 'jee-main-2027', company: 'JEE Main 2027 · Session 1 exam 20-28 Jan, Session 2 forms from 5 Jan', location: 'All India',
+    roles: [
+      { title: 'Session 1 (forms closed)', points: [
+        'Exam city slip: 30 Dec 2026 · admit card: 13 Jan 2027',
+        'Exam: 20, 21, 22, 23, 24 and 28 Jan 2027',
+      ] },
+      { title: 'Session 2: apply in January', points: [
+        'Apply online from 5 Jan to 3 Feb 2027 on jeemain.nta.nic.in (late form with ₹500 extra until 7 Feb)',
+        'Exam: 2 to 7 Apr 2027 · your better score of the two sessions counts',
+        'Who can write: Class 12 passed in 2025 or 2026, or appearing in 2027 · no age limit',
+        'Fee for one paper: ₹1,000 general boys, ₹800 girls, ₹900 EWS/OBC boys, ₹500 SC, ST and PwD',
+      ] },
+      { title: 'Documents needed', points: [
+        'Passport-size colour photo, JPG 10 to 200 KB, white background, ears visible',
+        'Signature, JPG 10 to 100 KB',
+        'Class 10 certificate or marks memo, PDF 50 to 300 KB',
+        'Disability (UDID) certificate, if it applies to you',
+      ] },
+    ],
+    applyUrl: { label: 'jeemain.nta.nic.in', url: 'https://jeemain.nta.nic.in/' },
+    source: { label: 'NTA JEE Main website', url: 'https://jeemain.nta.nic.in/' },
+    official: true, topic: 'JEE MAIN', posted: '2026-12-11', expires: '2027-02-03', guide: 'exam/jee-main',
+  },
+  {
+    // TG SSC public exams March 2027, timetable released by BSE Telangana about 1 Dec 2026. Subject dates agree across
+    // Channel Hyderabad (1 Dec 2026), Sakshi Education and Shiksha (read 2026-12-11).
+    id: 'tg-ssc-2027-timetable', company: 'Telangana 10th class exams 2027 · time table out (18 Mar to 13 Apr)', location: 'Telangana',
+    roles: [
+      { title: 'Exam dates', points: [
+        'First Language 18 Mar · Second Language 20 Mar · English 24 Mar',
+        'Maths 29 Mar · Physical Science 2 Apr · Biological Science 6 Apr',
+        'Social Studies 10 Apr · OSSC and vocational papers 12 and 13 Apr 2027',
+      ] },
+      { title: 'Timings', points: [
+        'Most papers: 9:30 AM to 12:30 PM',
+        'Physical Science and Biological Science: 9:30 AM to 11:00 AM',
+        'Exams go ahead even on public holidays',
+      ] },
+    ],
+    source: { label: 'BSE Telangana (bse.telangana.gov.in)', url: 'https://bse.telangana.gov.in/' },
+    official: true, update: true, topic: 'TG 10TH', posted: '2026-12-11', expires: '2027-04-13',
+  },
+  {
+    // AP SSC public exams March 2027, timetable released by BSE AP on 30 Nov 2026. Dates agree across Careers360, Shiksha
+    // and FreeJobAlert (read 2026-12-11).
+    id: 'ap-ssc-2027-timetable', company: 'AP 10th class exams 2027 · time table out (15 to 31 Mar)', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Exam dates', points: [
+        'First Language 15 Mar · Second Language 17 Mar · English 19 Mar',
+        'Maths 23 Mar · Physical Science 25 Mar · Biological Science 27 Mar',
+        'Social Studies 29 Mar · composite, OSSC and vocational papers 30 and 31 Mar 2027',
+      ] },
+      { title: 'Timings', points: [
+        'Most papers: 9:30 AM to 12:45 PM',
+        'Physical Science and Biological Science: 9:30 AM to 11:30 AM',
+        'Practicals are set by your school: ask your headmaster',
+      ] },
+    ],
+    source: { label: 'BSE Andhra Pradesh (bse.ap.gov.in)', url: 'https://bse.ap.gov.in/' },
+    official: true, update: true, topic: 'AP 10TH', posted: '2026-12-11', expires: '2027-03-31',
+  },
+  {
+    // TG Inter IPE 2027 tentative timetable from TGBIE (CareerIndia 19 Nov 2026, AglaSem, Aakash, read 2026-12-11).
+    // The board called it tentative, so the Short says so.
+    id: 'tg-inter-2027-timetable', company: 'Telangana Inter exams 2027 · time table (from 24 Feb)', location: 'Telangana',
+    roles: [
+      { title: 'Theory exams (tentative)', points: [
+        'First year: 24 Feb to 19 Mar 2027 · Second year: 25 Feb to 20 Mar 2027',
+        'Time: 9 AM to 12 noon',
+        'The board called this schedule tentative: check tgbie.cgg.gov.in for changes',
+      ] },
+      { title: 'Practicals and other exams', points: [
+        'Second year practicals: 1 to 10 Feb · first year practicals: 11 to 18 Feb 2027',
+        'Environmental Education: 27 Jan · Ethics and Human Values: 29 Jan 2027',
+      ] },
+    ],
+    source: { label: 'TG Board of Intermediate Education (tgbie.cgg.gov.in)', url: 'https://tgbie.cgg.gov.in/' },
+    official: true, update: true, topic: 'TG INTER', posted: '2026-12-11', expires: '2027-03-20',
+  },
+  {
+    // AP Inter IPE 2027 timetable from BIEAP (Jagran 23 Oct 2026, Shiksha, FreeJobAlert, read 2026-12-11).
+    id: 'ap-inter-2027-timetable', company: 'AP Inter exams 2027 · time table out (from 24 Feb)', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Theory exams', points: [
+        'First year: 24 Feb to 15 Mar 2027',
+        'Second year: 25 Feb to 16 Mar 2027',
+      ] },
+      { title: 'Practicals and other exams', points: [
+        'Practicals: 1 to 10 Feb 2027 (vocational courses until 15 Feb)',
+        'Ethics and Human Values: 27 Jan · Environmental Education: 29 Jan 2027',
+      ] },
+    ],
+    source: { label: 'AP Board of Intermediate Education (bie.ap.gov.in)', url: 'https://bie.ap.gov.in/' },
+    official: true, update: true, topic: 'AP INTER', posted: '2026-12-11', expires: '2027-03-16',
+  },
+  {
+    // TG TET January 2027 exam schedule (School Education Dept, 19 Dec 2026). Way2News (19 Dec, ~6 PM IST, user screenshot) and
+    // Disha Daily (19 Dec 2026 6:52 PM IST) agree: online exam 3 to 7 Jan 2027, 5 days, 10 sessions, session 1 9-11:30 AM,
+    // session 2 2-4:30 PM (the notification had said 3-15 Jan). Paper-wise dates not in either report yet. Hall tickets from
+    // 28 Dec 2026 as per the TGTET January 2027 notification.
+    id: 'tg-tet-jan-2027-schedule', company: 'TG TET January 2027 · exam schedule out · 3 to 7 Jan', location: 'Telangana',
+    roles: [
+      { title: 'Exam schedule', points: [
+        'Computer-based exam on 5 days: 3 to 7 Jan 2027 (earlier the window was 3 to 15 Jan)',
+        '10 sessions, 2 a day: session 1 from 9 AM to 11:30 AM, session 2 from 2 PM to 4:30 PM',
+        'Your own date, session and centre will be on your hall ticket',
+      ] },
+      { title: 'What to do now', points: [
+        'Hall tickets from 28 Dec 2026 (as per the notification)',
+        'Paper 1 (classes 1 to 5) and Paper 2 (classes 6 to 8): check the full schedule on the official website',
+        'You need a TET pass to apply for TG DSC teacher jobs',
+      ] },
+    ],
+    applyUrl: { label: 'tgtet.aptonline.in', url: 'https://tgtet.aptonline.in/' },
+    source: { label: 'TG School Education Department', url: 'https://schooledu.telangana.gov.in/SCHOOLEDUCATION/' },
+    official: true, update: true, topic: 'TG TET', posted: '2026-12-19', expires: '2027-01-07', guide: 'job/tg-tet',
+  },
+  {
+    // TG TET January 2027. Extension: Mana Telangana, 10 Dec 2026 7:50 PM IST, quoting TG TET chairperson and School
+    // Education Director E. Naveen Nicholas: last date now 14 Dec (was 10 Dec), corrections until 12 Dec, 1,03,370 applied
+    // by 10 Dec 6 PM. Fees, exam and hall ticket dates agree across Adda247 (10 Dec), Testbook and FreeJobAlert.
+    id: 'tg-tet-jan-2027', company: 'TG TET January 2027 · last date extended to 14 Dec', location: 'Telangana',
+    roles: [
+      { title: 'Last date extended', points: [
+        'Apply online and pay the fee until 14 Dec 2026 (was 10 Dec)',
+        'Made a mistake in your form? Correct it until 12 Dec 2026',
+        'Over 1 lakh people had applied by 10 Dec',
+      ] },
+      { title: 'Papers and who can write them', points: [
+        'Paper 1 (classes 1 to 5): Intermediate with D.El.Ed or B.El.Ed',
+        'Paper 2 (classes 6 to 8): degree with B.Ed',
+        'Fee: ₹750 for one paper, ₹1,000 for both (SC, ST and PwD: ₹700 and ₹950)',
+      ] },
+      { title: 'Exam dates', points: [
+        'Hall tickets from 28 Dec 2026',
+        'Computer-based exam from 3 to 15 Jan 2027',
+        'You need a TET pass to apply for TG DSC teacher jobs',
+      ] },
+    ],
+    applyUrl: { label: 'tgtet.aptonline.in', url: 'https://tgtet.aptonline.in/' },
+    source: { label: 'TG TET official website', url: 'https://tgtet.aptonline.in/' },
+    official: true, topic: 'TG TET', posted: '2026-12-10', expires: '2026-12-14', guide: 'job/tg-tet',
+  },
+  {
+    // APPSC Notification 30/2026 (brief notice 13 Oct 2026). Posts, pay, age and dates agree across Adda247, Pareeksha,
+    // GovtJobGuru (updated 2 Dec 2026), Testbook and GovtJobsAlert (read 2026-12-08). The APPSC web note of 20 Nov 2026
+    // extended other notifications (27, 31, 32, 34-36/2026), not this one, so the last date stays 8 Dec 2026.
+    id: 'appsc-diet-lecturer-2026', company: 'APPSC DIET and SCERT Lecturers 2026 · 160 posts', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Posts (Notification 30/2026)', points: [
+        'Senior Lecturer in DIET 46 · pay ₹61,960 to ₹1,51,370',
+        'Lecturer in SCERT 10 · pay ₹57,700 to ₹1,82,400',
+        'Lecturer in DIET 104 · pay ₹54,060 to ₹1,40,540',
+      ] },
+      { title: 'Who can apply', points: [
+        'Age 18 to 44 years as on 1 Jul 2026 (relaxation as per rules)',
+        'Qualifications for each subject: see the detailed notification on the APPSC website',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online until 8 Dec 2026, 11:59 PM (last day)',
+        'One computer-based exam (CBRT), no screening test · exam date to be announced',
+      ] },
+    ],
+    applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
+    source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
+    official: true, topic: 'APPSC', posted: '2026-12-08', expires: '2026-12-08',
+  },
+  {
+    // APPSC Notification 29/2026 (detailed notice 27 Nov 2026). Facts agree across GovtJobsAlert, KarmaSandhan
+    // (updated 30 Nov 2026) and Testkart (2 Dec 2026), read 2026-12-08.
+    id: 'appsc-endowments-dc-2026', company: 'APPSC Deputy Commissioner of Endowments 2026 · 6 posts', location: 'Andhra Pradesh',
+    roles: [
+      { title: 'Who can apply', points: [
+        'Advocate with at least 5 years of practice in the AP High Court or the Supreme Court',
+        'Must profess the Hindu religion',
+        'Age 28 to 44 years as on 1 Jul 2026 (SC, ST, BC, EWS +5 years)',
+        'Pay ₹65,360 to ₹1,54,980',
+      ] },
+      { title: 'Fee and exam', points: [
+        'Fee ₹250 + ₹120 exam fee (SC, ST, BC and other exempt groups pay ₹250 only)',
+        'Computer-based test: General Studies, Hindu Law, Endowments Act (450 marks), then a computer proficiency test',
+        'Exam date to be announced',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online from 30 Nov 2026 to 28 Dec 2026, 11:59 PM',
+        'Do the one-time profile registration (OTPR) first, then apply under Notification 29/2026',
+      ] },
+    ],
+    applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
+    source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
+    official: true, topic: 'APPSC', posted: '2026-12-08', expires: '2026-12-28',
+  },
+  {
     // AP DSC 2026 (APTRT-2026) exam dates. Facts agree across Manabadi (updated 3 Dec 2026), KollegeApply (4 Dec 2026),
     // Testbook and FreeJobAlert (4 Dec 2026): computer based test 20 Dec 2026 to 13 Jan 2027, hall tickets from 14 Dec,
     // official mock test from 5 Dec, all on tet2dsc.apcfss.in. No post-wise dates or shift times in any source yet;
@@ -59,7 +400,7 @@ export const HOT_ALERTS: HotAlert[] = [
     // ASRB Centralized Combined Examination-2026 (F. No. 2(2)/2025-Exam, 11 Nov 2026). Facts agree across Testbook (30 Nov 2026),
     // PW (12 Nov 2026), SarkariJobs (26 Nov 2026) and Biotecnika: 1,254 T-3 + 139 T-4 posts, apply 18 Nov to 17 Dec 2026.
     // asrb.gov.in can't be read from the US or this session; the user checks it opens in India.
-    id: 'asrb-t3-t4-2026', company: 'ASRB (ICAR) Technical Assistant 2026 · 1,393 posts', location: 'All India (ICAR institutes and KVKs)',
+    id: 'asrb-t3-t4-2026', company: 'ASRB (ICAR) Technical Assistant 2026 · 1,393 posts', location: 'All India (ICAR institutes and KVKs)', region: 'Delhi',
     roles: [
       { title: 'Posts', points: [
         'Technical Assistant (T-3): 1,254 posts in ICAR institutes, Pay Level 5 (Rs 29,200 to 92,300)',
@@ -109,7 +450,9 @@ export const HOT_ALERTS: HotAlert[] = [
   {
     // Facts from Deccan Chronicle (10 Nov 2026) and The Hans India (11 Nov 2026) reports of the APPSC Group-II notification;
     // both give 720 posts (471 executive, 249 non-executive), 10 Nov to 11 Dec 2026 and the 21 Feb 2027 screening test.
-    id: 'appsc-group2-2026', company: 'APPSC Group-II 2026 · 720 posts', location: 'Andhra Pradesh',
+    // APPSC web note of 11 Dec 2026 (Group_II_Extenstion_Webnote_11122026.pdf, read by the user in India) extended the
+    // last date to 21 Dec 2026, 11:59 PM.
+    id: 'appsc-group2-2026', company: 'APPSC Group-II 2026 · 720 posts · last date extended to 21 Dec', location: 'Andhra Pradesh',
     roles: [
       { title: 'Posts: 471 executive, 249 non-executive', points: [
         'Deputy Tahsildar 203 · Deputy MPDO 176 · GST officer 40 · Prohibition and Excise SI 29',
@@ -120,14 +463,15 @@ export const HOT_ALERTS: HotAlert[] = [
         'Age limits and fees: see the detailed notification',
       ] },
       { title: 'Dates', points: [
-        'Apply online until 11 Dec 2026, 11:59 PM',
+        'Last date extended: apply online until 21 Dec 2026, 11:59 PM (was 11 Dec)',
+        'APPSC says there will be no further extension (web note, 11 Dec 2026)',
         'Screening test (offline, OMR): 21 Feb 2027',
         'Main exam (computer-based): date to be announced',
       ] },
     ],
     applyUrl: { label: 'portal-psc.ap.gov.in', url: 'https://portal-psc.ap.gov.in/' },
     source: { label: 'APPSC website (notifications)', url: 'https://portal-psc.ap.gov.in/' },
-    official: true, posted: '2026-11-30', expires: '2026-12-11', guide: 'job/ap-group2',
+    official: true, posted: '2026-11-30', expires: '2026-12-21', guide: 'job/ap-group2',
   },
   {
     // Facts from the DSC-TRC-1/2026 notifications as reported by FreeJobAlert, Testbook and CareerPower (read 2026-11-29);

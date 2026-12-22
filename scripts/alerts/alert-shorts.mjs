@@ -7,6 +7,8 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { HOT_ALERTS } from '../../src/data/hot-alerts.ts';
 import { prepare, uploadText } from '../shorts/lively/build.mjs';
+import { redditCard, redditPost, redditText } from './reddit.mjs';
+import { shareText, telegramText } from './share.mjs';
 
 const GH = process.env.GH_TOKEN, REPO = process.env.GITHUB_REPOSITORY || 'saicharan-dotnet/margdisha';
 const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean); // "id:kind" to force one, e.g. ap-police-si-constable-2026:last
@@ -23,14 +25,22 @@ const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', {
 const DONE = new Set(JSON.parse(readFileSync(new URL('./done.json', import.meta.url), 'utf8')));
 // Releases are in this repo (older ones) or in the private videos repo (VIDEO_REPO, with VIDEOS_TOKEN).
 const PLACES = [[REPO, GH], [process.env.VIDEO_REPO, process.env.VIDEOS_TOKEN]].filter(([r, t]) => r && t);
-async function released(tag) {
+// `since` (yyyy-mm-dd): only a release made on or after that day counts (an older one was for an earlier last date).
+async function released(tag, since = '') {
   if (DONE.has(tag)) return true;
   for (const [repo, tok] of PLACES) {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
-    if (r.status === 200) return true;
+    if (r.status === 200 && (!since || String((await r.json()).created_at).slice(0, 10) >= since)) return true;
   }
   return false;
 }
+
+// Release tag of a Short. "Last date" Shorts carry the last date, so an extended last date gets a new Short.
+export const tagOf = (a, kind) => kind === 'last' ? `alertlast-${a.id}-${a.expires}` : `alert-${a.id}`;
+// Made already? Older "last date" Shorts were tagged without the date: they count only if made close to this last date.
+const madeAlready = (a, kind) => kind === 'last'
+  ? released(tagOf(a, kind)).then((x) => x || released(`alertlast-${a.id}`, addDays(a.expires, -3)))
+  : released(tagOf(a, kind));
 
 /** Which Shorts are due today. */
 export function due(alerts, today) {
@@ -54,7 +64,7 @@ const bgFor = (a) => BGS.find(([re]) => re.test(a.company))?.[1] ?? 'job';
 function factsOf(a, kind, when) {
   const roles = a.roles.map((r) => `${r.title}:\n${r.points.map((p) => '- ' + p).join('\n')}`).join('\n\n');
   return `Recruitment: ${a.company} (${a.location})
-${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}${kind === 'last' ? ` (that is ${when})` : ''}`}
+${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${/\bTET\b|eligibility test/i.test(a.company) ? 'This is a teacher eligibility test (an exam), not a job: never mention posts or vacancies. Passing it lets people apply for teacher jobs.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}${kind === 'last' ? ` (that is ${when})` : ''}`}
 ${roles}`;
 }
 
@@ -70,10 +80,17 @@ async function make({ a, kind, when }) {
     fallbackBg: `scripts/shorts/bg/bg-${bgFor(a)}.jpg`,
     txt: (lang, g) => uploadText({ lang, g, related: kind === 'last' ? 'Pick the first Short you made about this recruitment.' : a.update ? 'Pick your first Short on this recruitment.' : 'Pick your newest Short on a similar job.',
       lines: [...a.roles.flatMap((r) => [`${r.title}:`, ...r.points.map((p) => `• ${p}`), '']),
+        `Full details on MargDisha: https://margdisha.com/alert/${a.id}`,
         `${a.update ? 'Official website' : 'Apply on the official website'}: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log(`  ${name}: script came back incomplete, skipped`); return null; }
+  // Ready-to-paste Reddit post and WhatsApp/Telegram message, released with the Short (pasted by hand, never posted automatically).
+  mkdirSync('alert-final', { recursive: true }); mkdirSync('alert-out', { recursive: true });
+  writeFileSync(`alert-final/${name}-reddit.txt`, redditText(redditPost(a, kind, when)));
+  writeFileSync(`alert-final/${name}-share.txt`, shareText(a, kind, when));
+  writeFileSync(`alert-out/${name}-telegram.txt`, telegramText(a, kind, when));
+  writeFileSync(`alert-final/${name}-card.json`, JSON.stringify(redditCard(a, kind, when)));
   const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : kind === 'notice' ? `📢 Exam update Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;
-  return { name, tag: `${kind === 'last' ? 'alertlast' : 'alert'}-${a.id}`, title: label, dir };
+  return { name, tag: tagOf(a, kind), title: label, dir };
 }
 
 // Guide page for an alert: its own "guide" field, else the first title rule the notice Shorts use that matches.
@@ -90,8 +107,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   if (ONLY.length) jobs = ONLY.map((x) => { const [id, kind] = x.split(':'); const a = HOT_ALERTS.find((h) => h.id === id); return a && { a, kind: kind || (a.update ? 'notice' : 'new'), when: a.expires === TODAY ? 'today' : 'tomorrow' }; }).filter(Boolean);
   const todo = [];
   for (const j of jobs) {
-    const tag = `${j.kind === 'last' ? 'alertlast' : 'alert'}-${j.a.id}`;
-    if (!TEST && await released(tag)) { console.log(`- ${tag}: already made`); continue; }
+    const tag = tagOf(j.a, j.kind);
+    if (!TEST && await madeAlready(j.a, j.kind)) { console.log(`- ${tag}: already made`); continue; }
     todo.push(j); console.log(`- ${tag}: to make`);
   }
   console.log(`${todo.length} alert Shorts to make (today ${TODAY}).`);
