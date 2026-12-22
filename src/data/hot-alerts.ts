@@ -464,6 +464,7 @@ export const HOT_ALERTS: HotAlert[] = [
       ] },
       { title: 'Dates', points: [
         'Last date extended: apply online until 21 Dec 2026, 11:59 PM (was 11 Dec)',
+        'APPSC says there will be no further extension (web note, 11 Dec 2026)',
         'Screening test (offline, OMR): 21 Feb 2027',
         'Main exam (computer-based): date to be announced',
       ] },
