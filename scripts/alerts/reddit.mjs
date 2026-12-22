@@ -19,7 +19,7 @@ export function redditPost(a, kind = a.update ? 'notice' : 'new', when = 'tomorr
   const name = a.company.split(' · ')[0];
   const extra = a.company.split(' · ').slice(1).join(' · ');
   const title = kind === 'last'
-    ? `Last date ${when}: ${a.company} (${a.location}) – apply before ${nice(a.expires)}`
+    ? `Last date ${nice(a.expires)}: ${a.company} (${a.location})`
     : kind === 'notice'
       ? `${a.company} (${a.location}): ${a.roles[0]?.points[0] ?? 'update'}`
       : `${name}${extra ? ` – ${extra}` : ''} (${a.location}): who can apply, dates and how to apply. Last date ${nice(a.expires)}`;
@@ -49,10 +49,10 @@ export function redditCard(a, kind = a.update ? 'notice' : 'new', when = 'tomorr
   const short = name.replace(/\b(Telangana|Andhra Pradesh)\b/, (m) => (m[0] === 'T' ? 'TG' : 'AP'));
   return {
     topic: a.topic ?? (/fellowship|scholarship/i.test(a.company) ? 'Fellowship' : /^([A-Z]{2,}(?:\s[A-Z0-9]{2,})?)\b/.exec(short)?.[1] ?? 'Job alert'),
-    kicker: kind === 'last' ? `Last date ${when}!` : kind === 'notice' ? 'Exam update' : /fellowship|scholarship/i.test(a.company) ? 'New fellowship' : 'New job alert',
+    kicker: kind === 'last' ? `Last date: ${nice(a.expires).replace(/ \d{4}$/, '')}!` : kind === 'notice' ? 'Exam update' : /fellowship|scholarship/i.test(a.company) ? 'New fellowship' : 'New job alert',
     title: cut(name, 46), sub: [extra.join(' · '), a.location].filter(Boolean).join(' · '),
     rows: a.roles.slice(0, 3).map((r) => ({ h: cut(r.title, 70), t: cut(r.points[0], 92) })),
-    date: kind === 'notice' ? null : { label: kind === 'last' ? `Last date ${when}` : 'Last date', value: nice(a.expires) },
+    date: kind === 'notice' ? null : { label: 'Last date', value: nice(a.expires) },
     fire: kind === 'last', url: `margdisha.com/alert/${a.id}`,
   };
 }

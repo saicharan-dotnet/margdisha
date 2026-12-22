@@ -4,13 +4,17 @@
 // alert-shorts.mjs adds <name>-share.txt to each alert Short release.
 import { YT } from './reddit.mjs';
 
+const TE_MON = ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జులై', 'ఆగస్టు', 'సెప్టెంబర్', 'అక్టోబర్', 'నవంబర్', 'డిసెంబర్'];
+/** "24 Dec" and "డిసెంబర్ 24": last-date posts name the date, never "today"/"tomorrow" (people read them days later). */
+export const dayMon = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+export const teDate = (iso) => `${TE_MON[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
 const nice = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-/** Message text; b wraps bold text (WhatsApp *x*, Telegram **x**). kind is new | last | notice, when is today | tomorrow. */
+/** Message text; b wraps bold text (WhatsApp *x*, Telegram **x**). kind is new | last | notice (when is kept for callers but no longer printed). */
 export function shareMessage(a, kind = a.update ? 'notice' : 'new', when = 'tomorrow', b = (t) => `*${t}*`) {
   const official = a.applyUrl ?? a.source;
   const fellowship = /fellowship|scholarship/i.test(a.company);
-  const head = kind === 'last' ? `⏰ ${b(`Last date ${when}!`)} | చివరి తేదీ ${when === 'today' ? 'ఈరోజే' : 'రేపే'}!`
+  const head = kind === 'last' ? `⏰ ${b(`Last date: ${dayMon(a.expires)}!`)} | చివరి తేదీ: ${teDate(a.expires)}!`
     : kind === 'notice' ? `📢 ${b('Exam update')} | పరీక్ష అప్‌డేట్`
       : fellowship ? `🎓 ${b('New fellowship')} | కొత్త ఫెలోషిప్`
       : /\bTET\b|eligibility test/i.test(a.company) ? `📝 ${b('Exam alert')} | పరీక్ష అలర్ట్` : `🆕 ${b('New job alert')} | కొత్త ఉద్యోగ ప్రకటన`;
