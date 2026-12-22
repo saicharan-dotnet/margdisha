@@ -6,7 +6,7 @@ name: Job alert Shorts
 # Each Short is published as a GitHub release (which emails the owner). Nothing is posted to YouTube.
 on:
   schedule:
-    - cron: '51 1 * * *'   # 07:21 IST
+    - cron: '0 23 * * *'   # 04:30 IST, so the Shorts are in the inbox by 6 AM (the Notice timer also starts it 4-6 AM if GitHub is late)
   push:
     branches: [main]
     paths: ['src/data/hot-alerts.ts']

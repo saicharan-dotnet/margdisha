@@ -30,11 +30,12 @@ jobs:
         run: |
           for i in $(seq 1 11); do
             gh api -X POST "repos/$REPO/actions/workflows/notices.yml/dispatches" -f ref=main && echo "started notices ($i)" || echo "could not start notices ($i)"
-            # GitHub often starts the 07:21 IST job alert Shorts schedule hours late (1-2 PM in Dec 2026), too late for
-            # "last date today" Shorts. Between 7:00 and 9:30 AM IST, start it if it has not run on main yet today.
+            # Last-date Shorts must be in the inbox by 6 AM IST (a run takes about 40 minutes), and GitHub often starts
+            # schedules hours late (1-2 PM in Dec 2026). Between 4:00 and 6:00 AM IST, start the job alert Shorts if
+            # they have not run on main since 3:30 AM today.
             now=$(TZ=Asia/Kolkata date +%H%M); day=$(TZ=Asia/Kolkata date +%F)
-            if [ "$now" -ge 0700 ] && [ "$now" -lt 0930 ]; then
-              since=$(date -u -d "$day 06:00 +0530" +%FT%TZ)
+            if [ "$now" -ge 0400 ] && [ "$now" -lt 0600 ]; then
+              since=$(date -u -d "$day 03:30 +0530" +%FT%TZ)
               ran=$(gh api "repos/$REPO/actions/workflows/alert-shorts.yml/runs?branch=main&created=>=$since&per_page=5" --jq '[.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch")] | length' || echo 1)
               [ "$ran" = "0" ] && { gh api -X POST "repos/$REPO/actions/workflows/alert-shorts.yml/dispatches" -f ref=main && echo "started job alert Shorts"; } || true
             fi
