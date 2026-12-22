@@ -43,9 +43,10 @@ const madeAlready = (a, kind) => kind === 'last'
   ? released(tagOf(a, kind)).then((x) => x || released(`alertlast-${a.id}`, addDays(a.expires, -3)))
   : released(tagOf(a, kind));
 
-// A "last date today" Short is only worth making early in the morning: it is uploaded by hand, and many forms close
-// in the afternoon or evening (UPSC at 6 PM). Later in the day nothing is made, so a late run never sends one.
-export const TODAY_SHORT_UNTIL = 10; // IST hour
+// User rule (22 Dec 2026): last-date Shorts must be ready by 6 AM and nothing about a last date may go out after the
+// form closes (UPSC closes at 6 PM). A "last date today" Short (only when the day-before one was missed) is made only
+// by a run that starts before 7 AM IST; a later run makes nothing for that day, and posts nothing to Telegram.
+export const TODAY_SHORT_UNTIL = 7; // IST hour
 const istHour = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600e3).getUTCHours();
 
 /** Which Shorts are due today. `hour` is the hour now in India (0-23). */
