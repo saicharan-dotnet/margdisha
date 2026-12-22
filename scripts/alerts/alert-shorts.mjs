@@ -30,7 +30,8 @@ async function released(tag, since = '') {
   if (DONE.has(tag)) return true;
   for (const [repo, tok] of PLACES) {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
-    if (r.status === 200 && (!since || String((await r.json()).created_at).slice(0, 10) >= since)) return true;
+    // published_at, not created_at: created_at is the date of the commit the tag points at, which can be weeks older.
+    if (r.status === 200 && (!since || ist(new Date((await r.json()).published_at)) >= since)) return true;
   }
   return false;
 }
@@ -42,8 +43,13 @@ const madeAlready = (a, kind) => kind === 'last'
   ? released(tagOf(a, kind)).then((x) => x || released(`alertlast-${a.id}`, addDays(a.expires, -3)))
   : released(tagOf(a, kind));
 
-/** Which Shorts are due today. */
-export function due(alerts, today) {
+// A "last date today" Short is only worth making early in the morning: it is uploaded by hand, and many forms close
+// in the afternoon or evening (UPSC at 6 PM). Later in the day nothing is made, so a late run never sends one.
+export const TODAY_SHORT_UNTIL = 10; // IST hour
+const istHour = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600e3).getUTCHours();
+
+/** Which Shorts are due today. `hour` is the hour now in India (0-23). */
+export function due(alerts, today, hour = 0) {
   const jobs = [];
   for (const a of alerts) {
     if (!a.official || a.expires < today) continue;
@@ -51,7 +57,8 @@ export function due(alerts, today) {
     // an exam or result update (applications closed): one news Short when it is posted, no last-date Short
     if (a.update) { if (a.posted <= today && a.posted >= addDays(today, -2)) jobs.push({ a, kind: 'notice' }); continue; }
     if (a.posted <= today && a.posted >= addDays(today, -2) && last > addDays(today, 1)) jobs.push({ a, kind: 'new' });
-    if (last === addDays(today, 1) || last === today) jobs.push({ a, kind: 'last', when: last === today ? 'today' : 'tomorrow' });
+    if (last === addDays(today, 1)) jobs.push({ a, kind: 'last', when: 'tomorrow' });
+    else if (last === today && hour < TODAY_SHORT_UNTIL) jobs.push({ a, kind: 'last', when: 'today' });
   }
   return jobs;
 }
@@ -103,7 +110,7 @@ function guideLink(a) {
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   mkdirSync('alert-out', { recursive: true });
-  let jobs = due(HOT_ALERTS, TODAY);
+  let jobs = due(HOT_ALERTS, TODAY, process.env.TODAY ? 0 : istHour());
   if (ONLY.length) jobs = ONLY.map((x) => { const [id, kind] = x.split(':'); const a = HOT_ALERTS.find((h) => h.id === id); return a && { a, kind: kind || (a.update ? 'notice' : 'new'), when: a.expires === TODAY ? 'today' : 'tomorrow' }; }).filter(Boolean);
   const todo = [];
   for (const j of jobs) {
