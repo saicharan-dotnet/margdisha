@@ -17,6 +17,11 @@ describe('which alert Shorts are due', () => {
     expect(got).toContain('endstoday:last:today');
     expect(got).not.toContain('ending:new');
   });
+  it('makes no "last date today" Short after 10 AM India time', () => {
+    expect(due(list, '2026-12-01', 9).some((j: { a: { id: string } }) => j.a.id === 'endstoday')).toBe(true);
+    expect(due(list, '2026-12-01', 10).some((j: { a: { id: string } }) => j.a.id === 'endstoday')).toBe(false);
+    expect(due(list, '2026-12-01', 19).map((j: { a: { id: string } }) => j.a.id)).toContain('ending');
+  });
   it('makes one news Short for an exam update and never a last-date Short', () => {
     const u = { ...a('exam', '2026-12-04', '2027-01-13'), update: true };
     expect(due([u], '2026-12-04').map((j: { kind: string }) => j.kind)).toEqual(['notice']);
