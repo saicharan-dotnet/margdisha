@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "jobs": [
+  {
+   "id": "gh-toast-8446117",
+   "title": "Fraud Analyst",
+   "company": "Toast",
+   "location": "Bangalore, Karnataka, India",
+   "url": "https://careers.toasttab.com/jobs?gh_jid=8446117",
+   "intern": false,
+   "firstSeen": "2026-12-22",
+   "expires": "2027-01-05",
+   "source": "Toast careers"
+  },
+  {
+   "id": "gh-toast-8348999",
+   "title": "Tax Operations Specialist I",
+   "company": "Toast",
+   "location": "Chennai",
+   "url": "https://careers.toasttab.com/jobs?gh_jid=8348999",
+   "intern": false,
+   "firstSeen": "2026-12-22",
+   "expires": "2027-01-05",
+   "source": "Toast careers"
+  },
   {
    "id": "gh-chargepoint-8959757002",
    "title": "Associate Technical Support Engineer(BBA/BA/Bcom/BSc/BCA)",
@@ -63,17 +85,6 @@
    "location": "Noida, Uttar Pradesh",
    "url": "https://jobs.lever.co/paytm/84ffd393-c82b-484c-9a88-9f9ddef1b720",
    "intern": false,
-   "firstSeen": "2026-12-21",
-   "expires": "2027-01-04",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-b5603813-c0a1-443a-8905-580b81b74afc",
-   "title": "Intern - Admin team",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/b5603813-c0a1-443a-8905-580b81b74afc",
-   "intern": true,
    "firstSeen": "2026-12-21",
    "expires": "2027-01-04",
    "source": "Paytm careers"
@@ -275,17 +286,6 @@
    "firstSeen": "2026-12-10",
    "expires": "2026-12-24",
    "source": "Stripe careers"
-  },
-  {
-   "id": "lv-paytm-c8082bf7-3201-492a-ac9e-dee0d1af7ed7",
-   "title": "Product Design Intern - Growth & Communication",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/c8082bf7-3201-492a-ac9e-dee0d1af7ed7",
-   "intern": true,
-   "firstSeen": "2026-12-09",
-   "expires": "2026-12-23",
-   "source": "Paytm careers"
   },
   {
    "id": "gh-twilio-8355804",
