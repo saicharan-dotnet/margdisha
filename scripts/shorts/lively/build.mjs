@@ -249,13 +249,17 @@ async function photo(idea, file) {
 // Words that go stale: a last-date Short is watched for days, so it names the date instead (user, 22 Dec 2026).
 export const RELATIVE_DAY = /\b(today|tomorrow|tonight|this evening)\b|ఈరోజు|ఈరోజే|ఈ రోజు|రేపు|రేపే|ఈ రాత్రి|ఈ సాయంత్రం/i;
 
+// Everything viewers see or hear; search tags (e.g. "rbi update today") are only typed searches, so they may keep it.
+const seen = (g) => JSON.stringify(g, (k, v) => (k === 'tags' ? undefined : v));
+
 export async function prepare(o) {
   let g = await gemini(scriptPrompt(o));
-  for (let i = 0; o.kind === 'last' && g && RELATIVE_DAY.test(JSON.stringify(g)) && i < 3; i++) {
-    console.log(`  script says "${JSON.stringify(g).match(RELATIVE_DAY)[0]}" instead of the date, asking again`);
+  for (let i = 0; o.kind === 'last' && g && RELATIVE_DAY.test(seen(g)) && i < 3; i++) {
+    const s = seen(g), m = s.match(RELATIVE_DAY);
+    console.log(`  script says "${m[0]}" instead of the date (…${s.slice(Math.max(0, m.index - 60), m.index + 30)}…), asking again`);
     g = await gemini(scriptPrompt(o) + '\n\nYour last answer said today/tomorrow (or ఈరోజే/రేపే). Write it again with the actual date instead, everywhere.');
   }
-  if (o.kind === 'last' && g && RELATIVE_DAY.test(JSON.stringify(g))) { console.log('  script still says today/tomorrow, skipped'); return null; }
+  if (o.kind === 'last' && g && RELATIVE_DAY.test(seen(g))) { console.log('  script still says today/tomorrow, skipped'); return null; }
   if (!g?.en || !g?.te) { console.log('  script came back incomplete'); return null; }
   o = { ...o, dir: path.resolve(o.dir) }; mkdirSync(o.dir, { recursive: true });
   const theme = themeFor(o.id, o.kind);
