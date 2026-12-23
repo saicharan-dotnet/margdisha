@@ -1,0 +1,85 @@
+name: After 10th AI map Short
+
+# English + Telugu Short of the after-10th map (margdisha.com/after-10th): scripts/shorts/after10.
+# A push that changes scripts/shorts/after10 makes a sample on the uploads branch (after10-test/) for review.
+# Run it by hand with publish=true to put the reviewed sample in a release (emails you). Nothing goes to YouTube.
+on:
+  push:
+    paths: ['scripts/shorts/after10/**', '.github/workflows/after10-short.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the reviewed sample (uploads branch after10-test/) as a release, exactly as it is'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: after10-short
+  cancel-in-progress: true
+
+jobs:
+  make:
+    if: github.event_name == 'push' || github.event.inputs.publish != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Tools
+        run: |
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+      - name: Record voices
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: node scripts/shorts/after10/record.mjs voice
+      - name: Render (English and Telugu at the same time)
+        run: |
+          export NODE_PATH=$(npm root -g)
+          node scripts/shorts/after10/after10.cjs en voice/en out & node scripts/shorts/after10/after10.cjs te voice/te out & wait
+          ls -la out
+          test -f out/after10-ai.mp4 && test -f out/after10-ai-te.mp4
+      - name: Keep the sample on the uploads branch (after10-test/)
+        run: |
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          rm -rf up/after10-test && mkdir -p up/after10-test && cp out/* up/after10-test/ && cd up
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "After 10th AI map Short sample from run ${{ github.run_id }}" && git push -q origin HEAD:uploads
+          echo "Sample: https://github.com/${{ github.repository }}/tree/uploads/after10-test" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Robot key for the private videos repo (so you get the release email)
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
+      - name: Publish the reviewed sample
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          files=(up/after10-test/*); [ -e "${files[0]}" ] || { echo "No sample on the uploads branch."; exit 1; }
+          {
+            echo "After 10th in the AI era Short, in English and Telugu (-te). Set each -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
+            for f in up/after10-test/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done
+          } > notes.md
+          tag="after10-ai-short-$(date -u +%Y%m%d-%H%M)"
+          gh release create --repo "$VIDEO_REPO" "$tag" up/after10-test/* --title "🧭 After 10th in the AI era Short" --notes-file notes.md
+          echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"

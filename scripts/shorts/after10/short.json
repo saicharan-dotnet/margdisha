@@ -1,0 +1,78 @@
+{
+  "id": "after10-ai",
+  "url": "margdisha.com/after-10th",
+  "lanes": [
+    { "id": "mpc", "short": "MPC", "color": "#2f7bff",
+      "en": { "name": "Inter MPC", "years": "2 + 4 years", "next": "B.Tech AI & ML / Data Science / CSE" },
+      "te": { "name": "ఇంటర్ MPC", "years": "2 + 4 ఏళ్ళు", "next": "B.Tech AI & ML / డేటా సైన్స్ / CSE" },
+      "jobs": [["rise", "AI / ML engineer", "AI ఇంజనీర్"], ["rise", "Data scientist", "డేటా సైంటిస్ట్"], ["change", "Software developer", "సాఫ్ట్‌వేర్ డెవలపర్"]] },
+    { "id": "rgukt", "short": "IIIT", "color": "#8b6bff",
+      "en": { "name": "RGUKT IIIT", "years": "6 years, seat on 10th marks", "next": "PUC + B.Tech in one campus" },
+      "te": { "name": "RGUKT IIIT", "years": "6 ఏళ్ళు, టెన్త్ మార్కులతో సీటు", "next": "PUC + B.Tech ఒకే క్యాంపస్‌లో" },
+      "jobs": [["rise", "Software / AI engineer", "సాఫ్ట్‌వేర్ / AI ఇంజనీర్"], ["rise", "Chip design engineer", "చిప్ డిజైన్ ఇంజనీర్"], ["change", "PSU engineer (GATE)", "PSU ఇంజనీర్ (GATE)"]] },
+    { "id": "bipc", "short": "BiPC", "color": "#1fbf72",
+      "en": { "name": "Inter BiPC", "years": "2 + 4 to 5.5 years", "next": "MBBS / Nursing / B.Pharm / B.Sc Agri" },
+      "te": { "name": "ఇంటర్ BiPC", "years": "2 + 4 నుంచి 5.5 ఏళ్ళు", "next": "MBBS / నర్సింగ్ / B.Pharm / B.Sc అగ్రి" },
+      "jobs": [["human", "Doctor", "డాక్టర్"], ["human", "Staff nurse", "నర్సు"], ["rise", "Agri-tech / drones", "అగ్రి-టెక్ / డ్రోన్లు"]] },
+    { "id": "mec", "short": "MEC", "color": "#ffa31a",
+      "en": { "name": "MEC / CEC", "years": "2 + 3 years", "next": "B.Com / BBA / CA" },
+      "te": { "name": "MEC / CEC", "years": "2 + 3 ఏళ్ళు", "next": "B.Com / BBA / CA" },
+      "jobs": [["rise", "Fintech analyst", "ఫిన్‌టెక్ అనలిస్ట్"], ["change", "Chartered accountant", "చార్టర్డ్ అకౌంటెంట్"], ["shrink", "Data entry, cashier", "డేటా ఎంట్రీ, క్యాషియర్"]] },
+    { "id": "hec", "short": "HEC", "color": "#ff4f9a",
+      "en": { "name": "Inter HEC", "years": "2 + 3 to 5 years", "next": "B.A. / LLB / Group 1 & UPSC prep" },
+      "te": { "name": "ఇంటర్ HEC", "years": "2 + 3 నుంచి 5 ఏళ్ళు", "next": "B.A. / LLB / గ్రూప్ 1, UPSC ప్రిపరేషన్" },
+      "jobs": [["human", "Civil servant", "సివిల్ సర్వెంట్"], ["human", "Teacher", "టీచర్"], ["change", "Lawyer", "లాయర్"]] },
+    { "id": "poly", "short": "POLY", "color": "#12c6d8",
+      "en": { "name": "Polytechnic", "years": "3 years", "next": "Diploma, then job or ECET to B.Tech" },
+      "te": { "name": "పాలిటెక్నిక్", "years": "3 ఏళ్ళు", "next": "డిప్లొమా, తర్వాత జాబ్ లేదా ECET తో B.Tech" },
+      "jobs": [["rise", "EV & robotics technician", "EV, రోబోటిక్స్ టెక్నీషియన్"], ["rise", "Chip plant technician", "చిప్ ప్లాంట్ టెక్నీషియన్"], ["human", "Junior engineer", "జూనియర్ ఇంజనీర్"]] },
+    { "id": "iti", "short": "ITI", "color": "#c98b3c",
+      "en": { "name": "ITI", "years": "1 to 2 years", "next": "New trades: AI assistant, drone, solar" },
+      "te": { "name": "ITI", "years": "1 నుంచి 2 ఏళ్ళు", "next": "కొత్త ట్రేడ్లు: AI అసిస్టెంట్, డ్రోన్, సోలార్" },
+      "jobs": [["rise", "Drone / IoT technician", "డ్రోన్ / IoT టెక్నీషియన్"], ["human", "Electrician, solar, EV", "ఎలక్ట్రీషియన్, సోలార్, EV"], ["human", "Railway loco pilot", "రైల్వే లోకో పైలట్"]] }
+  ],
+  "outlook": {
+    "rise": ["🚀", "Growing with AI", "AI తో పెరుగుతోంది", "#39FF14"],
+    "change": ["🔄", "AI changes the work", "పని తీరు మారుతోంది", "#FFD600"],
+    "human": ["🤝", "Needs a human", "మనిషి తప్పనిసరి", "#00E5FF"],
+    "shrink": ["⚠️", "Shrinking", "తగ్గుతోంది", "#FF1E1E"]
+  },
+  "en": {
+    "languageCode": "en-IN", "voices": ["en-IN-Chirp3-HD-Kore", "en-IN-Neural2-A"],
+    "hook": ["10th done?", "AI is changing jobs.", "Which path wins?"],
+    "tip": ["Don't fear AI.", "Learn to use it."],
+    "cta": ["Full free map", "Subscribe for more"],
+    "badge": "AFTER 10TH · AI ERA",
+    "segments": [
+      { "scene": "hook", "mood": "Sound genuinely surprised and a little worried, like warning a friend. Lift your voice on the question.", "text": "Tenth done? AI is changing jobs fast. So which path should you take?" },
+      { "scene": "mpc", "text": "Inter MPC, then B.Tech in AI or data science. AI engineer and data jobs are growing fastest." },
+      { "scene": "rgukt", "text": "RGUKT IIIT. Six years, and the seat comes on your tenth marks. Straight to B.Tech." },
+      { "scene": "bipc", "text": "Inter BiPC. Doctor, nurse, agri-tech. AI helps, but patients still need a human." },
+      { "scene": "mec", "text": "MEC or CEC. Fintech and CA. But data entry and cashier jobs are shrinking." },
+      { "scene": "hec", "text": "HEC. Group 1, UPSC, teacher, lawyer. Jobs that need people and trust." },
+      { "scene": "poly", "text": "Polytechnic. Three years. EV, robotics and chip plant technicians are in demand." },
+      { "scene": "iti", "text": "ITI. Earn in one or two years, with new trades like AI assistant, drones and solar." },
+      { "scene": "tip", "mood": "Sound warm and encouraging, like a big sister giving advice.", "text": "Don't fear AI. Learn to use it, and any path can win." },
+      { "scene": "cta", "mood": "Sound warm and upbeat, smiling as you speak.", "text": "See the full free map on margdisha dot com. And subscribe for more." }
+    ]
+  },
+  "te": {
+    "languageCode": "te-IN", "voices": ["te-IN-Chirp3-HD-Kore", "te-IN-Standard-A"], "speed": 1.08,
+    "hook": ["టెన్త్ అయిపోయిందా?", "AI తో ఉద్యోగాలు మారుతున్నాయి", "ఏ దారి బెస్ట్?"],
+    "tip": ["AI కి భయపడకండి", "వాడటం నేర్చుకోండి"],
+    "cta": ["పూర్తి మ్యాప్ ఉచితం", "సబ్‌స్క్రైబ్ చేయండి"],
+    "badge": "10th తర్వాత · AI యుగం",
+    "segments": [
+      { "scene": "hook", "mood": "Sound genuinely surprised and a little worried, like warning a friend. Lift your voice on the question.", "text": "టెన్త్ అయిపోయిందా? AI తో ఉద్యోగాలు వేగంగా మారుతున్నాయి. మరి మీరు ఏ దారి ఎంచుకోవాలి?" },
+      { "scene": "mpc", "text": "ఇంటర్ MPC, తర్వాత AI లేదా డేటా సైన్స్ బీటెక్. AI ఇంజనీర్, డేటా ఉద్యోగాలు వేగంగా పెరుగుతున్నాయి." },
+      { "scene": "rgukt", "text": "RGUKT IIIT. ఆరేళ్ళ కోర్సు, టెన్త్ మార్కులతోనే సీటు. నేరుగా బీటెక్." },
+      { "scene": "bipc", "text": "ఇంటర్ BiPC. డాక్టర్, నర్సు, అగ్రి-టెక్. AI సాయం చేస్తుంది, కానీ రోగికి మనిషే కావాలి." },
+      { "scene": "mec", "text": "MEC లేదా CEC. ఫిన్‌టెక్, CA. కానీ డేటా ఎంట్రీ, క్యాషియర్ ఉద్యోగాలు తగ్గుతున్నాయి." },
+      { "scene": "hec", "text": "HEC. గ్రూప్ 1, UPSC, టీచర్, లాయర్. మనుషులతో పనిచేసే ఉద్యోగాలు." },
+      { "scene": "poly", "text": "పాలిటెక్నిక్. మూడేళ్ళు. EV, రోబోటిక్స్, చిప్ ప్లాంట్ టెక్నీషియన్లకు డిమాండ్ ఉంది." },
+      { "scene": "iti", "text": "ITI. ఒకటి రెండేళ్ళలోనే సంపాదన. AI, డ్రోన్, సోలార్ లాంటి కొత్త ట్రేడ్లు వచ్చాయి." },
+      { "scene": "tip", "mood": "Sound warm and encouraging, like a big sister giving advice.", "text": "AI కి భయపడకండి. వాడటం నేర్చుకోండి. అప్పుడు ఏ దారైనా గెలుపే." },
+      { "scene": "cta", "mood": "Sound warm and upbeat, smiling as you speak.", "text": "పూర్తి మ్యాప్ ఉచితంగా margdisha.com లో చూడండి. సబ్‌స్క్రైబ్ చేయండి." }
+    ]
+  }
+}
