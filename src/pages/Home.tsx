@@ -1,6 +1,7 @@
 import type React from 'react';
 import { useMemo, useState } from 'react';
 import { useApp } from '../app-context';
+import { hrefFor } from '../store';
 import type { Key } from '../i18n/strings';
 import { daysLeft, LEVEL_LABEL } from '../engine/match';
 import { Icon, type IconName } from '../components/Icon';
@@ -75,6 +76,10 @@ export function Home() {
             );
           })}
         </div>
+        <a className="card explore-ai" href={hrefFor('after-10th')} onClick={(e) => { e.preventDefault(); go('after-10th'); }}>
+          <div><strong>After 10th in the AI era: which path leads where?</strong><p className="muted small">Inter, IIIT, Polytechnic and ITI on one map, with the jobs AI is growing and shrinking.</p></div>
+          <span className="btn secondary">See the map →</span>
+        </a>
       </section>
 
       <section className="split">
