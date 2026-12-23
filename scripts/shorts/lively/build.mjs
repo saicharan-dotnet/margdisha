@@ -67,7 +67,7 @@ export function scriptPrompt({ facts, kind, when, today, focus, topic, mode, eve
   if (kind === 'howto') return howtoPrompt({ facts, today, focus, topic, mode, eve });
   const angle = {
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
-    last: `A LAST DATE reminder: the last date to apply is ${when}. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?".`,
+    last: `A LAST DATE reminder: the last date to apply is in the facts. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?". People watch this Short for days after it is uploaded, so NEVER say today, tomorrow, tonight, this evening, now closing, ఈరోజు, ఈరోజే, రేపు, రేపే, ఈ రాత్రి or ఈ సాయంత్రం anywhere (speech, screen text, stamp, thumbnail, title, summary, pinned comment): always say the actual date, e.g. "Last date: 24 December" / "చివరి తేదీ: డిసెంబర్ 24", with the closing time if the facts give one.`,
     notice: 'A new official notice. Tell viewers what happened and what to do now.',
     guide: 'A quick guide to this exam or job (made next to our full long video on it): what it is and what you get, who can apply, how selection works. Surprise viewers with the most useful fact. No last date unless the facts give one that is today or later.',
   }[kind];
@@ -246,8 +246,20 @@ async function photo(idea, file) {
  * o: { id, dir, facts, kind, when?, today, fallbackBg (a 9:16 picture if the photo fails), txt(lang, g, job) -> upload text }
  * Returns { g, theme } or null when the script failed.
  */
+// Words that go stale: a last-date Short is watched for days, so it names the date instead (user, 22 Dec 2026).
+export const RELATIVE_DAY = /\b(today|tomorrow|tonight|this evening)\b|ఈరోజు|ఈరోజే|ఈ రోజు|రేపు|రేపే|ఈ రాత్రి|ఈ సాయంత్రం/i;
+
+// Everything viewers see or hear; search tags (e.g. "rbi update today") are only typed searches, so they may keep it.
+const seen = (g) => JSON.stringify(g, (k, v) => (k === 'tags' ? undefined : v));
+
 export async function prepare(o) {
-  const g = await gemini(scriptPrompt(o));
+  let g = await gemini(scriptPrompt(o));
+  for (let i = 0; o.kind === 'last' && g && RELATIVE_DAY.test(seen(g)) && i < 3; i++) {
+    const s = seen(g), m = s.match(RELATIVE_DAY);
+    console.log(`  script says "${m[0]}" instead of the date (…${s.slice(Math.max(0, m.index - 60), m.index + 30)}…), asking again`);
+    g = await gemini(scriptPrompt(o) + '\n\nYour last answer said today/tomorrow (or ఈరోజే/రేపే). Write it again with the actual date instead, everywhere.');
+  }
+  if (o.kind === 'last' && g && RELATIVE_DAY.test(seen(g))) { console.log('  script still says today/tomorrow, skipped'); return null; }
   if (!g?.en || !g?.te) { console.log('  script came back incomplete'); return null; }
   o = { ...o, dir: path.resolve(o.dir) }; mkdirSync(o.dir, { recursive: true });
   const theme = themeFor(o.id, o.kind);

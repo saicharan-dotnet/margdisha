@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shareMessage, shareText } from './share.mjs';
+import { shareMessage, shareText, teDate } from './share.mjs';
 
 const a = {
   id: 'x-2026', company: 'TGPSC Group 2 · 783 posts', location: 'Telangana', posted: '2026-12-01', expires: '2026-12-20',
@@ -16,8 +16,10 @@ describe('shareMessage', () => {
     expect(m).toContain('https://margdisha.com/alert/x-2026');
     expect(m).toContain('కొత్త ఉద్యోగ ప్రకటన');
   });
-  it('says today or tomorrow for last-date posts and has no last date line for updates', () => {
-    expect(shareMessage(a as never, 'last', 'today')).toContain('చివరి తేదీ ఈరోజే!');
+  it('names the date (never today or tomorrow) in last-date posts and has no last date line for updates', () => {
+    const m = shareMessage(a as never, 'last', 'today');
+    expect(m).toContain(`చివరి తేదీ: ${teDate(a.expires)}!`);
+    expect(m).not.toMatch(/today|tomorrow|ఈరోజే|రేపే/i);
     expect(shareMessage({ ...a, update: true } as never)).not.toContain('Last date |');
   });
   it('uses ** for Telegram bold', () => {
