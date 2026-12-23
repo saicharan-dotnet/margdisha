@@ -11,6 +11,7 @@ import { Icon, type IconName } from './components/Icon';
 import { Logo } from './components/Logo';
 import { Home } from './pages/Home';
 import { Explore } from './pages/Explore';
+import { After10 } from './pages/After10';
 import { Profile } from './pages/Profile';
 import { Matches } from './pages/Matches';
 import { Dashboard } from './pages/Dashboard';
@@ -49,6 +50,7 @@ function page(route: string) {
   }
   switch (route) {
     case 'explore': return <Explore />;
+    case 'after-10th': return <After10 />;
     case 'profile': return <Profile />;
     case 'dashboard': return <Dashboard />;
     case 'admin': return <Admin />;
@@ -63,6 +65,7 @@ function page(route: string) {
 }
 const section = (r: string) => {
   if (r.startsWith('alert/')) return 'jobs';
+  if (r === 'after-10th') return 'explore';
   const g = guideFor(r);
   return (g ? KIND_LIST[g.kind][0] : r).split('-')[0];
 };
@@ -81,6 +84,8 @@ export const META: Record<string, [string, string]> = {
     'Find what to study after 10th, 12th or a degree, government and private jobs, scholarships, entrance exams and school admissions such as Navodaya, Sainik, Kendriya Vidyalaya and Gurukul. Free, in English, Telugu and Hindi.'],
   explore: ['What to study next after 10th, 12th, diploma or degree | MargDisha',
     'Courses and careers you can choose after Class 10, Intermediate (MPC, BiPC, MEC, CEC), diploma, B.Tech, B.Sc, B.Com, B.A. and more.'],
+  'after-10th': ['After 10th: which path leads where in the AI era (Inter, Polytechnic, ITI, IIIT) | MargDisha',
+    'One map of every path after Class 10 in Telangana and Andhra Pradesh: Inter MPC, BiPC, MEC, HEC, RGUKT IIIT, Polytechnic and ITI, the jobs at the end and how AI is changing each one.'],
   'jobs-govt': ['Government jobs: UPSC, SSC, Railways, Banks, PSUs, TG and AP | MargDisha',
     'When forms usually open, who can apply and how to apply for UPSC, SSC, RRB, IBPS, SBI, TGPSC, APPSC, police, teachers, BHEL, DRDO, ISRO, doctors and nurses, TTD and more.'],
   exams: ['Entrance exams after 10th, Inter and degree: JEE, EAPCET, NEET, POLYCET, GATE | MargDisha',

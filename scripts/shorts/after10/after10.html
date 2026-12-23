@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "After 10th in the AI era" Short: a map of the 7 paths after 10th that lights up one path per voice segment.
+     Driven frame by frame by after10.cjs: init(data, lang, segs, END), then setT(t) for each frame, thumb() for the cover. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#04102e;color:#fff;font-family:'Inter','Noto Sans Telugu','Noto Color Emoji',sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 18%,#123a9c 0%,#071a52 45%,#030b24 100%)}
+#grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#5aa0ff 1px,transparent 1px),linear-gradient(90deg,#5aa0ff 1px,transparent 1px);background-size:36px 36px}
+#badge{position:absolute;top:30px;left:50%;transform:translateX(-50%);background:#FF1E1E;color:#fff;font-weight:900;font-size:17px;letter-spacing:.06em;padding:7px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 18px rgba(255,30,30,.45)}
+svg{position:absolute;left:0;top:0}
+#node{position:absolute;left:270px;top:128px;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:#FFD600;color:#141414;display:grid;place-items:center;text-align:center;font-weight:900;font-size:28px;line-height:.9;box-shadow:0 0 0 6px rgba(255,214,0,.25),0 0 40px rgba(255,214,0,.6)}
+#node small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em}
+.st{position:absolute;width:44px;margin-left:-22px;text-align:center;top:282px}
+.st i{display:block;width:30px;height:30px;margin:0 auto;border-radius:50%;border:4px solid #fff;background:var(--c);transition:none}
+.st b{display:block;font-size:15px;font-weight:800;margin-top:5px;letter-spacing:.02em}
+.st .q{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-weight:900;color:#FFD600;font-size:22px}
+#stage{position:absolute;left:24px;right:24px;top:360px;height:510px}
+.card{position:absolute;inset:0;border-radius:26px;background:rgba(6,16,48,.86);border:3px solid var(--c);box-shadow:0 0 36px color-mix(in srgb,var(--c) 45%,transparent),inset 0 0 60px rgba(255,255,255,.03);padding:22px 22px 18px;overflow:hidden}
+.card h2{font-size:44px;font-weight:900;line-height:1.05;color:#fff}
+.yrs{display:inline-block;margin-top:10px;background:var(--c);color:#06102e;font-weight:900;font-size:18px;padding:6px 14px;border-radius:999px}
+.next{margin-top:16px;border:2px dashed rgba(255,255,255,.55);border-radius:14px;padding:10px 14px;font-size:19px;font-weight:700;line-height:1.25}
+.next:before{content:'↓ ';color:var(--c);font-weight:900}
+.jobs{margin-top:18px;display:grid;gap:14px}
+.job{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-left:8px solid var(--oc);border-radius:14px;padding:14px 14px}
+.job .ic{font-size:38px;line-height:1}
+.job .t{font-size:25px;font-weight:800;line-height:1.15}
+.job .o{font-size:16px;font-weight:800;color:var(--oc);margin-top:2px;letter-spacing:.02em}
+.big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.l1{font-size:58px;font-weight:900;color:#FFD600;text-shadow:0 4px 0 #000,0 0 30px rgba(255,214,0,.5);line-height:1.05}
+.l2{font-size:32px;font-weight:800;line-height:1.15}
+.l3{font-size:46px;font-weight:900;color:#fff;background:#FF1E1E;padding:6px 18px;border-radius:14px;line-height:1.15;box-shadow:0 6px 0 #8a0000}
+.robot{font-size:96px;line-height:1}
+.legend{position:absolute;left:18px;right:18px;bottom:28px;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.legend div{font-size:16px;font-weight:800;display:flex;gap:6px;align-items:center;color:var(--oc)}
+.url{white-space:nowrap;font-size:30px;font-weight:900;background:#fff;color:#0a2a6e;padding:12px 20px;border-radius:16px;box-shadow:0 0 0 5px #00E5FF}
+.sub{font-size:30px;font-weight:900;background:#FF1E1E;padding:12px 26px;border-radius:14px;display:flex;gap:10px;align-items:center}
+.free{color:#39FF14;font-weight:900;font-size:28px}
+.ol{display:grid;gap:8px;width:100%}
+.ol div{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px;border-left:6px solid var(--oc)}
+body.te .l1{font-size:46px !important}
+body.te .l3{font-size:40px}
+</style></head>
+<body>
+<div id="bg"></div><div id="grid"></div>
+<svg id="map" width="540" height="960"></svg>
+<div id="node">10th<small>PASS</small></div>
+<div id="stations"></div>
+<div id="badge"></div>
+<div id="stage"></div>
+<div class="legend" id="legend"></div>
+<script>
+let D, L, SEGS, END, lanes;
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const back = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const X = (i) => 46 + i * (448 / 6);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function path(i) { const x = X(i); return `M270 160 C 270 230, ${x} 215, ${x} 290`; }
+window.init = async (data, lang, segs, end) => {
+  D = data; L = lang; SEGS = segs; END = end; lanes = D.lanes; document.body.classList.toggle('te', L === 'te');
+  document.getElementById('badge').textContent = D[L].badge;
+  const svg = document.getElementById('map');
+  svg.innerHTML = lanes.map((l, i) => `<path id="p${i}" d="${path(i)}" fill="none" stroke="${l.color}" stroke-width="6" stroke-linecap="round"/>`).join('');
+  lanes.forEach((l, i) => { const p = document.getElementById('p' + i); const n = p.getTotalLength(); p.style.strokeDasharray = n; p.dataset.n = n; });
+  document.getElementById('stations').innerHTML = lanes.map((l, i) =>
+    `<div class="st" id="s${i}" style="left:${X(i)}px;--c:${l.color}"><span class="q">?</span><i></i><b>${esc(l.short)}</b></div>`).join('');
+  const O = D.outlook;
+  document.getElementById('legend').innerHTML = Object.values(O).map(([ic, en, te, c]) => `<div style="--oc:${c}">${ic} ${esc(L === 'te' ? te : en)}</div>`).join('');
+  await document.fonts.ready;
+};
+function card(l) {
+  const T = l[L]; const O = D.outlook;
+  return `<div class="card" style="--c:${l.color}"><h2>${esc(T.name)}</h2><span class="yrs">${esc(T.years)}</span>
+    <div class="next">${esc(T.next)}</div><div class="jobs">${l.jobs.map(([k, en, te]) =>
+      `<div class="job" style="--oc:${O[k][3]}"><span class="ic">${O[k][0]}</span><div><div class="t">${esc(L === 'te' ? te : en)}</div><div class="o">${esc(L === 'te' ? O[k][2] : O[k][1])}</div></div></div>`).join('')}</div></div>`;
+}
+let shown = '';
+function scene(html, key) { if (shown !== key) { document.getElementById('stage').innerHTML = html; shown = key; } return document.getElementById('stage'); }
+window.setT = (t) => {
+  let k = SEGS.findIndex((s, i) => t < (SEGS[i + 1]?.start ?? 1e9)); if (k < 0) k = SEGS.length - 1;
+  const s = SEGS[k]; const lt = t - s.start; const name = s.scene; const li = lanes.findIndex((l) => l.id === name);
+  document.getElementById('grid').style.backgroundPosition = `0 ${(t * 14) % 36}px`;
+  // map: lines draw in during the hook, then the current path glows
+  lanes.forEach((l, i) => {
+    const p = document.getElementById('p' + i); const n = +p.dataset.n;
+    const draw = name === 'hook' ? ease((lt - 0.4 - i * 0.12) / 0.6) : 1;
+    p.style.strokeDashoffset = n * (1 - draw);
+    const lit = li < 0 ? 1 : i === li ? 1 : i < li ? 0.55 : 0.25;
+    p.style.opacity = lit; p.setAttribute('stroke-width', i === li ? 10 : 6);
+    p.style.filter = i === li ? `drop-shadow(0 0 8px ${l.color})` : 'none';
+    const st = document.getElementById('s' + i);
+    const pop = name === 'hook' ? back((lt - 0.8 - i * 0.12) / 0.35) : 1;
+    const pulse = i === li ? 1.25 + 0.08 * Math.sin(lt * 7) : 1;
+    st.style.transform = `scale(${pop * pulse})`; st.style.opacity = name === 'hook' ? Math.min(1, pop) : lit < 1 ? Math.max(lit, 0.45) : 1;
+    st.querySelector('.q').style.opacity = name === 'hook' ? Math.min(1, Math.max(0, (lt - 1.4 - i * 0.1) / 0.3)) : 0;
+    st.querySelector('i').style.boxShadow = i === li ? `0 0 0 6px ${l.color}66, 0 0 26px ${l.color}` : 'none';
+  });
+  const node = document.getElementById('node');
+  node.style.transform = `scale(${name === 'hook' ? back(lt / 0.45) * (1 + 0.04 * Math.sin(t * 5)) : 1 + 0.03 * Math.sin(t * 4)})`;
+  const legend = document.getElementById('legend'); legend.style.opacity = li >= 0 ? 1 : 0;
+  const H = D[L];
+  if (name === 'hook') {
+    const st = scene(`<div class="big"><div class="robot">🤖</div><div class="l1">${esc(H.hook[0])}</div><div class="l2">${esc(H.hook[1])}</div><div class="l3">${esc(H.hook[2])}</div></div>`, 'hook');
+    [...st.querySelectorAll('.big > *')].forEach((e, i) => { const a = back((lt - i * 0.35) / 0.4); e.style.transform = `scale(${a}) rotate(${i === 0 ? Math.sin(t * 3) * 6 : 0}deg)`; e.style.opacity = Math.min(1, a); });
+  } else if (li >= 0) {
+    const st = scene(card(lanes[li]), name); const c = st.firstChild;
+    const a = ease(lt / 0.35); c.style.transform = `translateX(${(1 - a) * 560}px) rotate(${(1 - a) * 4}deg)`;
+    const nx = c.querySelector('.next'); const na = ease((lt - 0.35) / 0.3); nx.style.opacity = na; nx.style.transform = `translateY(${(1 - na) * 20}px)`;
+    [...c.querySelectorAll('.job')].forEach((e, j) => { const at = Math.min(0.6 + j * Math.max(0.5, (s.dur - 1.4) / 3), s.dur - 0.3); const b = back((lt - at) / 0.35); e.style.opacity = Math.min(1, b); e.style.transform = `translateX(${(1 - Math.min(1, b)) * -40}px) scale(${0.85 + 0.15 * b})`; });
+  } else if (name === 'tip') {
+    const O = D.outlook;
+    const st = scene(`<div class="big"><div class="l1">${esc(H.tip[0])}</div><div class="l3">${esc(H.tip[1])}</div><div class="ol">${Object.values(O).map(([ic, en, te, c]) => `<div style="--oc:${c}">${ic} ${esc(L === 'te' ? te : en)}</div>`).join('')}</div></div>`, 'tip');
+    [...st.querySelectorAll('.big > *, .ol > div')].forEach((e, i) => { const a = back((lt - i * 0.22) / 0.35); e.style.opacity = Math.min(1, a); e.style.transform = `scale(${0.8 + 0.2 * a})`; });
+  } else {
+    const st = scene(`<div class="big"><div class="free">${esc(H.cta[0])} ✅</div><div class="url">${esc(D.url)}</div><div style="height:16px"></div><div class="sub">🔔 ${esc(H.cta[1])}</div></div>`, 'cta');
+    [...st.querySelectorAll('.big > *')].forEach((e, i) => { const a = back((lt - i * 0.3) / 0.4); e.style.opacity = Math.min(1, a); e.style.transform = `scale(${a * (i === 3 ? 1 + 0.05 * Math.sin(t * 8) : 1)})`; });
+  }
+};
+// Cover: the whole map lit, a big question on top of the card area
+window.thumb = () => {
+  window.setT(SEGS.find((s) => s.scene === 'tip').start + 5);
+  const H = D[L];
+  const st = scene(`<div class="big"><div class="robot">🤖</div><div class="l1" style="font-size:66px">${esc(H.hook[0])}</div><div class="l3">${esc(H.hook[2])}</div><div class="l2" style="color:#39FF14">AI 2030 🚀</div></div>`, 'thumb');
+  [...st.querySelectorAll('.big > *')].forEach((e) => { e.style.opacity = 1; e.style.transform = 'none'; });
+};
+</script>
+</body></html>

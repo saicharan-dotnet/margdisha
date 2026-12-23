@@ -2,6 +2,7 @@ import { useApp } from '../app-context';
 import { LEVELS, type Level, type Stream } from '../data/types';
 import { SEED_PATHWAYS } from '../data/seed';
 import { LEVEL_LABEL } from '../engine/match';
+import { hrefFor } from '../store';
 
 const INTER_STREAMS: Stream[] = ['MPC', 'BiPC', 'MEC', 'CEC', 'HEC', 'Vocational'];
 
@@ -20,6 +21,12 @@ export function Explore() {
   return (
     <section className="page">
       <h1>{t('studyNext')}</h1>
+      {(level === 'class10' || level === 'class5' || level === 'class8') && (
+        <a className="card explore-ai" href={hrefFor('after-10th')} onClick={(e) => { e.preventDefault(); go('after-10th'); }}>
+          <div><strong>New: After 10th in the AI era</strong><p className="muted small">One map of Inter, IIIT, Polytechnic and ITI paths, the jobs at the end, and which ones AI is growing or shrinking.</p></div>
+          <span className="btn secondary">See the map →</span>
+        </a>
+      )}
       <label className="h-sm">{t('pickLevel')}</label>
       <div className="chips">
         {LEVELS.map((l) => (
