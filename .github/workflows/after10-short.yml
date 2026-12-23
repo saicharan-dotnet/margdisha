@@ -5,6 +5,7 @@ name: After 10th AI map Short
 # Run it by hand with publish=true to put the reviewed sample in a release (emails you). Nothing goes to YouTube.
 on:
   push:
+    branches-ignore: [main]   # merging must not remake (and replace) the sample you reviewed
     paths: ['scripts/shorts/after10/**', '.github/workflows/after10-short.yml']
   workflow_dispatch:
     inputs:
