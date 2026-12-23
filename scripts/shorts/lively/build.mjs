@@ -225,7 +225,7 @@ export function board(L, E, lang, job, facts) {
 }
 
 /** A 9:16 photo of the job's workplace for the background (no text). Returns false if no picture came back. */
-async function photo(idea, file) {
+export async function photo(idea, file) {
   const prompt = `Photorealistic vertical 9:16 photo: ${idea}. Real place in India, natural people, cinematic light, shallow depth of field, calm and uncluttered, darker at the top and bottom. No text, no letters, no signboards, no logos, no national emblem or Ashoka lion capital, no flags.`;
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-image:generateContent?key=${VKEY}`, {

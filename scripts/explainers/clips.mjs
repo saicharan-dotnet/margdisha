@@ -8,7 +8,8 @@
 //      FAKE=1 for a local test without Google (simple hooks, silent voice).
 import { mkdirSync, writeFileSync, readFileSync, existsSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { pinnedComment } from '../shorts/lively/build.mjs';
+import path from 'node:path';
+import { pinnedComment, photo, themeFor } from '../shorts/lively/build.mjs';
 
 const VKEY = process.env.VERTEX_API_KEY, TTS = process.env.GOOGLE_TTS_API_KEY, GH = process.env.GH_TOKEN;
 const REPO = process.env.GITHUB_REPOSITORY || 'saicharan-dotnet/margdisha';
@@ -84,7 +85,10 @@ Return JSON {"clips": [...]} with one object per part, in the same order:
 - summary: two sentences for the description, facts only from the part
 - pinned_comment: one friendly question, at most 110 characters, ending with 👇
 - hashtags: exactly 3 hashtags without #, most specific first
-- tags: 6 to 10 short search tags without #, including MargDisha`;
+- tags: 6 to 10 short search tags without #, including MargDisha
+- thumb_big: the thumbnail's big words, 1 to 3 words, at most 14 characters, naming what the Short covers (e.g. "WHO CAN APPLY", "5 MISTAKES", "HOW TO APPLY")
+- thumb_chips: 2 or 3 thumbnail labels, at most 16 characters each, with key facts from the part (e.g. "Any degree", "Age 21-44"); numbers only if the narration has them
+Also return, outside "clips", "photo": one sentence describing a real workplace or exam scene for ${job.name} in India for a background photo (people at work or candidates, no text).`;
 }
 
 function guideFor(job) {
@@ -124,6 +128,13 @@ export async function makeTopic(job) {
   if (!Array.isArray(g?.clips) || g.clips.length < parts.length) { console.log('  script came back incomplete, skipped'); return null; }
   const bg = String(job.bg || 'bg-exam').replace(/^bg-/, '');
   const guide = guideFor(job);
+  // Board thumbnails like the daily Shorts (user, 23 Dec 2026: clip thumbnails still had the old style):
+  // a scene photo for the exam on top, the cut-out girl below, topic badge, headline, big words and chips.
+  mkdirSync('clips-work', { recursive: true });
+  const scene = path.resolve(`clips-work/${job.id}-scene.png`);
+  if (FAKE || !VKEY || !(g.photo && await photo(g.photo, scene).catch(() => false))) copyFileSync(`scripts/shorts/bg/bg-${bg}.jpg`, scene);
+  const topic = cut(String(job.name || '').replace(/^APPSC\b/i, 'AP').replace(/^TGPSC\b/i, 'TG').replace(/^TSPSC\b/i, 'TS').toUpperCase(), 16);
+  const LIVELY = path.resolve('scripts/shorts/lively/photos');
   const clips = [];
   for (const [k, p] of parts.entries()) {
     const c = g.clips[k]; if (!c?.hook_h || !c?.hook_say) continue;
@@ -154,6 +165,9 @@ export async function makeTopic(job) {
       'Subscribe for every new notification, explained free: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
       'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', pinnedComment(c.pinned_comment), '',
       'RELATED VIDEO (in the upload screen)', `Pick the long ${job.name} explainer video, so viewers can go from this Short to the full video.`, ''].join('\n'));
+    writeFileSync(`${W}/thumb-spec.json`, JSON.stringify([{ name: `${name}-thumb`, style: 'board', photo: scene, person: `${LIVELY}/girl-cut.png`, full: true, lang: 'en',
+      pal: themeFor(job.id), topic, head: cut(c.hook_h, 40), value: cut(String(c.thumb_big || c.card_h || p.h).toUpperCase(), 14), unit: '',
+      chips: (Array.isArray(c.thumb_chips) ? c.thumb_chips : []).map((x) => cut(x, 16)).filter(Boolean).slice(0, 3), last: '' }]));
     clips.push({ name, work: W, title: script.title });
   }
   return clips.length ? { topic: job.id, name: job.name, clips } : null;

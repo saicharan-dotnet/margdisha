@@ -12,6 +12,8 @@ for i in $(seq 0 $((n - 1))); do
   for c in $(node -e "require('./clips-out/made.json')[$i].clips.forEach(c=>console.log(c.name))"); do
     w="clips-work/$c"
     if NODE_PATH=$(npm root -g) node scripts/ad/guides/render/ashort.cjs "$c" "$w"; then
+      # board thumbnail (same style as the daily Shorts) replaces the old ashort cover when its spec exists
+      [ -f "$w/thumb-spec.json" ] && { NODE_PATH=$(npm root -g) node scripts/shorts/lively/thumb-board.cjs "$w/thumb-spec.json" "$w" || echo "board thumbnail failed: $c (old cover kept)"; }
       files+=("$w/$c.mp4" "$w/$c-thumb.jpg" "$w/$c.txt")
     else echo "render failed: $c"; fi
   done
