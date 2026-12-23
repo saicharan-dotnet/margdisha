@@ -5,7 +5,7 @@
 // Run with: node --experimental-strip-types scripts/alerts/alert-shorts.mjs
 // Output: alert-out/made.json (release info) and alert-work/<name>/{en,te}/ for scripts/shorts/lively/render-jobs.cjs.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { HOT_ALERTS } from '../../src/data/hot-alerts.ts';
+import { HOT_ALERTS, apTgCanApply, homeState } from '../../src/data/hot-alerts.ts';
 import { prepare, uploadText } from '../shorts/lively/build.mjs';
 import { redditCard, redditPost, redditText } from './reddit.mjs';
 import { shareText, telegramText } from './share.mjs';
@@ -54,6 +54,8 @@ export function due(alerts, today, hour = 0) {
   const jobs = [];
   for (const a of alerts) {
     if (!a.official || a.expires < today) continue;
+    // user rule (23 Dec 2026): no Short for a job outside AP/TG that Andhra Pradesh and Telangana candidates can't apply for
+    if (!apTgCanApply(a)) continue;
     const last = a.expires;
     // an exam or result update (applications closed): one news Short when it is posted, no last-date Short
     if (a.update) { if (a.posted <= today && a.posted >= addDays(today, -2)) jobs.push({ a, kind: 'notice' }); continue; }
@@ -72,9 +74,13 @@ const bgFor = (a) => BGS.find(([re]) => re.test(a.company))?.[1] ?? 'job';
 function factsOf(a, kind, when) {
   const roles = a.roles.map((r) => `${r.title}:\n${r.points.map((p) => '- ' + p).join('\n')}`).join('\n\n');
   return `Recruitment: ${a.company} (${a.location})
-${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${/\bTET\b|eligibility test/i.test(a.company) ? 'This is a teacher eligibility test (an exam), not a job: never mention posts or vacancies. Passing it lets people apply for teacher jobs.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}`}
+${openLine(a)}${/fellowship|scholarship/i.test(a.company) ? 'This is a student fellowship (money for students), not a job: never mention posts or vacancies.\n' : ''}${/\bTET\b|eligibility test/i.test(a.company) ? 'This is a teacher eligibility test (an exam), not a job: never mention posts or vacancies. Passing it lets people apply for teacher jobs.\n' : ''}${a.update ? 'This is an UPDATE for candidates who already applied: applications are closed. Never ask anyone to apply.' : `Last date to apply: ${nice(a.expires)} ${a.expires.slice(0, 4)}`}
 ${roles}`;
 }
+
+// Jobs outside AP/TG (user rule, 23 Dec 2026): the Short must say that AP and TG candidates can apply.
+export const OPEN_TO_AP_TG = 'Candidates from Andhra Pradesh and Telangana can apply (open to candidates from all over India, no domicile of another state needed). Say this clearly in the who scene (who.say and the place) in both languages, e.g. "Andhra Pradesh and Telangana candidates can apply" / "ఆంధ్రప్రదేశ్, తెలంగాణ అభ్యర్థులు కూడా అప్లై చేయొచ్చు".';
+const openLine = (a) => (homeState(a) || a.update ? '' : `${OPEN_TO_AP_TG}\n`);
 
 const cut = (s, n) => { s = String(s ?? '').trim(); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
 
@@ -87,7 +93,7 @@ async function make({ a, kind, when }) {
   const res = await prepare({ id: name, dir, kind, when, topic: a.topic, facts: factsOf(a, kind, when), today: `${nice(TODAY)} ${TODAY.slice(0, 4)}`,
     fallbackBg: `scripts/shorts/bg/bg-${bgFor(a)}.jpg`,
     txt: (lang, g) => uploadText({ lang, g, related: kind === 'last' ? 'Pick the first Short you made about this recruitment.' : a.update ? 'Pick your first Short on this recruitment.' : 'Pick your newest Short on a similar job.',
-      lines: [...a.roles.flatMap((r) => [`${r.title}:`, ...r.points.map((p) => `• ${p}`), '']),
+      lines: [...(homeState(a) || a.update ? [] : ['✓ Andhra Pradesh and Telangana candidates can apply.', '']), ...a.roles.flatMap((r) => [`${r.title}:`, ...r.points.map((p) => `• ${p}`), '']),
         `Full details on MargDisha: https://margdisha.com/alert/${a.id}`,
         `${a.update ? 'Official website' : 'Apply on the official website'}: ${official}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log(`  ${name}: script came back incomplete, skipped`); return null; }

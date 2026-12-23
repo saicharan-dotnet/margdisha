@@ -27,4 +27,12 @@ describe('which alert Shorts are due', () => {
     expect(due([u], '2026-12-04').map((j: { kind: string }) => j.kind)).toEqual(['notice']);
     expect(due([u], '2027-01-12')).toEqual([]);
   });
+  it('makes no Short for a job outside AP/TG that AP/TG candidates cannot apply for', () => {
+    const other = { ...a('karnataka', '2026-12-01', '2026-12-20'), location: 'Karnataka' };
+    const open = { ...other, id: 'open', apTgCanApply: true };
+    const india = { ...a('india', '2026-12-01', '2026-12-20'), location: 'All India' };
+    const localOnly = { ...india, id: 'local', apTgCanApply: false };
+    const ids = due([other, open, india, localOnly], '2026-12-01').map((j: { a: { id: string } }) => j.a.id);
+    expect(ids).toEqual(['open', 'india']);
+  });
 });
