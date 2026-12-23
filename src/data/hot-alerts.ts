@@ -34,7 +34,20 @@ export interface HotAlert {
   update?: boolean;
   /** Corner badge of the Short's thumbnail, e.g. "AP DSC". */
   topic?: string;
+  /** Can candidates from Andhra Pradesh and Telangana apply? Only needed when `location` is neither AP/TG nor
+   *  "All India": true for another state's posts open to all of India, false for All India posts that still need
+   *  another state's domicile or language. See apTgCanApply. */
+  apTgCanApply?: boolean;
 }
+
+const HOME_STATES = /Telangana|Andhra Pradesh|\bTG\b|\bAP\b|\bTS\b/;
+/** Posts in Telangana or Andhra Pradesh. */
+export const homeState = (a: Pick<HotAlert, 'location'>) => HOME_STATES.test(a.location);
+/** User rule (23 Dec 2026): a job from outside AP and TG gets a Short (and the All India tab) only if candidates from
+ *  Andhra Pradesh and Telangana can apply, and the Short must say so. Other states' own jobs usually need that
+ *  state's domicile or language, so they need apTgCanApply: true to count. */
+export const apTgCanApply = (a: Pick<HotAlert, 'location' | 'apTgCanApply'>) =>
+  a.apTgCanApply ?? (homeState(a) || /\bAll[ -]India\b|all states|anywhere in India/i.test(a.location));
 
 export const HOT_ALERTS: HotAlert[] = [
   {

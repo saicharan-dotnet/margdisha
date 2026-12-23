@@ -1,15 +1,14 @@
 // "Jobs outside AP & TG" (margdisha.com/jobs-india): all-India jobs that Telangana and Andhra Pradesh
 // candidates can apply for, kept apart from the Government jobs tab (user asked 2026-12-17).
-import type { HotAlert } from './hot-alerts.ts';
+import { type HotAlert, apTgCanApply, homeState } from './hot-alerts.ts';
 import { jobPosting } from './alert-pages.ts';
 import type { Lang } from '../i18n/strings';
 
 /** Notice sectors (src/notices/sources.ts) of recruiters that hire from all over India. */
 export const ALL_INDIA_SECTORS = ['UPSC', 'SSC', 'Railways', 'Banking', 'Insurance', 'PSU', 'Departments', 'Defence', 'Apprenticeship'];
 
-const HOME_STATES = /Telangana|Andhra Pradesh|\bTG\b|\bAP\b/;
-/** An official job alert (not an exam or a date update) whose posts are not limited to Telangana or Andhra Pradesh. */
-export const isAllIndiaAlert = (a: HotAlert) => !!a.official && !!jobPosting(a) && !HOME_STATES.test(a.location);
+/** An official job alert (not an exam or a date update) outside Telangana and Andhra Pradesh that TG/AP candidates can apply for. */
+export const isAllIndiaAlert = (a: HotAlert) => !!a.official && !!jobPosting(a) && !homeState(a) && apTgCanApply(a);
 
 /** General ways to face fewer applicants. Always true in general; each notification has the final word. */
 export const LESS_COMPETITION: Record<Lang, { h: string; p: string }[]> = {

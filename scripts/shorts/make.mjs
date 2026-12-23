@@ -57,6 +57,15 @@ const guideLink = (n) => {
 // Small notices most viewers skip (user's choice, 30 Nov 2026): corrigenda, wait lists, interaction or
 // medical rules, centre changes. Shorts are kept for bigger news that many students can act on.
 const minor = (n) => /corrigend|addend|errat|wait(ing)?[\s_-]*list|interaction|medical[\s_-]*exam|change[\s_-]*of[\s_-]*(exam[\s_-]*)?(centre|center|venue)|(centre|center|venue)[\s_-]*change|designation[\s_-]*of[\s_-]*senior/i.test(n.title);
+// User rule (23 Dec 2026): a Short about anything outside AP and TG is made only if Andhra Pradesh and Telangana
+// candidates can apply, and it must say so. 'home': an AP/TG body; 'india': a central body (open to all states);
+// 'other': another state's board (KCET, MHT CET, WBJEE...), made only when Gemini says AP/TG people can apply.
+const HOME_RE = /Telangana|Andhra|\b(TG|AP|TS)\b|APPSC|TGPSC/;
+const CENTRAL = new Set(['UPSC', 'SSC', 'Railways', 'Banking', 'Insurance', 'PSU', 'Departments', 'Defence', 'Apprenticeship',
+  'Navodaya', 'Kendriya Vidyalaya', 'Sainik', 'Military School', 'EMRS', 'School scholarship']);
+const reach = (n) => ['Telangana', 'Andhra Pradesh'].includes(n.sector) || HOME_RE.test(n.source_name || '') ? 'home'
+  : CENTRAL.has(n.sector) || n.source_id === 'nta' ? 'india' : 'other';
+const OPEN_LINE = 'Candidates from Andhra Pradesh and Telangana can apply (open to candidates from all over India). If this notice opens applications, registrations or recruitment, say this clearly in the who scene (who.say and the place) in both languages, e.g. "Andhra Pradesh and Telangana candidates can apply" / "ఆంధ్రప్రదేశ్, తెలంగాణ అభ్యర్థులు కూడా అప్లై చేయొచ్చు".';
 const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(n) || minor(n);
 // The same notice under a new link (sites like CISF change links on every visit): one Short per title per source.
 // Older copies are looked up in any status, so a notice from a source's first (seeded) batch never comes back.
@@ -91,6 +100,7 @@ const RULES = `You write scripts for 15-second vertical YouTube Shorts for MargD
 Use ONLY the facts in the notice title and source below. Never invent dates, numbers of posts, fees, eligibility or deadlines. Never promise selection, admission or a job. Today is ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}. Expand common abbreviations only if certain (for example SSC = Staff Selection Commission). Keep it energetic, clear Indian English.
 Return JSON with:
 - usable: false if the notice is about something already over (an exam, interview, deadline or event whose date in the title is before today). Otherwise true ONLY if the notice is something a student, parent or job seeker can act on: an application or registration opening, recruitment, admission, admit card, exam date or schedule, result, answer key, merit list, counselling, cut-off or scholarship. false for news stories, events, speeches, visits, awards, tenders, RTI, court cases, internal circulars, user guides or manuals on how to fill a form, menu links or unclear text. Also false for small notices most viewers would skip: corrigenda and addenda, wait lists, small changes of venue, centre or timing, and lists for a tiny group (for example senior advocate designation, departmental promotions). Results, merit lists, selection lists and answer keys from Telangana and Andhra Pradesh recruitment boards, courts and commissions (TGPSC, APPSC, TGPRB, APSLPRB, MHSRB, AP/TG High Court and district courts, DSC) ARE usable even for a few posts, because many viewers search for them
+- ap_tg: true if candidates or students living in Andhra Pradesh or Telangana can apply for or use this (a Telangana or Andhra Pradesh body, or an all-India recruitment, exam, admission or scholarship); false if it is only for residents, domicile holders or local-language speakers of another state, or (for another state's board) the title does not make clear that people from other states can apply
 - name: the exam, scheme or organisation in at most 22 characters (for example "NVS", "SSC CGL 2026", "TS ePASS")
 - badge: what happened in at most 18 characters, chosen from words in the title (for example "Result Out", "Admit Card", "Apply Now", "Answer Key", "New Notice")
 - hook: a punchy hook of at most 34 characters
@@ -133,9 +143,11 @@ for (const n of picks) try {
   const g = await gemini(n);
   if (!g) { console.log('  skipped (script failed, will retry next run)'); continue; }
   if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); done.add(tkey(n)); continue; }
+  const where = reach(n);
+  if (where !== 'home' && g.ap_tg !== true && (where === 'other' || g.ap_tg === false)) { console.log('  skipped (Andhra Pradesh and Telangana candidates cannot apply)'); done.add(n.id); done.add(tkey(n)); continue; }
   const guide = guideLink(n);
   const res = await prepare({ id: `short-${n.id}`, dir: `${OUT}/${n.id}`, kind: 'notice', today, fallbackBg: `scripts/shorts/bg/bg-${bgOf(n)}.jpg`,
-    facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\nFirst seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+    facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\n${where === 'home' ? '' : OPEN_LINE + '\n'}First seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`,
     txt: (lang, s) => uploadText({ lang, g: { ...s, hashtags: s.hashtags?.length ? s.hashtags : list(g.hashtags) }, related: 'Pick your newest Short on a similar exam or job.',
       lines: [`Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log('  skipped (lively script failed, will retry next run)'); continue; }
