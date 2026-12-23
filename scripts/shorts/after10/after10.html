@@ -38,7 +38,8 @@ svg{position:absolute;left:0;top:0}
 .free{color:#39FF14;font-weight:900;font-size:28px}
 .ol{display:grid;gap:8px;width:100%}
 .ol div{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;background:rgba(255,255,255,.07);border-radius:12px;padding:8px 12px;border-left:6px solid var(--oc)}
-#thumbtxt{display:none}
+body.te .l1{font-size:46px !important}
+body.te .l3{font-size:40px}
 </style></head>
 <body>
 <div id="bg"></div><div id="grid"></div>
@@ -56,7 +57,7 @@ const X = (i) => 46 + i * (448 / 6);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function path(i) { const x = X(i); return `M270 160 C 270 230, ${x} 215, ${x} 290`; }
 window.init = async (data, lang, segs, end) => {
-  D = data; L = lang; SEGS = segs; END = end; lanes = D.lanes;
+  D = data; L = lang; SEGS = segs; END = end; lanes = D.lanes; document.body.classList.toggle('te', L === 'te');
   document.getElementById('badge').textContent = D[L].badge;
   const svg = document.getElementById('map');
   svg.innerHTML = lanes.map((l, i) => `<path id="p${i}" d="${path(i)}" fill="none" stroke="${l.color}" stroke-width="6" stroke-linecap="round"/>`).join('');
