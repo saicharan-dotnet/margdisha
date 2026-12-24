@@ -27,6 +27,10 @@ on:
         description: 'Only topics whose exam body just posted a new notification (the notices job starts this)'
         type: boolean
         default: false
+      draft:
+        description: 'Remake for checking: publish the long video, clips and Telugu Shorts as DRAFT releases (no email). Publish them after they pass the check against the official notice.'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,6 +47,8 @@ jobs:
       # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
       VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
       HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
+      # Remakes (draft=true) go out as draft releases, so the user gets one email only for the checked, final version.
+      DRAFT: ${{ github.event.inputs.draft == 'true' && '1' || '' }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
@@ -101,7 +107,7 @@ jobs:
               echo
               echo '```'; cat "explainer-out/explainer-$id.txt"; echo '```'
             } > notes.md
-            gh release create --repo "$VIDEO_REPO" "$tag" "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" --title "$title" --notes-file notes.md
+            gh release create ${DRAFT:+--draft} --repo "$VIDEO_REPO" "$tag" "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" --title "$title" --notes-file notes.md
             echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
           done
       - name: Cut Shorts from the long videos

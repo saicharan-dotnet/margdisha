@@ -266,7 +266,7 @@ export const JOB_ARTICLES_2: Record<string, Article> = {
       { h: 'Categories and eligibility', list: [
         'Age 17½ to 22 years for all categories (for the 2027 round: born between 1 July 2005 and 1 July 2009).',
         'Agniveer General Duty: 10th pass with 45% overall and 33% in each of the five basic subjects.',
-        'Agniveer Technical: 12th Science with Physics, Maths and English (50% overall); Chemistry is not required. Or 10th with 50% (40% in English, Maths and Science) plus a 2-year ITI or a 2 or 3-year diploma in listed streams.',
+        'Agniveer Technical: 12th Science with Physics, Maths and English with 50% overall (the notice sets no minimum for each subject on this route); Chemistry is not required. Or 10th with 50% (40% in English, Maths and Science) plus a 2-year ITI or a 2 or 3-year diploma in listed streams.',
         'Agniveer Clerk or Store Keeper Technical: 12th in any stream with 60% overall and 50% in each subject (50% in English and Maths or Accounts is a must).',
         'Agniveer Tradesman: 10th pass or 8th pass, depending on the trade, with 33% in each subject.',
         'Physical standards vary by region. For Telangana and AP: height 166 cm for GD and Tradesman, 165 cm for Technical, 162 cm for Clerk; chest 77 cm with 5 cm expansion.',
