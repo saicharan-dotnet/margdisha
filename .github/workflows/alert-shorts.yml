@@ -44,12 +44,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      - name: Robot key to read the private videos repo (the GitHub App; the old VIDEOS_TOKEN is only a fallback)
+        id: app0
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
       - name: Write scripts and record voices
         env:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-          VIDEOS_TOKEN: ${{ secrets.VIDEOS_TOKEN }}
+          VIDEOS_TOKEN: ${{ steps.app0.outputs.token || secrets.VIDEOS_TOKEN }}
           ONLY: ${{ github.event.inputs.only }}
           TODAY: ${{ github.event.inputs.today }}
         run: |
