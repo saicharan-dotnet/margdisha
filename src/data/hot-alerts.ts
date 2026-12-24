@@ -66,6 +66,7 @@ export const HOT_ALERTS: HotAlert[] = [
       { title: 'Who can apply', points: [
         'Technical Assistant and Tracer: ITI Draughtsman (Civil); Assistant Driller: ITI Motor or Diesel Mechanic',
         'Draughtsman, Sub-Overseer, Surveyor: Diploma in Civil Engineering, or ITI Draughtsman Civil / Surveyor with 1 year experience',
+        'B.Tech or a degree is not listed as a qualification for any of these posts',
         'Age 18 to 44 years on 1 Jul 2026 (SC, ST, BC, EWS +5 years, PwD +10)',
         'Fee ₹1,000 + ₹80 exam fee (SC, ST, PwD ₹500; unemployed do not pay the ₹80)',
       ] },
