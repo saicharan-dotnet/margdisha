@@ -72,7 +72,7 @@ export function scriptPrompt({ facts, kind, when, today, focus, topic, mode, eve
     new: 'A NEW recruitment or scheme is open. Make viewers feel they must not miss it.',
     last: `A LAST DATE reminder: the last date to apply is in the facts. Make viewers worried about missing it; the ask hook must be "Haven't applied yet?" / "ఇంకా అప్లై చేయలేదా?". People watch this Short for days after it is uploaded, so NEVER say today, tomorrow, tonight, this evening, now closing, ఈరోజు, ఈరోజే, రేపు, రేపే, ఈ రాత్రి or ఈ సాయంత్రం anywhere (speech, screen text, stamp, thumbnail, title, summary, pinned comment): always say the actual date, e.g. "Last date: 24 December" / "చివరి తేదీ: డిసెంబర్ 24", with the closing time if the facts give one.`,
     notice: 'A new official notice. Tell viewers what happened and what to do now.',
-    guide: 'A quick guide to this exam or job (made next to our full long video on it): what it is and what you get, who can apply, how selection works. Surprise viewers with the most useful fact. No last date unless the facts give one that is today or later. TITLE RULE for this guide: never use the words Notification, Released, Apply Now, Out, నోటిఫికేషన్ or విడుదల, and no year, unless the facts show applications open today; use guide words people search instead (e.g. "Eligibility", "Age Limit", "How to Apply", "Selection Process", "Mistakes to Avoid", "Complete Guide").',
+    guide: 'A quick guide to this exam or job (made next to our full long video on it): what it is and what you get, who can apply, how selection works. Surprise viewers with the most useful fact. No last date unless the facts give one that is today or later. TITLE RULE for this guide: never use the words Notification, Released, Apply Now, Out, నోటిఫికేషన్ or విడుదల, and no year, unless the facts show applications open today; use guide words people search instead (e.g. "Eligibility", "Age Limit", "How to Apply", "Selection Process", "Mistakes to Avoid", "Complete Guide"). The same goes for screen text: hook.stamp and hook.big must never say NEW, LATEST, OUT, APPLY NOW, కొత్త or విడుదల; use a guide word (e.g. "MUST KNOW", "GUIDE" / "తెలుసుకోండి"). The youtube_title must name what this Short covers (its focus), not "Complete Guide".',
   }[kind];
   return `You write a 22 to 28 second vertical YouTube Short for MargDisha (free Indian website for exams, jobs, admissions and scholarships), in ENGLISH and in TELUGU. ${angle}
 Today is ${today}. Use ONLY the facts below from the official notification. Never invent numbers, dates, fees, age limits or eligibility. A number may appear only if it is in the facts, and the Telugu numbers must be exactly the English ones. Never describe the total number of posts with a word that fits only some of them (e.g. not "720 executive jobs" when only 471 are executive). Never say "today" or "just now" unless the facts say so. Never promise selection or a job. People apply or download on the OFFICIAL website, never on Marg Disha: never say "apply on Marg Disha" or "check Marg Disha".
@@ -218,12 +218,16 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
 
 /** The "board" thumbnail (user, 10 Dec 2026, from Telugu job channels): headline banner, salary or posts as the
  *  biggest text, eligibility chips, a small last-date tag. Numbers only when the facts contain them. */
+// The big thumbnail word: whole, or not at all (a cut Telugu word like "పూర్తి…" says nothing). Counts letters as
+// people see them, so Telugu vowel signs don't count as extra characters.
+const seg = new Intl.Segmenter('te', { granularity: 'grapheme' });
+const fit = (s, n = 12) => { s = String(s ?? '').trim(); return s && [...seg.segment(s)].length <= n ? s : ''; };
 export function board(L, E, lang, job, facts) {
   const T = L.thumb || {}; const ET = E?.thumb || {};
   const v = ET.value != null && inFacts(ET.value, facts) ? String(T.value && digits(T.value) === digits(ET.value) ? T.value : ET.value).replace(/[^\d,]/g, '') : '';
   const unit = v ? cut(T.unit || (lang === 'te' ? 'పోస్టులు' : 'Posts'), 12) : '';
   const last = job.nums.day && job.ui.lt ? `${job.ui.lt}: ${job.nums.day} ${String(E?.date?.mon || '').toUpperCase().slice(0, 3)}` : '';
-  return { style: 'board', head: cut(T.head || L.hook?.kw1 || '', 40), value: v || T.wish || cut(L.hook?.big, 12), unit, chips: (T.chips || []).map((c) => cut(c, 18)).filter(Boolean).slice(0, 3),
+  return { style: 'board', head: cut(T.head || L.hook?.kw1 || '', 40), value: v || T.wish || fit(L.hook?.big) || fit(E?.hook?.big) || cut(L.hook?.big, 12), unit, chips: (T.chips || []).map((c) => cut(c, 18)).filter(Boolean).slice(0, 3),
     last };
 }
 
