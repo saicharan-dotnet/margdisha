@@ -129,7 +129,7 @@ export const JOB_CALENDAR: CalendarEntry[] = [
 
   // ---------- Defence ----------
   { id: 'agniveer', school: 'Indian Army Agniveer', sector: 'Defence', joins: '10th pass',
-    who: '10th or 12th pass depending on the trade. Age 17½ to 21', formsFrom: 2, formsTo: 4,
+    who: '10th or 12th pass depending on the trade (8th pass for some Tradesman posts). Unmarried men, age 17½ to 22', formsFrom: 2, formsTo: 4,
     selection: 'Online exam, then rally (physical test and medical)', url: 'https://joinindianarmy.nic.in', match: 'agniveer|agnipath',
     steps: ['Register on joinindianarmy.nic.in with your 10th details.', 'Choose your trade and pay ₹250 online.', 'Write the online Common Entrance Exam; selected candidates get a rally call letter.'] },
   { id: 'agniveervayu', school: 'Indian Air Force Agniveervayu', sector: 'Defence', joins: '12th pass',

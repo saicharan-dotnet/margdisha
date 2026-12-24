@@ -28,7 +28,7 @@ export const SEED_JOBS: Opportunity[] = [
     title: 'Armed forces entry after Class 10 / 12 (sample entry)', provider: 'Indian Army',
     summary: 'Illustrative entry for soldier-level recruitment with physical and medical standards.',
     selection: 'Online exam → Physical fitness test → Medical',
-    criteria: { minLevel: 'class10', minAge: 17, maxAge: 21, minPercentage: 45, manualChecks: ['Physical and medical standards', 'Marital status rules'] },
+    criteria: { minLevel: 'class10', minAge: 17, maxAge: 22, minPercentage: 45, manualChecks: ['Physical and medical standards', 'Marital status rules'] },
     deadline: '2027-02-28', source: { url: 'https://joinindianarmy.nic.in', label: 'Join Indian Army' } }),
   g({ id: 'job-nda', sector: 'Defence', scope: 'Central', location: 'All India',
     title: 'National Defence Academy (sample entry)', provider: 'UPSC',
