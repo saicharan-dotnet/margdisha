@@ -1,7 +1,9 @@
 // Daily notice Shorts, step 1: pick the newest official notices, check with Gemini that each is worth a Short,
 // then prepare a lively Short in English and Telugu (scripts/shorts/lively/build.mjs). Output: shorts-out/<id>/{en,te}/.
-// Facts come only from the notice title and source; the script never adds dates, numbers or promises.
+// Facts come only from the notice title and source, plus, for a new recruitment, what the notice itself says (who can apply,
+// pay, dates, documents); the script never adds dates, numbers or promises.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { prepare, uploadText } from './lively/build.mjs';
 
 const SB = 'https://rimsuaeqnxntgfmbicyb.supabase.co';
@@ -100,6 +102,7 @@ const RULES = `You write scripts for 15-second vertical YouTube Shorts for MargD
 Use ONLY the facts in the notice title and source below. Never invent dates, numbers of posts, fees, eligibility or deadlines. Never promise selection, admission or a job. Today is ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}. Expand common abbreviations only if certain (for example SSC = Staff Selection Commission). Keep it energetic, clear Indian English.
 Return JSON with:
 - usable: false if the notice is about something already over (an exam, interview, deadline or event whose date in the title is before today). Otherwise true ONLY if the notice is something a student, parent or job seeker can act on: an application or registration opening, recruitment, admission, admit card, exam date or schedule, result, answer key, merit list, counselling, cut-off or scholarship. false for news stories, events, speeches, visits, awards, tenders, RTI, court cases, internal circulars, user guides or manuals on how to fill a form, menu links or unclear text. Also false for small notices most viewers would skip: corrigenda and addenda, wait lists, small changes of venue, centre or timing, and lists for a tiny group (for example senior advocate designation, departmental promotions). Results, merit lists, selection lists and answer keys from Telangana and Andhra Pradesh recruitment boards, courts and commissions (TGPSC, APPSC, TGPRB, APSLPRB, MHSRB, AP/TG High Court and district courts, DSC) ARE usable even for a few posts, because many viewers search for them
+- recruitment: true if the notice announces new posts or opens applications for a job recruitment (a notification, advertisement or online application for posts); false for results, admit cards, answer keys, schedules, admissions, scholarships and everything else
 - ap_tg: true if candidates or students living in Andhra Pradesh or Telangana can apply for or use this (a Telangana or Andhra Pradesh body, or an all-India recruitment, exam, admission or scholarship); false if it is only for residents, domicile holders or local-language speakers of another state, or (for another state's board) the title does not make clear that people from other states can apply
 - name: the exam, scheme or organisation in at most 22 characters (for example "NVS", "SSC CGL 2026", "TS ePASS")
 - badge: what happened in at most 18 characters, chosen from words in the title (for example "Result Out", "Admit Card", "Apply Now", "Answer Key", "New Notice")
@@ -114,8 +117,8 @@ Return JSON with:
 
 // Text models to try, newest first; the first one this Google project can use is kept.
 const MODELS = (process.env.TEXT_MODELS || 'gemini-3-flash-preview,gemini-3.0-flash,gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash-001,gemini-flash-latest').split(',');
-async function gemini(n) {
-  const body = { contents: [{ role: 'user', parts: [{ text: `${RULES}\n\nNotice title: ${n.title}\nSource: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\nOfficial link: ${n.url}` }] }],
+async function gemini(n, prompt) {
+  const body = { contents: [{ role: 'user', parts: [{ text: prompt || `${RULES}\n\nNotice title: ${n.title}\nSource: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\nOfficial link: ${n.url}` }] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.4 } };
   for (let i = 0; i < 6; i++) {
     const model = MODELS[0];
@@ -130,6 +133,40 @@ async function gemini(n) {
   }
   return null;
 }
+// User rule (10 Dec 2026, asked again 24 Dec after a TGPSC Short named no qualification): a job Short says who can apply,
+// taken from the official notification. A notice title almost never says it, so for a new recruitment read the notice itself
+// (a PDF, or the page text). If who can apply cannot be read from it, the Short is held (no title-only job Short): the daily
+// job check adds the job as an official alert in src/data/hot-alerts.ts, whose Short has eligibility, pay and documents.
+async function noticeText(url) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(25000), redirect: 'follow' });
+    if (!res.ok) { console.log(`  notice not readable (HTTP ${res.status})`); return ''; }
+    const buf = Buffer.from(await res.arrayBuffer());
+    let text;
+    if (/pdf/i.test(res.headers.get('content-type') || '') || buf.subarray(0, 5).toString() === '%PDF-') {
+      writeFileSync('/tmp/notice.pdf', buf);
+      text = execFileSync('pdftotext', ['-layout', '-l', '20', '/tmp/notice.pdf', '-'], { maxBuffer: 5e7, timeout: 60000 }).toString();
+    } else text = buf.toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    return text.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim().slice(0, 40000);
+  } catch (e) { console.log(`  notice not readable (${e.message})`); return ''; }
+}
+const FACT_RULES = `Below is the text of an official recruitment notice (it may be messy text from a PDF or web page). Copy facts ONLY from this text, word for word where you can; never guess, never use outside knowledge. Return JSON:
+- is_notification: true only if this text is the recruitment notification itself (it lists the posts and the qualifications), false for an application form, login page, menu or unrelated text
+- posts: the posts and number of vacancies in one line (at most 200 characters), or ""
+- who_can_apply: a list of 1 to 5 short lines with the educational qualification for each post (as the notice says it), and the age limit with its reckoning date; [] if the text does not say
+- pay: the pay scale or salary per post in one line, or ""
+- dates: when and where to apply (start and last date, closing time, website) in one line, or ""
+- fee: the application fee in one line, or ""
+- exam: the selection process or exam in one line, or ""
+- documents: a list of the documents or certificates the notice says candidates must upload or produce, or []`;
+async function noticeFacts(n, text) {
+  const g = await gemini(n, `${FACT_RULES}\n\nNotice title: ${n.title}\nNotice text:\n${text}`);
+  if (!g || g.is_notification !== true || !list(g.who_can_apply).length) return null;
+  const L = (k, v) => (v && String(v).trim() ? `${k}: ${String(v).trim()}\n` : '');
+  return L('Posts', g.posts) + `Who can apply (official notification):\n${(Array.isArray(g.who_can_apply) ? g.who_can_apply : list(g.who_can_apply)).map((x) => `- ${x}`).join('\n')}\n`
+    + L('Pay', g.pay) + L('How and when to apply', g.dates) + L('Fee', g.fee) + L('Selection', g.exam)
+    + (Array.isArray(g.documents) && g.documents.length ? `Documents needed: ${g.documents.join('; ')}\n` : '');
+}
 // Gemini sometimes returns a list as one string ("a, b, c"): accept both.
 const list = (v) => (Array.isArray(v) ? v : String(v ?? '').split(/[,\n]+|\s+(?=#)/)).map((x) => String(x).replace(/^#/, '').trim()).filter(Boolean);
 // The Short itself is a lively Short in English and Telugu (scripts/shorts/lively/build.mjs): script from the notice,
@@ -137,7 +174,7 @@ const list = (v) => (Array.isArray(v) ? v : String(v ?? '').split(/[,\n]+|\s+(?=
 const BG = [[/admit|hall ?ticket/i, 'admit'], [/answer ?key/i, 'answerkey'], [/result|merit|selected|marks/i, 'result'], [/police|constable/i, 'police'], [/rail|rrb/i, 'railway'], [/bank|ibps|sbi/i, 'bank']];
 const bgOf = (n) => BG.find(([re]) => re.test(n.title))?.[1] ?? ({ job: 'job', school: 'school', exam: 'exam', scholarship: 'scholarship' }[n.area] || 'job');
 const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
-const made = [];
+const made = [], held = [];
 for (const n of picks) try {
   console.log(`- [${n.area}] ${n.title} (${n.source_name})`);
   const g = await gemini(n);
@@ -145,9 +182,19 @@ for (const n of picks) try {
   if (g.usable === false) { console.log('  skipped (not a useful notice)'); done.add(n.id); done.add(tkey(n)); continue; }
   const where = reach(n);
   if (where !== 'home' && g.ap_tg !== true && (where === 'other' || g.ap_tg === false)) { console.log('  skipped (Andhra Pradesh and Telangana candidates cannot apply)'); done.add(n.id); done.add(tkey(n)); continue; }
+  let details = '';
+  if (g.recruitment === true || (g.recruitment == null && n.area === 'job' && /recruit|notification|advt|advertisement|vacanc|application for/i.test(n.title))) {
+    const text = await noticeText(n.url);
+    details = text.length > 300 ? (await noticeFacts(n, text)) || '' : '';
+    if (!details) {
+      console.log('  HELD (new recruitment, but who can apply could not be read from the notice; add it as an official alert in src/data/hot-alerts.ts)');
+      held.push({ id: n.id, title: n.title, url: n.url, source: n.source_name }); done.add(n.id); done.add(tkey(n)); continue;
+    }
+    console.log(`  read from the notice:\n${details.replace(/^/gm, '    ')}`);
+  }
   const guide = guideLink(n);
   const res = await prepare({ id: `short-${n.id}`, dir: `${OUT}/${n.id}`, kind: 'notice', today, fallbackBg: `scripts/shorts/bg/bg-${bgOf(n)}.jpg`,
-    facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\n${where === 'home' ? '' : OPEN_LINE + '\n'}First seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+    facts: `Official notice title: ${n.title}\nPublished by: ${n.source_name}\nArea: ${AREA[n.area] || n.area}\n${where === 'home' ? '' : OPEN_LINE + '\n'}First seen on the official website: ${new Date(n.first_seen).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}\n${details}`,
     txt: (lang, s) => uploadText({ lang, g: { ...s, hashtags: s.hashtags?.length ? s.hashtags : list(g.hashtags) }, related: 'Pick your newest Short on a similar exam or job.',
       lines: [`Official notice (${n.source_name}): ${openUrl(n.url)}`, ...(guide ? [`Full guide (eligibility, exam pattern, how to apply): ${guide}`] : []), 'More free updates: https://margdisha.com'] }) });
   if (!res) { console.log('  skipped (lively script failed, will retry next run)'); continue; }
@@ -156,3 +203,4 @@ for (const n of picks) try {
 mkdirSync(STATE.replace(/\/[^/]+$/, ''), { recursive: true });
 writeFileSync(STATE, JSON.stringify([...done].slice(-2000)));
 writeFileSync(`${OUT}/made.json`, JSON.stringify(made));
+writeFileSync(`${OUT}/held.json`, JSON.stringify(held));
