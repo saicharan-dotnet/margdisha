@@ -73,6 +73,16 @@ const stale = (n) => pastOnly(n.title) || oldFile(n.url) || backlog(n) || howTo(
 // Older copies are looked up in any status, so a notice from a source's first (seeded) batch never comes back.
 const tkey = (n) => `t:${n.source_id}:${(n.title || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f\u0c00-\u0c7f]+/g, ' ').trim()}`;
 const olderCopy = new Set();
+// A burst: one source saving many notices at once means its website changed or came back after an outage
+// (23 Dec 2026: joinindianarmy.nic.in returned after 4 days of errors on a new site, all 25 menu pages looked new,
+// and about 12 "Important exam" releases of SSB guides and old merit lists followed). Those never become Shorts or
+// app alerts; they are logged as HELD so the daily job check adds any real open recruitment among them as an alert.
+const BURST = Number(process.env.BURST || 8);
+const burst = new Set();
+const findBursts = (rows) => {
+  const bySrc = {}; for (const x of rows) (bySrc[x.source_id] ??= []).push(Date.parse(x.first_seen));
+  for (const n of all) { const t = Date.parse(n.first_seen); if ((bySrc[n.source_id] || []).filter((u) => Math.abs(u - t) <= 15 * 60e3).length >= BURST) burst.add(n.id); }
+};
 {
   const rr = await fetch(`${SB}/rest/v1/official_notices?select=id,title,source_id,first_seen&order=first_seen.desc&limit=1500`,
     { headers: { apikey: PUB, Authorization: `Bearer ${PUB}` } }).catch(() => null);
@@ -80,9 +90,10 @@ const olderCopy = new Set();
   const first = new Map();
   for (const x of rows) { const k = tkey(x); const f = first.get(k); if (!f || Date.parse(x.first_seen) < Date.parse(f.first_seen)) first.set(k, x); }
   for (const n of all) { const f = first.get(tkey(n)); if (f && f.id !== n.id) olderCopy.add(n.id); }
+  findBursts(rows.length ? rows : all);
 }
 const seenTitle = new Set();
-const fresh = all.filter((n) => !stale(n) && !olderCopy.has(n.id) && !done.has(tkey(n)) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
+const fresh = all.filter((n) => !stale(n) && !olderCopy.has(n.id) && !burst.has(n.id) && !done.has(tkey(n)) && (!MAIN || (MAIN_IDS.has(n.source_id) && Date.parse(n.first_seen) >= MAIN_SINCE)) && !done.has(n.id) && Date.parse(n.first_seen) >= since && /^https?:\/\//.test(n.url)
   && n.title && n.title.length >= 20 && n.title.length <= 260 && !JUNK.test(n.title.trim()))
   .filter((n) => !seenTitle.has(tkey(n)) && seenTitle.add(tkey(n)));
 // One per area in turn, so a day's Shorts are not all from the same site.
@@ -97,6 +108,8 @@ if (REDO.length) picks.splice(0, picks.length, ...all.filter((n) => REDO.include
 if (process.env.PICKS) writeFileSync(process.env.PICKS, JSON.stringify(picks));
 if (process.env.CHECK) { writeFileSync(process.env.CHECK, String(picks.length)); console.log(`${picks.length} to make.`); process.exit(0); }
 console.log(`${all.length} notices read, ${fresh.length} new and usable, making ${picks.length}.`);
+for (const n of all.filter((x) => burst.has(x.id) && Date.parse(x.first_seen) >= Date.now() - 26 * 36e5 && x.area === 'job'))
+  console.log(`- [job] ${n.title} (${n.source_name})\n  HELD (burst: ${n.source_name} saved ${BURST}+ notices at once, so its site changed or came back after an outage; add it as an official alert only if it is a real open recruitment)`);
 
 const RULES = `You write scripts for 15-second vertical YouTube Shorts for MargDisha.com, a free Indian website that helps students and parents find school admissions, entrance exams, scholarships and government and private jobs, and links to official notices.
 Use ONLY the facts in the notice title and source below. Never invent dates, numbers of posts, fees, eligibility or deadlines. Never promise selection, admission or a job. Today is ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}. Expand common abbreviations only if certain (for example SSC = Staff Selection Commission). Keep it energetic, clear Indian English.
