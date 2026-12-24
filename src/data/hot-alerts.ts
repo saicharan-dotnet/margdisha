@@ -51,6 +51,39 @@ export const apTgCanApply = (a: Pick<HotAlert, 'location' | 'apTgCanApply'>) =>
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // TGPSC Notification No. 08/G/MS/2026 dated 21-12-2026 (General Recruitment, various technical posts), read 2026-12-24
+    // from a copy of the official PDF (careerpower.in/blog/wp-content/uploads/2026/12/21212148/NOTIFN-08GMS2026-...pdf;
+    // tgpsc.gov.in is not reachable from our servers). Telangana Today (22 Dec 2026) agrees on 235 posts, 23 Dec to 20 Jan,
+    // age 18-44 on 1 Jul 2026. The collector missed it: the tgpsc source only keeps titles with "group".
+    id: 'tgpsc-technical-posts-2026', company: 'TGPSC Technical Assistant, Surveyor, Tracer and other posts · 235 posts', location: 'Telangana',
+    roles: [
+      { title: '235 technical posts in 9 departments', points: [
+        'Technical Assistant: 187 posts (Irrigation & CAD 95, Environment & Forest 32, Roads & Buildings 27, Panchayat Raj 21, Mission Bhagiratha 6, Public Health 6)',
+        'Town & Country Planning: Surveyor 18, Assistant Architectural Draughtsman 12, Sub-Overseer 1',
+        'Ground Water and Tribal Welfare: Tracer 13, Assistant Driller 4',
+        'Pay ₹24,280 to ₹96,890 a month, depending on the post',
+      ] },
+      { title: 'Who can apply', points: [
+        'Technical Assistant and Tracer: ITI Draughtsman (Civil); Assistant Driller: ITI Motor or Diesel Mechanic',
+        'Draughtsman, Sub-Overseer, Surveyor: Diploma in Civil Engineering, or ITI Draughtsman Civil / Surveyor with 1 year experience',
+        'Age 18 to 44 years on 1 Jul 2026 (SC, ST, BC, EWS +5 years, PwD +10)',
+        'Fee ₹1,000 + ₹80 exam fee (SC, ST, PwD ₹500; unemployed do not pay the ₹80)',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online on tgpsc.gov.in (OTR first) from 23 Dec 2026 to 20 Jan 2027, 5 PM',
+        'Written objective exam (OMR or computer based), tentatively April 2027: General Knowledge 75 + ITI trade 75 marks',
+      ] },
+      { title: 'Documents needed', points: [
+        'ITI or Diploma certificate and SSC certificate (date of birth)',
+        'Caste, EWS or non-creamy layer certificate if you claim a quota',
+        'Recent colour passport photo and signature scan (uploaded while applying)',
+      ] },
+    ],
+    applyUrl: { label: 'tgpsc.gov.in', url: 'https://www.tgpsc.gov.in/' },
+    source: { label: 'TGPSC Notification No. 08/G/MS/2026', url: 'https://www.tgpsc.gov.in/' },
+    official: true, topic: 'TGPSC', posted: '2026-12-24', expires: '2027-01-20',
+  },
+  {
     // UPSC NDA & NA (I) 2027, Examination Notice No. 03/2027-NDA-I dated 2 Dec 2026. upsc.gov.in and upsconline.nic.in
     // can't be read from our servers (403), so every fact below is one that 2+ sources state the same way, read 2026-12-18:
     // ssbcrackexams.com/nda-1-notification-2027, adda247.com/exams/defence/nda-1-notification-2027,
