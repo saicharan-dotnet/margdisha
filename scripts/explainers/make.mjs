@@ -38,6 +38,14 @@ try {
   if (r.ok) notices = await r.json(); else console.log('Could not read notices:', r.status, (await r.text()).slice(0, 200));
 } catch (err) { console.log('Could not read notices:', err.cause?.code || err.message); }
 const matchRe = (t) => { const m = t.match || entryOf(t)?.match; return m ? new RegExp(m, 'i') : null; };
+// A burst (one source saving 8+ notices within 15 minutes) means the site changed or came back after an outage, not news:
+// 23 Dec 2026 the Army site came back with 25 old menu pages and an Agniveer long video called one of them a new notice.
+{
+  const bySrc = {}; for (const n of notices) (bySrc[n.source_id] ??= []).push(Date.parse(n.first_seen));
+  const burst = (n) => (bySrc[n.source_id] || []).filter((u) => Math.abs(u - Date.parse(n.first_seen)) <= 15 * 60e3).length >= Number(process.env.BURST || 8);
+  const before = notices.length; notices = notices.filter((n) => !burst(n));
+  if (before > notices.length) console.log(`Left out ${before - notices.length} notices that came in a burst (site change or back after an outage).`);
+}
 const noticesFor = (t) => { const re = matchRe(t); return notices.filter((n) => t.sources.includes(n.source_id) && (!re || re.test(n.title || ''))); };
 
 // Which topics to make:
