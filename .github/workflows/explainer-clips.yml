@@ -20,6 +20,10 @@ on:
         description: 'Telugu Shorts on the same parts'
         type: boolean
         default: true
+      draft:
+        description: 'Remake for checking: publish as DRAFT releases (no email); publish them after they pass the check against the official notice'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,6 +40,7 @@ jobs:
       # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
       VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
       HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
+      DRAFT: ${{ github.event.inputs.draft == 'true' && '1' || '' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
