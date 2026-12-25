@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "jobs": [
+  {
+   "id": "gh-twilio-8355804",
+   "title": "Onboarding Operations Specialist 1",
+   "company": "Twilio",
+   "location": "Remote - India",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8355804",
+   "intern": false,
+   "firstSeen": "2026-12-25",
+   "expires": "2027-01-08",
+   "source": "Twilio careers"
+  },
+  {
+   "id": "gh-zscaler-5266827007",
+   "title": "Threat Researcher",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5266827007",
+   "intern": false,
+   "firstSeen": "2026-12-25",
+   "expires": "2027-01-08",
+   "source": "Zscaler careers"
+  },
   {
    "id": "lv-cred-913a6616-78c9-4ca3-8c92-67ddea8a80df",
    "title": "fraud analytics engineer",
@@ -286,39 +308,6 @@
    "firstSeen": "2026-12-11",
    "expires": "2026-12-25",
    "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-21b116ee-3e3b-4abe-a104-31f2a456ca4d",
-   "title": "Service Operation - Associate",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d",
-   "intern": false,
-   "firstSeen": "2026-12-10",
-   "expires": "2026-12-24",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "gh-stripe-8447243",
-   "title": "People Support Associate (Recruitment Coordination)",
-   "company": "Stripe",
-   "location": "Bengaluru",
-   "url": "https://stripe.com/jobs/search?gh_jid=8447243",
-   "intern": false,
-   "firstSeen": "2026-12-10",
-   "expires": "2026-12-24",
-   "source": "Stripe careers"
-  },
-  {
-   "id": "gh-stripe-8447237",
-   "title": "People Support Associate (Talent Mobility)",
-   "company": "Stripe",
-   "location": "Bengaluru",
-   "url": "https://stripe.com/jobs/search?gh_jid=8447237",
-   "intern": false,
-   "firstSeen": "2026-12-10",
-   "expires": "2026-12-24",
-   "source": "Stripe careers"
   }
  ]
 }
