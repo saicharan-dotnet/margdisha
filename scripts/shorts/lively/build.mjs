@@ -221,7 +221,7 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
 // The big thumbnail word: whole, or not at all (a cut Telugu word like "పూర్తి…" says nothing). Counts letters as
 // people see them, so Telugu vowel signs don't count as extra characters.
 const seg = new Intl.Segmenter('te', { granularity: 'grapheme' });
-const fit = (s, n = 12) => { s = String(s ?? '').trim(); return s && [...seg.segment(s)].length <= n ? s : ''; };
+const fit = (s, n = 16) => { s = String(s ?? '').trim(); return s && [...seg.segment(s)].length <= n ? s : ''; };
 export function board(L, E, lang, job, facts) {
   const T = L.thumb || {}; const ET = E?.thumb || {};
   const v = ET.value != null && inFacts(ET.value, facts) ? String(T.value && digits(T.value) === digits(ET.value) ? T.value : ET.value).replace(/[^\d,]/g, '') : '';
