@@ -1,0 +1,22 @@
+{
+  "id": "rrb-ntpc-ug-exam-dates",
+  "source": "Official RRB notice of 8 December 2026 on CEN 07/2026 (NTPC Undergraduate) CBT 1, checked 25 Dec 2026 on rrb.indianrailways.gov.in",
+  "badge": "RRB NTPC UG · CEN 07/2026",
+  "days": [2, 4, 5, 6, 7, 8, 9, 11],
+  "en": {
+    "lang": "en", "languageCode": "en-IN", "voices": ["en-IN-Chirp3-HD-Kore"], "speed": 1.05,
+    "segments": [
+      { "scene": "ask", "text": "Is your RRB NTPC exam date out? It's January 2 to 11!" },
+      { "scene": "days", "text": "CBT one is on January 2, 4, 5, 6, 7, 8, 9 and 11.", "mood": "Sound clear and bright, counting the dates slowly enough to follow." },
+      { "scene": "slip", "text": "Your city slip opens 10 days before your own exam date. The admit card comes 4 days before.", "mood": "Sound helpful and a little urgent, like telling a friend what to watch for." },
+      { "scene": "cta", "text": "Log in on the official RRB website to see your date. Subscribe to Marg Disha for daily updates." }
+    ],
+    "ui": {
+      "ask1": "Is your exam date out?", "big": "EXAM DATES", "range": "2 – 11 JAN 2027", "cbt": "CBT 1",
+      "month": "JANUARY 2027", "wd": ["S", "M", "T", "W", "T", "F", "S"], "nox": "No exam on Sundays 3 and 10",
+      "slipT": "City slip", "slipS": "10 days before YOUR exam date", "admT": "Admit card", "admS": "4 days before the exam", "examT": "Your exam day",
+      "live": "City slip link is live now", "ctaT": "Check your date", "url": "rrb.indianrailways.gov.in", "ctaS": "Log in with your registration number", "sub": "SUBSCRIBE", "subd": "SUBSCRIBED ✓"
+    },
+    "thumb": { "topic": "RRB NTPC UG", "head": "CBT 1 Exam Dates", "value": "2-11", "unit": "JAN 2027", "chips": ["CBT 1", "City Slip Out"], "last": "Admit card: 4 days before" }
+  }
+}

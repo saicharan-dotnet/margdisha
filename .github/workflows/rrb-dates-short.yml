@@ -1,0 +1,86 @@
+name: RRB NTPC UG exam dates Short
+
+# English-only Short with the RRB NTPC UG (CEN 07/2026) CBT 1 dates (user asked 25 Dec 2026): scripts/shorts/rrb-dates.
+# A push that changes scripts/shorts/rrb-dates makes a sample on the uploads branch (rrb-dates-test/) for review.
+# Run it by hand with publish=true to put the reviewed sample in a release (emails you). Nothing goes to YouTube.
+on:
+  push:
+    branches-ignore: [main]   # merging must not remake (and replace) the sample you reviewed
+    paths: ['scripts/shorts/rrb-dates/**', '.github/workflows/rrb-dates-short.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the reviewed sample (uploads branch rrb-dates-test/) as a release, exactly as it is'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rrb-dates-short
+  cancel-in-progress: true
+
+jobs:
+  make:
+    if: github.event_name == 'push' || github.event.inputs.publish != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Tools
+        run: |
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg python3-numpy fonts-inter fonts-noto-core fonts-noto-color-emoji > /dev/null
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+      - name: Record voices
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: node scripts/shorts/rrb-dates/record.mjs voice
+      - name: Render
+        run: |
+          export NODE_PATH=$(npm root -g)
+          node scripts/shorts/rrb-dates/rrb.cjs voice/en out
+          ls -la out
+          test -f out/rrb-ntpc-ug-exam-dates.mp4 && test -f out/rrb-ntpc-ug-exam-dates-thumb.jpg
+      - name: Keep the sample on the uploads branch (rrb-dates-test/)
+        run: |
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          rm -rf up/rrb-dates-test && mkdir -p up/rrb-dates-test && cp out/* up/rrb-dates-test/ && cd up
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "RRB NTPC UG exam dates Short sample from run ${{ github.run_id }}" && git push -q origin HEAD:uploads
+          echo "Sample: https://github.com/${{ github.repository }}/tree/uploads/rrb-dates-test" >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true'
+    runs-on: ubuntu-latest
+    env:
+      VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
+      HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Robot key for the private videos repo (so you get the release email)
+        id: app
+        if: env.HAS_APP == 'true'
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.VIDEOS_APP_ID }}
+          private-key: ${{ secrets.VIDEOS_APP_KEY }}
+          owner: saicharan-dotnet
+          repositories: margdisha-videos
+      - name: Publish the reviewed sample
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: |
+          git fetch -q origin uploads && git worktree add -q up origin/uploads
+          files=(up/rrb-dates-test/*); [ -e "${files[0]}" ] || { echo "No sample on the uploads branch."; exit 1; }
+          {
+            echo "RRB NTPC UG exam dates Short (English). Set the -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
+            for f in up/rrb-dates-test/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done
+          } > notes.md
+          tag="rrb-ntpc-ug-dates-short-$(date -u +%Y%m%d-%H%M)"
+          gh release create --repo "$VIDEO_REPO" "$tag" up/rrb-dates-test/* --title "★ Important exam Short: RRB NTPC UG exam dates" --notes-file notes.md
+          echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,139 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet">
+<!-- RRB NTPC UG exam dates Short (English, 25 Dec 2026). The exam name and dates are on the very first frame (viewers
+     searched "cen 07/2026 exam date"), then a January calendar lights up the 8 exam days, then city slip / admit card
+     timing, then the official website + subscribe. It ends on the first frame's layout, so the Short loops seamlessly.
+     Driven frame by frame by rrb.cjs: init(data, segs, END), then setT(t) for each frame. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#04102e;color:#fff;font-family:'Inter','Noto Color Emoji',sans-serif}
+#ph{position:absolute;inset:-20px;background-size:cover;background-position:50% 40%;filter:blur(3px) saturate(1.1)}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,12,40,.92) 0%,rgba(5,22,72,.78) 45%,rgba(3,12,40,.9) 100%)}
+#grid{position:absolute;inset:0;opacity:.10;background-image:linear-gradient(#5aa0ff 1px,transparent 1px),linear-gradient(90deg,#5aa0ff 1px,transparent 1px);background-size:36px 36px}
+#badge{position:absolute;top:34px;left:50%;transform:translateX(-50%);background:#FF1E1E;color:#fff;font-weight:900;font-size:21px;letter-spacing:.04em;padding:8px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 18px rgba(255,30,30,.5);z-index:5}
+#mini{position:absolute;top:92px;left:0;right:0;text-align:center;font-family:'Anton',sans-serif;font-size:44px;color:#FFD600;letter-spacing:.02em;text-shadow:0 3px 0 #000;z-index:4}
+.sc{position:absolute;left:22px;right:22px;top:80px;height:700px}
+.anton{font-family:'Anton','Inter',sans-serif;font-weight:400;letter-spacing:.01em}
+/* ask: the first frame */
+.bubble{position:absolute;left:50%;top:70px;transform:translateX(-50%);background:#FFD600;color:#141414;font-weight:900;font-size:33px;padding:14px 26px;border-radius:22px;white-space:nowrap;box-shadow:0 8px 0 #9a7f00}
+.bubble:after{content:'';position:absolute;left:50%;bottom:-20px;margin-left:-14px;border:14px solid transparent;border-top:12px solid #FFD600;border-bottom:0}
+.rrb{position:absolute;top:190px;left:0;right:0;text-align:center;font-size:66px;line-height:1;color:#fff;text-shadow:0 4px 0 #000}
+.big{position:absolute;top:272px;left:0;right:0;text-align:center;white-space:nowrap;font-size:96px;line-height:1;color:#FFD600;text-shadow:0 6px 0 #000,0 0 40px rgba(255,214,0,.45)}
+.range{position:absolute;top:400px;left:50%;transform:translateX(-50%);background:#FF1E1E;color:#fff;font-size:62px;line-height:1;padding:16px 26px 18px;border-radius:18px;white-space:nowrap;box-shadow:0 8px 0 #8a0000,0 0 0 4px #fff}
+.cbt{position:absolute;top:530px;left:50%;transform:translateX(-50%);background:#00E5FF;color:#04102e;font-weight:900;font-size:30px;padding:8px 22px;border-radius:999px;white-space:nowrap}
+/* days: January calendar */
+.cal{position:absolute;top:80px;left:0;right:0;background:rgba(6,16,48,.9);border:3px solid #00E5FF;border-radius:26px;padding:18px 16px 20px;box-shadow:0 0 36px rgba(0,229,255,.35)}
+.cal h3{text-align:center;font-size:34px;font-weight:900;letter-spacing:.06em;margin-bottom:10px}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cal .wd{text-align:center;font-weight:900;font-size:20px;color:#9fb6ff}
+.cal .wd.sun{color:#ff6b6b}
+.cal .d{height:66px;display:grid;place-items:center;font-weight:900;font-size:30px;border-radius:50%;color:rgba(255,255,255,.55);position:relative}
+.cal .d.sun{color:rgba(255,107,107,.75)}
+.cal .d.ex{color:#141414}
+.cal .d .o{position:absolute;inset:2px;border-radius:50%;background:#FFD600;box-shadow:0 0 18px rgba(255,214,0,.8);z-index:0}
+.cal .d span{position:relative;z-index:1}
+.cnt{position:absolute;top:600px;left:0;right:0;text-align:center}
+.cnt b{display:inline-block;background:#39FF14;color:#04102e;font-weight:900;font-size:30px;padding:9px 20px;border-radius:14px}
+.nox{position:absolute;top:665px;left:0;right:0;text-align:center;font-size:22px;font-weight:800;color:#ffb3b3}
+/* slip: timeline */
+.tl{position:absolute;top:96px;left:0;right:0;display:grid;gap:22px}
+.row{display:flex;align-items:center;gap:16px;background:rgba(6,16,48,.9);border-left:10px solid var(--c);border-radius:18px;padding:24px 18px;box-shadow:0 0 26px color-mix(in srgb,var(--c) 35%,transparent)}
+.row .ic{font-size:50px;line-height:1}
+.row .t{font-size:36px;font-weight:900;line-height:1.05}
+.row .s{font-size:23px;font-weight:800;color:var(--c);margin-top:5px;line-height:1.2}
+.arrow{text-align:center;font-size:30px;color:#9fb6ff;margin:-10px 0;font-weight:900}
+.live{margin-top:6px;text-align:center}
+.live b{display:inline-block;background:#39FF14;color:#04102e;font-weight:900;font-size:26px;padding:8px 18px;border-radius:14px}
+/* cta */
+.cta{position:absolute;top:110px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.cta .h{font-size:54px;color:#FFD600;text-shadow:0 4px 0 #000}
+.url{white-space:nowrap;font-size:30px;font-weight:900;background:#fff;color:#0a2a6e;padding:14px 20px;border-radius:16px;box-shadow:0 0 0 5px #00E5FF}
+.cta .s{font-size:24px;font-weight:800;color:#cfe0ff}
+.sub{font-size:36px;font-weight:900;background:#FF1E1E;padding:14px 30px;border-radius:14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 0 #8a0000}
+.sub.done{background:#3a3f4b;box-shadow:0 6px 0 #1d2027}
+.hand{position:absolute;font-size:56px;z-index:9}
+</style></head>
+<body>
+<div id="ph"></div><div id="shade"></div><div id="grid"></div>
+<div id="badge"></div>
+<div id="mini" class="anton"></div>
+<div id="ask" class="sc"></div><div id="days" class="sc"></div><div id="slip" class="sc"></div><div id="cta" class="sc"></div>
+<div id="hand" class="hand" style="opacity:0">👆</div>
+<script>
+let D, U, SEGS, END;
+const $ = (id) => document.getElementById(id);
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const back = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// when each exam day lights up inside the "days" segment (rrb.cjs puts a pop sound at the same times)
+window.dayAt = (s, i, n) => s.start + 1.15 + i * Math.max(0.28, (s.dur - 1.5) / (n - 1));
+window.init = async (data, segs, end, photo) => {
+  D = data; U = D.en.ui; SEGS = segs; END = end;
+  $('ph').style.backgroundImage = `url('${photo}')`;
+  $('badge').textContent = D.badge;
+  $('ask').innerHTML = `<div class="bubble">${esc(U.ask1)}</div><div class="rrb anton">RRB NTPC UG</div><div class="big anton">${esc(U.big)}</div>
+    <div class="range anton">${esc(U.range)}</div><div class="cbt">${esc(U.cbt)}</div>`;
+  // January 2027 starts on a Friday
+  const first = new Date(Date.UTC(2027, 0, 1)).getUTCDay(); let cells = '';
+  for (let i = 0; i < first; i++) cells += '<div></div>';
+  for (let d = 1; d <= 31; d++) { const sun = (first + d - 1) % 7 === 0; const ex = D.days.includes(d);
+    cells += `<div class="d${sun ? ' sun' : ''}${ex ? ' ex' : ''}" data-d="${d}">${ex ? '<i class="o"></i>' : ''}<span>${d}</span></div>`; }
+  $('days').innerHTML = `<div class="cal"><h3>${esc(U.month)}</h3><div class="g">${U.wd.map((w, i) => `<div class="wd${i === 0 ? ' sun' : ''}">${w}</div>`).join('')}${cells}</div></div>
+    <div class="cnt"><b>✓ ${D.days.length} exam days · ${esc(U.cbt)}</b></div><div class="nox">${esc(U.nox)}</div>`;
+  $('slip').innerHTML = `<div class="tl">
+    <div class="row" style="--c:#00E5FF"><span class="ic">📍</span><div><div class="t">${esc(U.slipT)}</div><div class="s">${esc(U.slipS)}</div></div></div>
+    <div class="arrow">▼</div>
+    <div class="row" style="--c:#FFD600"><span class="ic">🎫</span><div><div class="t">${esc(U.admT)}</div><div class="s">${esc(U.admS)}</div></div></div>
+    <div class="arrow">▼</div>
+    <div class="row" style="--c:#FF6D00"><span class="ic">📝</span><div><div class="t">${esc(U.examT)}</div><div class="s">${esc(U.range)}</div></div></div>
+    <div class="live"><b>✓ ${esc(U.live)}</b></div></div>`;
+  $('cta').innerHTML = `<div class="cta"><div class="h anton">${esc(U.ctaT)}</div><div class="url">${esc(U.url)}</div><div class="s">${esc(U.ctaS)}</div>
+    <div style="height:30px"></div><div class="sub" id="subb">🔔 ${esc(U.sub)}</div></div>`;
+  await document.fonts.ready;
+};
+const show = (id, o, tr = '') => { const e = $(id); e.style.opacity = o; e.style.transform = tr; e.style.display = o > 0.001 ? '' : 'none'; };
+window.setT = (t) => {
+  let k = SEGS.findIndex((s, i) => t < (SEGS[i + 1]?.start ?? 1e9)); if (k < 0) k = SEGS.length - 1;
+  const s = SEGS[k]; const lt = t - s.start; const name = k === 0 ? 'ask' : s.scene;
+  $('ph').style.transform = `scale(${1.04 + 0.05 * t / END})`;
+  $('grid').style.backgroundPosition = `0 ${(t * 14) % 36}px`;
+  // the last 0.5 s fade back into the first frame, so the loop has no jump
+  const loop = ease((t - (END - 0.5)) / 0.5);
+  ['ask', 'days', 'slip', 'cta'].forEach((id) => { if (id !== name) show(id, 0); });
+  $('mini').textContent = U.range; $('mini').style.opacity = name === 'ask' ? 0 : 1 - loop;
+  $('hand').style.opacity = 0;
+  if (name === 'ask') {
+    // everything is already on screen at t = 0 (the hook is the first frame); only a gentle pulse
+    show('ask', 1);
+    $('ask').querySelector('.range').style.transform = `translateX(-50%) scale(${1 + 0.03 * Math.sin(t * 6)})`;
+    $('ask').querySelector('.bubble').style.transform = `translateX(-50%) rotate(${Math.sin(t * 3) * 2}deg)`;
+  } else if (name === 'days') {
+    const a = ease(lt / 0.35); show('days', 1, `translateY(${(1 - a) * 60}px)`); $('days').style.opacity = a;
+    [...$('days').querySelectorAll('.d.ex')].forEach((e, i) => {
+      const b = back((t - window.dayAt(s, i, D.days.length)) / 0.3); const o = e.querySelector('.o');
+      o.style.transform = `scale(${Math.max(0, b)})`; o.style.opacity = Math.min(1, Math.max(0, b));
+      e.style.color = b > 0.5 ? '#141414' : 'rgba(255,255,255,.55)';
+    });
+    const c = back((t - window.dayAt(s, D.days.length - 1, D.days.length) - 0.3) / 0.35);
+    $('days').querySelector('.cnt').style.opacity = Math.min(1, Math.max(0, c)); $('days').querySelector('.cnt').style.transform = `scale(${Math.max(0, c)})`;
+    $('days').querySelector('.nox').style.opacity = Math.min(1, Math.max(0, c));
+  } else if (name === 'slip') {
+    show('slip', 1);
+    const rows = [...$('slip').querySelectorAll('.row, .arrow, .live')];
+    const step = Math.max(0.3, (s.dur - 0.8) / rows.length);
+    rows.forEach((e, i) => { const b = back((lt - i * step) / 0.35); e.style.opacity = Math.min(1, Math.max(0, b)); e.style.transform = `translateX(${(1 - Math.min(1, b)) * 80}px)`; });
+  } else {
+    show('cta', 1 - loop);
+    const items = [...$('cta').querySelectorAll('.cta > *')];
+    items.forEach((e, i) => { const b = back((lt - i * 0.25) / 0.35); e.style.opacity = Math.min(1, Math.max(0, b)); e.style.transform = `scale(${Math.max(0, b)})`; });
+    // the hand taps Subscribe, then it shows Subscribed
+    const sb = $('subb'); const tap = s.start + Math.min(s.dur - 0.6, 2.2); const r = sb.getBoundingClientRect();
+    const h = $('hand'); const ha = ease((t - tap + 0.6) / 0.5);
+    h.style.opacity = t > tap - 0.6 ? 1 - loop : 0; h.style.left = (r.left + r.width * 0.6) + 'px'; h.style.top = (r.top + 30 + (1 - ha) * 140 + (Math.abs(t - tap) < 0.12 ? 8 : 0)) + 'px';
+    if (t >= tap) { sb.classList.add('done'); sb.textContent = U.subd; } else { sb.classList.remove('done'); sb.textContent = '🔔 ' + U.sub; }
+    if (loop > 0) { show('ask', loop); }
+  }
+};
+</script>
+</body></html>
