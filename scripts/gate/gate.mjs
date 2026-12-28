@@ -16,9 +16,9 @@ Set pass to false if ANY of these is true:
 1. A number, date, age limit, fee, salary, number of posts, qualification, subject, exam stage, website or document in the video is not in the FACTS, or differs from them. Rounding, translation into Telugu and plain-word rewording are fine. General advice (read the official notice, apply early, keep documents ready, check the website) is fine.
 2. The video is about something already over on TODAY (a last date, exam, interview or event that the FACTS date before today), or the title, hook or stamp says new, out, released, apply now, applications open or notification while the FACTS do not show it is new or open now. A general guide about a yearly exam or job is fine if it does not claim that applications are open.
 3. It is about a job recruitment and does not say who can apply (the qualification).
-4. The English and Telugu versions state a fact differently.
+4. The English and Telugu versions give different values for the same fact (one version leaving a detail out is fine).
 5. It is a small notice most viewers would skip: one course or one subject, an interview or document-verification schedule, identity verification, engagement of retired staff, appointment or posting orders, a corrigendum or a wait list (results, answer keys and merit lists of Andhra Pradesh and Telangana boards are NOT small).
-Do not fail a video for style, for leaving facts out, or for its subscribe line. Never use outside knowledge: judge only by the FACTS and TODAY.`;
+Do not fail a video for style, for leaving facts out (in one language or both), or for its subscribe line. Fail only for a real problem you can point to. Never use outside knowledge: judge only by the FACTS and TODAY.`;
 
 async function ask(prompt) {
   const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } };
