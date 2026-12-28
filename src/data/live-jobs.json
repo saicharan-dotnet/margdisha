@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "jobs": [
+  {
+   "id": "lv-mindtickle-6a259094-d468-4a1c-8102-f62dba03adfb",
+   "title": "Software Development Engineer -Intern",
+   "company": "Mindtickle",
+   "location": "Pune, Maharashtra",
+   "url": "https://jobs.lever.co/mindtickle/6a259094-d468-4a1c-8102-f62dba03adfb",
+   "intern": true,
+   "firstSeen": "2026-12-28",
+   "expires": "2027-01-11",
+   "source": "Mindtickle careers"
+  },
+  {
+   "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
+   "title": "Intern - People Partner",
+   "company": "Zeta",
+   "location": "Bangalore - DD",
+   "url": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
+   "intern": true,
+   "firstSeen": "2026-12-28",
+   "expires": "2027-01-11",
+   "source": "Zeta careers"
+  },
   {
    "id": "lv-paytm-088a2cf3-101d-4ce8-91a7-880551d9cfd1",
    "title": "Talent Acquisition Intern- Product  hiring",
