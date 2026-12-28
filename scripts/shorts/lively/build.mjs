@@ -43,9 +43,11 @@ const CTA_EVE = {
   en: { ...CTA.en, say: 'All the best for your exam tomorrow! Subscribe to Marg Disha for more exam tips.', desc: 'All the best! 👍' },
   te: { ...CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
 };
-// Instagram Reels (user, 28 Dec 2026: "we can start instagram"): with IG=1 the same Shorts end with "Follow"
-// instead of "Subscribe" and say the link is in the bio, because links in Reel captions can't be tapped.
-export const IG = process.env.IG === '1';
+// Instagram Reels (user, 28 Dec 2026: "from now on youtube videos and instagram videos in the mail"): every lively Short
+// also gets an Instagram copy in <dir>/<lang>-ig: the same video and voice, but the end says "Follow" and "link in bio"
+// (links in Reel captions can't be tapped), plus an Instagram caption. REELS=0 turns it off.
+export const REELS = process.env.REELS !== '0';
+let reelMode = false;
 const IG_CTA = {
   en: { say: 'Official link is in our bio. Follow Marg Disha for daily job updates.', sub: 'FOLLOW', subd: 'FOLLOWING ✓', desc: 'Link in bio' },
   te: { say: 'అఫీషియల్ లింక్ మా బయోలో ఉంది. రోజూ జాబ్ అప్‌డేట్స్ కోసం మార్గ్‌దిశను ఫాలో అవ్వండి.', sub: 'ఫాలో', subd: 'ఫాలో అయ్యారు ✓', desc: 'లింక్ బయోలో' },
@@ -54,7 +56,6 @@ const IG_EVE = {
   en: { ...IG_CTA.en, say: 'All the best for your exam tomorrow! Follow Marg Disha for more exam tips.', desc: 'All the best! 👍' },
   te: { ...IG_CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను ఫాలో అవ్వండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
 };
-const ctaFor = (base, lang, eve) => (IG ? (eve ? IG_EVE : IG_CTA)[lang] : base[lang]);
 // The three colour styles the user picked (Dec 2026). A last-date reminder is always red (urgent).
 export const THEMES = ['electric', 'lime', 'fire'];
 export const themeFor = (id, kind) => (kind === 'last' ? 'fire' : THEMES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % THEMES.length]);
@@ -162,7 +163,7 @@ Return JSON: {"en": {tag, ask1, ask2, ask_say, steps: [{t, s, say, v}], thumb: {
 
 /** How-to script -> lively job: ask, step1..stepN, cta. */
 function howtoJob(g, lang, { id, theme, bgs, mode, eve }) {
-  const L = g[lang]; const c = ctaFor(eve ? CTA_EVE : CTA_HOWTO, lang, eve);
+  const L = g[lang]; const c = (eve ? CTA_EVE : CTA_HOWTO)[lang];
   // the eve hook is fixed (worry first, then the wish), whatever the script says
   if (eve) { L.ask1 = EVE.ask[lang]; L.thumb = { ...(L.thumb || {}), hook: EVE.bubble[lang], value: null, unit: null, wish: EVE.wish[lang] }; }
   const steps = (L.steps || []).filter((x) => x?.t && x?.say).slice(0, 5);
@@ -178,7 +179,7 @@ function howtoJob(g, lang, { id, theme, bgs, mode, eve }) {
     ui: { tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 36),
       // a visual step (OMR sheet or computer screen) only when the plan says how the exam is written
       steps: steps.map((x, i) => ({ t: cut(x.t, 28), s: cut(x.s, 52), v: mode && [mode, ...(mode === 'omr' ? ['omrcheck'] : [])].includes(g.en.steps?.[i]?.v) ? g.en.steps[i].v : null })),
-      of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc, ig: IG },
+      of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc },
   };
 }
 
@@ -190,7 +191,7 @@ const num = (v, facts) => { const n = v == null ? null : Number(digits(v)); retu
 
 /** Gemini's answer for one language -> the lively template's job (segments, ui, nums). */
 export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
-  const L = g[lang]; const c = ctaFor(kind === 'guide' ? CTA_GUIDE : CTA, lang); const E = g.en;
+  const L = g[lang]; const c = (kind === 'guide' ? CTA_GUIDE : CTA)[lang]; const E = g.en;
   const cards = (L.who?.cards || []).slice(0, 2); const ecards = (E.who?.cards || []).slice(0, 2);
   const total = num(E.hook?.total, facts);
   const eday = E.date && E.date.day && inFacts(E.date.day, facts) ? Number(digits(E.date.day)) : null;
@@ -219,7 +220,7 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
     org: cut(L.who?.org, 12), orgFull: cut(L.who?.orgFull, 52), c1: cut(cards[0]?.t, 56), c2: cut(cards[1]?.t, 56), posts: lang === 'te' ? 'పోస్టులు' : 'posts', india: cut(L.who?.place, 24),
     qt: cut(L.check?.qt, 26), ...Object.fromEntries(rows.flatMap((r, i) => [[`r${i + 1}b`, cut(r.b, 22)], [`r${i + 1}s`, cut(r.s, 44)]])),
     dq: cut(docs?.qt, 26), ...Object.fromEntries((docs?.rows || []).slice(0, 3).flatMap((r, i) => [[`d${i + 1}b`, cut(r.b, 24)], [`d${i + 1}s`, cut(r.s, 44)]])),
-    lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc, ig: IG,
+    lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc,
   };
   return {
     id: `${id}-${lang}`, lang, theme, bg: 'scenes', bgs, emotion: true, languageCode: lang === 'te' ? 'te-IN' : 'en-IN',
@@ -305,12 +306,27 @@ export async function prepare(o) {
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
+    if (REELS) await reel(o, g, lang, job, d).catch((e) => console.log(`  Instagram copy failed (${lang}): ${e.message}`));
   }
   // The release gate: a Short that fails the last check is published only as a draft, with no mail (scripts/gate).
   const langs = o.langs || LANGS;
   await gate({ name: o.id, kind: o.eve ? 'eve' : o.kind, facts: o.facts, today: o.today, failOpen: o.kind === 'last' || !!o.eve,
     video: Object.fromEntries(langs.map((l) => [l, g[l]])) });
   return { g, theme };
+}
+
+/** The Instagram copy of one language: earlier voice files reused, only the last (cta) line recorded again. */
+async function reel(o, g, lang, job, d) {
+  const di = `${d}-ig`; mkdirSync(di, { recursive: true });
+  const c = (o.eve ? IG_EVE : IG_CTA)[lang]; const last = job.segments.length - 1;
+  if (job.segments[last]?.scene !== 'cta') throw new Error('no cta scene');
+  const ij = { ...job, id: `${job.id}-ig`, segments: job.segments.map((x, i) => (i === last ? { ...x, text: c.say } : x)), ui: { ...job.ui, sub: c.sub, subd: c.subd, desc: c.desc, ig: true } };
+  for (let i = 0; i < last; i++) copyFileSync(path.join(d, `seg-${i}.wav`), path.join(di, `seg-${i}.wav`));
+  const tmp = path.join(di, 'cta'); await record({ ...ij, segments: [ij.segments[last]] }, tmp);
+  copyFileSync(path.join(tmp, 'seg-0.wav'), path.join(di, `seg-${last}.wav`));
+  writeFileSync(path.join(di, 'script.json'), JSON.stringify(ij, null, 1));
+  copyFileSync(path.join(d, 'thumb.json'), path.join(di, 'thumb.json'));
+  reelMode = true; try { writeFileSync(path.join(di, 'upload.txt'), o.txt(lang, g, ij)); } finally { reelMode = false; }
 }
 
 /** Every pinned comment ends with a subscribe + Telegram line: most viewers come from search, get their answer and leave without following. */
@@ -324,7 +340,7 @@ export function pinnedComment(q, lang = 'en') {
 
 /** Upload text (.txt) in the same layout as before: TITLE, DESCRIPTION, TAGS, PINNED COMMENT, RELATED VIDEO. */
 export function uploadText({ lang, g, lines, related }) {
-  if (IG) return reelText({ lang, g, lines });
+  if (reelMode) return reelText({ lang, g, lines });
   const L = g[lang];
   const tags = [...new Set(['MargDisha', ...(g.tags || []).map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean)])].slice(0, 12).join(', ');
   const hashtags = [...new Set([...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3), 'MargDisha'])].map((h) => '#' + h).join(' ');

@@ -100,6 +100,7 @@ jobs:
           tag="shorts-$(date -u +%Y%m%d-%H%M)"
           title="Notice Shorts $(TZ=Asia/Kolkata date '+%d %b %Y')"
           if [ "$MAIN" = "true" ]; then title="★ Important exam Short $(TZ=Asia/Kolkata date '+%d %b %Y, %-I:%M %p')"; fi
+          echo "REEL_TAG=$tag" >> "$GITHUB_ENV"; echo "REEL_TITLE=$title" >> "$GITHUB_ENV"
           {
             echo "Draft YouTube Shorts made from new official notices. **Check each one against the official link before uploading.**"
             echo
@@ -109,6 +110,11 @@ jobs:
           } > notes.md
           # only Shorts that passed the release gate are published (mail); the rest go into a draft "<tag>-held" (scripts/gate)
           bash scripts/gate/publish.sh "$tag" "$title" notes.md shorts-out/short-*.mp4 shorts-out/short-*.jpg shorts-out/short-*.txt || true
+      - name: Instagram Reels (their own release and mail, after the YouTube one)
+        if: github.event.inputs.test != 'true' && env.REEL_TAG != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
+        run: bash scripts/shorts/lively/reels-publish.sh shorts-out/manifest.json "$REEL_TAG" "$REEL_TITLE" || true
       - name: Remember which notices are done
         if: github.event.inputs.test != 'true'
         run: |

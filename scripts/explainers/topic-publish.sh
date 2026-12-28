@@ -20,4 +20,6 @@ for topic in $(jq -r '[.[].topic] | unique | .[]' topic-out/made.json); do
   tag="telugu-shorts-$topic-$(date -u +%Y%m%d-%H%M)"
   # a Short that failed the release gate, or all of them when the long video failed, goes into a draft (no mail)
   HOLD_AS="explainer-$topic" bash scripts/gate/publish.sh "$tag" "🎬 Telugu Shorts: $name" topic-notes.md "${files[@]}" || echo "release failed: $tag"
+  jq --arg t "$topic" '[.[] | select(.topic == $t)]' topic-out/made.json > topic-out/reel-manifest.json
+  HOLD_AS="explainer-$topic" bash scripts/shorts/lively/reels-publish.sh topic-out/reel-manifest.json "$tag" "🎬 $name"
 done

@@ -22,10 +22,6 @@ on:
         description: 'Test run: keep the videos as a downloadable run artifact instead of publishing releases'
         type: boolean
         default: false
-      instagram:
-        description: 'Instagram Reels: end with "Follow" and "link in bio" instead of "Subscribe" (use with test, videos go to the uploads branch ig-reels/)'
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -42,8 +38,6 @@ jobs:
       # (so nobody can re-upload them before you); until then they go to this repo's releases as before.
       VIDEO_REPO: ${{ (secrets.VIDEOS_TOKEN != '' || secrets.VIDEOS_APP_ID != '') && 'saicharan-dotnet/margdisha-videos' || github.repository }}
       HAS_APP: ${{ secrets.VIDEOS_APP_ID != '' && secrets.VIDEOS_APP_KEY != '' }}
-      IG: ${{ github.event.inputs.instagram == 'true' && '1' || '' }}
-      TEST_DIR: ${{ github.event.inputs.instagram == 'true' && 'ig-reels' || 'alert-test' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -82,8 +76,7 @@ jobs:
       - name: Render and publish
         env:
           GH_TOKEN: ${{ steps.app.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
-          # Instagram copies are never released (no mail, no Telegram post)
-          TEST_RUN: ${{ (github.event.inputs.test == 'true' || github.event.inputs.instagram == 'true') && 'true' || 'false' }}
+          TEST_RUN: ${{ github.event.inputs.test }}
           # Optional: post each new alert to the Telegram channel (bot must be a channel admin). No secret = no posting.
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT || '@margdisha' }}
@@ -111,11 +104,18 @@ jobs:
               [ -f "alert-final/$name-card.png" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
             else echo "release failed: $tag"; fi
           done
+          # Instagram Reels (user, 28 Dec 2026): rendered after all YouTube Shorts are out, so last-date Shorts are never
+          # late; each alert gets its own "📸 Instagram Reels" release and mail (scripts/shorts/lively/reels-publish.sh).
+          jq -c '.[]' alert-out/made.json | while IFS= read -r row; do
+            name=$(jq -r .name <<< "$row"); tag=$(jq -r .tag <<< "$row"); title=$(jq -r .title <<< "$row")
+            jq --arg n "$name" '[.[] | select(.out == $n)]' alert-out/manifest.json > alert-out/reel-manifest.json
+            bash scripts/shorts/lively/reels-publish.sh alert-out/reel-manifest.json "$tag" "$title"
+          done
       - name: Keep test videos on the uploads branch (alert-test/)
-        if: github.event.inputs.test == 'true' || github.event.inputs.instagram == 'true'
+        if: github.event.inputs.test == 'true'
         run: |
           [ -d test-out ] || exit 0
           git fetch -q origin uploads && git worktree add -q up origin/uploads
-          rm -rf "up/$TEST_DIR" && mkdir -p "up/$TEST_DIR" && cp test-out/* "up/$TEST_DIR/" && cd up
+          rm -rf up/alert-test && mkdir -p up/alert-test && cp test-out/* up/alert-test/ && cd up
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "Alert Short test from run ${{ github.run_id }}" && git push -q origin HEAD:uploads
