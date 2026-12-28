@@ -51,6 +51,31 @@ export const apTgCanApply = (a: Pick<HotAlert, 'location' | 'apTgCanApply'>) =>
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // RRB CEN 10/2026 (Level 1, "Group D") indicative notice, 28 Dec 2026. The RRB sites refuse our servers, so the facts are
+    // the ones four reports state the same way, read 2026-12-28: Business Standard, CareerIndia, Testbook, Shiksha (and the
+    // Way2News post the user sent). Qualification, age, fee and medical standards are NOT in the indicative notice: they come
+    // in the detailed CEN (expected about 4 Jan 2027). Update this alert from that notice.
+    id: 'rrb-level1-cen-10-2026', company: 'Railways · Level 1 (Group D) jobs · RRB CEN 10/2026 · 35,600 posts', location: 'All India, all RRBs',
+    roles: [
+      { title: 'About 35,600 Level 1 posts in 15 categories', points: [
+        'Track Maintainer about 14,000 · Pointsman about 12,000 · Assistant (S&T) about 3,000',
+        'Assistant (C&W) about 1,300 · Assistant (Workshop) about 1,300 · other Level 1 posts about 4,000',
+        'Pay Level 1: starting basic pay ₹18,000 a month (7th CPC) plus allowances',
+      ] },
+      { title: 'Who can apply', points: [
+        'Open to candidates from all over India, so Telangana and Andhra Pradesh candidates can apply',
+        'Qualification, age limit, fee and medical standards are not out yet: RRB gives them in the detailed notice (expected about 4 Jan 2027)',
+      ] },
+      { title: 'Dates', points: [
+        'Apply online on rrbapply.gov.in from 5 Jan 2027 to 3 Feb 2027, 11:59 PM (dates in the indicative notice)',
+        'Selection: computer based test (CBT), physical test, documents and medical',
+      ] },
+    ],
+    applyUrl: { label: 'rrbapply.gov.in', url: 'https://www.rrbapply.gov.in/' },
+    source: { label: 'Official RRB website (CEN 10/2026 indicative notice)', url: 'https://rrb.indianrailways.gov.in/secunderabad' },
+    official: true, topic: 'RRB GROUP D', posted: '2026-12-28', expires: '2027-02-03', guide: 'job/rrb-d',
+  },
+  {
     // United India Insurance (UIIC) Recruitment of Assistants 2026, Ref. HO:HRM:REC:ASST:1:2026 (released 24 Dec 2026).
     // uiic.co.in refuses our servers, so the facts are the ones two copies state the same way, read 2026-12-28: a copy of the
     // official notice (linkingsky.com/Docs/UIIC-Assistant-Recruitment-2026.pdf) and hellobanker.in; careerindia.com and
