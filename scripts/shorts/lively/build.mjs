@@ -267,6 +267,9 @@ export async function prepare(o) {
     g = await gemini(scriptPrompt(o) + '\n\nYour last answer said today/tomorrow (or ఈరోజే/రేపే). Write it again with the actual date instead, everywhere.');
   }
   if (o.kind === 'last' && g && RELATIVE_DAY.test(seen(g))) { console.log('  script still says today/tomorrow, skipped'); return null; }
+  // A cut-off answer once lost a Telugu Short (IBPS Clerk part 1, 27 Dec 2026), so ask one more time first.
+  if (!g?.en || !g?.te) { console.log('  script came back incomplete, asking again'); g = await gemini(scriptPrompt(o)); }
+  if (o.kind === 'last' && g && RELATIVE_DAY.test(seen(g))) { console.log('  script says today/tomorrow, skipped'); return null; }
   if (!g?.en || !g?.te) { console.log('  script came back incomplete'); return null; }
   o = { ...o, dir: path.resolve(o.dir) }; mkdirSync(o.dir, { recursive: true });
   const theme = themeFor(o.id, o.kind);
