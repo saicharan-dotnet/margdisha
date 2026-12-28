@@ -43,6 +43,18 @@ const CTA_EVE = {
   en: { ...CTA.en, say: 'All the best for your exam tomorrow! Subscribe to Marg Disha for more exam tips.', desc: 'All the best! 👍' },
   te: { ...CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
 };
+// Instagram Reels (user, 28 Dec 2026: "we can start instagram"): with IG=1 the same Shorts end with "Follow"
+// instead of "Subscribe" and say the link is in the bio, because links in Reel captions can't be tapped.
+export const IG = process.env.IG === '1';
+const IG_CTA = {
+  en: { say: 'Official link is in our bio. Follow Marg Disha for daily job updates.', sub: 'FOLLOW', subd: 'FOLLOWING ✓', desc: 'Link in bio' },
+  te: { say: 'అఫీషియల్ లింక్ మా బయోలో ఉంది. రోజూ జాబ్ అప్‌డేట్స్ కోసం మార్గ్‌దిశను ఫాలో అవ్వండి.', sub: 'ఫాలో', subd: 'ఫాలో అయ్యారు ✓', desc: 'లింక్ బయోలో' },
+};
+const IG_EVE = {
+  en: { ...IG_CTA.en, say: 'All the best for your exam tomorrow! Follow Marg Disha for more exam tips.', desc: 'All the best! 👍' },
+  te: { ...IG_CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను ఫాలో అవ్వండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
+};
+const ctaFor = (base, lang, eve) => (IG ? (eve ? IG_EVE : IG_CTA)[lang] : base[lang]);
 // The three colour styles the user picked (Dec 2026). A last-date reminder is always red (urgent).
 export const THEMES = ['electric', 'lime', 'fire'];
 export const themeFor = (id, kind) => (kind === 'last' ? 'fire' : THEMES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % THEMES.length]);
@@ -150,7 +162,7 @@ Return JSON: {"en": {tag, ask1, ask2, ask_say, steps: [{t, s, say, v}], thumb: {
 
 /** How-to script -> lively job: ask, step1..stepN, cta. */
 function howtoJob(g, lang, { id, theme, bgs, mode, eve }) {
-  const L = g[lang]; const c = (eve ? CTA_EVE : CTA_HOWTO)[lang];
+  const L = g[lang]; const c = ctaFor(eve ? CTA_EVE : CTA_HOWTO, lang, eve);
   // the eve hook is fixed (worry first, then the wish), whatever the script says
   if (eve) { L.ask1 = EVE.ask[lang]; L.thumb = { ...(L.thumb || {}), hook: EVE.bubble[lang], value: null, unit: null, wish: EVE.wish[lang] }; }
   const steps = (L.steps || []).filter((x) => x?.t && x?.say).slice(0, 5);
@@ -166,7 +178,7 @@ function howtoJob(g, lang, { id, theme, bgs, mode, eve }) {
     ui: { tag: cut(L.tag, 14), ask1: cut(L.ask1, 26), stop: '?', icon: 'q', ask2: cut(L.ask2, 36),
       // a visual step (OMR sheet or computer screen) only when the plan says how the exam is written
       steps: steps.map((x, i) => ({ t: cut(x.t, 28), s: cut(x.s, 52), v: mode && [mode, ...(mode === 'omr' ? ['omrcheck'] : [])].includes(g.en.steps?.[i]?.v) ? g.en.steps[i].v : null })),
-      of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc },
+      of: lang === 'te' ? 'స్టెప్' : 'STEP', sub: c.sub, subd: c.subd, desc: c.desc, ig: IG },
   };
 }
 
@@ -178,7 +190,7 @@ const num = (v, facts) => { const n = v == null ? null : Number(digits(v)); retu
 
 /** Gemini's answer for one language -> the lively template's job (segments, ui, nums). */
 export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
-  const L = g[lang]; const c = (kind === 'guide' ? CTA_GUIDE : CTA)[lang]; const E = g.en;
+  const L = g[lang]; const c = ctaFor(kind === 'guide' ? CTA_GUIDE : CTA, lang); const E = g.en;
   const cards = (L.who?.cards || []).slice(0, 2); const ecards = (E.who?.cards || []).slice(0, 2);
   const total = num(E.hook?.total, facts);
   const eday = E.date && E.date.day && inFacts(E.date.day, facts) ? Number(digits(E.date.day)) : null;
@@ -207,7 +219,7 @@ export function toJob(g, lang, { id, theme, facts, bgs, kind }) {
     org: cut(L.who?.org, 12), orgFull: cut(L.who?.orgFull, 52), c1: cut(cards[0]?.t, 56), c2: cut(cards[1]?.t, 56), posts: lang === 'te' ? 'పోస్టులు' : 'posts', india: cut(L.who?.place, 24),
     qt: cut(L.check?.qt, 26), ...Object.fromEntries(rows.flatMap((r, i) => [[`r${i + 1}b`, cut(r.b, 22)], [`r${i + 1}s`, cut(r.s, 44)]])),
     dq: cut(docs?.qt, 26), ...Object.fromEntries((docs?.rows || []).slice(0, 3).flatMap((r, i) => [[`d${i + 1}b`, cut(r.b, 24)], [`d${i + 1}s`, cut(r.s, 44)]])),
-    lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc,
+    lt: cut(date?.lt, 18), mon: cut(date?.mon, 12), yr: cut(date?.yr, 32), sub: c.sub, subd: c.subd, desc: c.desc, ig: IG,
   };
   return {
     id: `${id}-${lang}`, lang, theme, bg: 'scenes', bgs, emotion: true, languageCode: lang === 'te' ? 'te-IN' : 'en-IN',
@@ -312,6 +324,7 @@ export function pinnedComment(q, lang = 'en') {
 
 /** Upload text (.txt) in the same layout as before: TITLE, DESCRIPTION, TAGS, PINNED COMMENT, RELATED VIDEO. */
 export function uploadText({ lang, g, lines, related }) {
+  if (IG) return reelText({ lang, g, lines });
   const L = g[lang];
   const tags = [...new Set(['MargDisha', ...(g.tags || []).map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean)])].slice(0, 12).join(', ');
   const hashtags = [...new Set([...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3), 'MargDisha'])].map((h) => '#' + h).join(' ');
@@ -320,4 +333,20 @@ export function uploadText({ lang, g, lines, related }) {
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
     'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', pinnedComment(L.pinned_comment, lang), '',
     'RELATED VIDEO (in the upload screen)', related, ''].join('\n');
+}
+
+/** Instagram Reel caption (.txt): links can't be tapped in a caption, so it points to the bio; up to 8 hashtags. */
+export function reelText({ lang, g, lines }) {
+  const L = g[lang];
+  const tags = [...new Set([...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3),
+    'MargDisha', 'GovtJobs', lang === 'te' ? 'TeluguJobs' : 'JobAlert', 'Telangana', 'AndhraPradesh'])].slice(0, 8).map((h) => '#' + h).join(' ');
+  const follow = lang === 'te' ? '🔔 రోజూ TG/AP & central జాబ్ అప్‌డేట్స్ కోసం @margdishaindia ని ఫాలో అవ్వండి' : '🔔 Follow @margdishaindia for daily TG/AP and central job updates';
+  const body = (lines || []).map((l) => String(l).replace(/https?:\/\/\S+/g, (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))).filter((l) => !/^More free updates/i.test(l));
+  // Instagram allows 2,200 characters: keep the fact lines that fit
+  let room = 1500; const keep = body.filter((l) => (room -= l.length + 1) > 0);
+  return ['CAPTION (paste into Instagram)', cut(String(L.youtube_title || '').replace(/\s*#\S+/g, ''), 90), '', cut(L.summary, 450), '', ...keep, '',
+    lang === 'te' ? '👉 అఫీషియల్ లింక్ మా బయోలో (margdisha.com)' : '👉 Official link in our bio (margdisha.com)', follow, '',
+    'Always read the full official notification before applying.', '', tags, '',
+    'COVER', 'Use the -thumb.jpg as the cover (Edit cover > Add from camera roll).', '',
+    'FIRST COMMENT (optional)', cut(L.pinned_comment, 130) || 'Which exam are you preparing for? 👇', ''].join('\n');
 }
