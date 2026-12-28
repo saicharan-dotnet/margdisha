@@ -104,6 +104,13 @@ jobs:
               [ -f "alert-final/$name-card.png" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
             else echo "release failed: $tag"; fi
           done
+          # Instagram Reels (user, 28 Dec 2026): rendered after all YouTube Shorts are out, so last-date Shorts are never
+          # late; each alert gets its own "📸 Instagram Reels" release and mail (scripts/shorts/lively/reels-publish.sh).
+          jq -c '.[]' alert-out/made.json | while IFS= read -r row; do
+            name=$(jq -r .name <<< "$row"); tag=$(jq -r .tag <<< "$row"); title=$(jq -r .title <<< "$row")
+            jq --arg n "$name" '[.[] | select(.out == $n)]' alert-out/manifest.json > alert-out/reel-manifest.json
+            bash scripts/shorts/lively/reels-publish.sh alert-out/reel-manifest.json "$tag" "$title"
+          done
       - name: Keep test videos on the uploads branch (alert-test/)
         if: github.event.inputs.test == 'true'
         run: |

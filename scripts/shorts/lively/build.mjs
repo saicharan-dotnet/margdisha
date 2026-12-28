@@ -43,6 +43,19 @@ const CTA_EVE = {
   en: { ...CTA.en, say: 'All the best for your exam tomorrow! Subscribe to Marg Disha for more exam tips.', desc: 'All the best! 👍' },
   te: { ...CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను సబ్‌స్క్రైబ్ చేయండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
 };
+// Instagram Reels (user, 28 Dec 2026: "from now on youtube videos and instagram videos in the mail"): every lively Short
+// also gets an Instagram copy in <dir>/<lang>-ig: the same video and voice, but the end says "Follow" and "link in bio"
+// (links in Reel captions can't be tapped), plus an Instagram caption. REELS=0 turns it off.
+export const REELS = process.env.REELS !== '0';
+let reelMode = false;
+const IG_CTA = {
+  en: { say: 'Official link is in our bio. Follow Marg Disha for daily job updates.', sub: 'FOLLOW', subd: 'FOLLOWING ✓', desc: 'Link in bio' },
+  te: { say: 'అఫీషియల్ లింక్ మా బయోలో ఉంది. రోజూ జాబ్ అప్‌డేట్స్ కోసం మార్గ్‌దిశను ఫాలో అవ్వండి.', sub: 'ఫాలో', subd: 'ఫాలో అయ్యారు ✓', desc: 'లింక్ బయోలో' },
+};
+const IG_EVE = {
+  en: { ...IG_CTA.en, say: 'All the best for your exam tomorrow! Follow Marg Disha for more exam tips.', desc: 'All the best! 👍' },
+  te: { ...IG_CTA.te, say: 'రేపటి ఎగ్జామ్‌కి ఆల్ ది బెస్ట్! ఇలాంటి టిప్స్ కోసం మార్గ్‌దిశను ఫాలో అవ్వండి.', desc: 'ఆల్ ది బెస్ట్! 👍' },
+};
 // The three colour styles the user picked (Dec 2026). A last-date reminder is always red (urgent).
 export const THEMES = ['electric', 'lime', 'fire'];
 export const themeFor = (id, kind) => (kind === 'last' ? 'fire' : THEMES[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % THEMES.length]);
@@ -293,12 +306,27 @@ export async function prepare(o) {
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
+    if (REELS) await reel(o, g, lang, job, d).catch((e) => console.log(`  Instagram copy failed (${lang}): ${e.message}`));
   }
   // The release gate: a Short that fails the last check is published only as a draft, with no mail (scripts/gate).
   const langs = o.langs || LANGS;
   await gate({ name: o.id, kind: o.eve ? 'eve' : o.kind, facts: o.facts, today: o.today, failOpen: o.kind === 'last' || !!o.eve,
     video: Object.fromEntries(langs.map((l) => [l, g[l]])) });
   return { g, theme };
+}
+
+/** The Instagram copy of one language: earlier voice files reused, only the last (cta) line recorded again. */
+async function reel(o, g, lang, job, d) {
+  const di = `${d}-ig`; mkdirSync(di, { recursive: true });
+  const c = (o.eve ? IG_EVE : IG_CTA)[lang]; const last = job.segments.length - 1;
+  if (job.segments[last]?.scene !== 'cta') throw new Error('no cta scene');
+  const ij = { ...job, id: `${job.id}-ig`, segments: job.segments.map((x, i) => (i === last ? { ...x, text: c.say } : x)), ui: { ...job.ui, sub: c.sub, subd: c.subd, desc: c.desc, ig: true } };
+  for (let i = 0; i < last; i++) copyFileSync(path.join(d, `seg-${i}.wav`), path.join(di, `seg-${i}.wav`));
+  const tmp = path.join(di, 'cta'); await record({ ...ij, segments: [ij.segments[last]] }, tmp);
+  copyFileSync(path.join(tmp, 'seg-0.wav'), path.join(di, `seg-${last}.wav`));
+  writeFileSync(path.join(di, 'script.json'), JSON.stringify(ij, null, 1));
+  copyFileSync(path.join(d, 'thumb.json'), path.join(di, 'thumb.json'));
+  reelMode = true; try { writeFileSync(path.join(di, 'upload.txt'), o.txt(lang, g, ij)); } finally { reelMode = false; }
 }
 
 /** Every pinned comment ends with a subscribe + Telegram line: most viewers come from search, get their answer and leave without following. */
@@ -312,6 +340,7 @@ export function pinnedComment(q, lang = 'en') {
 
 /** Upload text (.txt) in the same layout as before: TITLE, DESCRIPTION, TAGS, PINNED COMMENT, RELATED VIDEO. */
 export function uploadText({ lang, g, lines, related }) {
+  if (reelMode) return reelText({ lang, g, lines });
   const L = g[lang];
   const tags = [...new Set(['MargDisha', ...(g.tags || []).map((t) => String(t).replace(/^#/, '').trim()).filter(Boolean)])].slice(0, 12).join(', ');
   const hashtags = [...new Set([...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3), 'MargDisha'])].map((h) => '#' + h).join(' ');
@@ -320,4 +349,22 @@ export function uploadText({ lang, g, lines, related }) {
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1', '', hashtags, '',
     'TAGS', tags, '', 'PINNED COMMENT (post it after uploading, then pin it)', pinnedComment(L.pinned_comment, lang), '',
     'RELATED VIDEO (in the upload screen)', related, ''].join('\n');
+}
+
+/** Instagram Reel caption (.txt): links can't be tapped in a caption, so it points to the bio; up to 8 hashtags. */
+export function reelText({ lang, g, lines }) {
+  const L = g[lang];
+  const seenTag = new Set();
+  const tags = [...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3),
+    'MargDisha', 'GovtJobs', lang === 'te' ? 'TeluguJobs' : 'JobAlert', 'Telangana', 'AndhraPradesh']
+    .filter((h) => !seenTag.has(h.toLowerCase()) && seenTag.add(h.toLowerCase())).slice(0, 8).map((h) => '#' + h).join(' ');
+  const follow = lang === 'te' ? '🔔 రోజూ TG/AP & central జాబ్ అప్‌డేట్స్ కోసం @margdishaindia ని ఫాలో అవ్వండి' : '🔔 Follow @margdishaindia for daily TG/AP and central job updates';
+  const body = (lines || []).map((l) => String(l).replace(/https?:\/\/\S+/g, (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))).filter((l) => !/^(More free updates|Full details on MargDisha|Full guide)/i.test(l)); // MargDisha's own links: the bio has it
+  // Instagram allows 2,200 characters: keep the fact lines that fit
+  let room = 1500; const keep = body.filter((l) => (room -= l.length + 1) > 0);
+  return ['CAPTION (paste into Instagram)', cut(String(L.youtube_title || '').replace(/\s*#\S+/g, ''), 90), '', cut(L.summary, 450), '', ...keep, '',
+    lang === 'te' ? '👉 అఫీషియల్ లింక్ మా బయోలో (margdisha.com)' : '👉 Official link in our bio (margdisha.com)', follow, '',
+    'Always read the full official notification before applying.', '', tags, '',
+    'COVER', 'Use the -thumb.jpg as the cover (Edit cover > Add from camera roll).', '',
+    'FIRST COMMENT (optional)', cut(L.pinned_comment, 130) || 'Which exam are you preparing for? 👇', ''].join('\n');
 }

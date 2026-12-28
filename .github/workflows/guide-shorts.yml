@@ -101,14 +101,16 @@ jobs:
               for f in "guide-final/$out".mp4 "guide-final/$out"-thumb.jpg "guide-final/$out".txt "guide-final/$out"-te.mp4 "guide-final/$out"-te-thumb.jpg "guide-final/$out"-te.txt; do [ -f "$f" ] && files+=("$f"); done
             done
             [ ${#files[@]} -eq 0 ] && continue
-            if [ "${{ github.event.inputs.test }}" = "true" ]; then mkdir -p test-out && cp "${files[@]}" test-out/; continue; fi
-            name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json")
+            name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json" 2>/dev/null || echo "$plan")
+            tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
+            # Instagram copies (-instagram) go into test-out too, so an approved sample can publish them as well
+            if [ "${{ github.event.inputs.test }}" = "true" ]; then mkdir -p test-out && cp "${files[@]}" test-out/; TEST_RUN=true bash scripts/shorts/lively/reels-publish.sh "$m" "$tag" "x"; continue; fi
             {
               echo "Exam guide Shorts on **$name**, in English and Telugu (-te). Set each -thumb.jpg as the cover and copy the title, description, tags and pinned comment from the .txt."
               for f in "${files[@]}"; do case "$f" in *.txt) echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```';; esac; done
             } > guide-notes.md
-            tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
             bash scripts/gate/publish.sh "$tag" "📘 Exam guide Shorts: $name" guide-notes.md "${files[@]}" || echo "release failed: $tag"
+            bash scripts/shorts/lively/reels-publish.sh "$m" "$tag" "📘 $name"
           done
       - name: Keep sample videos on the uploads branch (guide-test/)
         if: github.event.inputs.test == 'true'
@@ -133,6 +135,7 @@ jobs:
           GH_TOKEN: ${{ steps.app2.outputs.token || secrets.VIDEOS_TOKEN || github.token }}
         run: |
           git fetch -q origin uploads && git worktree add -q up origin/uploads
+          mkdir -p reels && mv up/guide-test/*-instagram* reels/ 2>/dev/null || true
           files=(up/guide-test/*); [ -e "${files[0]}" ] || { echo "No sample on the uploads branch."; exit 1; }
           plan="${{ github.event.inputs.plan }}"; [ "$plan" = "missing-jobs" ] && node scripts/shorts/guide-shorts/missing-jobs.mjs
           name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json" 2>/dev/null || echo "$plan")
@@ -141,5 +144,13 @@ jobs:
             for f in up/guide-test/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done
           } > guide-notes.md
           tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
-          gh release create --repo "$VIDEO_REPO" "$tag" up/guide-test/* --title "📘 Exam guide Short: $name" --notes-file guide-notes.md
+          gh release create --repo "$VIDEO_REPO" "$tag" up/guide-test/* --title "▶ YouTube · 📘 Exam guide Short: $name" --notes-file guide-notes.md
           echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"
+          # the sample's Instagram Reels, in their own release and mail
+          if ls reels/*.mp4 >/dev/null 2>&1; then
+            {
+              echo "📸 **For INSTAGRAM only. Do not upload these to YouTube.** Upload the -te-instagram.mp4 first, pick the matching -instagram-thumb.jpg as the cover, and paste the caption below."
+              for f in reels/*.txt; do echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```'; done
+            } > reels-notes.md
+            gh release create --repo "$VIDEO_REPO" "$tag-instagram" reels/* --title "📸 Instagram Reels: 📘 $name" --notes-file reels-notes.md
+          fi

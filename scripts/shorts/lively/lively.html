@@ -87,6 +87,7 @@ body *{font-family:'Inter','Noto Sans Telugu',sans-serif !important}
 /* cta */
 #sub{position:absolute;left:70px;top:300px;width:400px;height:104px;border-radius:999px;background:#e62117;display:flex;align-items:center;justify-content:center;gap:12px;
  font-size:32px;font-weight:900;box-shadow:0 14px 40px rgba(230,33,23,.55)}
+#sub.ig{background:linear-gradient(90deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5);box-shadow:0 14px 40px rgba(214,41,118,.55)}
 #sub.done{background:#3d3d3d;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #bell{position:absolute;left:225px;top:150px;width:90px;height:106px;transform-origin:45px 8px}
 #hand{position:absolute;left:340px;top:356px;width:90px;height:110px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
@@ -475,7 +476,7 @@ window.setT=function(t){
   w=win('cta',t);show('s-cta',w,1);
   if(w.on){const k=w.k,d=w.s.dur,tap=d*.55;
     const hp=out(ramp(k,tap-.9,tap-.15));$('hand').style.transform=`translate(${(1-hp)*160}px,${(1-hp)*260}px) scale(${k>tap-.15&&k<tap+.1?.88:1})`;$('hand').style.opacity=ramp(k,tap-.9,tap-.7)*(1-ramp(k,tap+.5,tap+.8));
-    const done=k>=tap;$('sub').className=done?'done':'';$('subt').textContent=done?U.subd:U.sub;
+    const done=k>=tap;$('sub').className=done?'done':(U.ig?'ig':'');if(U.ig&&!$('sub').dataset.ig){$('sub').dataset.ig=1;$('sub').querySelector('svg').outerHTML='<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="15" cy="13" r="7" fill="#fff"/><path d="M2 36c0-8 6-13 13-13s13 5 13 13z" fill="#fff"/><path d="M33 12v14M26 19h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';}$('subt').textContent=done?U.subd:U.sub;
     $('sub').style.transform=`scale(${(.5+.5*back(ramp(k,-.15,.25)))*(k>tap-.05&&k<tap+.12?.92:1)*(done?1+.08*Math.exp(-Math.pow((k-tap-.15)/.1,2)):1)})`;
     const sw=done?Math.sin((k-tap)*16)*28*Math.exp(-(k-tap)*1.6):Math.sin(k*3)*4;$('bell').style.transform=`rotate(${sw}deg)`;$('clap').setAttribute('cx',34-sw*.4);
     $('desc').style.opacity=ramp(k,.1,.35);$('arrow').style.opacity=ramp(k,.2,.4);$('arrow').style.transform=`translateY(${Math.abs(Math.sin(k*5))*12}px)`;

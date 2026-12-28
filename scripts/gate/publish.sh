@@ -19,6 +19,8 @@ is_held() {
   done
   return 1
 }
+# Every mail says which app its videos are for (user, 28 Dec 2026: YouTube and Instagram videos both come by mail).
+case "$title" in *Instagram*) ;; *) title="▶ YouTube · $title";; esac
 pass=() held=()
 for f in "$@"; do if is_held "$f"; then held+=("$f"); else pass+=("$f"); fi; done
 made=1
