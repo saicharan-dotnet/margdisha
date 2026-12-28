@@ -11,6 +11,7 @@ import { JOB_ARTICLES } from '../../src/data/articles/jobs.ts';
 import { JOB_ARTICLES_2 } from '../../src/data/articles/jobs2.ts';
 import { EXAM_ARTICLES } from '../../src/data/articles/exams.ts';
 import { EXAM_ARTICLES_2 } from '../../src/data/articles/exams2.ts';
+import { gate } from '../gate/gate.mjs';
 const ARTICLES = { ...JOB_ARTICLES, ...JOB_ARTICLES_2, ...EXAM_ARTICLES, ...EXAM_ARTICLES_2 };
 // The page's written guide as plain facts for the script writer.
 const articleText = (a) => [a.summary, ...a.sections.map((s) => `${s.h}:\n${[...(s.p || []), ...(s.list || []).map((x) => '- ' + x)].join('\n')}`),
@@ -165,6 +166,9 @@ for (const t of picks) {
     if (!why) break; console.log(`  script rejected: ${why}`);
   }
   if (why) { console.log('  skipped (no usable script, will retry next run)'); continue; }
+  // Release gate: a long video that fails the last check is released only as a draft (no mail), with its clips and Telugu Shorts.
+  await gate({ name: `explainer-${t.id}`, kind: 'long', facts, today: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }),
+    video: { youtube_title: g.youtube_title, summary: g.summary, thumbnail: g.thumb, scenes: g.scenes.map((s) => ({ h: s.h, items: s.items, say: s.say })) } });
   const scenes = g.scenes.filter((s) => s.type !== 'end').map((s) => ({ type: s.type, h: cut(s.h, 40), items: (s.items || []).map((x) => cut(x, 52)), say: String(s.say).trim().replace(/\s+/g, ' ') }));
   scenes[0] = { type: 'title', say: String(g.scenes[0].say).trim() };
   scenes.push({ type: 'end', say: END_LINE });

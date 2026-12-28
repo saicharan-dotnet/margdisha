@@ -107,8 +107,8 @@ jobs:
             echo
             for f in shorts-out/short-*.txt; do echo "---"; echo '```'; cat "$f"; echo '```'; done
           } > notes.md
-          gh release create --repo "$VIDEO_REPO" "$tag" shorts-out/short-*.mp4 shorts-out/short-*.jpg shorts-out/short-*.txt --title "$title" --notes-file notes.md
-          echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+          # only Shorts that passed the release gate are published (mail); the rest go into a draft "<tag>-held" (scripts/gate)
+          bash scripts/gate/publish.sh "$tag" "$title" notes.md shorts-out/short-*.mp4 shorts-out/short-*.jpg shorts-out/short-*.txt || true
       - name: Remember which notices are done
         if: github.event.inputs.test != 'true'
         run: |

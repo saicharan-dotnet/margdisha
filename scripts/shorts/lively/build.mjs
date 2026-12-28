@@ -8,6 +8,7 @@ import { mkdirSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { record } from './voice.mjs';
+import { gate } from '../../gate/gate.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VKEY = process.env.VERTEX_API_KEY;
@@ -293,6 +294,10 @@ export async function prepare(o) {
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));
   }
+  // The release gate: a Short that fails the last check is published only as a draft, with no mail (scripts/gate).
+  const langs = o.langs || LANGS;
+  await gate({ name: o.id, kind: o.eve ? 'eve' : o.kind, facts: o.facts, today: o.today, failOpen: o.kind === 'last' || !!o.eve,
+    video: Object.fromEntries(langs.map((l) => [l, g[l]])) });
   return { g, theme };
 }
 

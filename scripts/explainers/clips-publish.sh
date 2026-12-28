@@ -25,6 +25,6 @@ for i in $(seq 0 $((n - 1))); do
     echo "Each one is a hook, one part of the long video (same narration), and an ending that sends viewers to the full video. Upload the .mp4 as a Short, use the -thumb.jpg if you want, and copy the title, description, tags and pinned comment from the .txt. **In the upload screen, set RELATED VIDEO to the long $name video**, so Short viewers can jump to it."
     for f in "${files[@]}"; do case "$f" in *.txt) echo; echo '```'; cat "$f"; echo '```';; esac; done
   } > clips-notes.md
-  gh release create ${DRAFT:+--draft} --repo "${VIDEO_REPO:-${GITHUB_REPOSITORY:-saicharan-dotnet/margdisha}}" "$tag" "${files[@]}" --title "✂️ Shorts from the $name long video" --notes-file clips-notes.md || echo "release failed: $tag"
-  echo "Release: https://github.com/${VIDEO_REPO:-${GITHUB_REPOSITORY:-saicharan-dotnet/margdisha}}/releases/tag/$tag" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  # held as a draft (no mail) when the long video failed the release gate (scripts/gate)
+  HOLD_AS="explainer-$topic" bash scripts/gate/publish.sh "$tag" "✂️ Shorts from the $name long video" clips-notes.md "${files[@]}" || echo "release failed: $tag"
 done

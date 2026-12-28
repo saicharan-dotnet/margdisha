@@ -107,8 +107,8 @@ jobs:
               echo
               echo '```'; cat "explainer-out/explainer-$id.txt"; echo '```'
             } > notes.md
-            gh release create ${DRAFT:+--draft} --repo "$VIDEO_REPO" "$tag" "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" --title "$title" --notes-file notes.md
-            echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+            # a long video that failed the release gate goes into a draft "<tag>-held" (no mail), and so do its clips and Telugu Shorts
+            HOLD_AS="explainer-$id" bash scripts/gate/publish.sh "$tag" "$title" notes.md "explainer-out/explainer-$id.mp4" "explainer-out/explainer-$id-thumb.jpg" "explainer-out/explainer-$id.txt" "explainer-out/explainer-$id-script.txt" || true
           done
       - name: Cut Shorts from the long videos
         continue-on-error: true

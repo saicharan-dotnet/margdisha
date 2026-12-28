@@ -98,7 +98,8 @@ jobs:
               for l in "" "-te"; do [ -f "alert-final/$name$l.txt" ] || continue; echo; echo "### $([ -z "$l" ] && echo English || echo Telugu)"; echo '```'; cat "alert-final/$name$l.txt"; echo '```'; done
             } > notes.md
             if [ "$TEST_RUN" = "true" ]; then mkdir -p test-out && cp $files test-out/; continue; fi
-            if gh release create --repo "$VIDEO_REPO" "$tag" $files --title "$title" --notes-file notes.md; then
+            # a Short that failed the release gate goes into a draft "<tag>-held" (no mail); scripts/gate
+            if bash scripts/gate/publish.sh "$tag" "$title" notes.md $files; then
               # Only after a new release, so the same alert is never posted twice.
               [ -f "alert-final/$name-card.png" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
             else echo "release failed: $tag"; fi

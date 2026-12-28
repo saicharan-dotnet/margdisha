@@ -18,6 +18,6 @@ for topic in $(jq -r '[.[].topic] | unique | .[]' topic-out/made.json); do
     for f in "${files[@]}"; do case "$f" in *.txt) echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```';; esac; done
   } > topic-notes.md
   tag="telugu-shorts-$topic-$(date -u +%Y%m%d-%H%M)"
-  gh release create ${DRAFT:+--draft} --repo "${VIDEO_REPO:-${GITHUB_REPOSITORY:-saicharan-dotnet/margdisha}}" "$tag" "${files[@]}" --title "🎬 Telugu Shorts: $name" --notes-file topic-notes.md || echo "release failed: $tag"
-  echo "Release: https://github.com/${VIDEO_REPO:-${GITHUB_REPOSITORY:-saicharan-dotnet/margdisha}}/releases/tag/$tag" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  # a Short that failed the release gate, or all of them when the long video failed, goes into a draft (no mail)
+  HOLD_AS="explainer-$topic" bash scripts/gate/publish.sh "$tag" "🎬 Telugu Shorts: $name" topic-notes.md "${files[@]}" || echo "release failed: $tag"
 done

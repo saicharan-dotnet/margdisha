@@ -32,6 +32,9 @@ async function released(tag, since = '') {
     const r = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
     // published_at, not created_at: created_at is the date of the commit the tag points at, which can be weeks older.
     if (r.status === 200 && (!since || ist(new Date((await r.json()).published_at)) >= since)) return true;
+    // A Short held by the release gate is a draft "<tag>-held", which the tags address does not show: drafts come first in the list.
+    const l = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { authorization: `Bearer ${tok}`, accept: 'application/vnd.github+json' } });
+    if (l.ok && (await l.json()).some((x) => x.draft && (x.tag_name === tag || x.tag_name === `${tag}-held`) && (!since || ist(new Date(x.created_at)) >= since))) return true;
   }
   return false;
 }

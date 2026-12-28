@@ -108,8 +108,7 @@ jobs:
               for f in "${files[@]}"; do case "$f" in *.txt) echo; echo "### $(basename "$f" .txt)"; echo '```'; cat "$f"; echo '```';; esac; done
             } > guide-notes.md
             tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
-            gh release create --repo "$VIDEO_REPO" "$tag" "${files[@]}" --title "📘 Exam guide Shorts: $name" --notes-file guide-notes.md || echo "release failed: $tag"
-            echo "Release: https://github.com/$VIDEO_REPO/releases/tag/$tag" | tee -a "$GITHUB_STEP_SUMMARY"
+            bash scripts/gate/publish.sh "$tag" "📘 Exam guide Shorts: $name" guide-notes.md "${files[@]}" || echo "release failed: $tag"
           done
       - name: Keep sample videos on the uploads branch (guide-test/)
         if: github.event.inputs.test == 'true'
