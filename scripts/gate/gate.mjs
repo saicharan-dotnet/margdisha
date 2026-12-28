@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const VKEY = process.env.VERTEX_API_KEY;
 const OUT = process.env.GATE_OUT || 'gate-held.json';
-const MODELS = (process.env.GATE_MODELS || 'gemini-2.5-flash,gemini-3-flash-preview,gemini-2.5-flash-lite').split(',');
+const MODELS = (process.env.GATE_MODELS || 'gemini-3-flash-preview,gemini-2.5-pro').split(',');
 
 export const GATE_RULES = `You are the strict last check before a MargDisha YouTube video is sent to the channel owner, who uploads every video she receives without reading it. MargDisha is a free website for students and job seekers in Andhra Pradesh and Telangana.
 Compare the VIDEO (its title, description, on-screen text and narration, in English and sometimes Telugu) with the FACTS it was written from. Return JSON: {"pass": true or false, "problems": ["one short plain-English line per problem"]}.
@@ -21,10 +21,11 @@ Set pass to false if ANY of these is true:
 Do not fail a video for style, for leaving facts out (in one language or both), or for its subscribe line. Fail only for a real problem you can point to. Never use outside knowledge: judge only by the FACTS and TODAY.`;
 
 async function ask(prompt) {
-  const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } };
+  // Gemini 3 thinks for minutes on a strict check unless told to keep it short (every call timed out on 28 Dec 2026).
+  const cfg = () => ({ responseMimeType: 'application/json', temperature: 0, ...(/gemini-3/.test(MODELS[0]) ? { thinkingConfig: { thinkingLevel: 'low' } } : {}) });
   for (let i = 0; i < 5; i++) {
     const res = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${MODELS[0]}:generateContent?key=${VKEY}`,
-      { method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      { method: 'POST', signal: AbortSignal.timeout(240000), headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: cfg() }) })
       .catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
     if ((res.status === 404 || res.status === 400) && MODELS.length > 1) { console.log(`  gate: ${MODELS[0]} not available, trying ${MODELS[1]}`); MODELS.shift(); i--; continue; }
     const j = await res.json().catch(() => ({}));
