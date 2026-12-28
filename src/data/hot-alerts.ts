@@ -51,6 +51,36 @@ export const apTgCanApply = (a: Pick<HotAlert, 'location' | 'apTgCanApply'>) =>
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // United India Insurance (UIIC) Recruitment of Assistants 2026, Ref. HO:HRM:REC:ASST:1:2026 (released 24 Dec 2026).
+    // uiic.co.in refuses our servers, so the facts are the ones two copies state the same way, read 2026-12-28: a copy of the
+    // official notice (linkingsky.com/Docs/UIIC-Assistant-Recruitment-2026.pdf) and hellobanker.in; careerindia.com and
+    // Way2News (sent by the user) agree on 400 posts, 26 Dec to 14 Jan and about ₹50,000 a month.
+    id: 'uiic-assistant-2026', company: 'United India Insurance (UIIC) Assistant 2026 · 400 posts', location: 'All India (state-wise posts: AP 11, TG 16)', region: 'Tamil Nadu',
+    roles: [
+      { title: 'Assistant · 400 posts in all States/UTs (Andhra Pradesh 11, Telangana 16)', points: [
+        'Andhra Pradesh: UR 7, OBC 2, EWS 1, SC 1 · Telangana: UR 12, OBC 2, EWS 1, SC 1 (no ST posts in either)',
+        'Starting basic pay ₹36,290 (scale up to ₹1,00,865); about ₹50,000 a month at first in a metro city',
+      ] },
+      { title: 'Who can apply', points: [
+        'Any degree from a recognised university, passed on or before 30 Nov 2026',
+        'You must read, write and speak the language of the state you apply for (Telugu for AP and TG posts); apply for one state only',
+        'Age 21 to 30 years as on 30 Nov 2026 (born 30 Nov 1996 to 30 Nov 2005); SC/ST +5, OBC +3, PwBD +10 years',
+        'Fee ₹1,000 + GST; ₹250 + GST for SC/ST/PwBD and UIIC employees',
+      ] },
+      { title: 'Dates and selection', points: [
+        'Apply online on uiic.co.in from 26 Dec 2026 to 14 Jan 2027',
+        'Prelims (online, 100 marks, 1 hour) on 20 Feb 2027 (tentative), then Mains (250 marks) and a Regional Language Test',
+        'Wrong answers cut 1/4 mark',
+      ] },
+      { title: 'Documents needed', points: [
+        'Photo, signature, left thumb impression and a handwritten declaration (uploaded while applying)',
+      ] },
+    ],
+    applyUrl: { label: 'uiic.co.in (Careers → Recruitment)', url: 'https://uiic.co.in/web/recruitment/details/1624' },
+    source: { label: 'UIIC Recruitment of Assistants 2026 (HO:HRM:REC:ASST:1:2026)', url: 'https://uiic.co.in/web/recruitment/details/1624' },
+    official: true, topic: 'UIIC ASSISTANT', posted: '2026-12-28', expires: '2027-01-14',
+  },
+  {
     // TGPSC Notification No. 08/G/MS/2026 dated 21-12-2026 (General Recruitment, various technical posts), read 2026-12-24
     // from a copy of the official PDF (careerpower.in/blog/wp-content/uploads/2026/12/21212148/NOTIFN-08GMS2026-...pdf;
     // tgpsc.gov.in is not reachable from our servers). Telangana Today (22 Dec 2026) agrees on 235 posts, 23 Dec to 20 Jan,
