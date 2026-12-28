@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const VKEY = process.env.VERTEX_API_KEY;
 const OUT = process.env.GATE_OUT || 'gate-held.json';
-const MODELS = (process.env.GATE_MODELS || 'gemini-2.5-pro,gemini-3-flash-preview,gemini-2.5-flash').split(',');
+const MODELS = (process.env.GATE_MODELS || 'gemini-2.5-flash,gemini-3-flash-preview,gemini-2.5-flash-lite').split(',');
 
 export const GATE_RULES = `You are the strict last check before a MargDisha YouTube video is sent to the channel owner, who uploads every video she receives without reading it. MargDisha is a free website for students and job seekers in Andhra Pradesh and Telangana.
 Compare the VIDEO (its title, description, on-screen text and narration, in English and sometimes Telugu) with the FACTS it was written from. Return JSON: {"pass": true or false, "problems": ["one short plain-English line per problem"]}.
@@ -24,13 +24,14 @@ async function ask(prompt) {
   const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0 } };
   for (let i = 0; i < 5; i++) {
     const res = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${MODELS[0]}:generateContent?key=${VKEY}`,
-      { method: 'POST', signal: AbortSignal.timeout(180000), headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      { method: 'POST', signal: AbortSignal.timeout(120000), headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .catch((e) => ({ status: 0, json: async () => ({ error: { message: e.message } }) }));
     if ((res.status === 404 || res.status === 400) && MODELS.length > 1) { console.log(`  gate: ${MODELS[0]} not available, trying ${MODELS[1]}`); MODELS.shift(); i--; continue; }
     const j = await res.json().catch(() => ({}));
     const txt = j.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
     if (txt) { try { const r = JSON.parse(txt.replace(/^```json|```$/g, '')); if (typeof r.pass === 'boolean') return r; } catch { /* asked again below */ } }
     console.log('  gate: no answer', res.status, JSON.stringify(j.error?.message ?? '').slice(0, 160));
+    if (res.status === 0 && MODELS.length > 1) MODELS.push(MODELS.shift()); // a timeout: try the next model
     await new Promise((ok) => setTimeout(ok, res.status === 429 ? 30000 : 4000));
   }
   return null;
