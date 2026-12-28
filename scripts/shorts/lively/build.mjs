@@ -342,7 +342,7 @@ export function reelText({ lang, g, lines }) {
   const tags = [...(g.hashtags || []).map((h) => String(h).replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean).slice(0, 3),
     'MargDisha', 'GovtJobs', lang === 'te' ? 'TeluguJobs' : 'JobAlert', 'Telangana', 'AndhraPradesh']
     .filter((h) => !seenTag.has(h.toLowerCase()) && seenTag.add(h.toLowerCase())).slice(0, 8).map((h) => '#' + h).join(' ');
-  const follow = lang === 'te' ? '🔔 రోజూ TG/AP & central జాబ్ అప్‌డేట్స్ కోసం MargDisha ని ఫాలో అవ్వండి' : '🔔 Follow MargDisha for daily TG/AP and central job updates';
+  const follow = lang === 'te' ? '🔔 రోజూ TG/AP & central జాబ్ అప్‌డేట్స్ కోసం @margdishaindia ని ఫాలో అవ్వండి' : '🔔 Follow @margdishaindia for daily TG/AP and central job updates';
   const body = (lines || []).map((l) => String(l).replace(/https?:\/\/\S+/g, (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, ''))).filter((l) => !/^(More free updates|Full details on MargDisha|Full guide)/i.test(l)); // MargDisha's own links: the bio has it
   // Instagram allows 2,200 characters: keep the fact lines that fit
   let room = 1500; const keep = body.filter((l) => (room -= l.length + 1) > 0);
