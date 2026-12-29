@@ -17,7 +17,7 @@ Set pass to false if ANY of these is true:
 2. The video is about something already over on TODAY (a last date, exam, interview or event that the FACTS date before today), or the title, hook or stamp says new, out, released, apply now, applications open or notification while the FACTS do not show it is new or open now. A general guide about a yearly exam or job is fine if it does not claim that applications are open.
 3. It is about a job recruitment and does not say who can apply (the qualification).
 4. The English and Telugu versions give different values for the same fact (one version leaving a detail out is fine).
-5. It is a small notice most viewers would skip: one course or one subject, an interview or document-verification schedule, identity verification, engagement of retired staff, appointment or posting orders, a corrigendum or a wait list (results, answer keys and merit lists of Andhra Pradesh and Telangana boards are NOT small).
+5. It is ONLY one of these small notices: one course or one subject, an interview or document-verification schedule, identity verification, engagement of retired staff, appointment or posting orders, a corrigendum or a wait list. Nothing else counts as small: admit cards, exam dates, results, selection lists, merit lists, answer keys and recruitments are NOT small, for any board (whether a notice is worth a video was already decided before this check).
 Do not fail a video for style, for leaving facts out (in one language or both), or for its subscribe line. Fail only for a real problem you can point to. Never use outside knowledge: judge only by the FACTS and TODAY.`;
 
 async function ask(prompt) {
