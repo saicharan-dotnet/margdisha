@@ -1,16 +1,27 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "jobs": [
   {
-   "id": "lv-mindtickle-6a259094-d468-4a1c-8102-f62dba03adfb",
-   "title": "Software Development Engineer -Intern",
-   "company": "Mindtickle",
-   "location": "Pune, Maharashtra",
-   "url": "https://jobs.lever.co/mindtickle/6a259094-d468-4a1c-8102-f62dba03adfb",
+   "id": "gh-razorpaysoftwareprivatelimited-4759101005",
+   "title": "Associate, Performance Marketing",
+   "company": "Razorpay",
+   "location": "Bengaluru",
+   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759101005",
+   "intern": false,
+   "firstSeen": "2026-12-29",
+   "expires": "2027-01-12",
+   "source": "Razorpay careers"
+  },
+  {
+   "id": "ab-sarvam-9b015b98-4dc8-4e28-9ea8-15152157a87e",
+   "title": "Customer Experience Intern",
+   "company": "Sarvam AI",
+   "location": "Bengaluru",
+   "url": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e",
    "intern": true,
-   "firstSeen": "2026-12-28",
-   "expires": "2027-01-11",
-   "source": "Mindtickle careers"
+   "firstSeen": "2026-12-29",
+   "expires": "2027-01-12",
+   "source": "Sarvam AI careers"
   },
   {
    "id": "lv-zeta-331526ff-cb2d-4b93-a812-ff37ebb7edc2",
@@ -95,17 +106,6 @@
    "company": "CRED",
    "location": "bengaluru",
    "url": "https://jobs.lever.co/cred/913a6616-78c9-4ca3-8c92-67ddea8a80df",
-   "intern": false,
-   "firstSeen": "2026-12-24",
-   "expires": "2027-01-07",
-   "source": "CRED careers"
-  },
-  {
-   "id": "lv-cred-70783f5e-1264-4149-b165-bd3b72854da8",
-   "title": "product design",
-   "company": "CRED",
-   "location": "bengaluru",
-   "url": "https://jobs.lever.co/cred/70783f5e-1264-4149-b165-bd3b72854da8",
    "intern": false,
    "firstSeen": "2026-12-24",
    "expires": "2027-01-07",
@@ -341,17 +341,6 @@
    "firstSeen": "2026-12-16",
    "expires": "2026-12-30",
    "source": "Zscaler careers"
-  },
-  {
-   "id": "lv-cred-3a967a7c-333b-439f-b5e5-5773489bcf20",
-   "title": "associate legal counsel",
-   "company": "CRED",
-   "location": "bengaluru",
-   "url": "https://jobs.lever.co/cred/3a967a7c-333b-439f-b5e5-5773489bcf20",
-   "intern": false,
-   "firstSeen": "2026-12-14",
-   "expires": "2026-12-28",
-   "source": "CRED careers"
   }
  ]
 }
