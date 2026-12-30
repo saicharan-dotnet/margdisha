@@ -1,2 +1,0 @@
-railways|https://indianrailways.gov.in/railwayboard/
-rrbsec|https://rrb.indianrailways.gov.in/secunderabad

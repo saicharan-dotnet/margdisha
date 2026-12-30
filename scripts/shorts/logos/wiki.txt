@@ -1,0 +1,6 @@
+railways|Indian Railways
+rrb|Railway Recruitment Board
+uiic|United India Insurance
+nta|National Testing Agency
+tgpsc|Telangana State Public Service Commission
+ssc|Staff Selection Commission
