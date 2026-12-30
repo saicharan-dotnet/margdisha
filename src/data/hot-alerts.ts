@@ -54,8 +54,9 @@ export const HOT_ALERTS: HotAlert[] = [
     // High Court of A.P., Endt.ROC.No.963/2026: District Judiciary Notifications No. 1/2026 to 10/2026 dated 30.12.2026
     // (A.P. Judicial Ministerial and Subordinate Service Rules, 2019). The PDFs on aphc.gov.in/recruitments.php are scans
     // with no text, so the notice Shorts were held; these facts were read page by page from the ten official PDFs on
-    // 30 Dec 2026. Post counts are the sums of each notification's district tables.
-    id: 'aphc-district-courts-2026', company: 'AP District Courts (High Court of A.P.) 2026 · 2,060 posts in 10 post types', location: 'Andhra Pradesh',
+    // 30 Dec 2026. Post counts are the sums of each notification's district tables. (-v2: the first Short said "apply now"
+    // before applications open, so the release gate held it.)
+    id: 'aphc-district-courts-2026-v2', company: 'AP District Courts (High Court of A.P.) 2026 · 2,060 posts in 10 post types', location: 'Andhra Pradesh',
     roles: [
       { title: '2,060 posts in AP district courts (10 notifications)', points: [
         'Office Subordinate 1,063 · Junior Assistant 292 · Process Server 213 · Typist 136 · Stenographer Grade-III 113',
