@@ -3,6 +3,7 @@
 // Frames are drawn by explainer.html in headless Chromium, split between WORKERS processes, and piped straight into ffmpeg.
 // Env: SCALE=2 (3840x2160) or 1 (1920x1080), WORKERS=4, ONLY=<topic id>, FPS=30.
 const { chromium } = require('playwright');
+const { orgFor } = require('../shorts/logos/logos.cjs');
 const fs = require('fs'); const path = require('path'); const { execFileSync, spawn } = require('child_process');
 const OUT = path.resolve(process.env.OUT || 'explainer-out'); const HERE = __dirname;
 const SCALE = Number(process.env.SCALE || 2); const WORKERS = Number(process.env.WORKERS || 4); const FPS = Number(process.env.FPS || 30);
@@ -77,7 +78,8 @@ async function thumbnailNew(job, dir, logo, file) {
   // the "board" style (user, 10 Dec 2026, like the Telugu job channels) when the script gave a headline for it
   if (T.head) {
     await p.goto('file://' + path.resolve(HERE, '../shorts/lively/thumb-board.html'));
-    await p.evaluate((o) => window.setup(o), { wide: true, full: true, photo: 'file://' + photo, person: 'file://' + path.resolve(HERE, '../shorts/lively/photos/girl-cut.png'), lang: 'en', pal: 'electric', topic: T.top, head: T.head,
+    const org = orgFor(T.top, job.title, job.topic); const F = (f) => (f ? 'file://' + path.resolve(f) : '');
+    await p.evaluate((o) => window.setup(o), { org: org ? { img: F(org.img), seal: org.seal } : null, inset: F(org?.inset), wide: true, full: true, photo: 'file://' + photo, person: 'file://' + path.resolve(HERE, '../shorts/lively/photos/girl-cut.png'), lang: 'en', pal: 'electric', topic: T.top, head: T.head,
       value: T.value || T.bottom || '', unit: T.value ? (T.unit || 'Posts') : '', chips: T.chips?.length ? T.chips : (T.ribbon ? T.ribbon.split(' • ') : []), last: '' });
     await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
     await p.screenshot({ path: file, type: 'jpeg', quality: 92 }); await b.close();
