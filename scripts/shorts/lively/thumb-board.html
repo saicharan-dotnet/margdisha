@@ -68,6 +68,12 @@ body.full.hascut:not(.wide){background:radial-gradient(90% 55% at 72% 100%,var(-
 #org img{max-width:84%;max-height:84%;object-fit:contain;display:none}
 #org b{display:none;width:104px;height:104px;border-radius:50%;border:4px double var(--b);color:var(--b);font:900 22px/1 'Inter',sans-serif;
  align-items:center;justify-content:center;text-align:center;letter-spacing:.5px;padding:4px}
+.org-stand #org b{border:4px dashed #888;color:#666;font-size:17px;line-height:1.15}
+/* a picture of the job itself (train for railways), framed, in the free space beside the person (user, 30 Dec 2026) */
+#inset{display:none;position:absolute;left:24px;top:690px;width:236px;height:177px;object-fit:cover;border:6px solid #fff;border-radius:16px;
+ transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.55);z-index:6}
+.hasinset #inset{display:block}
+.wide #inset{left:420px;top:525px;width:220px;height:165px;transform:rotate(3deg)}
 .hasorg #org{display:flex}.org-img #org img{display:block}.org-seal #org b{display:flex}
 .hasorg #head{padding-left:150px;text-align:left}
 .wide #org{width:150px;height:150px;left:22px;top:22px}.wide.hasorg #head{padding-left:186px}
@@ -106,15 +112,15 @@ body.full.hascut:not(.wide){background:radial-gradient(90% 55% at 72% 100%,var(-
 <div id="chips"></div>
 <div id="glow"></div><img id="cut"><div id="last"></div>
 <div id="logo">MARGDISHA</div>
-<div id="org"><img id="orgimg"><b id="seal"></b></div>
+<img id="inset"><div id="org"><img id="orgimg"><b id="seal"></b></div>
 <div id="frame"></div>
 <script>
-// o: { org: { img (logo file URL) | seal (short name for a text seal) }, photo (the related scene, or a person photo), person (a cut-out PNG, optional), lang, pal, wide, full (16:9: the photo fills the frame), topic, head, value, unit, chips: [], last, py (photo offset) }
+// o: { inset (a framed picture of the job, optional), org: { img (logo file URL) | seal (short name for a text seal) }, photo (the related scene, or a person photo), person (a cut-out PNG, optional), lang, pal, wide, full (16:9: the photo fills the frame), topic, head, value, unit, chips: [], last, py (photo offset) }
 window.setup=async function(o){
  const W=o.wide?1280:540;document.documentElement.style.width=W+'px';document.documentElement.style.height=(o.wide?720:960)+'px';
- document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.full?'full':'',o.person?'hascut':'',o.org?'hasorg':'',o.org?(o.org.img?'org-img':'org-seal'):''].join(' ');
+ document.body.className=[o.lang==='te'?'te':'',o.pal?'p-'+o.pal:'',o.wide?'wide':'',o.full?'full':'',o.person?'hascut':'',o.org?'hasorg':'',o.org?(o.org.img?'org-img':'org-seal'):'',o.org&&o.org.stand?'org-stand':'',o.inset?'hasinset':''].join(' ');
  const $=(k)=>document.getElementById(k);
- $('ph').src=o.photo;if(o.org){if(o.org.img)$('orgimg').src=o.org.img;$('seal').textContent=o.org.seal||'';}$('cut').src=o.person||'';if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
+ $('ph').src=o.photo;if(o.inset)$('inset').src=o.inset;if(o.org){if(o.org.img)$('orgimg').src=o.org.img;$('seal').textContent=o.org.seal||'';}$('cut').src=o.person||'';if(o.py!=null)$('ph').style.top=o.py+'px';if(o.px!=null)document.body.style.setProperty('--px',o.px+'%');
  $('topic').textContent=o.topic||'';$('topic').style.display=o.topic?'':'none';$('hl').textContent=o.head||'';
  $('num').textContent=o.value||'';$('unit').textContent=o.unit||'';$('unit').style.display=o.unit?'':'none';$('val').className=/\d/.test(o.value||'')?'':'nonum';
  $('chips').innerHTML='';for(const c of (o.chips||[]).slice(0,3)){const s=document.createElement('span');s.textContent=c;$('chips').appendChild(s);}
@@ -127,6 +133,6 @@ window.setup=async function(o){
  const v=()=>{const r=document.createRange();r.selectNodeContents($('val'));return r.getBoundingClientRect().width;};
  let f=parseFloat(getComputedStyle($('num')).fontSize);while(v()>inner&&f>50){f-=4;$('num').style.fontSize=f+'px';}
  for(const s of $('chips').children)fit(s,inner,16);
- const imgs=[$('ph'),...(o.person?[$('cut')]:[]),...(o.org&&o.org.img?[$('orgimg')]:[])];
+ const imgs=[$('ph'),...(o.person?[$('cut')]:[]),...(o.org&&o.org.img?[$('orgimg')]:[]),...(o.inset?[$('inset')]:[])];
  return Promise.all(imgs.map(i=>i.complete&&i.naturalWidth?0:new Promise(r=>{i.onload=r;i.onerror=r;})));};
 </script></body></html>
