@@ -1,7 +1,2 @@
-uiic|https://uiic.co.in/
-railways|https://indianrailways.gov.in/
-rrb|https://www.rrbapply.gov.in/
-sbi|https://sbi.co.in/
-lic|https://licindia.in/
-ibps|https://www.ibps.in/
-nta|https://nta.ac.in/
+railways|https://indianrailways.gov.in/railwayboard/
+rrbsec|https://rrb.indianrailways.gov.in/secunderabad

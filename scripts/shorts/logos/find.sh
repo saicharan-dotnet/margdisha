@@ -20,6 +20,15 @@ while IFS='|' read -r key query; do
     n=$((n+1)); curl -sSL -A "$UA" "$u" -o "$out/$key-$n.png"; sleep 1
   done
 done < scripts/shorts/logos/queries.txt
+# exact Commons file names (no search needed)
+while IFS='|' read -r key title; do
+  [ -z "$key" ] && continue
+  echo "== file $key: $title"
+  curl -sSG -A "$UA" 'https://commons.wikimedia.org/w/api.php' --data-urlencode "action=query" --data-urlencode "titles=$title" \
+    --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url" --data-urlencode "iiurlwidth=500" --data-urlencode "format=json" -o "$out/file-$key.json"
+  u=$(jq -r '.query.pages[]?.imageinfo[0].thumburl // empty' "$out/file-$key.json"); echo "  $u"
+  [ -n "$u" ] && curl -sSL -A "$UA" "$u" -o "$out/file-$key.png"; sleep 1
+done < scripts/shorts/logos/files.txt
 # also the logo images named on each body's own home page
 while IFS='|' read -r key site; do
   [ -z "$key" ] && continue
