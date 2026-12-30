@@ -101,7 +101,7 @@ jobs:
             # a Short that failed the release gate goes into a draft "<tag>-held" (no mail); scripts/gate
             if bash scripts/gate/publish.sh "$tag" "$title" notes.md $files; then
               # Only after a new release, so the same alert is never posted twice.
-              [ -f "alert-final/$name-card.png" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
+              [ -f "alert-final/$name-card.png" ] && [ -f "alert-out/$name-telegram.txt" ] && node scripts/alerts/telegram.mjs "alert-final/$name-card.png" "alert-out/$name-telegram.txt" || echo "Telegram post skipped or failed: $name"
             else echo "release failed: $tag"; fi
           done
           # Instagram Reels (user, 28 Dec 2026): rendered after all YouTube Shorts are out, so last-date Shorts are never

@@ -104,7 +104,7 @@ async function make({ a, kind, when }) {
   mkdirSync('alert-final', { recursive: true }); mkdirSync('alert-out', { recursive: true });
   writeFileSync(`alert-final/${name}-reddit.txt`, redditText(redditPost(a, kind, when)));
   writeFileSync(`alert-final/${name}-share.txt`, shareText(a, kind, when));
-  writeFileSync(`alert-out/${name}-telegram.txt`, telegramText(a, kind, when));
+  if (!(a.telegramDone && kind === 'new')) writeFileSync(`alert-out/${name}-telegram.txt`, telegramText(a, kind, when));
   writeFileSync(`alert-final/${name}-card.json`, JSON.stringify(redditCard(a, kind, when)));
   const label = kind === 'last' ? `⏰ Last date ${when} Short: ${a.company}` : kind === 'notice' ? `📢 Exam update Short: ${a.company}` : `🆕 New job alert Short: ${a.company}`;
   return { name, tag: tagOf(a, kind), title: label, dir };

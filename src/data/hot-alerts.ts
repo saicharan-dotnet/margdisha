@@ -32,6 +32,8 @@ export interface HotAlert {
    *  `expires` is then the last day the update matters (e.g. the last exam day): its Short is a news Short,
    *  with no "apply" wording and no "last date tomorrow" Short. */
   update?: boolean;
+  /** The Telegram channel already has this new alert (e.g. a remake under a new id): its new-job Short is made without posting again (the last-date post still goes out). */
+  telegramDone?: boolean;
   /** Corner badge of the Short's thumbnail, e.g. "AP DSC". */
   topic?: string;
   /** Can candidates from Andhra Pradesh and Telangana apply? Only needed when `location` is neither AP/TG nor
@@ -55,8 +57,9 @@ export const HOT_ALERTS: HotAlert[] = [
     // (A.P. Judicial Ministerial and Subordinate Service Rules, 2019). The PDFs on aphc.gov.in/recruitments.php are scans
     // with no text, so the notice Shorts were held; these facts were read page by page from the ten official PDFs on
     // 30 Dec 2026. Post counts are the sums of each notification's district tables. (-v2: the first Short said "apply now"
-    // before applications open, so the release gate held it.)
-    id: 'aphc-district-courts-2026-v2', company: 'AP District Courts (High Court of A.P.) 2026 · 2,060 posts in 10 post types', location: 'Andhra Pradesh',
+    // before applications open, so the release gate held it; -v3: v2 was held for saying the notification is released,
+    // which is true. Telegram already has the post, so telegramDone.)
+    id: 'aphc-district-courts-2026-v3', telegramDone: true, company: 'AP District Courts (High Court of A.P.) 2026 · 2,060 posts in 10 post types', location: 'Andhra Pradesh',
     roles: [
       { title: '2,060 posts in AP district courts (10 notifications)', points: [
         'Office Subordinate 1,063 · Junior Assistant 292 · Process Server 213 · Typist 136 · Stenographer Grade-III 113',
@@ -74,6 +77,7 @@ export const HOT_ALERTS: HotAlert[] = [
         'Fee ₹800 (OC, EWS, BC); ₹400 (SC, ST, PwBD)',
       ] },
       { title: 'Dates and exam', points: [
+        'Notifications No. 1/2026 to 10/2026 released on 30 Dec 2026; applications have not opened yet',
         'Apply online on aphc.gov.in from 18 Jan 2027 to 8 Feb 2027 (11:59 PM)',
         'Computer-based test: 80 questions, 80 marks, 90 minutes (General Knowledge + General English), in English and Telugu; Driver also has a driving skill test',
         'Exam dates will be posted on aphc.gov.in',
