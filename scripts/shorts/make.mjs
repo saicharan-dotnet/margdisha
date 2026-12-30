@@ -2,7 +2,7 @@
 // then prepare a lively Short in English and Telugu (scripts/shorts/lively/build.mjs). Output: shorts-out/<id>/{en,te}/.
 // Facts come only from the notice title and source, plus, for a new recruitment, what the notice itself says (who can apply,
 // pay, dates, documents); the script never adds dates, numbers or promises.
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { prepare, uploadText } from './lively/build.mjs';
 
@@ -160,9 +160,22 @@ async function noticeText(url) {
     if (/pdf/i.test(res.headers.get('content-type') || '') || buf.subarray(0, 5).toString() === '%PDF-') {
       writeFileSync('/tmp/notice.pdf', buf);
       text = execFileSync('pdftotext', ['-layout', '-l', '20', '/tmp/notice.pdf', '-'], { maxBuffer: 5e7, timeout: 60000 }).toString();
+      if (text.replace(/\s+/g, '').length < 300) text = ocr() || text;
     } else text = buf.toString('utf8').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
     return text.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim().slice(0, 40000);
   } catch (e) { console.log(`  notice not readable (${e.message})`); return ''; }
+}
+// Scanned notices (e.g. the AP High Court's district court PDFs, 30 Dec 2026) have no text layer, so pdftotext gives nothing
+// and the Short was held. Read the first 12 pages with OCR (tesseract, installed in shorts.yml) instead.
+function ocr() {
+  try {
+    rmSync('/tmp/notice-ocr', { recursive: true, force: true }); mkdirSync('/tmp/notice-ocr');
+    execFileSync('pdftoppm', ['-r', '200', '-l', '12', '-gray', '-png', '/tmp/notice.pdf', '/tmp/notice-ocr/p'], { timeout: 120000 });
+    const pages = readdirSync('/tmp/notice-ocr').filter((f) => f.endsWith('.png')).sort();
+    const text = pages.map((f) => execFileSync('tesseract', [`/tmp/notice-ocr/${f}`, '-', '--psm', '6'], { maxBuffer: 5e7, timeout: 90000, stdio: ['ignore', 'pipe', 'ignore'] }).toString()).join('\n');
+    console.log(`  scanned PDF: read ${pages.length} pages with OCR (${text.length} characters)`);
+    return text;
+  } catch (e) { console.log(`  scanned PDF, OCR failed (${e.message.slice(0, 120)})`); return ''; }
 }
 const FACT_RULES = `Below is the text of an official recruitment notice (it may be messy text from a PDF or web page). Copy facts ONLY from this text, word for word where you can; never guess, never use outside knowledge. Return JSON:
 - is_notification: true only if this text is the recruitment notification itself (it lists the posts and the qualifications), false for an application form, login page, menu or unrelated text
