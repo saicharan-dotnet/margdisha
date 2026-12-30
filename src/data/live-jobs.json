@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "jobs": [
   {
    "id": "gh-razorpaysoftwareprivatelimited-4759101005",
@@ -43,17 +43,6 @@
    "intern": true,
    "firstSeen": "2026-12-27",
    "expires": "2027-01-10",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-21b116ee-3e3b-4abe-a104-31f2a456ca4d",
-   "title": "Service Operation - Associate",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d",
-   "intern": false,
-   "firstSeen": "2026-12-26",
-   "expires": "2027-01-09",
    "source": "Paytm careers"
   },
   {
@@ -132,17 +121,6 @@
    "firstSeen": "2026-12-23",
    "expires": "2027-01-06",
    "source": "ChargePoint careers"
-  },
-  {
-   "id": "gh-razorpaysoftwareprivatelimited-4759115005",
-   "title": "Analyst, Financial Operations",
-   "company": "Razorpay",
-   "location": "Bengaluru",
-   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759115005",
-   "intern": false,
-   "firstSeen": "2026-12-23",
-   "expires": "2027-01-06",
-   "source": "Razorpay careers"
   },
   {
    "id": "gh-chargepoint-8959757002",
