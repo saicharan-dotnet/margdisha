@@ -1,6 +1,6 @@
-uiic|United India Insurance logo
-railways|Indian Railways logo
+uiic|United India Insurance
+railways|Indian Railways logo svg
 sbi|State Bank of India logo
-lic|Life Insurance Corporation of India logo
-ibps|IBPS logo
-nta|National Testing Agency logo
+lic|LIC India logo
+ibps|Institute of Banking Personnel Selection
+nta|National Testing Agency India

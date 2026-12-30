@@ -10,10 +10,25 @@ while IFS='|' read -r key query; do
     --data-urlencode "action=query" --data-urlencode "generator=search" --data-urlencode "gsrsearch=$query" \
     --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=6" --data-urlencode "prop=imageinfo" \
     --data-urlencode "iiprop=url" --data-urlencode "iiurlwidth=500" --data-urlencode "format=json" -o "$out/$key.json" || continue
+  for t in 1 2 3 4 5; do grep -q too-busy "$out/$key.json" || break; sleep $((t*8)); curl -sSG -A "$UA" 'https://commons.wikimedia.org/w/api.php' \
+    --data-urlencode "action=query" --data-urlencode "generator=search" --data-urlencode "gsrsearch=$query" \
+    --data-urlencode "gsrnamespace=6" --data-urlencode "gsrlimit=6" --data-urlencode "prop=imageinfo" \
+    --data-urlencode "iiprop=url" --data-urlencode "iiurlwidth=500" --data-urlencode "format=json" -o "$out/$key.json"; done
   jq -r '.query.pages // {} | to_entries | sort_by(.value.index) | .[] | "\(.value.index) \(.value.title)"' "$out/$key.json"
   n=0
   for u in $(jq -r '.query.pages // {} | to_entries | sort_by(.value.index) | .[].value.imageinfo[0].thumburl' "$out/$key.json"); do
     n=$((n+1)); curl -sSL -A "$UA" "$u" -o "$out/$key-$n.png"; sleep 1
   done
 done < scripts/shorts/logos/queries.txt
+# also the logo images named on each body's own home page
+while IFS='|' read -r key site; do
+  [ -z "$key" ] && continue
+  echo "== site $key: $site"
+  curl -sSL -m 30 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120' "$site" -o "$out/site-$key.html" -w '%{http_code}\n' || continue
+  m=0
+  for u in $(grep -oiE '(src|href)="[^"]*logo[^"]*\.(png|svg|jpg|jpeg|webp)[^"]*"' "$out/site-$key.html" | cut -d'"' -f2 | sort -u | head -6); do
+    case "$u" in http*) ;; //*) u="https:$u" ;; /*) u="$(echo "$site" | cut -d/ -f1-3)$u" ;; *) u="${site%/}/$u" ;; esac
+    m=$((m+1)); echo "  $u"; curl -sSL -m 30 -A 'Mozilla/5.0' "$u" -o "$out/site-$key-$m.${u##*.}"
+  done
+done < scripts/shorts/logos/sites.txt
 ls -la "$out"
