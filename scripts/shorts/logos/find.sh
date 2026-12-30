@@ -37,7 +37,7 @@ while IFS='|' read -r key article; do
     --data-urlencode "prop=pageimages|images" --data-urlencode "piprop=original|name" --data-urlencode "imlimit=50" --data-urlencode "format=json" -o "$out/wiki-$key.json"
   jq -r '.query.pages[]? | "  main: \(.pageimage // "-") \(.original.source // "")", (.images[]?.title | select(test("logo|emblem|seal";"i")) | "  img: " + .)' "$out/wiki-$key.json"
   u=$(jq -r '.query.pages[]?.original.source // empty' "$out/wiki-$key.json"); [ -n "$u" ] && curl -sSL -A "$UA" "$u" -o "$out/wiki-$key.${u##*.}"
-  for t in $(jq -r '.query.pages[]? | .images[]?.title | select(test("logo";"i")) | gsub(" ";"_")' "$out/wiki-$key.json" | head -3); do
+  for t in $(jq -r '.query.pages[]? | .images[]?.title | select(test("logo|emblem|indian.railway|IR_|seal";"i")) | gsub(" ";"_")' "$out/wiki-$key.json" | head -6); do
     v=$(curl -sSG -A "$UA" 'https://en.wikipedia.org/w/api.php' --data-urlencode "action=query" --data-urlencode "titles=${t//_/ }" --data-urlencode "prop=imageinfo" --data-urlencode "iiprop=url" --data-urlencode "iiurlwidth=500" --data-urlencode "format=json" | jq -r '.query.pages[]?.imageinfo[0].thumburl // empty')
     echo "  logo file $t -> $v"; [ -n "$v" ] && curl -sSL -A "$UA" "$v" -o "$out/wiki-$key-$(echo "$t" | tr -cd 'A-Za-z0-9' | cut -c1-30).png"; sleep 1
   done
