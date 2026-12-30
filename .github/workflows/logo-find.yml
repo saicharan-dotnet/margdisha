@@ -1,0 +1,19 @@
+name: Find organisation logos
+on:
+  push:
+    branches: [thumb-logos]
+    paths: [scripts/shorts/logos/**, .github/workflows/logo-find.yml]
+permissions:
+  contents: write
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/shorts/logos/find.sh logo-out
+      - name: Save on branch logo-files
+        run: |
+          cd logo-out
+          git init -q -b logo-files && git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Logo candidates"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" logo-files
