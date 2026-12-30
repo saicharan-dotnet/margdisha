@@ -51,6 +51,43 @@ export const apTgCanApply = (a: Pick<HotAlert, 'location' | 'apTgCanApply'>) =>
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // High Court of A.P., Endt.ROC.No.963/2026: District Judiciary Notifications No. 1/2026 to 10/2026 dated 30.12.2026
+    // (A.P. Judicial Ministerial and Subordinate Service Rules, 2019). The PDFs on aphc.gov.in/recruitments.php are scans
+    // with no text, so the notice Shorts were held; these facts were read page by page from the ten official PDFs on
+    // 30 Dec 2026. Post counts are the sums of each notification's district tables.
+    id: 'aphc-district-courts-2026', company: 'AP District Courts (High Court of A.P.) 2026 · 2,060 posts in 10 post types', location: 'Andhra Pradesh',
+    roles: [
+      { title: '2,060 posts in AP district courts (10 notifications)', points: [
+        'Office Subordinate 1,063 · Junior Assistant 292 · Process Server 213 · Typist 136 · Stenographer Grade-III 113',
+        'Field Assistant 85 · Examiner 75 · Copyist 54 · Driver (Light Vehicle) 19 · Record Assistant 10',
+        'Pay from ₹20,000–61,960 (Office Subordinate) to ₹34,580–1,07,210 (Stenographer); Junior Assistant, Typist and Field Assistant ₹25,220–80,910',
+      ] },
+      { title: 'Who can apply', points: [
+        'Junior Assistant and Field Assistant: any bachelor\'s degree (Junior Assistant also needs computer knowledge)',
+        'Typist: degree + English typewriting Higher Grade (A.P. Govt Technical Exam) + computer knowledge; Stenographer: also English shorthand Higher Grade',
+        'Examiner and Record Assistant: Intermediate pass; Copyist: Intermediate + English typewriting Higher Grade',
+        'Process Server: 10th (SSC) pass',
+        'Office Subordinate: 7th class pass; Driver: 7th class pass + light motor vehicle licence + 3 years driving experience. If you passed Intermediate or anything higher, you cannot apply for these two',
+        'Age 18 to 44 years on 1 Jul 2026 (SC, ST, BC, EWS +5 years; PwBD +10). You must know the district\'s language (Telugu)',
+        'Each district\'s posts: 95% for local candidates of that district, 5% open to all',
+        'Fee ₹800 (OC, EWS, BC); ₹400 (SC, ST, PwBD)',
+      ] },
+      { title: 'Dates and exam', points: [
+        'Apply online on aphc.gov.in from 18 Jan 2027 to 8 Feb 2027 (11:59 PM)',
+        'Computer-based test: 80 questions, 80 marks, 90 minutes (General Knowledge + General English), in English and Telugu; Driver also has a driving skill test',
+        'Exam dates will be posted on aphc.gov.in',
+      ] },
+      { title: 'Documents needed', points: [
+        'Certificates of your qualification, date of birth and caste (SC, ST, BC, EWS, PwBD), uploaded while applying',
+        'Study certificates for classes 4 to 7 (to prove you are a local candidate of the district)',
+        'BC: non-creamy layer certificate; EWS: Tahsildar certificate (family income below ₹8 lakh). OBC certificates are not accepted',
+      ] },
+    ],
+    applyUrl: { label: 'aphc.gov.in (Recruitments)', url: 'https://aphc.gov.in/recruitments.php' },
+    source: { label: 'High Court of A.P. District Judiciary Notifications No. 1/2026 to 10/2026', url: 'https://aphc.gov.in/recruitments.php' },
+    official: true, topic: 'AP COURT JOBS', posted: '2026-12-30', expires: '2027-02-08',
+  },
+  {
     // RRB CEN 10/2026 (Level 1, "Group D") indicative notice, 28 Dec 2026. The RRB sites refuse our servers, so the facts are
     // the ones four reports state the same way, read 2026-12-28: Business Standard, CareerIndia, Testbook, Shiksha (and the
     // Way2News post the user sent). Qualification, age, fee and medical standards are NOT in the indicative notice: they come
