@@ -63,10 +63,12 @@ body.full.hascut:not(.wide){background:radial-gradient(90% 55% at 72% 100%,var(-
 /* organisation logo (user, 30 Dec 2026: "show the logo of the particular notification or job"): a white card at the
    left of the headline banner. Bodies whose logo is the State Emblem of India or a state emblem get a text seal instead
    (o.seal), because the emblem may not be used in a way that looks official (State Emblem Act 2005). */
-#org{display:none;position:absolute;left:12px;top:12px;width:132px;height:132px;z-index:8;background:#fff;border:5px solid var(--b2);
- border-radius:22px;box-shadow:0 8px 20px rgba(0,0,0,.45);align-items:center;justify-content:center;overflow:hidden}
-#org img{max-width:84%;max-height:84%;object-fit:contain;display:none}
-#org b{display:none;width:104px;height:104px;border-radius:50%;border:4px double var(--b);color:var(--b);font:900 22px/1 'Inter',sans-serif;
+#org{display:none;position:absolute;left:20px;top:18px;width:124px;height:124px;z-index:8;align-items:center;justify-content:center}
+/* only the logo, cut out like a stamp, with a thin white outline so it stands out on the banner (user, 30 Dec 2026:
+   "around white remove just logo like stamp png") */
+#org img{max-width:100%;max-height:100%;object-fit:contain;display:none;
+ filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#org b{display:none;width:118px;height:118px;border-radius:50%;background:#fff;border:6px double var(--b);box-shadow:0 8px 16px rgba(0,0,0,.45);color:var(--b);font:900 22px/1 'Inter',sans-serif;
  align-items:center;justify-content:center;text-align:center;letter-spacing:.5px;padding:4px}
 .org-stand #org b{border:4px dashed #888;color:#666;font-size:17px;line-height:1.15}
 /* a picture of the job itself (train for railways), framed, in the free space beside the person (user, 30 Dec 2026) */
@@ -76,7 +78,7 @@ body.full.hascut:not(.wide){background:radial-gradient(90% 55% at 72% 100%,var(-
 .wide #inset{left:420px;top:525px;width:220px;height:165px;transform:rotate(3deg)}
 .hasorg #org{display:flex}.org-img #org img{display:block}.org-seal #org b{display:flex}
 .hasorg #head{padding-left:150px;text-align:left}
-.wide #org{width:150px;height:150px;left:22px;top:22px}.wide.hasorg #head{padding-left:186px}
+.wide #org{width:150px;height:150px;left:20px;top:14px}.wide #org b{width:138px;height:138px}.wide.hasorg #head{padding-left:186px}
 .wide.full.hasorg #head{max-width:900px}
 .te #hl{font-size:40px;line-height:1.3}.te #unit{font-size:36px;line-height:1.35}.te #chips span{font-size:27px;line-height:1.35}.te #last{font-size:23px;line-height:1.3}
 /* 16:9: words on the left two thirds, the person on the right */

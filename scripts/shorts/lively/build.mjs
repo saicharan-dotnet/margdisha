@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { record } from './voice.mjs';
 import { gate } from '../../gate/gate.mjs';
+import { createRequire } from 'node:module';
+const { orgFor } = createRequire(import.meta.url)('../logos/logos.cjs');
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VKEY = process.env.VERTEX_API_KEY;
@@ -302,7 +304,9 @@ export async function prepare(o) {
     const L = g[lang];
     // the main exam or job on every thumbnail (user, 4 Dec 2026: "add main theme like AP Group 2"), the same in both languages
     const topic = cut(String(o.topic || g.en?.thumb?.topic || L.thumb?.topic || '').toUpperCase(), 16);
-    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ ...board(L, g.en, lang, job, o.facts), photo: P(`girl-shock-${theme}.jpg`), scene, person: P('girl-cut.png'), full: true, lang, pal: theme, topic,
+    // the organisation's logo (or a name seal for emblem bodies) and, for railways, a framed train (user, 30 Dec 2026)
+    const org = orgFor(topic, o.topic, o.id);
+    writeFileSync(path.join(d, 'thumb.json'), JSON.stringify({ ...board(L, g.en, lang, job, o.facts), ...(org ? { org: { img: org.img, seal: org.seal }, inset: org.inset } : {}), photo: P(`girl-shock-${theme}.jpg`), scene, person: P('girl-cut.png'), full: true, lang, pal: theme, topic,
       big: cut(L.thumb?.big || (job.nums.total ? job.nums.total.toLocaleString('en-IN') : L.hook?.big), 10), mid: cut(L.thumb?.mid || L.hook?.kw1, 20),
       hook: cut(L.thumb?.hook || BUBBLES[lang][0], 18), mon: job.nums.day ? job.ui.mon : '', day: job.nums.day ? String(job.nums.day) : '', lbl: job.nums.day ? job.ui.lt : '', arrow: [348, 398] }));
     writeFileSync(path.join(d, 'upload.txt'), o.txt(lang, g, job));

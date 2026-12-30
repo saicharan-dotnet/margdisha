@@ -1,6 +1,0 @@
-scr|South Central Railway zone
-nr|Northern Railway zone
-mor|Ministry of Railways (India)
-rb|Railway Board (India)
-ecor|East Coast Railway zone
-ir|Indian Railways

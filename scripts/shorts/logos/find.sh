@@ -1,3 +1,4 @@
+# One-time helper (Dec 2026): looks up logos on Wikimedia Commons / Wikipedia from GitHub; it was run from a temporary workflow.
 #!/usr/bin/env bash
 # Looks up organisation logos on Wikimedia Commons and saves PNG candidates in $1 (runs on GitHub).
 set -u
