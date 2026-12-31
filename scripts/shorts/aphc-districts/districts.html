@@ -1,0 +1,102 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- AP district court jobs Shorts (user, 31 Dec 2026): district-wise posts (aphc-districts) and Kurnool post-wise with
+     qualification (aphc-kurnool), from the ten official notifications. Driven frame by frame by districts.cjs:
+     init(short, common, lang, segs, END), then setT(t) for each frame. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#04102e;color:#fff;font-family:'Inter','Noto Sans Telugu','Noto Color Emoji',sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 18%,#123a9c 0%,#071a52 45%,#030b24 100%)}
+#grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#5aa0ff 1px,transparent 1px),linear-gradient(90deg,#5aa0ff 1px,transparent 1px);background-size:36px 36px}
+#badge{position:absolute;top:28px;left:50%;transform:translateX(-50%);background:#FF1E1E;color:#fff;font-weight:900;font-size:17px;letter-spacing:.05em;padding:7px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 18px rgba(255,30,30,.45);z-index:5}
+#stage{position:absolute;left:20px;right:20px;top:78px;bottom:40px}
+.big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.scales{font-size:96px;line-height:1}
+.l0{font-size:40px;font-weight:900;color:#00E5FF}
+.l1{font-size:118px;font-weight:900;color:#FFD600;text-shadow:0 5px 0 #000,0 0 34px rgba(255,214,0,.55);line-height:1}
+.l2{font-size:34px;font-weight:800;line-height:1.15}
+.l3{font-size:40px;font-weight:900;color:#fff;background:#FF1E1E;padding:8px 18px;border-radius:14px;line-height:1.2;box-shadow:0 6px 0 #8a0000}
+.panel{position:absolute;inset:0;border-radius:24px;background:rgba(6,16,48,.86);border:3px solid #00E5FF;box-shadow:0 0 34px rgba(0,229,255,.35);padding:16px 16px 12px;display:flex;flex-direction:column}
+.panel h2{font-size:30px;font-weight:900;color:#FFD600;line-height:1.1}
+.panel .tot{font-size:17px;font-weight:800;color:#9fc3ff;margin:4px 0 10px}
+.rows{display:flex;flex-direction:column;gap:7px;flex:1}
+.row{position:relative;display:flex;align-items:center;gap:10px;border-radius:12px;background:rgba(255,255,255,.07);padding:0 12px;min-height:50px;overflow:hidden}
+.row .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(0,229,255,.38),rgba(0,123,255,.18));border-radius:12px}
+.row .nm{position:relative;flex:1;font-size:22px;font-weight:800;line-height:1.15}
+.row .q{display:block;font-size:15px;font-weight:700;color:#cfe3ff;margin-top:2px}
+.row .n{position:relative;font-size:30px;font-weight:900;color:#FFD600;min-width:64px;text-align:right}
+.row.on{background:rgba(255,214,0,.16);box-shadow:inset 0 0 0 3px #FFD600}
+.row.on .bar{background:linear-gradient(90deg,rgba(255,214,0,.5),rgba(255,109,0,.2))}
+.kur .row{min-height:66px}
+.kur .row .nm{font-size:21px}
+.note{font-size:14px;font-weight:700;color:#9fc3ff;margin-top:8px;line-height:1.25}
+.rules{display:flex;flex-direction:column;gap:16px;width:100%}
+.rule{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border-left:8px solid #39FF14;border-radius:16px;padding:16px 16px}
+.rule .ic{font-size:40px;line-height:1}
+.rule .t{font-size:25px;font-weight:800;line-height:1.2}
+.url{white-space:nowrap;font-size:40px;font-weight:900;background:#fff;color:#0a2a6e;padding:12px 24px;border-radius:16px;box-shadow:0 0 0 5px #00E5FF}
+.date{font-size:34px;font-weight:900;color:#FFD600}
+.sub{font-size:30px;font-weight:900;background:#FF1E1E;padding:12px 26px;border-radius:14px;display:flex;gap:10px;align-items:center}
+.free{color:#39FF14;font-weight:900;font-size:32px}
+body.te .l2{font-size:30px}
+body.te .l3{font-size:34px}
+body.te .rule .t{font-size:22px}
+body.te .row .nm{font-size:20px}
+body.te .kur .row .nm{font-size:19px}
+body.te .row .q{font-size:14px}
+</style></head>
+<body>
+<div id="bg"></div><div id="grid"></div>
+<div id="badge"></div>
+<div id="stage"></div>
+<script>
+let S, C, L, SEGS, END;
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const back = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+window.init = async (short, common, lang, segs, end) => {
+  S = short; C = common; L = lang; SEGS = segs; END = end; document.body.classList.toggle('te', L === 'te');
+  document.getElementById('badge').textContent = S[L].badge;
+  await document.fonts.ready;
+};
+let shown = '';
+function scene(html, key) { if (shown !== key) { document.getElementById('stage').innerHTML = html; shown = key; } return document.getElementById('stage'); }
+function panel() {
+  const H = S[L]; const kur = S.rows.some((r) => r.q);
+  return `<div class="panel${kur ? ' kur' : ''}"><h2>${esc(H.title)}</h2><div class="tot">${esc(L === 'te' ? 'మొత్తం' : 'Total')} ${esc(S.big)} · ${esc(H.note && !kur ? H.note : C.dates[L])}</div><div class="rows">${S.rows.map((r) =>
+    `<div class="row"><div class="bar" style="width:0"></div><div class="nm">${esc(r[L])}${r.q ? `<span class="q">${esc(r.q[L])}</span>` : ''}</div><div class="n">0</div></div>`).join('')}</div>${kur ? `<div class="note">${esc(H.note)}</div>` : ''}</div>`;
+}
+window.setT = (t) => {
+  let k = SEGS.findIndex((s, i) => t < (SEGS[i + 1]?.start ?? 1e9)); if (k < 0) k = SEGS.length - 1;
+  const s = SEGS[k]; const lt = t - s.start; const name = s.scene; const H = S[L];
+  document.getElementById('grid').style.backgroundPosition = `0 ${(t * 14) % 36}px`;
+  if (name === 'hook') {
+    const st = scene(`<div class="big"><div class="scales">⚖️</div><div class="l0">${esc(H.hook[0])}</div><div class="l1">${esc(S.big)}</div><div class="l2">${esc(H.hook[1])}</div><div class="l3">${esc(H.hook[2])}</div></div>`, 'hook');
+    // everything is on screen from the first frame (YouTube shows it as the cover), with a gentle pulse
+    [...st.querySelectorAll('.big > *')].forEach((e, i) => { e.style.opacity = 1; e.style.transform = `scale(${1 + 0.04 * Math.sin(t * 5 - i)}) rotate(${i === 0 ? Math.sin(t * 3) * 6 : 0}deg)`; });
+  } else if (name === 'bars') {
+    const st = scene(panel(), 'bars'); const p = st.firstChild;
+    const first = SEGS.find((x) => x.scene === 'bars'); p.style.opacity = ease((t - first.start) / 0.3); p.style.transform = `translateY(${(1 - ease((t - first.start) / 0.35)) * 40}px)`;
+    const max = Math.max(...S.rows.map((r) => r.n));
+    // each row fills when the voice reaches it: rows [a, b] of this segment spread over its duration
+    const at = (i) => { for (const x of SEGS) if (x.scene === 'bars' && i >= x.rows[0] && i <= x.rows[1]) { const n = x.rows[1] - x.rows[0] + 1; return x.start + 0.15 + (i - x.rows[0]) * Math.max(0.4, (x.dur - 0.9) / n); } return 1e9; };
+    const cur = S.rows.findIndex((_, i) => t >= at(i) && t < at(i + 1));
+    [...p.querySelectorAll('.row')].forEach((e, i) => {
+      const a = ease((t - at(i)) / 0.35);
+      e.querySelector('.bar').style.width = `${(S.rows[i].n / max) * 100 * a}%`;
+      e.querySelector('.n').textContent = fmt(S.rows[i].n * a);
+      e.style.opacity = 0.35 + 0.65 * Math.min(1, Math.max(0, (t - at(i) + 0.3) / 0.3));
+      e.classList.toggle('on', i === cur);
+      e.style.transform = i === cur ? `scale(${1 + 0.02 * Math.sin(t * 8)})` : 'none';
+    });
+  } else if (name === 'rules') {
+    const st = scene(`<div class="big"><div class="rules">${H.rules.map(([ic, tx]) => `<div class="rule"><span class="ic">${ic}</span><span class="t">${esc(tx)}</span></div>`).join('')}</div></div>`, 'rules');
+    [...st.querySelectorAll('.rule')].forEach((e, i) => { const a = back((lt - 0.1 - i * Math.max(0.5, (s.dur - 0.6) / 4)) / 0.35); e.style.opacity = Math.min(1, a); e.style.transform = `translateX(${(1 - Math.min(1, a)) * -60}px)`; });
+  } else {
+    const st = scene(`<div class="big"><div class="free">${esc(H.cta[0])} ✅</div><div class="url">${esc(C.url)}</div><div class="date">📅 ${esc(C.dates[L])}</div><div style="height:14px"></div><div class="sub">🔔 ${esc(H.cta[1])}</div></div>`, 'cta');
+    [...st.querySelectorAll('.big > *')].forEach((e, i) => { const a = back((lt - i * 0.3) / 0.4); e.style.opacity = Math.min(1, a); e.style.transform = `scale(${a * (i === 4 ? 1 + 0.05 * Math.sin(t * 8) : 1)})`; });
+  }
+};
+</script>
+</body></html>

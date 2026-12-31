@@ -1,0 +1,496 @@
+{
+ "_source": "High Court of A.P., District Judiciary Notifications No. 1/2026-RC to 10/2026-RC dated 30.12.2026 (Endt.ROC.No.963/2026), https://aphc.gov.in/recruitments.php. Numbers are the 'Total' line of each district table in the ten scanned PDFs, read page by page on 31 Dec 2026; they add up to 2,060 and every notification's own total matches.",
+ "url": "aphc.gov.in",
+ "dates": {
+  "en": "18 Jan – 8 Feb 2027",
+  "te": "18 జనవరి – 8 ఫిబ్రవరి 2027"
+ },
+ "shorts": [
+  {
+   "id": "aphc-districts",
+   "big": "2,060",
+   "rows": [
+    {
+     "en": "Visakhapatnam",
+     "te": "విశాఖపట్నం",
+     "n": 308
+    },
+    {
+     "en": "Kurnool",
+     "te": "కర్నూలు",
+     "n": 290
+    },
+    {
+     "en": "Anantapur",
+     "te": "అనంతపురం",
+     "n": 249
+    },
+    {
+     "en": "Krishna",
+     "te": "కృష్ణా",
+     "n": 244
+    },
+    {
+     "en": "West Godavari",
+     "te": "పశ్చిమ గోదావరి",
+     "n": 187
+    },
+    {
+     "en": "Guntur",
+     "te": "గుంటూరు",
+     "n": 171
+    },
+    {
+     "en": "Prakasam",
+     "te": "ప్రకాశం",
+     "n": 158
+    },
+    {
+     "en": "East Godavari",
+     "te": "తూర్పు గోదావరి",
+     "n": 128
+    },
+    {
+     "en": "SPSR Nellore",
+     "te": "నెల్లూరు",
+     "n": 102
+    },
+    {
+     "en": "YSR Kadapa",
+     "te": "వైఎస్సార్ కడప",
+     "n": 80
+    },
+    {
+     "en": "Chittoor",
+     "te": "చిత్తూరు",
+     "n": 60
+    },
+    {
+     "en": "Srikakulam",
+     "te": "శ్రీకాకుళం",
+     "n": 54
+    },
+    {
+     "en": "Vizianagaram",
+     "te": "విజయనగరం",
+     "n": 29
+    }
+   ],
+   "en": {
+    "badge": "AP COURT JOBS · DISTRICT-WISE",
+    "hook": [
+     "Did you know?",
+     "AP district court jobs",
+     "How many in YOUR district?"
+    ],
+    "title": "District-wise posts",
+    "note": "Old 13 districts (judicial districts)",
+    "rules": [
+     [
+      "📍",
+      "95% of each district's posts are for local candidates of that district"
+     ],
+     [
+      "🎓",
+      "7th class to Degree: 10 types of posts"
+     ],
+     [
+      "🎂",
+      "Age 18 to 44 (SC, ST, BC, EWS +5 years)"
+     ],
+     [
+      "🗣️",
+      "You must know the district's language (Telugu)"
+     ]
+    ],
+    "cta": [
+     "Apply online",
+     "Subscribe for more"
+    ],
+    "segments": [
+     {
+      "scene": "hook",
+      "mood": "Sound genuinely surprised and excited, like telling a friend big news. Lift your voice on the question.",
+      "text": "Did you know? AP district courts have 2,060 jobs. How many are in your district?"
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       0,
+       6
+      ],
+      "text": "Visakhapatnam 308. Kurnool 290. Anantapur 249. Krishna 244. West Godavari 187. Guntur 171. Prakasam 158."
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       7,
+       12
+      ],
+      "text": "East Godavari 128. Nellore 102. Kadapa 80. Chittoor 60. Srikakulam 54. And Vizianagaram 29. These are the old 13 districts."
+     },
+     {
+      "scene": "rules",
+      "text": "95 percent of each district's posts are for local candidates of that district. 7th class to degree can apply, age 18 to 44."
+     },
+     {
+      "scene": "cta",
+      "mood": "Sound warm and encouraging.",
+      "text": "Apply online on aphc.gov.in from 18 January to 8 February 2027. Subscribe to MargDisha for more."
+     }
+    ]
+   },
+   "te": {
+    "badge": "AP కోర్టు ఉద్యోగాలు · జిల్లాల వారీగా",
+    "hook": [
+     "మీకు తెలుసా?",
+     "AP జిల్లా కోర్టుల్లో ఉద్యోగాలు",
+     "మీ జిల్లాలో ఎన్ని?"
+    ],
+    "title": "జిల్లాల వారీగా పోస్టులు",
+    "note": "పాత 13 జిల్లాల ప్రకారం (న్యాయ జిల్లాలు)",
+    "rules": [
+     [
+      "📍",
+      "ప్రతి జిల్లాలో 95% పోస్టులు ఆ జిల్లా లోకల్ అభ్యర్థులకే"
+     ],
+     [
+      "🎓",
+      "7వ తరగతి నుంచి డిగ్రీ వరకు: 10 రకాల పోస్టులు"
+     ],
+     [
+      "🎂",
+      "వయసు 18 నుంచి 44 (SC, ST, BC, EWS కు +5 ఏళ్ళు)"
+     ],
+     [
+      "🗣️",
+      "జిల్లా భాష (తెలుగు) తప్పనిసరిగా రావాలి"
+     ]
+    ],
+    "cta": [
+     "ఆన్‌లైన్‌లో అప్లై చేయండి",
+     "సబ్‌స్క్రైబ్ చేయండి"
+    ],
+    "segments": [
+     {
+      "scene": "hook",
+      "mood": "Sound genuinely surprised and excited, like telling a friend big news. Lift your voice on the question.",
+      "text": "మీకు తెలుసా? AP జిల్లా కోర్టుల్లో 2,060 ఉద్యోగాలు. మీ జిల్లాలో ఎన్ని ఉన్నాయి?"
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       0,
+       6
+      ],
+      "text": "విశాఖపట్నం 308. కర్నూలు 290. అనంతపురం 249. కృష్ణా 244. పశ్చిమ గోదావరి 187. గుంటూరు 171. ప్రకాశం 158."
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       7,
+       12
+      ],
+      "text": "తూర్పు గోదావరి 128. నెల్లూరు 102. కడప 80. చిత్తూరు 60. శ్రీకాకుళం 54. విజయనగరం 29. ఇవి పాత 13 జిల్లాల ప్రకారం."
+     },
+     {
+      "scene": "rules",
+      "text": "ప్రతి జిల్లాలో 95 శాతం పోస్టులు ఆ జిల్లా లోకల్ అభ్యర్థులకే. 7వ తరగతి నుంచి డిగ్రీ వరకు, వయసు 18 నుంచి 44."
+     },
+     {
+      "scene": "cta",
+      "mood": "Sound warm and encouraging.",
+      "text": "జనవరి 18 నుంచి ఫిబ్రవరి 8 వరకు aphc.gov.in లో అప్లై చేయండి. మరిన్ని అప్‌డేట్స్ కోసం MargDisha ని సబ్‌స్క్రైబ్ చేయండి."
+     }
+    ]
+   },
+   "thumb": {
+    "en": {
+     "head": "AP Court Jobs District-wise",
+     "value": "2,060",
+     "unit": "Posts",
+     "chips": [
+      "7th to Degree",
+      "13 Districts",
+      "Age 18-44"
+     ]
+    },
+    "te": {
+     "head": "AP కోర్టుల్లో జిల్లాల వారీగా",
+     "value": "2,060",
+     "unit": "పోస్టులు",
+     "chips": [
+      "7th నుంచి డిగ్రీ",
+      "13 జిల్లాలు",
+      "వయసు 18-44"
+     ]
+    }
+   },
+   "upload": {
+    "en": {
+     "title": "AP District Court Jobs 2027 District Wise Vacancies | 2,060 Posts, 7th to Degree",
+     "summary": "The High Court of Andhra Pradesh has 2,060 posts in the 13 judicial districts (the old districts): Visakhapatnam 308, Kurnool 290, Anantapur 249, Krishna 244, West Godavari 187, Guntur 171, Prakasam 158, East Godavari 128, Nellore 102, Kadapa 80, Chittoor 60, Srikakulam 54, Vizianagaram 29. 95% of each district's posts are for local candidates of that district; apply online from 18 Jan to 8 Feb 2027.",
+     "pinned": "Which district are you applying in? Comment below 👇",
+     "hashtags": "#APCourtJobs #APHighCourt #APJobs"
+    },
+    "te": {
+     "title": "AP జిల్లా కోర్టు ఉద్యోగాలు 2027 | జిల్లాల వారీగా 2,060 పోస్టులు, 7th to Degree",
+     "summary": "AP హైకోర్టు 13 న్యాయ జిల్లాల్లో (పాత జిల్లాలు) 2,060 పోస్టులు: విశాఖపట్నం 308, కర్నూలు 290, అనంతపురం 249, కృష్ణా 244, పశ్చిమ గోదావరి 187, గుంటూరు 171, ప్రకాశం 158, తూర్పు గోదావరి 128, నెల్లూరు 102, కడప 80, చిత్తూరు 60, శ్రీకాకుళం 54, విజయనగరం 29. ప్రతి జిల్లాలో 95% పోస్టులు ఆ జిల్లా లోకల్ అభ్యర్థులకే; 18 జనవరి నుంచి 8 ఫిబ్రవరి 2027 వరకు ఆన్‌లైన్‌లో అప్లై చేయాలి.",
+     "pinned": "మీరు ఏ జిల్లాలో అప్లై చేస్తున్నారు? కామెంట్ చేయండి 👇",
+     "hashtags": "#APCourtJobs #APHighCourt #APJobsTelugu"
+    }
+   }
+  },
+  {
+   "id": "aphc-kurnool",
+   "big": "290",
+   "rows": [
+    {
+     "en": "Office Subordinate",
+     "te": "ఆఫీస్ సబార్డినేట్",
+     "n": 131,
+     "q": {
+      "en": "7th pass (Inter failed OK; Inter pass can't apply)",
+      "te": "7వ తరగతి పాస్ నుంచి ఇంటర్ ఫెయిల్ వరకు"
+     }
+    },
+    {
+     "en": "Junior Assistant",
+     "te": "జూనియర్ అసిస్టెంట్",
+     "n": 52,
+     "q": {
+      "en": "Degree + computer knowledge",
+      "te": "డిగ్రీ + కంప్యూటర్ పరిజ్ఞానం"
+     }
+    },
+    {
+     "en": "Process Server",
+     "te": "ప్రాసెస్ సర్వర్",
+     "n": 38,
+     "q": {
+      "en": "10th (SSC) pass",
+      "te": "పదో తరగతి పాస్"
+     }
+    },
+    {
+     "en": "Stenographer Gr-III",
+     "te": "స్టెనోగ్రాఫర్ గ్రేడ్-III",
+     "n": 21,
+     "q": {
+      "en": "Degree + typing & shorthand Higher + computer",
+      "te": "డిగ్రీ + టైపింగ్, షార్ట్‌హ్యాండ్ హయ్యర్ + కంప్యూటర్"
+     }
+    },
+    {
+     "en": "Typist",
+     "te": "టైపిస్ట్",
+     "n": 21,
+     "q": {
+      "en": "Degree + English typing Higher + computer",
+      "te": "డిగ్రీ + ఇంగ్లిష్ టైపింగ్ హయ్యర్ + కంప్యూటర్"
+     }
+    },
+    {
+     "en": "Field Assistant",
+     "te": "ఫీల్డ్ అసిస్టెంట్",
+     "n": 17,
+     "q": {
+      "en": "Any degree",
+      "te": "ఏదైనా డిగ్రీ"
+     }
+    },
+    {
+     "en": "Examiner",
+     "te": "ఎగ్జామినర్",
+     "n": 6,
+     "q": {
+      "en": "Intermediate pass",
+      "te": "ఇంటర్ పాస్"
+     }
+    },
+    {
+     "en": "Copyist",
+     "te": "కాపీయిస్ట్",
+     "n": 2,
+     "q": {
+      "en": "Inter + English typing Higher",
+      "te": "ఇంటర్ + ఇంగ్లిష్ టైపింగ్ హయ్యర్"
+     }
+    },
+    {
+     "en": "Driver (Light Vehicle)",
+     "te": "డ్రైవర్ (లైట్ వెహికల్)",
+     "n": 2,
+     "q": {
+      "en": "7th pass + LMV licence + 3 yrs driving",
+      "te": "7వ తరగతి + LMV లైసెన్స్ + 3 ఏళ్ళ అనుభవం"
+     }
+    }
+   ],
+   "en": {
+    "badge": "KURNOOL COURT JOBS",
+    "hook": [
+     "Kurnool people!",
+     "290 court jobs",
+     "Which post fits you?"
+    ],
+    "title": "Kurnool: posts & qualification",
+    "note": "Typing Higher Grade = A.P. Govt Technical Exam. Lower Grade only if not enough Higher Grade candidates.",
+    "rules": [
+     [
+      "📍",
+      "95% of the posts are for local candidates of Kurnool district"
+     ],
+     [
+      "📜",
+      "Local = studied classes 4 to 7 in the district (or residence certificate)"
+     ],
+     [
+      "🎂",
+      "Age 18 to 44 (SC, ST, BC, EWS +5 years)"
+     ],
+     [
+      "💰",
+      "Fee ₹800; SC, ST, PwBD ₹400"
+     ]
+    ],
+    "cta": [
+     "Apply online",
+     "Subscribe for more"
+    ],
+    "segments": [
+     {
+      "scene": "hook",
+      "mood": "Sound genuinely surprised and excited, like telling a friend big news. Lift your voice on the question.",
+      "text": "Kurnool people, did you know? Kurnool district courts have 290 jobs. Which post fits you?"
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       0,
+       2
+      ],
+      "text": "Office Subordinate 131, for 7th class pass. Junior Assistant 52, any degree with computer knowledge. Process Server 38, tenth pass."
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       3,
+       8
+      ],
+      "text": "Stenographer and Typist 21 each, degree with typewriting. Field Assistant 17, degree. Examiner 6, Inter. Copyist 2 and Driver 2."
+     },
+     {
+      "scene": "rules",
+      "text": "95 percent of these posts are for local candidates of Kurnool district. Age 18 to 44."
+     },
+     {
+      "scene": "cta",
+      "mood": "Sound warm and encouraging.",
+      "text": "Apply online on aphc.gov.in from 18 January to 8 February 2027. Subscribe to MargDisha for more."
+     }
+    ]
+   },
+   "te": {
+    "badge": "కర్నూలు కోర్టు ఉద్యోగాలు",
+    "hook": [
+     "కర్నూలు వాళ్ళకి!",
+     "290 కోర్టు ఉద్యోగాలు",
+     "మీకు ఏ పోస్ట్ సరిపోతుంది?"
+    ],
+    "title": "కర్నూలు: పోస్టులు & అర్హతలు",
+    "note": "టైపింగ్ హయ్యర్ గ్రేడ్ = A.P. ప్రభుత్వ టెక్నికల్ పరీక్ష. హయ్యర్ గ్రేడ్ వాళ్ళు సరిపోకపోతేనే లోయర్ గ్రేడ్.",
+    "rules": [
+     [
+      "📍",
+      "95% పోస్టులు కర్నూలు జిల్లా లోకల్ అభ్యర్థులకే"
+     ],
+     [
+      "📜",
+      "లోకల్ = 4 నుంచి 7వ తరగతి ఆ జిల్లాలో చదివినవారు (లేదా రెసిడెన్స్ సర్టిఫికెట్)"
+     ],
+     [
+      "🎂",
+      "వయసు 18 నుంచి 44 (SC, ST, BC, EWS కు +5 ఏళ్ళు)"
+     ],
+     [
+      "💰",
+      "ఫీజు ₹800; SC, ST, PwBD కు ₹400"
+     ]
+    ],
+    "cta": [
+     "ఆన్‌లైన్‌లో అప్లై చేయండి",
+     "సబ్‌స్క్రైబ్ చేయండి"
+    ],
+    "segments": [
+     {
+      "scene": "hook",
+      "mood": "Sound genuinely surprised and excited, like telling a friend big news. Lift your voice on the question.",
+      "text": "కర్నూలు వాళ్ళకి గుడ్ న్యూస్! కర్నూలు జిల్లా కోర్టుల్లో 290 ఉద్యోగాలు. మీకు ఏ పోస్ట్ సరిపోతుంది?"
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       0,
+       2
+      ],
+      "text": "ఆఫీస్ సబార్డినేట్ 131, 7వ తరగతి పాస్ చాలు. జూనియర్ అసిస్టెంట్ 52, డిగ్రీ, కంప్యూటర్ పరిజ్ఞానం. ప్రాసెస్ సర్వర్ 38, పదో తరగతి."
+     },
+     {
+      "scene": "bars",
+      "rows": [
+       3,
+       8
+      ],
+      "text": "స్టెనోగ్రాఫర్, టైపిస్ట్ చెరో 21, డిగ్రీ తో టైపింగ్. ఫీల్డ్ అసిస్టెంట్ 17, డిగ్రీ. ఎగ్జామినర్ 6, ఇంటర్. కాపీయిస్ట్ 2, డ్రైవర్ 2."
+     },
+     {
+      "scene": "rules",
+      "text": "ఈ పోస్టుల్లో 95 శాతం కర్నూలు జిల్లా లోకల్ అభ్యర్థులకే. వయసు 18 నుంచి 44."
+     },
+     {
+      "scene": "cta",
+      "mood": "Sound warm and encouraging.",
+      "text": "జనవరి 18 నుంచి ఫిబ్రవరి 8 వరకు aphc.gov.in లో అప్లై చేయండి. మరిన్ని అప్‌డేట్స్ కోసం MargDisha ని సబ్‌స్క్రైబ్ చేయండి."
+     }
+    ]
+   },
+   "thumb": {
+    "en": {
+     "head": "Kurnool Court Jobs",
+     "value": "290",
+     "unit": "Posts",
+     "chips": [
+      "7th Pass to Degree",
+      "9 Types of Posts",
+      "Age 18-44"
+     ]
+    },
+    "te": {
+     "head": "కర్నూలు కోర్టుల్లో ఉద్యోగాలు",
+     "value": "290",
+     "unit": "పోస్టులు",
+     "chips": [
+      "7th నుంచి డిగ్రీ",
+      "9 రకాల పోస్టులు",
+      "వయసు 18-44"
+     ]
+    }
+   },
+   "upload": {
+    "en": {
+     "title": "Kurnool District Court Jobs 2027 | 290 Posts, 7th Pass to Degree, APHC",
+     "summary": "Kurnool judicial district has 290 of the 2,060 AP district court posts: Office Subordinate 131 (7th pass), Junior Assistant 52 (degree + computer), Process Server 38 (10th), Stenographer 21 and Typist 21 (degree + typewriting), Field Assistant 17 (degree), Examiner 6 (Inter), Copyist 2 (Inter + typewriting) and Driver 2 (7th + LMV licence + 3 years). 95% of the posts are for local candidates of Kurnool district; apply online from 18 Jan to 8 Feb 2027.",
+     "pinned": "Which post are you applying for? Comment below 👇",
+     "hashtags": "#KurnoolJobs #APCourtJobs #APHighCourt"
+    },
+    "te": {
+     "title": "కర్నూలు జిల్లా కోర్టు ఉద్యోగాలు 2027 | 290 పోస్టులు, 7th to Degree",
+     "summary": "AP లోని 2,060 జిల్లా కోర్టు పోస్టుల్లో కర్నూలు జిల్లాకు 290: ఆఫీస్ సబార్డినేట్ 131 (7వ తరగతి), జూనియర్ అసిస్టెంట్ 52 (డిగ్రీ + కంప్యూటర్), ప్రాసెస్ సర్వర్ 38 (పదో తరగతి), స్టెనోగ్రాఫర్ 21, టైపిస్ట్ 21 (డిగ్రీ + టైపింగ్), ఫీల్డ్ అసిస్టెంట్ 17 (డిగ్రీ), ఎగ్జామినర్ 6 (ఇంటర్), కాపీయిస్ట్ 2 (ఇంటర్ + టైపింగ్), డ్రైవర్ 2 (7వ తరగతి + LMV లైసెన్స్ + 3 ఏళ్ళు). 95% పోస్టులు కర్నూలు జిల్లా లోకల్ అభ్యర్థులకే; 18 జనవరి నుంచి 8 ఫిబ్రవరి 2027 వరకు అప్లై చేయాలి.",
+     "pinned": "మీరు ఏ పోస్ట్ కి అప్లై చేస్తున్నారు? కామెంట్ చేయండి 👇",
+     "hashtags": "#KurnoolJobs #APCourtJobs #APJobsTelugu"
+    }
+   }
+  }
+ ]
+}
