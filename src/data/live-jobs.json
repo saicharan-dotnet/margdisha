@@ -1,6 +1,17 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "jobs": [
+  {
+   "id": "lv-paytm-6fc868eb-1069-4f68-adba-b02be122cf90",
+   "title": "Product Operation - Associate",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/6fc868eb-1069-4f68-adba-b02be122cf90",
+   "intern": false,
+   "firstSeen": "2026-12-31",
+   "expires": "2027-01-14",
+   "source": "Paytm careers"
+  },
   {
    "id": "gh-razorpaysoftwareprivatelimited-4759101005",
    "title": "Associate, Performance Marketing",
@@ -297,28 +308,6 @@
    "firstSeen": "2026-12-17",
    "expires": "2026-12-31",
    "source": "Paytm careers"
-  },
-  {
-   "id": "lv-paytm-572e7bf8-6a5b-4393-b550-f66fa409fb02",
-   "title": "Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent)",
-   "company": "Paytm",
-   "location": "Bengaluru, Karnataka",
-   "url": "https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02",
-   "intern": true,
-   "firstSeen": "2026-12-16",
-   "expires": "2026-12-30",
-   "source": "Paytm careers"
-  },
-  {
-   "id": "gh-zscaler-5307240007",
-   "title": "Professional Services Consultant",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
-   "intern": false,
-   "firstSeen": "2026-12-16",
-   "expires": "2026-12-30",
-   "source": "Zscaler careers"
   }
  ]
 }
