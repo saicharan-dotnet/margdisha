@@ -1,0 +1,365 @@
+{
+ "_source": "Posts per judicial district from the 'Total' line of each district table in High Court of A.P. District Judiciary Notifications No. 1/2026-RC (Stenographer Gr-III) to 10/2026-RC (Office Subordinate), 30.12.2026, read page by page on 31 Dec 2026. Each post type adds up to its notification's total, the districts add up to 2,060. Posts a district does not have are left out.",
+ "posts": {
+  "os": {
+   "en": "Office Subordinate",
+   "te": "ఆఫీస్ సబార్డినేట్",
+   "q": {
+    "en": "7th pass (Inter failed OK; Inter pass can't apply)",
+    "te": "7వ తరగతి పాస్ నుంచి ఇంటర్ ఫెయిల్ వరకు"
+   },
+   "say": {
+    "en": "7th class pass",
+    "te": "7వ తరగతి పాస్"
+   }
+  },
+  "ja": {
+   "en": "Junior Assistant",
+   "te": "జూనియర్ అసిస్టెంట్",
+   "q": {
+    "en": "Degree + computer knowledge",
+    "te": "డిగ్రీ + కంప్యూటర్ పరిజ్ఞానం"
+   },
+   "say": {
+    "en": "any degree with computer knowledge",
+    "te": "డిగ్రీ, కంప్యూటర్ పరిజ్ఞానం"
+   }
+  },
+  "ps": {
+   "en": "Process Server",
+   "te": "ప్రాసెస్ సర్వర్",
+   "q": {
+    "en": "10th (SSC) pass",
+    "te": "పదో తరగతి పాస్"
+   },
+   "say": {
+    "en": "tenth pass",
+    "te": "పదో తరగతి"
+   }
+  },
+  "steno": {
+   "en": "Stenographer Gr-III",
+   "te": "స్టెనోగ్రాఫర్ గ్రేడ్-III",
+   "q": {
+    "en": "Degree + typing & shorthand Higher + computer",
+    "te": "డిగ్రీ + టైపింగ్, షార్ట్‌హ్యాండ్ హయ్యర్ + కంప్యూటర్"
+   },
+   "say": {
+    "en": "degree with typewriting and shorthand",
+    "te": "డిగ్రీ తో టైపింగ్, షార్ట్‌హ్యాండ్"
+   },
+   "name": {
+    "en": "Stenographer",
+    "te": "స్టెనోగ్రాఫర్"
+   }
+  },
+  "typist": {
+   "en": "Typist",
+   "te": "టైపిస్ట్",
+   "q": {
+    "en": "Degree + English typing Higher + computer",
+    "te": "డిగ్రీ + ఇంగ్లిష్ టైపింగ్ హయ్యర్ + కంప్యూటర్"
+   },
+   "say": {
+    "en": "degree with typewriting",
+    "te": "డిగ్రీ తో టైపింగ్"
+   }
+  },
+  "fa": {
+   "en": "Field Assistant",
+   "te": "ఫీల్డ్ అసిస్టెంట్",
+   "q": {
+    "en": "Any degree",
+    "te": "ఏదైనా డిగ్రీ"
+   },
+   "say": {
+    "en": "any degree",
+    "te": "డిగ్రీ"
+   }
+  },
+  "exam": {
+   "en": "Examiner",
+   "te": "ఎగ్జామినర్",
+   "q": {
+    "en": "Intermediate pass",
+    "te": "ఇంటర్ పాస్"
+   },
+   "say": {
+    "en": "Inter pass",
+    "te": "ఇంటర్"
+   }
+  },
+  "ra": {
+   "en": "Record Assistant",
+   "te": "రికార్డ్ అసిస్టెంట్",
+   "q": {
+    "en": "Intermediate pass",
+    "te": "ఇంటర్ పాస్"
+   },
+   "say": {
+    "en": "Inter pass",
+    "te": "ఇంటర్"
+   }
+  },
+  "copy": {
+   "en": "Copyist",
+   "te": "కాపీయిస్ట్",
+   "q": {
+    "en": "Inter + English typing Higher",
+    "te": "ఇంటర్ + ఇంగ్లిష్ టైపింగ్ హయ్యర్"
+   },
+   "say": {
+    "en": "Inter with typewriting",
+    "te": "ఇంటర్ తో టైపింగ్"
+   }
+  },
+  "driver": {
+   "en": "Driver (Light Vehicle)",
+   "te": "డ్రైవర్ (లైట్ వెహికల్)",
+   "q": {
+    "en": "7th pass + LMV licence + 3 yrs driving",
+    "te": "7వ తరగతి + LMV లైసెన్స్ + 3 ఏళ్ళ అనుభవం"
+   },
+   "say": {
+    "en": "7th class with a driving licence",
+    "te": "7వ తరగతి, డ్రైవింగ్ లైసెన్స్"
+   },
+   "name": {
+    "en": "Driver",
+    "te": "డ్రైవర్"
+   }
+  }
+ },
+ "districts": [
+  {
+   "id": "visakhapatnam",
+   "en": "Visakhapatnam",
+   "te": "విశాఖపట్నం",
+   "posts": {
+    "os": 150,
+    "ja": 36,
+    "ps": 35,
+    "typist": 23,
+    "steno": 20,
+    "exam": 16,
+    "fa": 15,
+    "copy": 8,
+    "driver": 5
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "anantapur",
+   "en": "Anantapur",
+   "te": "అనంతపురం",
+   "posts": {
+    "os": 113,
+    "ja": 40,
+    "ps": 32,
+    "typist": 20,
+    "fa": 11,
+    "ra": 10,
+    "steno": 9,
+    "exam": 7,
+    "copy": 6,
+    "driver": 1
+   },
+   "lang": {
+    "en": "Telugu and Kannada",
+    "te": "తెలుగు, కన్నడ"
+   }
+  },
+  {
+   "id": "krishna",
+   "en": "Krishna",
+   "te": "కృష్ణా",
+   "posts": {
+    "os": 140,
+    "ja": 30,
+    "ps": 21,
+    "typist": 12,
+    "steno": 11,
+    "exam": 11,
+    "copy": 9,
+    "fa": 7,
+    "driver": 3
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "west-godavari",
+   "en": "West Godavari",
+   "te": "పశ్చిమ గోదావరి",
+   "posts": {
+    "os": 108,
+    "ps": 21,
+    "ja": 13,
+    "steno": 13,
+    "typist": 11,
+    "exam": 7,
+    "fa": 6,
+    "copy": 4,
+    "driver": 4
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "guntur",
+   "en": "Guntur",
+   "te": "గుంటూరు",
+   "posts": {
+    "os": 100,
+    "ja": 26,
+    "ps": 11,
+    "copy": 9,
+    "steno": 6,
+    "typist": 6,
+    "exam": 6,
+    "fa": 5,
+    "driver": 2
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "prakasam",
+   "en": "Prakasam",
+   "te": "ప్రకాశం",
+   "posts": {
+    "os": 78,
+    "ps": 30,
+    "ja": 25,
+    "typist": 8,
+    "fa": 6,
+    "steno": 5,
+    "exam": 4,
+    "copy": 2
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "east-godavari",
+   "en": "East Godavari",
+   "te": "తూర్పు గోదావరి",
+   "posts": {
+    "os": 72,
+    "ja": 21,
+    "ps": 12,
+    "fa": 7,
+    "typist": 6,
+    "steno": 5,
+    "exam": 3,
+    "copy": 2
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "nellore",
+   "en": "Nellore",
+   "te": "నెల్లూరు",
+   "posts": {
+    "os": 63,
+    "ja": 12,
+    "typist": 12,
+    "copy": 6,
+    "steno": 4,
+    "exam": 4,
+    "driver": 1
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "kadapa",
+   "en": "Kadapa",
+   "te": "కడప",
+   "posts": {
+    "os": 46,
+    "ja": 10,
+    "ps": 8,
+    "typist": 5,
+    "exam": 5,
+    "fa": 3,
+    "copy": 2,
+    "steno": 1
+   },
+   "lang": {
+    "en": "Telugu",
+    "te": "తెలుగు"
+   }
+  },
+  {
+   "id": "chittoor",
+   "en": "Chittoor",
+   "te": "చిత్తూరు",
+   "posts": {
+    "os": 27,
+    "ja": 14,
+    "fa": 6,
+    "steno": 5,
+    "typist": 4,
+    "exam": 4
+   },
+   "lang": {
+    "en": "Telugu and Tamil",
+    "te": "తెలుగు, తమిళం"
+   }
+  },
+  {
+   "id": "srikakulam",
+   "en": "Srikakulam",
+   "te": "శ్రీకాకుళం",
+   "posts": {
+    "os": 22,
+    "ja": 11,
+    "steno": 9,
+    "ps": 5,
+    "typist": 5,
+    "fa": 1,
+    "copy": 1
+   },
+   "lang": {
+    "en": "Telugu and Oriya",
+    "te": "తెలుగు, ఒరియా"
+   }
+  },
+  {
+   "id": "vizianagaram",
+   "en": "Vizianagaram",
+   "te": "విజయనగరం",
+   "posts": {
+    "os": 13,
+    "steno": 4,
+    "typist": 3,
+    "copy": 3,
+    "ja": 2,
+    "exam": 2,
+    "fa": 1,
+    "driver": 1
+   },
+   "lang": {
+    "en": "Telugu and Oriya",
+    "te": "తెలుగు, ఒరియా"
+   }
+  }
+ ]
+}

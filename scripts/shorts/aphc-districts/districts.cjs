@@ -6,7 +6,7 @@ const fs = require('fs'); const path = require('path'); const { execFileSync } =
 const [id, lang] = process.argv.slice(2, 4); const [vdir, outDir] = process.argv.slice(4, 6).map((p) => path.resolve(p));
 const scenePhoto = process.argv[6] ? path.resolve(process.argv[6]) : '';
 const HERE = __dirname; const SHORTS = path.join(HERE, '..'); const LIVELY = path.join(SHORTS, 'lively');
-const common = JSON.parse(fs.readFileSync(path.join(HERE, 'shorts.json'), 'utf8')); const short = common.shorts.find((s) => s.id === id);
+const { common, shorts } = require('./all.cjs'); const short = shorts.find((s) => s.id === id);
 if (!short) throw new Error(`no short ${id}`);
 const job = short[lang]; const base = id + (lang === 'en' ? '' : '-te');
 const sh = (cmd, args) => execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
@@ -71,7 +71,7 @@ function upload() {
     'MargDisha is free guidance. Always read the official notification before applying.', '',
     'Subscribe for a new official update every day: https://www.youtube.com/@margdishaindia?sub_confirmation=1',
     'Telegram: https://t.me/margdisha', '',
-    'TAGS', `MargDisha, AP court jobs, APHC recruitment 2027, AP district court jobs, AP High Court jobs, district wise vacancies, ${id === 'aphc-kurnool' ? 'Kurnool jobs, Kurnool district court, ' : ''}office subordinate, junior assistant, process server, typist, stenographer, AP govt jobs, Telugu jobs`, '',
+    'TAGS', `MargDisha, AP court jobs, APHC recruitment 2027, AP district court jobs, AP High Court jobs, district wise vacancies, ${id === 'aphc-kurnool' ? 'Kurnool jobs, Kurnool district court, ' : short.district ? `${short.district} jobs, ${short.district} district court, ` : ''}office subordinate, junior assistant, process server, typist, stenographer, AP govt jobs, Telugu jobs`, '',
     'PINNED COMMENT (optional)', U.pinned, '',
     'RELATED VIDEO (in the upload screen)', 'The AP District Courts 2,060 posts Short (alert-aphc-district-courts-2026-v3).', ''].join('\n');
 }

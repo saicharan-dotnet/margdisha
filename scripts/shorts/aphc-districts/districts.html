@@ -31,8 +31,10 @@ html,body{width:540px;height:960px;overflow:hidden;background:#04102e;color:#fff
 .row.on .bar{background:linear-gradient(90deg,rgba(255,214,0,.5),rgba(255,109,0,.2))}
 .kur .row{min-height:66px}
 .kur .row .nm{font-size:21px}
+.kur.many .row{min-height:56px}
+.kur.many h2{font-size:26px}
 .note{font-size:14px;font-weight:700;color:#9fc3ff;margin-top:8px;line-height:1.25}
-.rules{display:flex;flex-direction:column;gap:16px;width:100%}
+.rules{display:flex;flex-direction:column;gap:14px;width:100%}
 .rule{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border-left:8px solid #39FF14;border-radius:16px;padding:16px 16px}
 .rule .ic{font-size:40px;line-height:1}
 .rule .t{font-size:25px;font-weight:800;line-height:1.2}
@@ -66,7 +68,7 @@ let shown = '';
 function scene(html, key) { if (shown !== key) { document.getElementById('stage').innerHTML = html; shown = key; } return document.getElementById('stage'); }
 function panel() {
   const H = S[L]; const kur = S.rows.some((r) => r.q);
-  return `<div class="panel${kur ? ' kur' : ''}"><h2>${esc(H.title)}</h2><div class="tot">${esc(L === 'te' ? 'మొత్తం' : 'Total')} ${esc(S.big)} · ${esc(H.note && !kur ? H.note : C.dates[L])}</div><div class="rows">${S.rows.map((r) =>
+  return `<div class="panel${kur ? ' kur' : ''}${S.rows.length > 9 ? ' many' : ''}"><h2>${esc(H.title)}</h2><div class="tot">${esc(L === 'te' ? 'మొత్తం' : 'Total')} ${esc(S.big)} · ${esc(H.note && !kur ? H.note : C.dates[L])}</div><div class="rows">${S.rows.map((r) =>
     `<div class="row"><div class="bar" style="width:0"></div><div class="nm">${esc(r[L])}${r.q ? `<span class="q">${esc(r.q[L])}</span>` : ''}</div><div class="n">0</div></div>`).join('')}</div>${kur ? `<div class="note">${esc(H.note)}</div>` : ''}</div>`;
 }
 window.setT = (t) => {
@@ -94,7 +96,7 @@ window.setT = (t) => {
     });
   } else if (name === 'rules') {
     const st = scene(`<div class="big"><div class="rules">${H.rules.map(([ic, tx]) => `<div class="rule"><span class="ic">${ic}</span><span class="t">${esc(tx)}</span></div>`).join('')}</div></div>`, 'rules');
-    [...st.querySelectorAll('.rule')].forEach((e, i) => { const a = back((lt - 0.1 - i * Math.max(0.5, (s.dur - 0.6) / 4)) / 0.35); e.style.opacity = Math.min(1, a); e.style.transform = `translateX(${(1 - Math.min(1, a)) * -60}px)`; });
+    [...st.querySelectorAll('.rule')].forEach((e, i) => { const a = back((lt - 0.1 - i * Math.max(0.5, (s.dur - 0.6) / H.rules.length)) / 0.35); e.style.opacity = Math.min(1, a); e.style.transform = `translateX(${(1 - Math.min(1, a)) * -60}px)`; });
   } else {
     const st = scene(`<div class="big">${S.seal ? `<img class="seal-sm" src="${S.seal}">` : ''}<div class="free">${esc(H.cta[0])} ✅</div><div class="url">${esc(C.url)}</div><div class="date">📅 ${esc(C.dates[L])}</div><div style="height:14px"></div><div class="sub">🔔 ${esc(H.cta[1])}</div></div>`, 'cta');
     [...st.querySelectorAll('.big > *')].forEach((e, i) => { const a = back((lt - i * 0.3) / 0.4); e.style.opacity = Math.min(1, a); e.style.transform = `scale(${a * (e.classList.contains('sub') ? 1 + 0.05 * Math.sin(t * 8) : 1)})`; });
