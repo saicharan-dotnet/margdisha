@@ -135,5 +135,13 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   // TET/DSC and school notices under News & Updates; applications go through myapplication.in/TGSR.
   { id: 'tgschooledu', india: true, name: 'TG School Education (KGBV, Samagra Shiksha)', url: 'https://schooledu.telangana.gov.in/', area: 'job', sector: 'Telangana' },
   // Scholarships
+  // Portals from the user's government job portals list (31 Dec 2026), test reads.
+  { id: 'ncs', name: 'National Career Service', url: 'https://www.ncs.gov.in/', area: 'job', sector: 'Departments', everyHours: 3 },
+  { id: 'employmentnews', name: 'Employment News', url: 'https://www.employmentnews.gov.in/', area: 'job', sector: 'Departments', everyHours: 3 },
+  { id: 'afcat', name: 'Indian Air Force (AFCAT)', url: 'https://afcat.cdac.in/AFCAT/', area: 'job', sector: 'Defence', keywords: ['afcat', 'entry'] },
+  { id: 'agniveervayu', name: 'Indian Air Force (Agniveer Vayu)', url: 'https://agnipathvayu.cdac.in/AV/', area: 'job', sector: 'Defence', keywords: ['agniveer', 'intake'] },
+  { id: 'drdo', name: 'DRDO', url: 'https://drdo.gov.in/drdo/careers', area: 'job', sector: 'Departments', keywords: ['advertisement', 'apprentice', 'jrf', 'ceptam'], everyHours: 3 },
+  { id: 'ctet', name: 'CTET (CBSE)', url: 'https://ctet.nic.in/', area: 'exam', keywords: ['ctet'] },
+  { id: 'apdsc', name: 'AP DSC (School Education)', url: 'https://apdsc.apcfss.in/', area: 'job', sector: 'Andhra Pradesh', keywords: ['dsc', 'tet'] },
   { id: 'nsp', name: 'National Scholarship Portal', url: 'https://scholarships.gov.in/', area: 'scholarship', sector: 'School scholarship', keywords: ['scheme', 'nmms'] },
 ];
