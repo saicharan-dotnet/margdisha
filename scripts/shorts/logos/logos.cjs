@@ -13,6 +13,8 @@ const RULES = [
   [/\bibps\b/i, { img: PNG('ibps') }],
   [/\bsbi\b|state bank of india/i, { img: PNG('sbi') }],
   [/\bnta\b|national testing agency|jee main|\bneet\b|\bcuet\b|ugc[ -]net|csir[ -]net/i, { img: PNG('nta') }],
+  // NTPC Limited (power company, its own notice source) is not RRB NTPC: no railway logo or train for it
+  [/^(?!.*\b(rrb|rrc|railways?)\b).*\bntpc\b.*\b(ltd|limited|executives?|eet|engineers?|trainees?|apprentices?|mining|officers?|chemists?|power)\b/is, null],
   [/\brrb\b|\brrc\b|railway|indian railways|\bntpc\b/i, { img: PNG('railways'), inset: TRAIN }],
   [/\btgpsc\b|\btspsc\b|telangana (state )?public service/i, { img: PNG('tgpsc') }],
   [/\bappsc\b|andhra pradesh public service/i, { img: PNG('appsc') }],
@@ -25,7 +27,7 @@ const RULES = [
 ];
 function orgFor(...texts) {
   const t = texts.filter(Boolean).join(' ');
-  for (const [re, v] of RULES) if (re.test(t)) return { ...v };
+  for (const [re, v] of RULES) if (re.test(t)) return v ? { ...v } : null;
   return null;
 }
 module.exports = { orgFor };
