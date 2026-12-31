@@ -138,7 +138,7 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   // From the user's government job portals list (31 Dec 2026). CTET reads clean from GitHub. Agniveer Vayu
   // (moved to edcil.co.in) and DRDO give 403 or refuse GitHub, so they go through Mumbai. Left out: AFCAT (afcat.edcil.co.in
   // links its notices only as untitled images), NCS, Employment News and AP DSC (apdsc.apcfss.in): script-built pages with no notice links; the daily job check covers AP DSC.
-  { id: 'agniveervayu', india: true, name: 'Indian Air Force (Agniveer Vayu)', url: 'https://iafrecruitment.edcil.co.in/agniveervayu', area: 'job', sector: 'Defence', keywords: ['agniveer', 'intake'] },
+  { id: 'agniveervayu', india: true, name: 'Indian Air Force (Agniveer Vayu)', url: 'https://iafrecruitment.edcil.co.in/agniveervayu', area: 'job', sector: 'Defence', linkMust: ['.pdf', '/psl'], keywords: ['agniveer', 'intake'] },
   { id: 'drdo', india: true, name: 'DRDO', url: 'https://drdo.gov.in/drdo/offerings/vacancies', area: 'job', sector: 'Departments', linkMust: ['/offerings/vacancies/'], keywords: ['advertisement', 'apprentice', 'jrf', 'ceptam'], everyHours: 3 },
   { id: 'ctet', name: 'CTET (CBSE)', url: 'https://ctet.nic.in/', area: 'exam', keywords: ['ctet'] },
   { id: 'nsp', name: 'National Scholarship Portal', url: 'https://scholarships.gov.in/', area: 'scholarship', sector: 'School scholarship', keywords: ['scheme', 'nmms'] },
