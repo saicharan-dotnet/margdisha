@@ -138,9 +138,9 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   // From the user's government job portals list (31 Dec 2026). CTET reads clean from GitHub. AFCAT, Agniveer Vayu,
   // DRDO and AP DSC fail from GitHub (DNS, refused, 403), so they go through Mumbai. Left out: NCS and Employment
   // News (script-built pages with no notice links).
-  { id: 'afcat', india: true, name: 'Indian Air Force (AFCAT)', url: 'https://afcat.cdac.in/AFCAT/', area: 'job', sector: 'Defence', keywords: ['afcat', 'entry'] },
-  { id: 'agniveervayu', india: true, name: 'Indian Air Force (Agniveer Vayu)', url: 'https://agnipathvayu.cdac.in/AV/', area: 'job', sector: 'Defence', keywords: ['agniveer', 'intake'] },
-  { id: 'drdo', india: true, name: 'DRDO', url: 'https://drdo.gov.in/drdo/careers', area: 'job', sector: 'Departments', keywords: ['advertisement', 'apprentice', 'jrf', 'ceptam'], everyHours: 3 },
+  { id: 'afcat', name: 'Indian Air Force (AFCAT)', url: 'https://afcat.edcil.co.in/', area: 'job', sector: 'Defence', keywords: ['afcat', 'entry'] },
+  { id: 'agniveervayu', name: 'Indian Air Force (Agniveer Vayu)', url: 'https://iafrecruitment.edcil.co.in/', area: 'job', sector: 'Defence', keywords: ['agniveer', 'intake'] },
+  { id: 'drdo', india: true, name: 'DRDO', url: 'https://drdo.gov.in/drdo/offerings/vacancies', area: 'job', sector: 'Departments', keywords: ['advertisement', 'apprentice', 'jrf', 'ceptam'], everyHours: 3 },
   { id: 'ctet', name: 'CTET (CBSE)', url: 'https://ctet.nic.in/', area: 'exam', keywords: ['ctet'] },
   { id: 'apdsc', india: true, name: 'AP DSC (School Education)', url: 'https://apdsc.apcfss.in/', area: 'job', sector: 'Andhra Pradesh', keywords: ['dsc', 'tet'] },
   { id: 'nsp', name: 'National Scholarship Portal', url: 'https://scholarships.gov.in/', area: 'scholarship', sector: 'School scholarship', keywords: ['scheme', 'nmms'] },
