@@ -135,8 +135,9 @@ export const NOTICE_SOURCES: NoticeSource[] = [
   // TET/DSC and school notices under News & Updates; applications go through myapplication.in/TGSR.
   { id: 'tgschooledu', india: true, name: 'TG School Education (KGBV, Samagra Shiksha)', url: 'https://schooledu.telangana.gov.in/', area: 'job', sector: 'Telangana' },
   // Scholarships
-  // Portals from the user's government job portals list (31 Dec 2026), test reads.
-  { id: 'employmentnews', name: 'Employment News', url: 'https://employmentnews.gov.in/', area: 'job', sector: 'Departments', everyHours: 3 },
+  // From the user's government job portals list (31 Dec 2026). CTET reads clean from GitHub. AFCAT, Agniveer Vayu,
+  // DRDO and AP DSC fail from GitHub (DNS, refused, 403), so they go through Mumbai. Left out: NCS and Employment
+  // News (script-built pages with no notice links).
   { id: 'afcat', india: true, name: 'Indian Air Force (AFCAT)', url: 'https://afcat.cdac.in/AFCAT/', area: 'job', sector: 'Defence', keywords: ['afcat', 'entry'] },
   { id: 'agniveervayu', india: true, name: 'Indian Air Force (Agniveer Vayu)', url: 'https://agnipathvayu.cdac.in/AV/', area: 'job', sector: 'Defence', keywords: ['agniveer', 'intake'] },
   { id: 'drdo', india: true, name: 'DRDO', url: 'https://drdo.gov.in/drdo/careers', area: 'job', sector: 'Departments', keywords: ['advertisement', 'apprentice', 'jrf', 'ceptam'], everyHours: 3 },
