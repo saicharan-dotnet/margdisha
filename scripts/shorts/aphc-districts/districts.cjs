@@ -26,7 +26,7 @@ const work = path.join(outDir, `work-${base}`); fs.mkdirSync(work, { recursive: 
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   pg.on('pageerror', (e) => { throw e; });
   await pg.goto('file://' + path.join(HERE, 'districts.html'));
-  await pg.evaluate(async ([s, c, l, g, e]) => window.init(s, c, l, g, e), [short, common, lang, segs.map(({ wav, ...s }) => s), END]);
+  await pg.evaluate(async ([s, c, l, g, e]) => window.init(s, c, l, g, e), [{ ...short, seal: 'data:image/png;base64,' + fs.readFileSync(path.join(SHORTS, 'logos', 'png', 'aphc.png')).toString('base64') }, common, lang, segs.map(({ wav, ...s }) => s), END]);
   await pg.waitForTimeout(300);
   const fr = path.join(work, 'fr'); fs.mkdirSync(fr, { recursive: true }); const N = Math.round(END * 30);
   for (let i = 0; i < N; i++) { await pg.evaluate((x) => window.setT(x), i / 30); await pg.screenshot({ path: path.join(fr, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 }); }
@@ -47,12 +47,12 @@ const work = path.join(outDir, `work-${base}`); fs.mkdirSync(work, { recursive: 
     `[1]volume=0.45[m];[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=450[duck];[2]aresample=44100,pan=stereo|c0=c0|c1=c0,volume=0.35[fx];` +
     `[duck][v1][fx]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5,atrim=0:${END}[a]`,
     '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', String(END), '-movflags', '+faststart', mp4]);
-  // Board thumbnail (user's thumbnail rules): court photo, girl cut-out, AP COURT JOBS badge, a name seal for the High Court
-  // (its logo carries the state emblem, so no logo: State Emblem Act 2005), posts as the biggest number, eligibility chips.
+  // Board thumbnail (user's thumbnail rules): court photo, girl cut-out, AP COURT JOBS badge, the High Court of A.P. seal
+  // (user asked for the real seal on 31 Dec 2026, from the aphc.gov.in header logo), posts as the biggest number, eligibility chips.
   const T = short.thumb[lang]; const P = (f) => path.join(LIVELY, 'photos', f);
   const photo = scenePhoto && fs.existsSync(scenePhoto) ? scenePhoto : path.join(SHORTS, 'bg', 'bg-office.jpg');
   const spec = [{ name: `${base}-thumb`, style: 'board', head: T.head, value: T.value, unit: T.unit, chips: T.chips, last: lang === 'te' ? 'అప్లై: 18 జనవరి – 8 ఫిబ్రవరి' : 'Apply: 18 Jan – 8 Feb',
-    org: { seal: 'AP HIGH COURT' }, photo, person: P('girl-cut.png'), full: true, lang, pal: 'electric', topic: 'AP COURT JOBS' }];
+    org: { img: path.join(SHORTS, 'logos', 'png', 'aphc.png') }, photo, person: P('girl-cut.png'), full: true, lang, pal: 'electric', topic: 'AP COURT JOBS' }];
   fs.writeFileSync(path.join(work, 'thumb.json'), JSON.stringify(spec));
   sh('node', [path.join(LIVELY, 'thumb-board.cjs'), path.join(work, 'thumb.json'), outDir]);
   fs.rmSync(work, { recursive: true, force: true });

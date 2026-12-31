@@ -12,6 +12,8 @@ html,body{width:540px;height:960px;overflow:hidden;background:#04102e;color:#fff
 #stage{position:absolute;left:20px;right:20px;top:78px;bottom:40px}
 .big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 .scales{font-size:96px;line-height:1}
+.seal{width:150px;height:auto;background:#fff;border-radius:46%;padding:8px;box-shadow:0 0 0 4px #FFD600,0 0 26px rgba(255,214,0,.5)}
+.seal-sm{width:100px;height:auto;background:#fff;border-radius:46%;padding:6px;box-shadow:0 0 0 3px #FFD600}
 .l0{font-size:40px;font-weight:900;color:#00E5FF}
 .l1{font-size:118px;font-weight:900;color:#FFD600;text-shadow:0 5px 0 #000,0 0 34px rgba(255,214,0,.55);line-height:1}
 .l2{font-size:34px;font-weight:800;line-height:1.15}
@@ -72,7 +74,7 @@ window.setT = (t) => {
   const s = SEGS[k]; const lt = t - s.start; const name = s.scene; const H = S[L];
   document.getElementById('grid').style.backgroundPosition = `0 ${(t * 14) % 36}px`;
   if (name === 'hook') {
-    const st = scene(`<div class="big"><div class="scales">⚖️</div><div class="l0">${esc(H.hook[0])}</div><div class="l1">${esc(S.big)}</div><div class="l2">${esc(H.hook[1])}</div><div class="l3">${esc(H.hook[2])}</div></div>`, 'hook');
+    const st = scene(`<div class="big">${S.seal ? `<img class="seal" src="${S.seal}">` : '<div class="scales">⚖️</div>'}<div class="l0">${esc(H.hook[0])}</div><div class="l1">${esc(S.big)}</div><div class="l2">${esc(H.hook[1])}</div><div class="l3">${esc(H.hook[2])}</div></div>`, 'hook');
     // everything is on screen from the first frame (YouTube shows it as the cover), with a gentle pulse
     [...st.querySelectorAll('.big > *')].forEach((e, i) => { e.style.opacity = 1; e.style.transform = `scale(${1 + 0.04 * Math.sin(t * 5 - i)}) rotate(${i === 0 ? Math.sin(t * 3) * 6 : 0}deg)`; });
   } else if (name === 'bars') {
@@ -94,8 +96,8 @@ window.setT = (t) => {
     const st = scene(`<div class="big"><div class="rules">${H.rules.map(([ic, tx]) => `<div class="rule"><span class="ic">${ic}</span><span class="t">${esc(tx)}</span></div>`).join('')}</div></div>`, 'rules');
     [...st.querySelectorAll('.rule')].forEach((e, i) => { const a = back((lt - 0.1 - i * Math.max(0.5, (s.dur - 0.6) / 4)) / 0.35); e.style.opacity = Math.min(1, a); e.style.transform = `translateX(${(1 - Math.min(1, a)) * -60}px)`; });
   } else {
-    const st = scene(`<div class="big"><div class="free">${esc(H.cta[0])} ✅</div><div class="url">${esc(C.url)}</div><div class="date">📅 ${esc(C.dates[L])}</div><div style="height:14px"></div><div class="sub">🔔 ${esc(H.cta[1])}</div></div>`, 'cta');
-    [...st.querySelectorAll('.big > *')].forEach((e, i) => { const a = back((lt - i * 0.3) / 0.4); e.style.opacity = Math.min(1, a); e.style.transform = `scale(${a * (i === 4 ? 1 + 0.05 * Math.sin(t * 8) : 1)})`; });
+    const st = scene(`<div class="big">${S.seal ? `<img class="seal-sm" src="${S.seal}">` : ''}<div class="free">${esc(H.cta[0])} ✅</div><div class="url">${esc(C.url)}</div><div class="date">📅 ${esc(C.dates[L])}</div><div style="height:14px"></div><div class="sub">🔔 ${esc(H.cta[1])}</div></div>`, 'cta');
+    [...st.querySelectorAll('.big > *')].forEach((e, i) => { const a = back((lt - i * 0.3) / 0.4); e.style.opacity = Math.min(1, a); e.style.transform = `scale(${a * (e.classList.contains('sub') ? 1 + 0.05 * Math.sin(t * 8) : 1)})`; });
   }
 };
 </script>
