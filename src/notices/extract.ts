@@ -13,6 +13,8 @@ const EXCLUDE = [
   'skip to', 'accessibility', 'hyperlink', 'terms', 'web information manager', 'help desk', 'helpdesk', 'grievance',
   'citizen charter', 'archive', 'about us', 'home page', 'read more', 'user manual', 'how to fill', 'officers', 'who\'s who', 'telephone directory', 'budget',
 ];
+// Each word must start a word in the title: plain includes() let 'rti' drop every "advertisement" and "certificate".
+const EXCLUDE_RE = EXCLUDE.map((x) => new RegExp(`(^|[^a-z0-9])${x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
 const GENERIC = /^(click here|here|download|view|view more|read more|more|details|pdf|link|open|new|apply|apply online|english|hindi|हिन्दी)$/i;
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘' };
@@ -72,7 +74,7 @@ export function pickNotices(links: FoundNotice[], source: Pick<NoticeSource, 'ke
   for (const l of links) {
     const t = l.title.toLowerCase();
     if (l.title.length < 12 || l.title.length > 400 || l.title.split(' ').length < 3) continue;
-    if (EXCLUDE.some((x) => t.includes(x))) continue;
+    if (EXCLUDE_RE.some((re) => re.test(t))) continue;
     if (source.linkMust && !source.linkMust.some((m) => l.url.toLowerCase().includes(m.toLowerCase()))) continue;
     if (!kws.some((k) => t.includes(k) || l.url.toLowerCase().includes(k.replace(/\s+/g, '')))) continue;
     if (seen.has(l.url)) continue;

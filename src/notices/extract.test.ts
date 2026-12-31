@@ -63,6 +63,18 @@ describe('notice extraction', () => {
   });
 });
 
+describe('excluded words', () => {
+  it('match whole words only, so "advertisement" is not dropped as "rti"', () => {
+    const links = [
+      { title: 'Advertisement No 01/2026 for Junior Research Fellows', url: 'https://x.in/a.pdf' },
+      { title: 'Caste certificate format for notified posts', url: 'https://x.in/b.pdf' },
+      { title: 'RTI applications and replies list', url: 'https://x.in/c.pdf' },
+      { title: 'Recruitment archives of earlier years', url: 'https://x.in/d.pdf' },
+    ];
+    expect(pickNotices(links, {}).map((l) => l.url)).toEqual(['https://x.in/a.pdf', 'https://x.in/b.pdf']);
+  });
+});
+
 describe('linkMust', () => {
   it('keeps only links whose address has one of the given parts', () => {
     const links = [

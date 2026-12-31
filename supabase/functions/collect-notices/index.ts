@@ -95,12 +95,11 @@ var NOTICE_SOURCES = [
   // TET/DSC and school notices under News & Updates; applications go through myapplication.in/TGSR.
   { id: "tgschooledu", india: true, name: "TG School Education (KGBV, Samagra Shiksha)", url: "https://schooledu.telangana.gov.in/", area: "job", sector: "Telangana" },
   // Scholarships
-  // From the user's government job portals list (31 Dec 2026). CTET reads clean from GitHub. AFCAT and Agniveer Vayu
-  // (moved to edcil.co.in) and DRDO give 403 or refuse GitHub, so they go through Mumbai. Left out: NCS, Employment
-  // News and AP DSC (apdsc.apcfss.in): script-built pages with no notice links; the daily job check covers AP DSC.
-  { id: "afcat", india: true, name: "Indian Air Force (AFCAT)", url: "https://afcat.edcil.co.in/", area: "job", sector: "Defence", keywords: ["afcat", "entry"] },
-  { id: "agniveervayu", india: true, name: "Indian Air Force (Agniveer Vayu)", url: "https://iafrecruitment.edcil.co.in/", area: "job", sector: "Defence", keywords: ["agniveer", "intake"] },
-  { id: "drdo", india: true, name: "DRDO", url: "https://drdo.gov.in/drdo/offerings/vacancies", area: "job", sector: "Departments", keywords: ["advertisement", "apprentice", "jrf", "ceptam"], everyHours: 3 },
+  // From the user's government job portals list (31 Dec 2026). CTET reads clean from GitHub. Agniveer Vayu
+  // (moved to edcil.co.in) and DRDO give 403 or refuse GitHub, so they go through Mumbai. Left out: AFCAT (afcat.edcil.co.in
+  // links its notices only as untitled images), NCS, Employment News and AP DSC (apdsc.apcfss.in): script-built pages with no notice links; the daily job check covers AP DSC.
+  { id: "agniveervayu", india: true, name: "Indian Air Force (Agniveer Vayu)", url: "https://iafrecruitment.edcil.co.in/agniveervayu", area: "job", sector: "Defence", keywords: ["agniveer", "intake"] },
+  { id: "drdo", india: true, name: "DRDO", url: "https://drdo.gov.in/drdo/offerings/vacancies", area: "job", sector: "Departments", linkMust: ["/offerings/vacancies/"], keywords: ["advertisement", "apprentice", "jrf", "ceptam"], everyHours: 3 },
   { id: "ctet", name: "CTET (CBSE)", url: "https://ctet.nic.in/", area: "exam", keywords: ["ctet"] },
   { id: "nsp", name: "National Scholarship Portal", url: "https://scholarships.gov.in/", area: "scholarship", sector: "School scholarship", keywords: ["scheme", "nmms"] }
 ];
@@ -180,6 +179,7 @@ var EXCLUDE = [
   "telephone directory",
   "budget"
 ];
+var EXCLUDE_RE = EXCLUDE.map((x) => new RegExp(`(^|[^a-z0-9])${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
 var GENERIC = /^(click here|here|download|view|view more|read more|more|details|pdf|link|open|new|apply|apply online|english|hindi|हिन्दी)$/i;
 var ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "\u2013", mdash: "\u2014", rsquo: "\u2019", lsquo: "\u2018" };
 var decode = (s) => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => {
@@ -233,7 +233,7 @@ function pickNotices(links, source, max = 25) {
   for (const l of links) {
     const t = l.title.toLowerCase();
     if (l.title.length < 12 || l.title.length > 400 || l.title.split(" ").length < 3) continue;
-    if (EXCLUDE.some((x) => t.includes(x))) continue;
+    if (EXCLUDE_RE.some((re) => re.test(t))) continue;
     if (source.linkMust && !source.linkMust.some((m) => l.url.toLowerCase().includes(m.toLowerCase()))) continue;
     if (!kws.some((k) => t.includes(k) || l.url.toLowerCase().includes(k.replace(/\s+/g, "")))) continue;
     if (seen.has(l.url)) continue;
