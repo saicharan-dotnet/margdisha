@@ -1,0 +1,41 @@
+name: One-screen Telugu Short (sample)
+
+# Test of a 15-second Telugu Short with all the facts on one still notice-style screen (scripts/shorts/one-screen).
+# A push to a non-main branch that changes it renders the sample and keeps it on the uploads branch, one-screen-test/.
+# No release, no email, nothing goes to YouTube or Telegram.
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['scripts/shorts/one-screen/**', '.github/workflows/one-screen-short.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Tools
+        run: |
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-noto-core > /dev/null
+          npm i -g --silent playwright@1.49.1 && npx -y playwright@1.49.1 install --with-deps chromium > /dev/null
+      - name: Render
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+        run: NODE_PATH=$(npm root -g) scripts/shorts/one-screen/make.sh
+      - name: Keep the sample on the uploads branch (one-screen-test/)
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf up; git fetch -q origin uploads && git worktree prune && git worktree add -q -f up origin/uploads
+            rm -rf up/one-screen-test && mkdir -p up/one-screen-test && cp out/aphc-one-screen-te* up/one-screen-test/
+            (cd up && git add -A && git commit -q -m "One-screen Telugu Short sample from run ${{ github.run_id }}" && git push -q origin HEAD:uploads) && break
+            sleep $((RANDOM % 20 + 5))
+          done
