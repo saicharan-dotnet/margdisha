@@ -103,8 +103,13 @@ jobs:
             [ ${#files[@]} -eq 0 ] && continue
             name=$(jq -r .name "scripts/shorts/guide-shorts/$plan.json" 2>/dev/null || echo "$plan")
             tag="guide-shorts-$plan-$(date -u +%Y%m%d-%H%M)"
-            # GitHub's 07:15 cron often runs hours late, so the eve Short may already have been made by hand: never mail it twice.
-            if [ "${{ github.event_name }}" = "schedule" ] && gh api "repos/$VIDEO_REPO/releases?per_page=60" --jq '.[].tag_name' 2>/dev/null | grep -q "^guide-shorts-$plan-$(TZ=Asia/Kolkata date +%Y%m%d)\|^guide-shorts-$plan-$(date -u +%Y%m%d)"; then echo "already made today: $plan"; continue; fi
+            # One release per plan per day (1 Jan 2027: GitHub's 07:15 cron ran at 2:25 PM IST and mailed the eve Short a second
+            # time). Look the tag up by prefix: the releases list is not newest-first, so a fresh release can be missing from it.
+            # Only a hand-run with explicit parts remakes a Short the same day.
+            if [ -z "${{ github.event.inputs.parts }}" ] && [ "${{ github.event.inputs.test }}" != "true" ]; then
+              made=$(for d in "$(date -u +%Y%m%d)" "$(TZ=Asia/Kolkata date +%Y%m%d)"; do gh api "repos/$VIDEO_REPO/git/matching-refs/tags/guide-shorts-$plan-$d" --jq '.[].ref' 2>/dev/null; done | head -1)
+              if [ -n "$made" ]; then echo "already made today ($made), not publishing again: $plan"; continue; fi
+            fi
             # Instagram copies (-instagram) go into test-out too, so an approved sample can publish them as well
             if [ "${{ github.event.inputs.test }}" = "true" ]; then mkdir -p test-out && cp "${files[@]}" test-out/; TEST_RUN=true bash scripts/shorts/lively/reels-publish.sh "$m" "$tag" "x"; continue; fi
             {
