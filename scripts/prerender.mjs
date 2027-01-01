@@ -2,11 +2,11 @@
 // Cloudflare Pages serves dist/exams.html at /exams, so URLs stay the same.
 import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { render, guideRoutes, alertRoutes, appFeed } from '../dist-ssr/prerender.js';
+import { render, guideRoutes, howtoRoutes, alertRoutes, appFeed } from '../dist-ssr/prerender.js';
 
-const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'jobs-india', 'schools', 'explore', 'after-10th', 'updates', 'about', 'privacy', 'terms'];
+const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'jobs-india', 'schools', 'explore', 'after-10th', 'guides', 'updates', 'about', 'privacy', 'terms'];
 // Written guides (exam/jee-main, job/tg-police ...): one ready-made page each, also listed in the sitemap.
-const GUIDES = guideRoutes();
+const GUIDES = [...howtoRoutes(), ...guideRoutes()];
 // Open job alerts (alert/appsc-group2-2026 ...): a page each, listed in the sitemap until the last date.
 const ALERTS = alertRoutes();
 const ROUTES = [...PAGES, ...GUIDES.map((g) => g.route), ...ALERTS.map((a) => a.route)];
@@ -23,7 +23,9 @@ for (const route of ROUTES) {
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(description)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
     .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+    // Updates is only copied notice titles: keep it out of Google (see App.tsx useMeta).
+    .replace(/(<meta name="robots" content=")[^"]*/, `$1${route === 'updates' ? 'noindex,follow' : 'index,follow'}`);
   if (!page.includes(html.slice(0, 40))) throw new Error('root placeholder not found for ' + route);
   const file = route === 'home' ? 'dist/index.html' : `dist/${route}.html`;
   mkdirSync(dirname(file), { recursive: true });
