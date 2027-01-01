@@ -53,6 +53,40 @@ export const apTgCanApply = (a: Pick<HotAlert, 'location' | 'apTgCanApply'>) =>
 
 export const HOT_ALERTS: HotAlert[] = [
   {
+    // Indian Navy SSC Officers, course commencing January 2028 (ST 28) at INA Ezhimala. joinindiannavy.gov.in is not
+    // reachable from our servers; posts, qualifications, birth-date ranges, dates, pay and selection agree across SSBCrack,
+    // FreeJobAlert and GovtJobsAlert (read 1 Jan 2027). Left out where they differ: the fee and the Education branch age.
+    id: 'navy-ssc-jan-2028', company: 'Indian Navy SSC Officers (Jan 2028 course) · 270 posts', location: 'All India', region: 'Kerala',
+    roles: [
+      { title: '270 officer posts in 12 entries (Short Service Commission)', points: [
+        'Executive GS(X)/Hydro 80 · Electrical 55 · Engineering 28 · Pilot 24 · Naval Air Operations 18 · Naval Constructor 18',
+        'Education 12 · Logistics 10 · Submarine Tech (Engineering 8, Electrical 8, men only) · Air Traffic Controller 7 · Law 2 (men only)',
+        'Starts as Sub Lieutenant, about ₹1,20,000 a month gross plus allowances',
+      ] },
+      { title: 'Who can apply', points: [
+        'Unmarried men and women from all states, including Andhra Pradesh and Telangana',
+        'Executive, Pilot, Naval Air Operations, ATC: BE/B.Tech in any branch with 60%; Pilot, NAO and ATC also need 60% in 10th and 12th and 60% in English',
+        'Engineering, Electrical, Submarine Tech, Naval Constructor: BE/B.Tech with 60% in the listed branches (Mechanical, Electrical, Electronics, Civil and others)',
+        'Logistics: first class BE/B.Tech, MBA, MCA or M.Sc (IT), or B.Sc/B.Com with a PG diploma; Law: law degree with 55%',
+        'Final-year B.Tech students can apply if they finish the degree before joining',
+        'Born 2 Jan 2003 to 1 Jul 2008 for most entries; Pilot and NAO 2 Jan 2004 to 1 Jan 2009; ATC 2 Jan 2003 to 1 Jan 2007; Law 2 Jan 2001 to 1 Jan 2006',
+      ] },
+      { title: 'Dates and selection', points: [
+        'Apply online on joinindiannavy.gov.in from 1 Jan 2027 to 4 Feb 2027',
+        'No written exam: shortlisting on degree marks (B.Tech up to 5th semester), then SSB interview and medical',
+        'Training starts January 2028 at the Indian Naval Academy, Ezhimala (Kerala)',
+      ] },
+      { title: 'Documents needed', points: [
+        'Mark sheets of your degree (up to the 5th or 7th semester) and the CGPA conversion formula of your university',
+        'Date of birth proof (10th certificate) and a passport-size photo',
+        'NCC C certificate, if you have one (5% relaxation in the cut-off)',
+      ] },
+    ],
+    applyUrl: { label: 'joinindiannavy.gov.in', url: 'https://www.joinindiannavy.gov.in/' },
+    source: { label: 'Indian Navy SSC Officers January 2028 course notification', url: 'https://www.joinindiannavy.gov.in/' },
+    official: true, topic: 'INDIAN NAVY', posted: '2027-01-01', expires: '2027-02-04',
+  },
+  {
     // High Court of A.P., Endt.ROC.No.963/2026: District Judiciary Notifications No. 1/2026 to 10/2026 dated 30.12.2026
     // (A.P. Judicial Ministerial and Subordinate Service Rules, 2019). The PDFs on aphc.gov.in/recruitments.php are scans
     // with no text, so the notice Shorts were held; these facts were read page by page from the ten official PDFs on
