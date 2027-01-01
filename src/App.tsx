@@ -26,6 +26,8 @@ import { GuidePage } from './pages/Guide';
 import { AlertPage } from './pages/AlertPage';
 import { alertFor, alertMeta, alertRoute, isLive } from './data/alert-pages';
 import { guideFor, guideMeta, KIND_LIST } from './data/guides';
+import { howtoFor, howtoMeta, howtoRoute } from './data/howto';
+import { HowToPage, GuidesHub } from './pages/HowTo';
 
 /** [route, label, icon, shown in the mobile tab bar] */
 const NAV: [string, Key, IconName, boolean][] = [
@@ -41,6 +43,8 @@ function page(route: string) {
   }
   const guide = guideFor(route);
   if (guide) return <GuidePage key={guide.route} g={guide} />;
+  const howto = howtoFor(route);
+  if (howto) return <HowToPage key={howto.slug} h={howto} />;
   const alert = alertFor(route);
   if (alert) return <AlertPage key={alert.id} a={alert} />;
   if (route.startsWith('jobs')) return <Jobs tab={route === 'jobs-private' ? 'private' : route === 'jobs-india' ? 'india' : 'govt'} />;
@@ -57,6 +61,7 @@ function page(route: string) {
     case 'schools': return <Schools />;
     case 'updates': return <Updates />;
     case 'exams': return <Exams />;
+    case 'guides': return <GuidesHub />;
     case 'about': return <About />;
     case 'privacy': return <Privacy />;
     case 'terms': return <Terms />;
@@ -66,6 +71,7 @@ function page(route: string) {
 const section = (r: string) => {
   if (r.startsWith('alert/')) return 'jobs';
   if (r === 'after-10th') return 'explore';
+  if (r === 'guides' || r.startsWith('guide/')) return 'guides';
   const g = guideFor(r);
   return (g ? KIND_LIST[g.kind][0] : r).split('-')[0];
 };
@@ -75,6 +81,8 @@ export function metaFor(route: string): [string, string] {
   const g = guideFor(key);
   const al = alertFor(key);
   if (al) return alertMeta(al);
+  const h = howtoFor(key);
+  if (h) return howtoMeta(h);
   return g ? guideMeta(g) : META[key] ?? META[section(key)] ?? META.home;
 }
 
@@ -98,6 +106,8 @@ export const META: Record<string, [string, string]> = {
   matches: ['Scholarships, entrance exams and opportunities for you | MargDisha', 'Scholarships, entrance exams, skill courses and study abroad options that match your qualification.'],
   'matches-scholarship': ['Scholarships for students in India | MargDisha', 'Central, Telangana, Andhra Pradesh, private and study-abroad scholarships with eligibility, amounts and how to apply.'],
   'matches-exam': ['Entrance exams after 10th and 12th | MargDisha', 'Entrance exams for engineering, medical, polytechnic, degree and government courses.'],
+  guides: ['Guides for government jobs, entrance exams and scholarships | MargDisha',
+    'Free, plain-language guides: how to read a job notification, negative marking, certificates for AP and Telangana jobs, study plans, exam day checklist, and guides for TGPSC, APPSC, SSC, RRB, JEE, NEET and more.'],
   updates: ['Latest updates from official websites | MargDisha', 'New notices collected automatically from official government websites every few hours.'],
   about: ['About MargDisha', 'What MargDisha is, where its information comes from, and how to contact us.'],
   privacy: ['Privacy policy | MargDisha', 'What information MargDisha collects, how cookies and ads work, and your choices.'],
@@ -109,18 +119,21 @@ function useMeta(route: string) {
     const key = route.split('?')[0];
     const g = guideFor(key);
     const al = alertFor(key);
+    const h = howtoFor(key);
     const [title, desc] = metaFor(key);
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
     const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (al ? '/' + alertRoute(al) : g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
+    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (al ? '/' + alertRoute(al) : h ? '/' + howtoRoute(h) : g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
     // Personal pages (profile, admin, dashboard), search results and the per-profile matches
     // pages (empty until listings are verified) stay out of Google.
     // Guide pages are indexed once they have a written guide of their own.
-    // Job alert pages are indexed while the alert is open.
-    const index = al ? isLive(al) : g ? !!g.article : !!META[key] && key !== 'search' && !key.startsWith('matches');
+    // Job alert pages are indexed while the alert is open. How-to guides are always indexed.
+    // The Updates page is only automatic copies of official notice titles, so it stays out of Google
+    // (AdSense judged the site low value; Google should see our own writing, not copied lists).
+    const index = al ? isLive(al) : h ? true : g ? !!g.article : !!META[key] && key !== 'search' && key !== 'updates' && !key.startsWith('matches');
     document.querySelector('meta[name="robots"]')?.setAttribute('content', index ? 'index,follow' : 'noindex,follow');
   }, [route]);
 }
@@ -277,7 +290,7 @@ export function App() {
         {isAdmin && hiddenCount > 0 && <div className="banner" role="note"><div className="banner-in">{t('adminPreview').replace('{n}', String(hiddenCount))}</div></div>}
         <main>{page(route)}</main>
         <footer className="foot">
-          <nav className="foot-links"><a href={hrefFor('about')}>About</a><a href={hrefFor('privacy')}>Privacy policy</a><a href={hrefFor('terms')}>Terms of use</a><a href={'mailto:' + SITE.contactEmail}>Contact</a><a href={SITE.youtube} target="_blank" rel="noreferrer">YouTube</a><a href={SITE.telegram} target="_blank" rel="noreferrer">Telegram</a></nav>
+          <nav className="foot-links"><a href={hrefFor('guides')}>Guides</a><a href={hrefFor('about')}>About</a><a href={hrefFor('privacy')}>Privacy policy</a><a href={hrefFor('terms')}>Terms of use</a><a href={'mailto:' + SITE.contactEmail}>Contact</a><a href={SITE.youtube} target="_blank" rel="noreferrer">YouTube</a><a href={SITE.telegram} target="_blank" rel="noreferrer">Telegram</a></nav>
           <p>{t('noGuarantee')}</p>
           <p className="small">© {new Date().getFullYear()} MargDisha</p>
         </footer>

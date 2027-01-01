@@ -552,3 +552,4 @@ body {
   .a10-lane::after { display: none; }
   .a10-steps { grid-auto-flow: row; border-left: 3px solid var(--lane); padding-left: 10px; margin-left: 6px; }
 }
+.home-guides { margin: 18px 0; }

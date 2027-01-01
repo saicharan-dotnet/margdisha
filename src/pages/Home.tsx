@@ -1,4 +1,5 @@
 import type React from 'react';
+import { HOWTOS, howtoRoute } from '../data/howto';
 import { useMemo, useState } from 'react';
 import { useApp } from '../app-context';
 import { hrefFor } from '../store';
@@ -91,6 +92,14 @@ export function Home() {
             <span className="feature-s">{sub}</span>
           </button>
         ))}
+      </section>
+
+      <section className="panel home-guides">
+        <h2 className="section-h"><Icon name="exam" size={20} /> Guides from the MargDisha team</h2>
+        <ul className="related-list">
+          {HOWTOS.map((h) => <li key={h.slug}><a href={hrefFor(howtoRoute(h))}>{h.short}</a></li>)}
+        </ul>
+        <p className="small"><a href={hrefFor('guides')}>All guides for exams, jobs and scholarships ›</a></p>
       </section>
 
       <section className={'home-two' + (closing.length ? '' : ' single')}>

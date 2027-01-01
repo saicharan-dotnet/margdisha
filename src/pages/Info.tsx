@@ -21,6 +21,17 @@ export function About() {
       <p>MargDisha helps students and parents in India find their next step: what to study after Class 10, Intermediate, a diploma or a degree; which government and private jobs they can apply for; which scholarships and entrance exams fit them; and when school admissions such as Kendriya Vidyalaya, Navodaya, Sainik, Military and Gurukul schools usually open.</p>
       <h2>Where our information comes from</h2>
       <p>Every listing links to the official notification or website. A small program reads official government websites every few hours and shows new notices under "Latest from official websites". We publish a full listing only after checking it against the official notification. The calendars show when forms usually open, based on past years; dates change every year, so always confirm on the official website before applying.</p>
+      <h2>Who writes our guides</h2>
+      <p>MargDisha is run by a small independent team. We write every guide on this site ourselves, in plain language, for students, parents and job seekers in Telangana, Andhra Pradesh and the rest of India. Our guides cover how each exam, job and scholarship works (who can apply, how selection is done, how to prepare and the mistakes to avoid), and <a href={hrefFor('guides')}>how-to guides</a> for every applicant, such as reading a notification, negative marking, certificates and exam day.</p>
+      <h2>How we check facts</h2>
+      <ul>
+        <li>Every fact in a guide comes from the official notification, the recruiting body's website or a government order. Each guide shows the date its facts were last checked.</li>
+        <li>When a new notification changes the rules, we update the guide. If we cannot confirm something from an official source, we do not publish it.</li>
+        <li>We never publish unofficial answer keys, leaked papers or rumours about dates.</li>
+        <li>If you find a mistake, write to us and we will correct it.</li>
+      </ul>
+      <h2>Videos and alerts</h2>
+      <p>We also make short explainer videos on our <a href={SITE.youtube} target="_blank" rel="noreferrer">YouTube channel</a> and post job alerts on <a href={SITE.telegram} target="_blank" rel="noreferrer">Telegram</a>. Every alert links back to the official notice.</p>
       <h2>What MargDisha is not</h2>
       <p>We are not a government body and are not linked to any recruiting agency, school or exam board. We never ask for money to apply for a job or admission. Applications are made only on the official websites.</p>
       <h2>Free to use</h2>
