@@ -47,10 +47,14 @@ export const EXAM_TOOLS: ExamTool[] = [
       'Leave home early: entry from 9 AM, no entry after 10 AM',
     ],
     source: { label: 'TGPRB notification (29 Jul 2026) and press note (10 Dec 2026)', url: 'https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2010-12-2026.pdf' },
-    // tgprb.in read 2026-12-21: only the SI prelims key is up (SI exam 29 Nov, key 9 Dec). Add the PC files here when they appear.
+    // TGPRB press note dated 01-01-2027 and the preliminary key PDF (both read 2027-01-02).
     key: {
-      note: 'TGPRB has not released the official question paper and preliminary key yet. For the SI prelims the key came 10 days after the exam, so expect it around the end of December. The link will appear here the day it is out.',
-      files: [],
+      note: 'TGPRB released the preliminary key on 1 Jan 2027 for booklet codes A, B, C and D (3 questions deleted in each booklet). Objections: log in on tgprb.in from 8 AM on 2 Jan to 5 PM on 4 Jan 2027, one question at a time with a supporting PDF or JPG, Rs 500 per objection (refunded if correct). The final key and qualification list come after the objections. TGPRB has not published the question paper itself: use your own booklet.',
+      files: [
+        { label: 'Preliminary key (booklets A, B, C, D)', url: 'https://www.tgprb.in/SI_PC_2026/PC%20PWT%20Preliminary%20Key.pdf' },
+        { label: 'Press note: key and objections (1 Jan 2027)', url: 'https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2001-01-2027.pdf' },
+        { label: 'Raise an objection (candidate login)', url: 'https://www.tgprb.in/applive/login' },
+      ],
     },
   },
 ];
