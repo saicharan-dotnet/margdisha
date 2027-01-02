@@ -24,7 +24,11 @@
     "Physical tests: height at least 167.6 cm for men, 152.5 cm for women. Run: men 1,600 metres within 7 minutes 15 seconds, women 800 metres within 5 minutes 20 seconds. Long jump: men 4 metres, women 2.5 metres. Shot put: men 6 metres (7.26 kg), women 4 metres (4 kg).",
     "Final written exam: 3 hours, 200 marks for Civil, Fire Fighter and Warder (100 marks for AR, SAR CPL and SPF); qualifying marks 40% OC, 35% BC, 30% SC and ST.",
     "Merit: Civil constables are ranked on the final exam marks alone; AR and SPF add run marks. 95% of each police district's Civil and AR posts go to local candidates of that district. Women get 33 percent of Civil posts. If marks are equal, the older candidate is placed higher.",
-    "Free score calculator and exam-day checklist: margdisha.com/job/tg-police"
+    "Free score calculator and exam-day checklist: margdisha.com/job/tg-police",
+    "Preliminary key: TGPRB released the official preliminary key on 1 January 2027 (press note dated 1 January 2027) on tgprb.in, as one PDF with the correct option (1, 2, 3 or 4) for every question in each question booklet code A, B, C and D. Find your booklet code on your question booklet / OMR sheet and use only that column.",
+    "3 questions are deleted in every booklet (marked D* in the key). TGPRB has not published the question paper itself, so candidates check answers with their own question booklet.",
+    "Objections: from 8 AM on 2 January to 5 PM on 4 January 2027 in the candidate login on tgprb.in; each question separately in the web template, with supporting documents as PDF or JPEG; Rs 500 per objection, refunded if the objection is correct. No manual representations. After the objections, a subject expert committee publishes the final key and the qualification details.",
+    "The prelims is only a qualifying exam: once you qualify (40, 50 or 60 marks out of 200 by category), the marks do not matter for the final selection."
   ],
   "parts": [
     {
@@ -40,6 +44,11 @@
       "focus": "What happens after the prelims, step by step: key released, qualify by category marks, physical tests (height, 1,600 m run in 7:15 for men, 800 m in 5:20 for women, long jump, shot put), final written exam, merit list and district-wise posts",
       "from": "2026-12-21",
       "until": "2027-01-31"
+    },
+    {
+      "focus": "The official preliminary key is out: step by step, open tgprb.in and the preliminary key PDF, find your booklet code (A, B, C or D) and use only that column, count right and wrong answers from your own booklet (3 questions deleted per booklet), score = right minus 0.2 x wrong and compare with 60 / 50 / 40, and if an answer looks wrong raise an objection in your login by 5 PM on 4 January with proof and Rs 500",
+      "from": "2027-01-02",
+      "until": "2027-01-04"
     }
   ],
   "mode": "omr"
