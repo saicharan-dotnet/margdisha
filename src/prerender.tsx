@@ -10,6 +10,7 @@ import { HOWTOS, howtoRoute } from './data/howto';
 import { HOT_ALERTS } from './data/hot-alerts';
 import { alertRoute, isLive } from './data/alert-pages';
 import { APP_VIDEOS, YOUTUBE } from './data/app-videos';
+import { EXAM_TOOLS } from './data/exam-tools';
 import { SCHOOL_CALENDAR } from './data/school-calendar';
 import stateSources from './notices/state-sources.json';
 
@@ -21,6 +22,9 @@ export const howtoRoutes = () => HOWTOS.map((h) => ({ route: howtoRoute(h), upda
 
 /** Open job alerts: one page each (alert/<id>), prerendered and in the sitemap while the alert is open. */
 export const alertRoutes = (now = new Date()) => HOT_ALERTS.filter((a) => isLive(a, now)).map((a) => ({ route: alertRoute(a), updated: a.posted }));
+
+/** Marks calculator pages (tg-police-constable-marks-calculator): prerendered and in the sitemap. */
+export const calcRoutes = () => EXAM_TOOLS.flatMap((t) => (t.calc ? [{ route: t.calc.route, updated: t.calc.updated }] : []));
 
 export function render(route: string): { html: string; title: string; description: string } {
   const path = route === 'home' ? '/' : '/' + route;

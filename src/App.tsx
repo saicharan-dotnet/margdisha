@@ -28,6 +28,8 @@ import { alertFor, alertMeta, alertRoute, isLive } from './data/alert-pages';
 import { guideFor, guideMeta, KIND_LIST } from './data/guides';
 import { howtoFor, howtoMeta, howtoRoute } from './data/howto';
 import { HowToPage, GuidesHub } from './pages/HowTo';
+import { MarksCalcPage } from './pages/MarksCalc';
+import { calcFor } from './data/exam-tools';
 
 /** [route, label, icon, shown in the mobile tab bar] */
 const NAV: [string, Key, IconName, boolean][] = [
@@ -47,6 +49,8 @@ function page(route: string) {
   if (howto) return <HowToPage key={howto.slug} h={howto} />;
   const alert = alertFor(route);
   if (alert) return <AlertPage key={alert.id} a={alert} />;
+  const calc = calcFor(route);
+  if (calc) return <MarksCalcPage key={calc.route} t={calc} />;
   if (route.startsWith('jobs')) return <Jobs tab={route === 'jobs-private' ? 'private' : route === 'jobs-india' ? 'india' : 'govt'} />;
   if (route.startsWith('matches')) {
     const k = route.slice('matches-'.length) as OpportunityKind;
@@ -71,6 +75,7 @@ function page(route: string) {
 const section = (r: string) => {
   if (r.startsWith('alert/')) return 'jobs';
   if (r === 'after-10th') return 'explore';
+  if (calcFor(r)) return 'jobs';
   if (r === 'guides' || r.startsWith('guide/')) return 'guides';
   const g = guideFor(r);
   return (g ? KIND_LIST[g.kind][0] : r).split('-')[0];
@@ -83,6 +88,8 @@ export function metaFor(route: string): [string, string] {
   if (al) return alertMeta(al);
   const h = howtoFor(key);
   if (h) return howtoMeta(h);
+  const c = calcFor(key)?.calc;
+  if (c) return [c.title, c.description];
   return g ? guideMeta(g) : META[key] ?? META[section(key)] ?? META.home;
 }
 
@@ -120,20 +127,21 @@ function useMeta(route: string) {
     const g = guideFor(key);
     const al = alertFor(key);
     const h = howtoFor(key);
+    const c = calcFor(key)?.calc;
     const [title, desc] = metaFor(key);
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', desc);
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', desc);
     const canon = document.querySelector('link[rel="canonical"]');
-    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (al ? '/' + alertRoute(al) : h ? '/' + howtoRoute(h) : g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
+    if (canon) canon.setAttribute('href', 'https://margdisha.com' + (al ? '/' + alertRoute(al) : h ? '/' + howtoRoute(h) : c ? '/' + c.route : g ? '/' + g.route : META[key] ? (key === 'home' ? '/' : '/' + key) : '/'));
     // Personal pages (profile, admin, dashboard), search results and the per-profile matches
     // pages (empty until listings are verified) stay out of Google.
     // Guide pages are indexed once they have a written guide of their own.
     // Job alert pages are indexed while the alert is open. How-to guides are always indexed.
     // The Updates page is only automatic copies of official notice titles, so it stays out of Google
     // (AdSense judged the site low value; Google should see our own writing, not copied lists).
-    const index = al ? isLive(al) : h ? true : g ? !!g.article : !!META[key] && key !== 'search' && key !== 'updates' && !key.startsWith('matches');
+    const index = al ? isLive(al) : h || c ? true : g ? !!g.article : !!META[key] && key !== 'search' && key !== 'updates' && !key.startsWith('matches');
     document.querySelector('meta[name="robots"]')?.setAttribute('content', index ? 'index,follow' : 'noindex,follow');
   }, [route]);
 }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { usePersisted } from '../store';
+import { hrefFor, usePersisted } from '../store';
 import { daysTo, examScore, type ExamTool } from '../data/exam-tools';
 
 /** Countdown, score calculator and exam-day checklist for an exam that is coming up (see data/exam-tools.ts). */
@@ -18,14 +18,19 @@ export function ExamTools({ t }: { t: ExamTool }) {
         </div>
       )}
       {t.key && !before && <OfficialKey k={t.key} />}
-      <ScoreCalc t={t} />
+      {t.calc ? (
+        <a className="exam-card exam-calc-link" href={hrefFor(t.calc.route)}>
+          <b>{t.calc.h1} →</b>
+          <span className="small muted">Check your marks with the official key: {t.questions} questions, −{t.wrong} for each wrong answer, qualifying marks for your category.</span>
+        </a>
+      ) : <ScoreCalc t={t} />}
       {(days === null || before) && <Checklist t={t} />}
       <p className="small muted">Numbers from the <a href={t.source.url} target="_blank" rel="noreferrer">{t.source.label}</a>. Your official score comes only from the board.</p>
     </div>
   );
 }
 
-function OfficialKey({ k }: { k: NonNullable<ExamTool['key']> }) {
+export function OfficialKey({ k }: { k: NonNullable<ExamTool['key']> }) {
   return (
     <div className="exam-card">
       <h2>Official question paper and key</h2>
@@ -41,7 +46,7 @@ function OfficialKey({ k }: { k: NonNullable<ExamTool['key']> }) {
 
 const num = (v: string, max: number) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
 
-function ScoreCalc({ t }: { t: ExamTool }) {
+export function ScoreCalc({ t, title = 'Score calculator' }: { t: ExamTool; title?: string }) {
   const [right, setRight] = useState('');
   const [wrong, setWrong] = useState('');
   const [group, setGroup] = useState(0);
@@ -53,7 +58,7 @@ function ScoreCalc({ t }: { t: ExamTool }) {
   const filled = right !== '' || wrong !== '';
   return (
     <div className="exam-card">
-      <h2>Score calculator</h2>
+      <h2>{title}</h2>
       <p className="small muted">{t.questions} questions · +{t.right} for right · −{t.wrong} for wrong · blank = 0. Count your answers with the answer key.</p>
       <div className="exam-inputs">
         <label>Right answers<input type="number" inputMode="numeric" min={0} max={t.questions} value={right} onChange={(e) => setRight(e.target.value)} /></label>

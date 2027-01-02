@@ -20,6 +20,25 @@ export interface ExamTool {
   /** After the exam: the board's own question paper and preliminary key, and how to object. No files yet = the
    *  card says the board has not released them (only official links, never coaching-site keys). */
   key?: { note: string; files: { label: string; url: string }[] };
+  /** A page of its own for the marks calculator (margdisha.com/<route>), so Google can show it to people who
+   *  search for marks and the key. The guide page then links to it instead of repeating the calculator. */
+  calc?: {
+    route: string;
+    /** Browser title and Google description. */
+    title: string;
+    description: string;
+    h1: string;
+    lede: string;
+    /** Facts last checked (ISO date), also the sitemap lastmod. */
+    updated: string;
+    /** Last moment to object to the key, India time ISO without zone. The reminder hides after it. */
+    objectBy?: string;
+    /** How to count your marks, step by step. */
+    steps: string[];
+    /** Facts from the board's own notes, each a paragraph. */
+    facts: string[];
+    faq: { q: string; a: string }[];
+  };
 }
 
 export const EXAM_TOOLS: ExamTool[] = [
@@ -56,10 +75,43 @@ export const EXAM_TOOLS: ExamTool[] = [
         { label: 'Raise an objection (candidate login)', url: 'https://www.tgprb.in/applive/login' },
       ],
     },
+    // Facts from the notification (29 Jul 2026) and the press note dated 01-01-2027, read 2027-01-02.
+    calc: {
+      route: 'tg-police-constable-marks-calculator',
+      title: 'TG Police Constable Prelims Marks Calculator 2026 (with official key) | MargDisha',
+      description: 'Check your TGPRB Police Constable prelims 2026 marks with the official preliminary key: enter right and wrong answers, 0.2 negative marking is applied, and see if you cross the qualifying marks (60 OC, 50 BC, 40 SC/ST).',
+      h1: 'TG Police Constable Prelims Marks Calculator 2026',
+      lede: 'Count your answers with the official TGPRB preliminary key (exam held on 20 Dec 2026), type how many are right and wrong, and see your marks out of 200 and whether you cross the qualifying marks for your category.',
+      updated: '2027-01-02',
+      objectBy: '2027-01-04T17:00',
+      steps: [
+        'Open the official preliminary key PDF below and find your booklet code (A, B, C or D), printed on your question booklet.',
+        'Go through your booklet question by question and mark each answer as right, wrong or left blank. Use your own booklet: TGPRB has not published the question paper.',
+        'Each booklet has 3 deleted questions in the preliminary key. Leave them out of your right and wrong counts until the final key says how they are treated.',
+        'Type the number of right answers and wrong answers in the calculator. Blank answers do not need to be entered.',
+        'Pick your category to see if your marks cross the qualifying line.',
+      ],
+      facts: [
+        'Marking: 200 questions, 200 marks, 3 hours. Each right answer gives 1 mark, each wrong answer takes away 0.2 marks (one fifth), and a question left blank gives 0. For example, 120 right and 40 wrong gives 120 − 8 = 112 marks.',
+        'Prelims only qualifies you for the next stage (PMT / PET). Once you qualify, the prelims marks do not count for the final selection.',
+        'Qualifying marks: 40 of 200 (20%) for SC, ST, Home Guards and Ex-servicemen, 50 (25%) for BC, and 60 (30%) for OC and EWS. TGPRB says 44% of candidates need only 20% and 49% need only 25%.',
+        'TGPRB says 3,89,246 candidates were called for the exam on 20 Dec 2026 with 91.5% attendance, for 7,112 posts. 25 of the 200 questions were on Telangana.',
+        'Objections to the preliminary key: from 8 AM on 2 Jan to 5 PM on 4 Jan 2027, in your login on tgprb.in, one question at a time with a supporting PDF or JPG, Rs 500 each (refunded if the objection is correct). After the objections, TGPRB publishes the final key and who qualified.',
+      ],
+      faq: [
+        { q: 'Is there negative marking in TG Police Constable prelims?', a: 'Yes. Each wrong answer takes away 0.2 marks, so 5 wrong answers cancel 1 right answer. A question left blank gives 0.' },
+        { q: 'How many marks are needed to qualify?', a: 'Out of 200: 60 for OC and EWS, 50 for BC, and 40 for SC, ST, Home Guards and Ex-servicemen.' },
+        { q: 'Where is the official key?', a: 'On tgprb.in. TGPRB released the preliminary key on 1 Jan 2027 for booklets A, B, C and D. The links below go straight to the board\'s own files. Keys on coaching websites are unofficial.' },
+        { q: 'Is the question paper released?', a: 'No. TGPRB has not published the question paper, so check your answers against your own question booklet.' },
+        { q: 'Are these my final marks?', a: 'No. This is an estimate from the preliminary key. Your official result comes from TGPRB after the final key.' },
+      ],
+    },
   },
 ];
 
 export const examToolFor = (route: string) => EXAM_TOOLS.find((t) => t.route === route);
+/** The exam tool whose marks calculator page is at this route (tg-police-constable-marks-calculator). */
+export const calcFor = (route: string) => EXAM_TOOLS.find((t) => t.calc?.route === route);
 
 /** Score after negative marking, rounded to 2 decimals. */
 export const examScore = (t: Pick<ExamTool, 'right' | 'wrong'>, correct: number, wrongs: number) =>
