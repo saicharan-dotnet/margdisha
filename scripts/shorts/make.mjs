@@ -58,7 +58,8 @@ const guideLink = (n) => {
 };
 // Small notices most viewers skip (user's choice, 30 Nov 2026): corrigenda, wait lists, interaction or
 // medical rules, centre changes. Shorts are kept for bigger news that many students can act on.
-const minor = (n) => /corrigend|addend|errat|wait(ing)?[\s_-]*list|interaction|medical[\s_-]*exam|change[\s_-]*of[\s_-]*(exam[\s_-]*)?(centre|center|venue)|(centre|center|venue)[\s_-]*change|designation[\s_-]*of[\s_-]*senior|interview|identity[\s_-]*verification|senior[\s_-]*resident|retired[\s_-]*(engineers?|officers?|personnel|employees)|engagement[\s_-]*of[\s_-]*retired|appointment[\s_-]*orders?|posting[\s_-]*orders?|offers?[\s_-]*of[\s_-]*appointment/i.test(n.title);
+const minor = (n) => /corrigend|addend|errat|wait(ing)?[\s_-]*list|interaction|medical[\s_-]*exam|change[\s_-]*of[\s_-]*(exam[\s_-]*)?(centre|center|venue)|(centre|center|venue)[\s_-]*change|designation[\s_-]*of[\s_-]*senior|interview|identity[\s_-]*verification|senior[\s_-]*resident|retired[\s_-]*(engineers?|officers?|personnel|employees)|engagement[\s_-]*of[\s_-]*retired|appointment[\s_-]*orders?|posting[\s_-]*orders?|offers?[\s_-]*of[\s_-]*appointment|course[\s_-]*code|\bcourse[\s_-]*[A-Z]{2,}\d{2}_[A-Z]{2}\d+/i.test(n.title);
+// (2 Jan 2027: a SWAYAM admit card for one course code got a Short twice in a week; one course is a small notice.)
 // (25 Dec 2026: interview schedules for single posts, identity verification lists and contract doctor results made 4 Shorts in a day.)
 // User rule (23 Dec 2026): a Short about anything outside AP and TG is made only if Andhra Pradesh and Telangana
 // candidates can apply, and it must say so. 'home': an AP/TG body; 'india': a central body (open to all states);
