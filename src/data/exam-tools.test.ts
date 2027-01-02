@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXAM_TOOLS, daysTo, examScore, examToolFor } from './exam-tools';
+import { EXAM_TOOLS, calcFor, daysTo, examScore, examToolFor } from './exam-tools';
 import { guideFor } from './guides';
 
 describe('exam tools', () => {
@@ -18,5 +18,12 @@ describe('exam tools', () => {
   });
   it('every tool belongs to a real guide page', () => {
     for (const t of EXAM_TOOLS) expect(guideFor(t.route)).toBeTruthy();
+  });
+  it('calculator pages have their own route and a worked example that adds up', () => {
+    const t = calcFor('tg-police-constable-marks-calculator')!;
+    expect(t.route).toBe('job/tg-police');
+    expect(guideFor(t.calc!.route)).toBeFalsy();
+    expect(examScore(t, 120, 40)).toBe(112);
+    expect(t.calc!.facts.join(' ')).toContain('120 − 8 = 112');
   });
 });

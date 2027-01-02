@@ -2,11 +2,11 @@
 // Cloudflare Pages serves dist/exams.html at /exams, so URLs stay the same.
 import { readFileSync, writeFileSync, rmSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { render, guideRoutes, howtoRoutes, alertRoutes, appFeed } from '../dist-ssr/prerender.js';
+import { render, guideRoutes, howtoRoutes, alertRoutes, calcRoutes, appFeed } from '../dist-ssr/prerender.js';
 
 const PAGES = ['home', 'exams', 'jobs-govt', 'jobs-private', 'jobs-india', 'schools', 'explore', 'after-10th', 'guides', 'updates', 'about', 'privacy', 'terms'];
 // Written guides (exam/jee-main, job/tg-police ...): one ready-made page each, also listed in the sitemap.
-const GUIDES = [...howtoRoutes(), ...guideRoutes()];
+const GUIDES = [...howtoRoutes(), ...guideRoutes(), ...calcRoutes()];
 // Open job alerts (alert/appsc-group2-2026 ...): a page each, listed in the sitemap until the last date.
 const ALERTS = alertRoutes();
 const ROUTES = [...PAGES, ...GUIDES.map((g) => g.route), ...ALERTS.map((a) => a.route)];

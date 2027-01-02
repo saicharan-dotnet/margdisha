@@ -553,3 +553,5 @@ body {
   .a10-steps { grid-auto-flow: row; border-left: 3px solid var(--lane); padding-left: 10px; margin-left: 6px; }
 }
 .home-guides { margin: 18px 0; }
+.exam-calc-link { display: grid; gap: 4px; text-decoration: none; color: inherit; border-color: var(--brand); }
+.exam-calc-link b { color: var(--brand); font-size: 1.05rem; }
