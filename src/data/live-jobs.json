@@ -1,6 +1,28 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "jobs": [
+  {
+   "id": "lv-paytm-7da888f0-9a71-4941-a0c9-db906eb89447",
+   "title": "Talent Acquisition Intern",
+   "company": "Paytm",
+   "location": "Gurugram, Haryana",
+   "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
+   "intern": true,
+   "firstSeen": "2027-01-02",
+   "expires": "2027-01-16",
+   "source": "Paytm careers"
+  },
+  {
+   "id": "lv-paytm-36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "title": "Talent Acquisition Intern - Noida",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "intern": true,
+   "firstSeen": "2027-01-02",
+   "expires": "2027-01-16",
+   "source": "Paytm careers"
+  },
   {
    "id": "lv-paytm-572e7bf8-6a5b-4393-b550-f66fa409fb02",
    "title": "Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent)",
@@ -297,17 +319,6 @@
    "firstSeen": "2026-12-19",
    "expires": "2027-01-02",
    "source": "Rubrik careers"
-  },
-  {
-   "id": "lv-cred-7fb37860-3138-4ea7-9a16-06ab8aabd498",
-   "title": "influencer marketing",
-   "company": "CRED",
-   "location": "bengaluru",
-   "url": "https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498",
-   "intern": false,
-   "firstSeen": "2026-12-18",
-   "expires": "2027-01-01",
-   "source": "CRED careers"
   }
  ]
 }
